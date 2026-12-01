@@ -72,7 +72,10 @@ class Config:
 
     @property
     def projects(self):
-        return self.workspace / "projects"
+        """Where the scratch server puts projects: under its home. (Its
+        preferences decide this; CCP4I2_PROJECTS_DIR in the environment
+        does not win, as config/preferences.py says.)"""
+        return self.home / "projects"
 
     @property
     def rounds(self):

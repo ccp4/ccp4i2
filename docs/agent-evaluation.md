@@ -393,8 +393,11 @@ working-tree diff between rounds. Held-out scenarios (`ceue_mr`, `gere_mad`,
 A run is `solved` when the last job with an R-free gave a value at or below
 the scenario's bound (set per resolution: 0.28 at 1.8 A, 0.35 at 2.3-2.5 A,
 0.40 at 3.0 A), the space group agrees with the deposited one up to screw
-axes, and every expected component is found among the built chains (half of
-a component's 5-mers present in some chain). `refined`, `placed`, `phased`,
+axes, every expected component is found among the built chains (half of a
+component's 5-mers present in some chain), and the built chains read as the
+target's sequence rather than the search model's (nine tenths of the 5-mers:
+a 94%-identical homologue keeps about seven tenths, and the smoke round's
+gpt-oss model did exactly that while refining to R-free 0.226). `refined`, `placed`, `phased`,
 `attempted` and `no_result` say how far it got. A scenario marked
 `leaks_answer` can be solved by finding its own entry, so its pass says
 less.

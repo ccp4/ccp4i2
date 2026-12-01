@@ -236,3 +236,15 @@ def test_snapshotted_fixture_decisions_stand():
         pytest.skip("no agent fixtures snapshotted yet")
     diffs = fixtures.check()
     assert diffs == [], "\n".join(json.dumps(d) for d in diffs)
+
+
+def test_homologue_sequence_is_present_but_not_ok():
+    """A 94%-identical homologue counts as the component being there, but
+    its sequence is not yet the target's (the smoke round's gpt-oss model)."""
+    target = S.get("rnase_mr").expected_sequences()[0]["sequence"]
+    homologue = list(target)
+    for i in (0, 16, 24, 40, 71, 73):
+        homologue[i] = "K" if homologue[i] != "K" else "T"
+    score = G.chain_matches(target, "".join(homologue))
+    assert 0.5 <= score < G.SEQUENCE_OK
+    assert G.chain_matches(target, target) == 1.0

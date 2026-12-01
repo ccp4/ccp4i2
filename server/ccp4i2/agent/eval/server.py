@@ -36,7 +36,6 @@ class ScratchServer:
         env.pop("DJANGO_SETTINGS_MODULE", None)
         env.update({
             "CCP4I2_HOME": str(c.home),
-            "CCP4I2_PROJECTS_DIR": str(c.projects),
             "CCP4I2_DB_FILE": str(c.home / "db.sqlite3"),
             "CCP4I2_JOB_TARGET": "local",
             "CCP4I2_LOCAL_SESSION_TOKEN": self.token(),

@@ -287,7 +287,7 @@ def cmd_prune(args, config):
             except Exception:  # noqa: BLE001
                 continue
             directory = Path(project.get("directory") or "")
-            if directory.is_dir() and str(directory).startswith(str(config.projects)):
+            if directory.is_dir() and str(directory).startswith(str(config.workspace)):
                 size = sum(f.stat().st_size for f in directory.rglob("*") if f.is_file())
                 if args.dry_run:
                     print(f"would remove {directory} ({size / 1e6:.0f} MB)")

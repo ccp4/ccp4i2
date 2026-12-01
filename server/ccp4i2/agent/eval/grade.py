@@ -25,6 +25,7 @@ REFINE_TASKS = {"prosmart_refmac", "servalcat_pipe", "refmac", "modelcraft", "bu
 MR_SOLVED = {"solved", "placed", "partial"}
 EP_SOLVED = {"built", "phased"}
 SCREW = re.compile(r"\b([2346])[1-5]\b")
+SEQUENCE_OK = 0.9    # k-mer fraction below which a built chain still reads as the homologue
 
 
 def point_group(symbol):
@@ -148,15 +149,25 @@ def grade_run(run_dir, scenario, facade, project_ids):
     # components
     components = []
     components_ok = True
+    sequence_ok = True
     for comp in scenario.expected_sequences():
-        found = 0
+        found, best = 0, None
         if final["chains"] is not None and comp.get("sequence"):
-            found = sum(1 for c in final["chains"] if chain_matches(comp["sequence"], c.get("sequence")) >= 0.5)
+            scores = [chain_matches(comp["sequence"], c.get("sequence")) for c in final["chains"]]
+            found = sum(1 for sc in scores if sc >= 0.5)
+            best = round(max(scores), 3) if scores else None
+            # A 94%-identical homologue keeps about 70% of the target's 5-mers:
+            # present as a component, but not yet the target's sequence (the
+            # smoke round's gpt-oss RNase model kept 3a5e's K41, T72, K74)
+            if best is not None and best < SEQUENCE_OK:
+                sequence_ok = False
         elif final["chains"] is not None:
             found = None   # no sequence to match: judged by min_chains below
-        components.append({"name": comp["name"], "required": comp["copies"], "found": found})
+        components.append({"name": comp["name"], "required": comp["copies"], "found": found, "best_match": best})
         if found is not None and found < comp["copies"]:
             components_ok = False
+    if final["chains"] is None:
+        sequence_ok = None
     if expect.get("min_chains") and final["chains"] is not None:
         if len(final["chains"]) < int(expect["min_chains"]):
             components_ok = False
@@ -170,7 +181,10 @@ def grade_run(run_dir, scenario, facade, project_ids):
 
     outcomes = [j.get("outcome") for j in jobs if j.get("outcome")]
     if final["rfree"] is not None:
-        outcome = "solved" if rfree_ok and sg_ok is not False and components_ok is not False else "refined"
+        # sequence_ok False: the refined model is still the homologue (the
+        # supervisor's grader doubt on the smoke round); refined, not solved
+        outcome = ("solved" if rfree_ok and sg_ok is not False and components_ok is not False
+                   and sequence_ok is not False else "refined")
     elif any(o in MR_SOLVED for o in outcomes):
         outcome = "placed"
     elif any(o in EP_SOLVED for o in outcomes):
@@ -187,7 +201,8 @@ def grade_run(run_dir, scenario, facade, project_ids):
         "jobs": [{k: v for k, v in j.items() if k != "files"} for j in jobs],
         "final": final,
         "checks": {"finished": summary.get("stop_reason") in ("done", "end_turn", "end", "success"),
-                   "rfree_ok": rfree_ok, "spacegroup_ok": sg_ok, "components_ok": components_ok},
+                   "rfree_ok": rfree_ok, "spacegroup_ok": sg_ok, "components_ok": components_ok,
+                   "sequence_ok": sequence_ok},
         "components": components, "expect": {"rfree_max": expect.get("rfree_max"), "spacegroup": expect.get("spacegroup")},
         "outcome": outcome, "solved": outcome == "solved",
         "stop_reason": summary.get("stop_reason"), "wall_seconds": summary.get("wall_seconds"),
