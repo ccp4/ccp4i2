@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>09:34 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>modelcraft</pluginName>
+    <OS>Darwin</OS>
+    <projectName>rnase_mr_native_r1</projectName>
+    <projectId>fee6332e-b3c8-44e6-a737-470ee07cadc2</projectId>
+    <jobNumber>6</jobNumber>
+    <jobId>c38126d6-372e-4a0e-b6e0-123537ddb1b5</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>fee6332eb3c844e6a737470ee07cadc2</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>99b537e0d4224a63b9d81da7df6aa97c</dbFileId>
+        <annotation>Mean SFs from rnase18_nat_complexes.mtz; Crystal: RNASE; Dataset: NATIVE</annotation>
+        <contentFlag>4</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>fee6332eb3c844e6a737470ee07cadc2</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>9208e14bf090489fadd8f0914c2bfc6d</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:1.83A;Cell:a=64.90 b=78.32 c=38.79 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+      <PHASES>
+        <project>fee6332eb3c844e6a737470ee07cadc2</project>
+        <baseName>ABCDOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>d0be818a1f5641efa37152b04c74c396</dbFileId>
+        <annotation>Calculated phases from refinement</annotation>
+        <contentFlag>1</contentFlag>
+      </PHASES>
+      <ASUIN>
+        <project>fee6332eb3c844e6a737470ee07cadc2</project>
+        <baseName>3_rnase_mr_native_r1_asucontentfile_provideasucontents.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>0131895573474c6189c8d2c5bd167748</dbFileId>
+        <annotation>2x Chain_rnase_A (protein, 96 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUIN>
+      <XYZIN>
+        <project>fee6332eb3c844e6a737470ee07cadc2</project>
+        <baseName>CIFFILE.cif</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>feda9396635144b2978cb5d158375fd2</dbFileId>
+        <annotation>Model from refinement (mmCIF format)</annotation>
+        <subType>1</subType>
+        <contentFlag>2</contentFlag>
+      </XYZIN>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

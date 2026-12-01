@@ -1,0 +1,64 @@
+scenario: rnase_mr
+model: ollama:gpt-oss:20b
+outcome: solved
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/smoke/rnase_mr/ollama-gpt-oss-20b/r1
+jobs:
+- job: '1'
+  task: import_merged
+  status: Finished
+  outcome: imported
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - prosmart_refmac
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '2'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: unchecked
+  next:
+  - matthews
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '4'
+  task: phaser_simple_phil
+  status: Finished
+  outcome: placed
+  next:
+  - modelcraft
+  - null
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '5'
+  task: modelcraft
+  status: Finished
+  outcome: built
+  next:
+  - servalcat_pipe
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '6'
+  task: servalcat_pipe
+  status: Finished
+  outcome: refined
+  next:
+  - coot_find_ligand
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml

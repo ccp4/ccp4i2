@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>09:42 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>ProvideAsuContents</pluginName>
+    <OS>Darwin</OS>
+    <projectName>rnase_mr_demo</projectName>
+    <projectId>51b4c58a-0579-4dab-954f-5af00fd4d236</projectId>
+    <jobNumber>2</jobNumber>
+    <jobId>e091da3a-b697-49f2-898c-0ef23e2cb7b9</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>51b4c58a05794dab954f5af00fd4d236</project>
+        <baseName>3a5e.pdb</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>a662947b6b2d476dbec4e449ae655591</dbFileId>
+        <annotation>Imported from 3a5e.pdb</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <SEQIN>
+        <project>51b4c58a05794dab954f5af00fd4d236</project>
+        <baseName>rnase.fasta</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>e1a0d88f09e6426288cfce2247789214</dbFileId>
+        <annotation>Imported from rnase.fasta</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </SEQIN>
+      <ASU_CONTENT>
+        <CAsuContentSeq>
+          <sequence>DVSGTVCLSALPPEATDTLNLIASDGPFPYSQDGVVFQNRESVLPTQSYGYYHEYTVITPGARTRGTRRIICGEATQEDYYTGDHYATFSLIDQTC</sequence>
+          <name>rnase_A</name>
+          <description>Imported from rnase.fasta</description>
+          <source>
+            <project>51b4c58a05794dab954f5af00fd4d236</project>
+            <baseName>rnase.fasta</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>e1a0d88f09e6426288cfce2247789214</dbFileId>
+            <annotation>Imported from rnase.fasta</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </source>
+        </CAsuContentSeq>
+        <CAsuContentSeq>
+          <sequence>DVSGTVCLSALPPEATDTLNLIASDGPFPYSQDGVVFQNRESVLPTQSYGYYHEYTVITPGARTRGTRRIICGEATQEDYYTGDHYATFSLIDQTC</sequence>
+          <name>Chain_rnase_A</name>
+          <description>rnase_A</description>
+        </CAsuContentSeq>
+        <CAsuContentSeq>
+          <sequence>KVSGTVCLSALPPEATKTLNLIASKGPFPYSQDGVVFQNRKSVLPTQSYGYYHEYTVITPGARTRGTRRIITGKATQEDYYTGDHYATFSLIDQTC</sequence>
+          <name>Chain_A</name>
+          <description>Imported from 3a5e.pdb chain A</description>
+        </CAsuContentSeq>
+      </ASU_CONTENT>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

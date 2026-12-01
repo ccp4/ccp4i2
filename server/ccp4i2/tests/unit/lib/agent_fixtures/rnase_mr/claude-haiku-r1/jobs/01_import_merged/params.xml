@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>09:31 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>import_merged</pluginName>
+    <OS>Darwin</OS>
+    <projectName>rnase_mr_native_r1</projectName>
+    <projectId>fee6332e-b3c8-44e6-a737-470ee07cadc2</projectId>
+    <jobNumber>1</jobNumber>
+    <jobId>0a4381cb-6317-4ffd-9985-3c743f253f5e</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <HKLIN>
+        <project>fee6332eb3c844e6a737470ee07cadc2</project>
+        <baseName>rnase18_nat_complexes.mtz</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>eba9a647c7c645d189c619d6f3677684</dbFileId>
+        <annotation>Imported from rnase18_Nat_Complexes.mtz</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </HKLIN>
+      <CRYSTALNAME>RNASE</CRYSTALNAME>
+      <DATASETNAME>NATIVE</DATASETNAME>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <project>fee6332e-b3c8-44e6-a737-470ee07cadc2</project>
+        <baseName>HKLOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+      </HKLOUT>
+      <OBSOUT>
+        <project>fee6332e-b3c8-44e6-a737-470ee07cadc2</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>99b537e0-d422-4a63-b9d8-1da7df6aa97c</dbFileId>
+        <annotation>Mean SFs from rnase18_nat_complexes.mtz; Crystal: RNASE; Dataset: NATIVE</annotation>
+        <contentFlag>4</contentFlag>
+      </OBSOUT>
+      <FREEOUT>
+        <project>fee6332e-b3c8-44e6-a737-470ee07cadc2</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>9208e14b-f090-489f-add8-f0914c2bfc6d</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:1.83A;Cell:a=64.90 b=78.32 c=38.79 α=90.00 β=90.00 γ=90.00</annotation>
+      </FREEOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

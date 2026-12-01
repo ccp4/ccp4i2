@@ -98,18 +98,33 @@ def collect_jobs(facade, project_id):
 
 
 def _chains(facade, project_id, job_number, param="XYZOUT"):
+    """The built chains of a job's model, from the server's digest of the
+    file: [{id, sequence, residues}], or None if it cannot be read. The
+    digest's ``sequences`` is a dict chain id -> one-letter sequence
+    (lib/utils/files/digest.py); older shapes (a list of chains) are read
+    too."""
     try:
         summary = facade.file_summary(project_id, f"[{job_number}].{param}")
     except Exception:  # noqa: BLE001
         return None
-    chains = (summary.get("summary") or {}).get("chains") or (summary.get("summary") or {}).get("models", [{}])[0].get("chains")
-    if not isinstance(chains, list):
+    digest = summary.get("summary") if isinstance(summary, dict) else None
+    if isinstance(digest, dict) and isinstance(digest.get("digest"), dict) and "sequences" not in digest:
+        digest = digest["digest"]
+    if not isinstance(digest, dict):
         return None
+    sequences = digest.get("sequences")
     out = []
-    for c in chains:
-        if isinstance(c, dict):
-            out.append({"id": c.get("id") or c.get("name") or c.get("chain"), "sequence": c.get("sequence") or "",
-                        "residues": c.get("residues") or c.get("n_residues") or c.get("count")})
+    if isinstance(sequences, dict):
+        for chain_id, seq in sequences.items():
+            out.append({"id": chain_id, "sequence": str(seq or ""), "residues": len(str(seq or ""))})
+    elif isinstance(sequences, list) or isinstance(digest.get("chains"), list):
+        for c in (sequences if isinstance(sequences, list) else digest["chains"]):
+            if isinstance(c, dict):
+                seq = str(c.get("sequence") or "")
+                out.append({"id": c.get("id") or c.get("name") or c.get("chain"), "sequence": seq,
+                            "residues": c.get("residues") or c.get("n_residues") or len(seq)})
+    else:
+        return None
     return out
 
 

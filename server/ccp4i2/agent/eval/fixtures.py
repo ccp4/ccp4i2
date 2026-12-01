@@ -8,8 +8,10 @@ kpis.json, with the run's ``expect.yaml`` recording each job's outcome and
 the tasks its next steps offered. ``check`` re-judges every fixture with the
 judgement engine, CCP4-free; the unit test does the same.
 """
+import gzip
 import json
 import shutil
+import tempfile
 from pathlib import Path
 
 import yaml
@@ -19,6 +21,7 @@ from .config import REPO_SERVER
 FIXTURES = REPO_SERVER / "ccp4i2" / "tests" / "unit" / "lib" / "agent_fixtures"
 FILES = ("params.xml", "input_params.xml", "program.xml", "diagnostic.xml")
 MAX_BYTES = 3_000_000
+GZIP_OVER = 100_000     # a servalcat program.xml is 800 KB of per-cycle tables; stored gzipped
 
 
 def _judgement():
@@ -55,8 +58,13 @@ def snapshot_run(run_dir, grade, project_dir, facade=None, dest=FIXTURES, only_j
         for name in FILES:
             f = src / name
             if f.is_file() and f.stat().st_size <= MAX_BYTES:
-                shutil.copy2(f, dst / name)
-                copied.append(name)
+                if f.stat().st_size > GZIP_OVER:
+                    with open(f, "rb") as fin, gzip.open(dst / (name + ".gz"), "wb", compresslevel=9) as fout:
+                        shutil.copyfileobj(fin, fout)
+                    copied.append(name + ".gz")
+                else:
+                    shutil.copy2(f, dst / name)
+                    copied.append(name)
         (dst / "kpis.json").write_text(json.dumps(job.get("kpis") or {}, indent=1))
         expect["jobs"].append({"job": job["job"], "task": job["task"], "status": job["status"],
                                "outcome": job.get("outcome"), "next": job.get("next") or [], "files": copied})
@@ -69,11 +77,26 @@ def snapshot_run(run_dir, grade, project_dir, facade=None, dest=FIXTURES, only_j
     return out_dir
 
 
+def materialise(job_dir, into):
+    """The job's files as the judgement engine reads them: gzipped ones
+    unpacked into ``into``, the rest linked. Returns the directory to judge."""
+    into = Path(into)
+    into.mkdir(parents=True, exist_ok=True)
+    for f in Path(job_dir).iterdir():
+        if f.suffix == ".gz":
+            with gzip.open(f, "rb") as fin, open(into / f.name[:-3], "wb") as fout:
+                shutil.copyfileobj(fin, fout)
+        elif f.is_file():
+            shutil.copy2(f, into / f.name)
+    return into
+
+
 def check(root=FIXTURES):
     """Re-judge every fixture. Returns a list of differences (empty = all
     decisions stand)."""
     judgement = _judgement()
     diffs = []
+    scratch = Path(tempfile.mkdtemp(prefix="agent-fixtures-"))
     for expect_path in sorted(Path(root).glob("*/*/expect.yaml")):
         with open(expect_path, encoding="utf-8") as stream:
             expect = yaml.safe_load(stream) or {}
@@ -90,7 +113,9 @@ def check(root=FIXTURES):
                 kpis = json.loads((job_dir / "kpis.json").read_text())
             try:
                 # judge, not judge_finished: the latter writes a cache into the job dir
-                verdict = judgement.judge(job["task"], job_dir, kpis=kpis)
+                judged = materialise(job_dir, scratch / expect_path.parent.parent.name
+                                     / expect_path.parent.name / job_dir.name)
+                verdict = judgement.judge(job["task"], judged, kpis=kpis)
             except Exception as err:  # noqa: BLE001
                 diffs.append({"fixture": str(expect_path.parent), "job": job["job"], "task": job["task"],
                               "problem": f"judge raised {err!r}"})
@@ -103,4 +128,5 @@ def check(root=FIXTURES):
             if job.get("next") and got_next and got_next[0] != job["next"][0]:
                 diffs.append({"fixture": str(expect_path.parent), "job": job["job"], "task": job["task"],
                               "expected_first_next": job["next"][0], "got_first_next": got_next[0]})
+    shutil.rmtree(scratch, ignore_errors=True)
     return diffs
