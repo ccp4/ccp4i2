@@ -288,7 +288,7 @@ def cmd_prune(args, config):
                 continue
             directory = Path(project.get("directory") or "")
             if directory.is_dir() and str(directory).startswith(str(config.workspace)):
-                size = sum(f.stat().st_size for f in directory.rglob("*") if f.is_file())
+                size = sum(f.lstat().st_size for f in directory.rglob("*") if f.is_file() and not f.is_symlink())
                 if args.dry_run:
                     print(f"would remove {directory} ({size / 1e6:.0f} MB)")
                 else:
