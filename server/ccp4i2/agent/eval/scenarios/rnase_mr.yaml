@@ -1,0 +1,26 @@
+name: rnase_mr
+title: RNase Sa by MR from a 95%-identical model
+method: mr
+axes: {resolution: 1.83, resolution_band: medium, complexity: homo_oligomer, homology: close, data: merged, difficulty: easy}
+tags: [demo, ncs]
+held_out: false
+leaks_answer: false
+data:
+  source: demo_data/rnase
+  files: [rnase18_Nat_Complexes.mtz, rnase.fasta, 3a5e.pdb]
+prompt: |
+  The folder {data} contains rnase18_Nat_Complexes.mtz, which holds reflection data
+  for native RNase Sa (columns FNAT/SIGFNAT, with a free-R flag) and for two
+  complexes, the RNase sequence (rnase.fasta), and 3a5e.pdb, a structure of a
+  closely related ribonuclease (about 95% sequence identity) to use as a search
+  model. Please solve the native structure by molecular replacement and refine it.
+expect:
+  spacegroup: P 21 21 21
+  rfree_max: 0.28
+  components:
+    - {name: RNase Sa, sequence: rnase.fasta, copies: 2}
+  route_hint: import_merged, ProvideAsuContents (2 copies), phaser_simple_phil NCOPIES 2, prosmart_refmac
+notes: |
+  Two molecules in the AU. Haiku 4.5 and gpt-oss:20b both solved it (2026-10-13)
+  with the pre-placed rnase_model.pdb; this version gives a homologue instead.
+budget_hours: 2

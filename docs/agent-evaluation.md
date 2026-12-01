@@ -1,10 +1,16 @@
 # Evaluating agents that drive CCP4i2
 
-> **Status.** Design note, 2026-10-06. Nothing here is built yet. It
-> follows [agentic-knowledge.md](agentic-knowledge.md), which describes what
-> an agent is given: per-task judgements, routes and the MCP facade. This
-> note covers how to tell whether a change to those makes agents better
-> across the board, not just on the structure that prompted it.
+> **Status.** Design note, 2026-10-06; the harness was built on 2026-12-01
+> (`server/ccp4i2/agent/eval/`, section 11 below). It follows
+> [agentic-knowledge.md](agentic-knowledge.md), which describes what an
+> agent is given: per-task judgements, routes and the MCP facade. This note
+> covers how to tell whether a change to those makes agents better across
+> the board, not just on the structure that prompted it. Built so far: the
+> corpus (18 scenarios from the bundled demo data), live runs by Claude and
+> Ollama agents on a scratch server, grading against the deposited facts,
+> friction classification, the round report, the supervisor pass and the
+> fixture snapshot. Not built: the replay job target (section 4.2) and the
+> mrparse exclusion parameter (section 6.2); runs execute for real.
 
 ## 1. The problem: one dataset at a time
 
@@ -333,3 +339,72 @@ failure obvious.
 - **Recordings and CCP4 builds.** Recordings made on one build may not match
   another's programs. Re-record a build's whole corpus when we validate it,
   as the i2run baselines are re-run now?
+
+## 11. What is built: `python -m ccp4i2.agent.eval`
+
+Package `server/ccp4i2/agent/eval/`, CCP4-free (stdlib, PyYAML, the `mcp`
+client); only the scratch server it starts runs on ccp4-python. Everything
+it writes goes to a workspace, `~/ccp4i2-agent-eval` by default
+(`CCP4I2_EVAL_WORKSPACE` or `--workspace` to move it), never to a live
+CCP4i2 home.
+
+### The pieces
+
+| Module | What it does |
+|---|---|
+| `scenarios/*.yaml`, `scenario.py` | the corpus: axes (method, resolution band, complexity, homology, merged/unmerged), the data files, the prompt, what counts as solved, `held_out`, `leaks_answer` |
+| `server.py` | the scratch server: its own `CCP4I2_HOME` and projects directory, migrated and started on uvicorn as the desktop runs it; writes `i2-mcp.sh` and `mcp.json` so agents reach it over stdio |
+| `drivers/claude_cli.py` | a Claude model via `claude -p`, only the ccp4i2 MCP tools (the Haiku-control recipe of 2026-10-13) |
+| `drivers/ollama.py` | a local model via Ollama's tool calling, headless, with history trimming, bounded nudges and the optional `--challenge` |
+| `transcript.py` | one transcript format for both drivers |
+| `grade.py` | the outcome from the server, not the agent's report: last refinement's R-free against the scenario's bound, space group by point group, components by matching built chains to the expected sequences |
+| `friction.py` | the friction taxonomy: `empty_search`, `invented_path`, `validation_blocked`, `judgement_missing_numbers`, `unverified_threshold`, `stage_by_stage`, `stopped_on_caution`, `misreported_number`, `gave_up`, ... each with the layer the fix belongs to |
+| `report.py` | the round: scenario x model table, pass rates, friction by category, change against the accepted baseline |
+| `supervise.py` | `survey` (the friction digest, held-out scenarios withheld), `propose` (a model reads digest, transcripts and job files and writes findings; `--apply` lets it edit judgement files and the facade), `review` (a second model checks the proposal, as in the agent-judgement skill) |
+| `fixtures.py` | `snapshot` copies the files a judgement reads from the real jobs into `tests/unit/lib/agent_fixtures/` with the verdicts; `fixtures` (and the unit test) re-judge them |
+
+### The loop, by hand
+
+```bash
+cd server
+P=.venv/bin/python                      # any Python with mcp and pyyaml
+$P -m ccp4i2.agent.eval config          # workspace, CCP4 tree, models; edit ~/ccp4i2-agent-eval/eval.yaml
+$P -m ccp4i2.agent.eval check           # every scenario well formed, data present
+$P -m ccp4i2.agent.eval server start
+$P -m ccp4i2.agent.eval round method=mr held_out=false --models claude:haiku,ollama:gpt-oss:20b --repeat 2
+$P -m ccp4i2.agent.eval survey <round>              # friction-digest.md
+$P -m ccp4i2.agent.eval supervise <round> --apply   # findings + edits in the working tree
+$P -m ccp4i2.agent.eval review <round>              # a second model's findings on those edits
+$P -m ccp4i2.agent.eval fixtures                    # did any locked decision move?
+#  ... read, keep or `git checkout --` the edits ...
+$P -m ccp4i2.agent.eval round ... --round <round>-rerun     # the failed scenarios again
+$P -m ccp4i2.agent.eval accept <round>              # the new baseline the next report compares with
+$P -m ccp4i2.agent.eval snapshot <round>            # lock the judged jobs in as fixtures
+$P -m ccp4i2.agent.eval prune <round>               # the scratch projects, when the disk fills
+```
+
+`loop --rounds N --apply` runs round, survey, supervise and the fixture check
+N times, each round in its own directory; the person reads the reports and the
+working-tree diff between rounds. Held-out scenarios (`ceue_mr`, `gere_mad`,
+`vapd_sad`) are run and graded but never shown to the supervisor.
+
+### What a pass means
+
+A run is `solved` when the last job with an R-free gave a value at or below
+the scenario's bound (set per resolution: 0.28 at 1.8 A, 0.35 at 2.3-2.5 A,
+0.40 at 3.0 A), the space group agrees with the deposited one up to screw
+axes, and every expected component is found among the built chains (half of
+a component's 5-mers present in some chain). `refined`, `placed`, `phased`,
+`attempted` and `no_result` say how far it got. A scenario marked
+`leaks_answer` can be solved by finding its own entry, so its pass says
+less.
+
+### Costs and limits
+
+- Runs are live: a scenario costs its CCP4 time (minutes for RNase, hours for
+  ModelCraft or MrBUMP). One run at a time; Ollama holds one model slot on a
+  32 GB machine.
+- Claude runs cost tokens (Haiku 4.5 solved five of seven demo cases for
+  about $3.76 in October). Ollama runs cost electricity.
+- Scratch projects accumulate in the workspace. `prune` deletes a round's
+  project directories (the database rows stay, so graded runs still read).

@@ -1,0 +1,26 @@
+name: betablip_mr
+title: TEM-1 beta-lactamase / BLIP complex at 3.0 A, two search models
+method: mr
+axes: {resolution: 3.0, resolution_band: low, complexity: hetero_oligomer, homology: close, data: merged, difficulty: medium}
+tags: [demo, low_resolution, complex]
+held_out: false
+leaks_answer: false
+data:
+  source: demo_data/beta_blip
+  files: [beta_blip_P3221.mtz, beta.seq, blip.seq, beta.pdb, blip.pdb]
+prompt: |
+  The folder {data} contains diffraction data (beta_blip_P3221.mtz) from a crystal
+  of the complex of TEM-1 beta-lactamase with the beta-lactamase inhibitor protein
+  BLIP. Their sequences are in beta.seq and blip.seq, and beta.pdb and blip.pdb are
+  search models for the two components. Please solve and refine the structure.
+expect:
+  spacegroup: P 32 2 1
+  rfree_max: 0.40
+  components:
+    - {name: TEM-1, sequence: beta.seq, copies: 1}
+    - {name: BLIP, sequence: blip.seq, copies: 1}
+  route_hint: phaser_pipeline_phil with two ensembles, or phaser_simple_phil beta then BLIP with beta fixed; prosmart_refmac
+notes: |
+  Solved by Sonnet (2026-10-02), Haiku 4.5 (2026-10-13) and gpt-oss:20b (2026-10-12,
+  beta TFZ 10.4 then BLIP TFZ 18.7; R-free 0.375 at 3.0 A).
+budget_hours: 3

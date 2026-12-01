@@ -1,0 +1,24 @@
+name: gamma_sad
+title: Gamma adaptin domain by Xe SAD from unmerged data
+method: ep
+axes: {resolution: 1.78, resolution_band: medium, complexity: monomer, homology: none, data: unmerged, difficulty: easy}
+tags: [demo, sad, data_reduction]
+held_out: false
+leaks_answer: false
+data:
+  source: demo_data/gamma
+  files: [gamma_Xe_mosflm.mtz, gamma.pir]
+prompt: |
+  The folder {data} contains unmerged diffraction data (gamma_Xe_mosflm.mtz) from a
+  crystal of an adaptin domain "gamma", for which the sequence of the crystallised
+  species is in gamma.pir. Please solve the structure using anomalous scattering
+  from the xenon atoms that were present in the crystal, then build and refine a
+  model. Do not use molecular replacement.
+expect:
+  spacegroup: P 21 21 21
+  rfree_max: 0.30
+  components:
+    - {name: gamma, sequence: gamma.pir, copies: 1}
+  route_hint: aimless_pipe keeping anomalous, crank2 (Xe, 3 sites), then refine
+notes: Haiku 4.5 solved it (2026-10-13). Three Xe sites.
+budget_hours: 3

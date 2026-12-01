@@ -1,0 +1,186 @@
+"""Did the agent solve the structure? Read from the scratch server, not
+from what the agent said.
+
+Outcome, in order of what the run got to:
+  solved     a refinement gave R-free at or below the scenario's bound, the
+             space group matches (point group, screw axes aside) and every
+             expected component is in the final model
+  refined    a refinement ran but R-free is above the bound, or a component
+             or the space group is wrong
+  placed     an MR job judged solved/placed/partial, nothing refined after it
+  phased     an experimental-phasing job judged built/phased, nothing refined
+  attempted  jobs ran, none got that far
+  no_result  no job finished
+"""
+import json
+import re
+from pathlib import Path
+
+from . import friction as F
+from . import transcript as T
+
+RFREE_KEYS = ("RFREE", "R1FREE", "RFREE_FINAL", "R_FREE", "RFree", "Rfree")
+REFINE_TASKS = {"prosmart_refmac", "servalcat_pipe", "refmac", "modelcraft", "buccaneer_build_refine_mr",
+                "arp_warp_classic", "lorestr_i2", "pdbredo"}
+MR_SOLVED = {"solved", "placed", "partial"}
+EP_SOLVED = {"built", "phased"}
+SCREW = re.compile(r"\b([2346])[1-5]\b")
+
+
+def point_group(symbol):
+    """'P 21 21 21' -> 'P 2 2 2'; 'P 32 2 1' -> 'P 3 2 1'; 'P 61 2 2' -> 'P 6 2 2'.
+    Enough to call a space-group choice right when only the screw axes
+    differ (which refinement, not the agent, settles); crude by design."""
+    if not symbol:
+        return None
+    s = re.sub(r"\s+", " ", str(symbol).strip())
+    s = SCREW.sub(r"\1", s)
+    s = s.replace("C 1 2 1", "C 2").replace("P 1 2 1", "P 2").replace("P 1 21 1", "P 2")
+    s = re.sub(r"\bH\b", "R", s)
+    return s
+
+
+def kmers(seq, k=5):
+    seq = re.sub(r"[^A-Z]", "", (seq or "").upper())
+    return {seq[i:i + k] for i in range(0, max(0, len(seq) - k + 1))}
+
+
+def chain_matches(expected_seq, chain_seq, k=5):
+    """Fraction of the expected sequence's k-mers found in the built chain
+    (X for UNK breaks k-mers, as it should: an unassigned chain is not that
+    component)."""
+    exp = kmers(expected_seq, k)
+    if not exp:
+        return 0.0
+    return len(exp & kmers(chain_seq, k)) / len(exp)
+
+
+def _rfree(job):
+    for key in RFREE_KEYS:
+        for source in (job.get("results") or {}, job.get("kpis") or {}):
+            value = source.get(key)
+            if value is not None:
+                try:
+                    v = float(value)
+                    if 0 < v < 1:
+                        return v
+                except (TypeError, ValueError):
+                    pass
+    return None
+
+
+def _spacegroup(jobs):
+    for job in reversed(jobs):
+        for source in (job.get("results") or {}, job.get("kpis") or {}):
+            for key in ("SPACEGROUP", "SpaceGroup", "spacegroup", "SPACE_GROUP"):
+                if source.get(key):
+                    return str(source[key])
+    return None
+
+
+def collect_jobs(facade, project_id):
+    """Every job of the project, oldest first, with its verdict when it has one."""
+    jobs = facade.project_jobs(project_id)["jobs"]
+    out = []
+    for j in reversed(jobs):
+        entry = {"job": j["job"], "task": j["task"], "status": j["status"], "kpis": j.get("kpis") or {},
+                 "files": [{"param": f.get("param"), "name": f.get("name")} for f in j.get("files") or []]}
+        if j["status"] in ("Finished", "Unsatisfactory"):
+            try:
+                verdict = facade.judge_job(project_id, j["job"])
+                entry.update({"outcome": verdict.get("outcome"), "because": verdict.get("because"),
+                              "results": verdict.get("results") or {}, "missing": verdict.get("missing") or [],
+                              "next": [n.get("task") for n in verdict.get("next") or []]})
+            except Exception as err:  # noqa: BLE001 - a verdict that cannot be read is itself recorded
+                entry.update({"outcome": None, "judge_error": str(err)[:300]})
+        out.append(entry)
+    return out
+
+
+def _chains(facade, project_id, job_number, param="XYZOUT"):
+    try:
+        summary = facade.file_summary(project_id, f"[{job_number}].{param}")
+    except Exception:  # noqa: BLE001
+        return None
+    chains = (summary.get("summary") or {}).get("chains") or (summary.get("summary") or {}).get("models", [{}])[0].get("chains")
+    if not isinstance(chains, list):
+        return None
+    out = []
+    for c in chains:
+        if isinstance(c, dict):
+            out.append({"id": c.get("id") or c.get("name") or c.get("chain"), "sequence": c.get("sequence") or "",
+                        "residues": c.get("residues") or c.get("n_residues") or c.get("count")})
+    return out
+
+
+def grade_run(run_dir, scenario, facade, project_ids):
+    run_dir = Path(run_dir)
+    events = T.read(run_dir / "transcript.jsonl")
+    summary = json.loads((run_dir / "summary.json").read_text()) if (run_dir / "summary.json").is_file() else {}
+    jobs, main_project = [], None
+    for pid in project_ids:
+        these = collect_jobs(facade, pid)
+        if len(these) > len(jobs):
+            jobs, main_project = these, pid
+    expect = scenario.expect
+    final = {"job": None, "task": None, "rfree": None, "spacegroup": _spacegroup(jobs), "chains": None}
+    for job in jobs:
+        if job.get("status") == "Finished" and _rfree(job) is not None:
+            final.update({"job": job["job"], "task": job["task"], "rfree": _rfree(job)})
+    if final["job"] is not None and main_project is not None:
+        final["chains"] = _chains(facade, main_project, final["job"])
+
+    # components
+    components = []
+    components_ok = True
+    for comp in scenario.expected_sequences():
+        found = 0
+        if final["chains"] is not None and comp.get("sequence"):
+            found = sum(1 for c in final["chains"] if chain_matches(comp["sequence"], c.get("sequence")) >= 0.5)
+        elif final["chains"] is not None:
+            found = None   # no sequence to match: judged by min_chains below
+        components.append({"name": comp["name"], "required": comp["copies"], "found": found})
+        if found is not None and found < comp["copies"]:
+            components_ok = False
+    if expect.get("min_chains") and final["chains"] is not None:
+        if len(final["chains"]) < int(expect["min_chains"]):
+            components_ok = False
+    if final["chains"] is None and (components or expect.get("min_chains")):
+        components_ok = None   # unknown: the model could not be read
+
+    sg_ok = None
+    if expect.get("spacegroup") and final["spacegroup"]:
+        sg_ok = point_group(expect["spacegroup"]) == point_group(final["spacegroup"])
+    rfree_ok = final["rfree"] is not None and final["rfree"] <= float(expect["rfree_max"])
+
+    outcomes = [j.get("outcome") for j in jobs if j.get("outcome")]
+    if final["rfree"] is not None:
+        outcome = "solved" if rfree_ok and sg_ok is not False and components_ok is not False else "refined"
+    elif any(o in MR_SOLVED for o in outcomes):
+        outcome = "placed"
+    elif any(o in EP_SOLVED for o in outcomes):
+        outcome = "phased"
+    elif any(j.get("status") == "Finished" for j in jobs):
+        outcome = "attempted"
+    else:
+        outcome = "no_result"
+
+    grade = {
+        "scenario": scenario.name, "model": summary.get("model_spec"), "run": run_dir.name,
+        "held_out": scenario.held_out, "leaks_answer": bool(scenario.get("leaks_answer")),
+        "projects": list(project_ids), "main_project": main_project,
+        "jobs": [{k: v for k, v in j.items() if k != "files"} for j in jobs],
+        "final": final,
+        "checks": {"finished": summary.get("stop_reason") in ("done", "end_turn", "end", "success"),
+                   "rfree_ok": rfree_ok, "spacegroup_ok": sg_ok, "components_ok": components_ok},
+        "components": components, "expect": {"rfree_max": expect.get("rfree_max"), "spacegroup": expect.get("spacegroup")},
+        "outcome": outcome, "solved": outcome == "solved",
+        "stop_reason": summary.get("stop_reason"), "wall_seconds": summary.get("wall_seconds"),
+        "cost_usd": summary.get("cost_usd"), "tool_calls": len(T.tool_events(events)),
+        "final_report": T.final_report(events)[:3000],
+    }
+    frictions = F.classify(events, jobs=jobs, data_dir=run_dir / "data", grade=grade, summary=summary)
+    grade["friction_counts"] = dict(F.counts(frictions))
+    (run_dir / "grade.json").write_text(json.dumps(grade, indent=1, default=str))
+    (run_dir / "friction.json").write_text(json.dumps(frictions, indent=1, default=str))
+    return grade, frictions

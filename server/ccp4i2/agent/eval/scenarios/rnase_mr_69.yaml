@@ -1,0 +1,23 @@
+name: rnase_mr_69
+title: RNase Sa by MR from a 69%-identical model
+method: mr
+axes: {resolution: 1.83, resolution_band: medium, complexity: homo_oligomer, homology: moderate, data: merged, difficulty: easy}
+tags: [demo, ncs]
+held_out: false
+leaks_answer: false
+data:
+  source: demo_data/rnase
+  files: [rnase18_Nat_Complexes.mtz, rnase.fasta, 1mgw.pdb]
+prompt: |
+  The folder {data} contains rnase18_Nat_Complexes.mtz, which holds reflection data
+  for native RNase Sa (columns FNAT/SIGFNAT, with a free-R flag) and for two
+  complexes, the RNase sequence (rnase.fasta), and 1mgw.pdb, the structure of a
+  related ribonuclease with about 69% sequence identity, to use as a search model.
+  Please solve the native structure by molecular replacement and refine it.
+expect:
+  spacegroup: P 21 21 21
+  rfree_max: 0.30
+  components:
+    - {name: RNase Sa, sequence: rnase.fasta, copies: 2}
+  route_hint: trim the model (sculptor or chainsaw), phaser with NCOPIES 2, refine
+budget_hours: 2

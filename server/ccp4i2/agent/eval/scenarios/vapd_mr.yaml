@@ -1,0 +1,22 @@
+name: vapd_mr
+title: VapD in F 4 3 2 from XDS data and a homologue model
+method: mr
+axes: {resolution: 1.9, resolution_band: medium, complexity: monomer, homology: close, data: unmerged, difficulty: easy}
+tags: [demo, data_reduction, high_symmetry, xds]
+held_out: false
+leaks_answer: false
+data:
+  source: demo_data/vapd
+  files: [vapd_native.hkl, vapd.pir, mr_model.pdb]
+prompt: |
+  The folder {data} contains unmerged native diffraction data from XDS
+  (vapd_native.hkl) from a crystal of VapD, whose sequence is in vapd.pir, and
+  mr_model.pdb, a homologous structure to use as a search model. Please reduce the
+  data, solve the structure by molecular replacement and refine it.
+expect:
+  spacegroup: F 4 3 2
+  rfree_max: 0.30
+  components:
+    - {name: VapD, sequence: vapd.pir, copies: 1}
+  route_hint: aimless_pipe (XDS input), phaser_simple_phil, refine
+budget_hours: 3

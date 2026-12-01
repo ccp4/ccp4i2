@@ -1,0 +1,24 @@
+name: gere_mad
+title: GerE by Se SAD at 2.7 A, six copies
+method: ep
+axes: {resolution: 2.73, resolution_band: low, complexity: homo_oligomer, homology: none, data: merged, difficulty: hard}
+tags: [demo, sad, ncs, many_copies, low_resolution]
+held_out: true
+leaks_answer: false
+data:
+  source: demo_data/gere
+  files: [gere.mtz, gere.fasta]
+prompt: |
+  The folder {data} contains gere.mtz, merged anomalous intensities measured at the
+  selenium peak wavelength from a crystal of selenomethionine-labelled GerE, a
+  transcription activator from Bacillus subtilis, with a free-R flag; the sequence is
+  in gere.fasta. There are six molecules in the asymmetric unit. Please solve the
+  structure by experimental phasing from the selenium signal, then build and refine
+  a model. Do not use molecular replacement.
+expect:
+  spacegroup: C 1 2 1
+  rfree_max: 0.38
+  components:
+    - {name: GerE, sequence: gere.fasta, copies: 6}
+  route_hint: import_merged, ProvideAsuContents 6 copies, crank2 (Se, 6 or 12 sites), refine
+budget_hours: 5

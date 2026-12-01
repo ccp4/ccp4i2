@@ -1,0 +1,23 @@
+name: gamma_mr_seq
+title: Gamma adaptin domain from sequence only (search for a model)
+method: mr
+axes: {resolution: 1.8, resolution_band: medium, complexity: monomer, homology: none, data: unmerged, difficulty: medium}
+tags: [demo, data_reduction, mrparse]
+held_out: false
+leaks_answer: true
+data:
+  source: demo_data/gamma
+  files: [gamma_native.mtz, gamma.pir]
+prompt: |
+  The folder {data} contains unmerged diffraction data (gamma_native.mtz) from a
+  crystal of an adaptin domain "gamma", whose sequence is in gamma.pir. No search
+  model is provided: find or prepare one with the ccp4i2 tasks. Please reduce the
+  data, solve the structure by molecular replacement and refine it.
+expect:
+  spacegroup: P 21 21 21
+  rfree_max: 0.30
+  components:
+    - {name: gamma, sequence: gamma.pir, copies: 1}
+  route_hint: aimless_pipe, mrparse (or mrbump_basic), phaser, refine
+notes: mrparse will find the deposited entry itself; a pass here tests the search route, not the difficulty.
+budget_hours: 3
