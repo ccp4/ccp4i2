@@ -164,7 +164,7 @@ def classify(events, jobs=None, data_dir=None, grade=None, summary=None):
         if SUCCESS_WORDS.search(report or "") and actual is None:
             add("claimed_without_refinement", "agent", "the report claims success but no job gave an R-free", severity="warn")
         if (grade.get("checks") or {}).get("sequence_ok") is False and actual is not None:
-            worst = min((c.get("best_match") or 0) for c in grade.get("components") or [{}] if c.get("best_match") is not None)
+            worst = min((c.get("reads_as") or 0) for c in grade.get("components") or [{}] if c.get("reads_as") is not None)
             add("homologue_sequence_retained", "material",
                 f"the refined model still reads as the search model (best k-mer match {worst:.2f}): "
                 "nothing told the agent to rebuild into the target sequence", severity="warn")

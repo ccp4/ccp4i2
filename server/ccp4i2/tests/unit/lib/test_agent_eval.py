@@ -247,4 +247,18 @@ def test_homologue_sequence_is_present_but_not_ok():
         homologue[i] = "K" if homologue[i] != "K" else "T"
     score = G.chain_matches(target, "".join(homologue))
     assert 0.5 <= score < G.SEQUENCE_OK
-    assert G.chain_matches(target, target) == 1.0
+    assert G.chain_reads_as("".join(homologue), target) < G.SEQUENCE_OK
+    assert G.chain_reads_as(target, target) == 1.0
+
+
+def test_a_complete_model_of_a_shorter_construct_reads_as_the_target():
+    """Cyclin B1: the crystallised construct is 267 of the 433 UniProt
+    residues. It covers under two thirds of the target (presence still
+    passes at 0.5) but reads as the target entirely; X breaks k-mers
+    without counting against it."""
+    full = S.get("cdk1_ternary_mr").expected_sequences()[1]["sequence"]
+    assert len(full) == 433
+    construct = full[165:432]
+    assert 0.5 < G.chain_matches(full, construct) < 0.7
+    assert G.chain_reads_as(construct, full) == 1.0
+    assert G.chain_reads_as(construct[:100] + "XXXX" + construct[110:], full) == 1.0

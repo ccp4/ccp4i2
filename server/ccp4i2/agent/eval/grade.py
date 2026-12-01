@@ -56,6 +56,20 @@ def chain_matches(expected_seq, chain_seq, k=5):
     return len(exp & kmers(chain_seq, k)) / len(exp)
 
 
+def chain_reads_as(chain_seq, expected_seq, k=5):
+    """Fraction of the built chain's k-mers (those without X) that occur in
+    the expected sequence: does the chain READ AS the target? Independent of
+    how much of the target was crystallised (cyclin B1's construct is 267 of
+    433 residues) or built. A homologue with a few substitutions scores
+    about 0.85; the target's own sequence 1.0."""
+    seq = re.sub(r"[^A-Z]", "", (chain_seq or "").upper())
+    mine = {seq[i:i + k] for i in range(0, max(0, len(seq) - k + 1))}
+    mine = {m for m in mine if "X" not in m}
+    if not mine:
+        return 0.0
+    return len(mine & kmers(expected_seq, k)) / len(mine)
+
+
 def _rfree(job):
     for key in RFREE_KEYS:
         for source in (job.get("results") or {}, job.get("kpis") or {}):
@@ -152,18 +166,25 @@ def grade_run(run_dir, scenario, facade, project_ids):
     sequence_ok = True
     for comp in scenario.expected_sequences():
         found, best = 0, None
+        reads = None
         if final["chains"] is not None and comp.get("sequence"):
             scores = [chain_matches(comp["sequence"], c.get("sequence")) for c in final["chains"]]
             found = sum(1 for sc in scores if sc >= 0.5)
             best = round(max(scores), 3) if scores else None
-            # A 94%-identical homologue keeps about 70% of the target's 5-mers:
-            # present as a component, but not yet the target's sequence (the
-            # smoke round's gpt-oss RNase model kept 3a5e's K41, T72, K74)
-            if best is not None and best < SEQUENCE_OK:
-                sequence_ok = False
+            # Presence is coverage of the target; identity is whether the
+            # chains that are the component read as the target. A homologue
+            # with a few substitutions does not (the smoke round's gpt-oss
+            # RNase model kept 3a5e's K41, T72, K74); a complete model of a
+            # shorter construct does (cyclin B1, 267 of 433 residues).
+            matched = [c for c, sc in zip(final["chains"], scores) if sc >= 0.5]
+            if matched:
+                reads = round(max(chain_reads_as(c.get("sequence"), comp["sequence"]) for c in matched), 3)
+                if reads < SEQUENCE_OK:
+                    sequence_ok = False
         elif final["chains"] is not None:
             found = None   # no sequence to match: judged by min_chains below
-        components.append({"name": comp["name"], "required": comp["copies"], "found": found, "best_match": best})
+        components.append({"name": comp["name"], "required": comp["copies"], "found": found,
+                           "best_match": best, "reads_as": reads})
         if found is not None and found < comp["copies"]:
             components_ok = False
     if final["chains"] is None:
