@@ -475,7 +475,11 @@ next:
       second. At 3.0 A ModelCraft did not rebuild it (no_better_than_input),
       so the model has to start right. Otherwise as the entry below
       (NCOPIES, COMP_BY ASU, F_SIGF, FREERFLAG; set_file brings the
-      identity). The 0.98, 0.9 and 0.8 are ours, from this one case.
+      identity). This holds whichever Phaser task places it: in
+      phaser_pipeline_phil (a complex, one ensemble per component) give
+      XYZOUT[1] as this component's model too; Haiku took XYZOUT[0] there
+      and refined the variant's sequence at 3.0 A again (round r3, 0.345).
+      The 0.98, 0.9 and 0.8 are ours, from this one case.
   - when: >
       outcome == "models_found" and TARGETS == 1
       and (TOP_MODEL_IDENTITY == null or TOP_MODEL_IDENTITY >= 0.98
