@@ -32,11 +32,10 @@ jobs:
 - job: '3'
   task: phaser_simple_phil
   status: Finished
-  outcome: placed
+  outcome: partial
   next:
-  - modelcraft
-  - null
-  - null
+  - phaser_simple_phil
+  - phaser_pipeline_phil
   files:
   - params.xml
   - input_params.xml

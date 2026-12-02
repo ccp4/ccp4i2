@@ -554,8 +554,23 @@ def set_parameter(project_id: int, job: str | int, path: str,
     say; a file anywhere in a value is {"file": "<reference like [3].XYZOUT[0],
     or a file id>"}. For a single file parameter set_file is simpler."""
     job_id = _jid(project_id, job)
-    project_id = _job(job_id)["project"]
+    info = _job(job_id)
+    project_id = info["project"]
     path = _resolve_path(job_id, path)
+    _refuse_derived(info, path)
+    if isinstance(value, str) and _REFERENCE.match(value.strip()):
+        _refuse_own_files(info, value.strip())
+    if isinstance(value, str) and _looks_like_disk_path(value) and _is_file_input(job_id, path):
+        # A path typed as the value was stored as the file's name and
+        # reported set: truncated ("/Users/nmemn/ccp4i2-agent-evalu..."), it
+        # failed only at validation; whole, the file was used from where it
+        # lay and never imported (gpt-oss, round r2 rnase_siras, cdk1)
+        if not Path(value).expanduser().is_file():
+            raise ApiError(f"no file {value}: give the whole absolute path, to upload_file(job, "
+                           f"{path!r}, local_path=...).")
+        out = upload_file(project_id, job, path, value)
+        out["note"] = "A file on disk was given: it has been imported with upload_file, which is the tool for that."
+        return out
     if isinstance(value, str) and _REFERENCE.match(value.strip()) and _is_file_input(job_id, path):
         # A reference given as the value of a file input was stored as the
         # file's NAME ("[1].OBSOUT"), reported set, and failed only at
@@ -588,6 +603,48 @@ def set_parameter(project_id: int, job: str | int, path: str,
 
 _REFERENCE = re.compile(r"^(\[-?\d+\]|-?\d+|[A-Za-z_]\w*\[-?\d+\])\.\w+(\[\d+\])?$")
 
+# Parameters a task rebuilds from its other inputs at validation and at run,
+# dropping whatever was set there. gpt-oss built a second ensemble (BLIP) on a
+# phaser_simple_phil job, was answered "set", and the task searched for its
+# XYZIN alone (round r2, betablip_mr job 3).
+DERIVED = {
+    "phaser_simple_phil": {
+        "inputData.ENSEMBLES": "inputData.XYZIN", "inputData.FIXENSEMBLES": "inputData.XYZIN_FIXED",
+    },
+}
+
+
+def _refuse_derived(info, path):
+    task = (info or {}).get("task_name")
+    top = path.split("[", 1)[0]
+    if top in DERIVED.get(task, {}):
+        raise ApiError(
+            f"{top} is not set by hand on {task}: the task builds it from {DERIVED[task][top]} "
+            f"and drops anything set here. One search model: XYZIN, NCOPIES and "
+            f"SEARCHSEQUENCEIDENTITY (with a structure already placed in this crystal: "
+            f"INPUT_FIXED True and XYZIN_FIXED). Several kinds of chain placed together: "
+            f"phaser_pipeline_phil, one ENSEMBLES entry per kind.")
+
+
+def _refuse_own_files(info, reference):
+    """A job given its own output as an input: it has none until it has run,
+    and then it takes no more inputs. gpt-oss fetched a sequence into a
+    ProvideAsuContents job, then tried "[2].SEQIN" on that same job three
+    times, was told the job had no files, and gave up (round r2, cdk4)."""
+    match = re.match(r"^\[?(\d+)\]?\.", reference)
+    if not match or str((info or {}).get("number")) != match.group(1):
+        return
+    hint = ("The sequences fetched or uploaded into it are already rows of its contents "
+            "table (inputData.ASU_CONTENT): check them and their nCopies, then run_job(job); "
+            "later jobs take its ASUCONTENTFILE." if info.get("task_name") == "ProvideAsuContents"
+            else "Run it; a later job takes its outputs.")
+    raise ApiError(f"[{match.group(1)}] is this job itself: a job cannot take its own files. {hint}")
+
+
+def _looks_like_disk_path(value):
+    text = value.strip()
+    return text.startswith(("/", "~")) or bool(re.match(r"^[A-Za-z]:[\\/]", text))
+
 
 def _is_file_input(job_id, path):
     """Whether the parameter at ``path`` (no list index) takes a file."""
@@ -614,8 +671,10 @@ def add_list_item(project_id: int, job: str | int, path: str, values: dict | Non
     add_list_item(job, "inputData.ENSEMBLES[0].pdbItemList"), then
     upload_file to inputData.ENSEMBLES[0].pdbItemList[0].structure."""
     job_id = _jid(project_id, job)
-    project_id = _job(job_id)["project"]
+    info = _job(job_id)
+    project_id = info["project"]
     path = _resolve_path(job_id, path)
+    _refuse_derived(info, path)
     reused = _fill_empty_row(job_id, path, values, project_id)
     if reused is not None:
         return reused
@@ -679,6 +738,8 @@ def set_file(project_id: int, job: str | int, path: str, reference: str) -> dict
     job_id = _jid(project_id, job)
     job = _job(job_id)
     path = _resolve_path(job_id, path, files=True)
+    _refuse_derived(job, path)
+    _refuse_own_files(job, reference.strip())
     if "/" in reference or "\\" in reference or Path(reference).expanduser().exists():
         # gpt-oss gave set_file a file on disk, again and again (2026-10-13)
         raise ApiError(f"{reference!r} is a file on this computer, not one in the project: "
@@ -746,6 +807,7 @@ def upload_file(project_id: int, job: str | int, path: str, local_path: str, col
         raise ApiError(f"job {job} is {STATUS.get(status, status)}: only a pending job takes "
                        f"inputs. clone_job(job={job}) makes a pending copy to upload into and run.")
     path = _resolve_path(job_id, path, files=True)
+    _refuse_derived(_job(job_id), path)
     boundary = uuid.uuid4().hex
     fields = {"objectPath": path}
     if column_labels:
@@ -802,6 +864,20 @@ def run_job(project_id: int, job: str | int) -> dict:
     validation has errors is not started: the errors come back instead.
     Warnings do not stop it; they come back with the status, to read."""
     job_id = _jid(project_id, job)
+    status = (_job(job_id) or {}).get("status")
+    if status in (6, 10):
+        # The server's "clone it and run the clone" sent gpt-oss, meaning to
+        # refine a solved MrBUMP job, to run the same MrBUMP search again
+        # (round r2, hypf_mr_distant jobs 6-7)
+        raise ApiError(f"job {job} has already been run ({STATUS.get(status, status)}); a job runs "
+                       f"once. To go on from it: create_job the next task (its verdict's next steps; "
+                       f"judge_job(job={job})) and set its inputs from this job's outputs. "
+                       f"clone_job only to run THIS task again with changed inputs.")
+    if status in (4, 5):
+        raise ApiError(f"job {job} {STATUS.get(status, status)}; a job runs once. job_errors(job={job}) "
+                       f"says why; then clone_job(job={job}) and change what was wrong before running "
+                       f"the clone.")
+    # Queued, Running: the server's own refusal (wait for it, or cancel it) stands
     check = validate(project_id, job)
     errors = check["errors"]
     if errors:
@@ -1267,6 +1343,25 @@ def fetch_sequence(project_id: int, job: str | int, accession: str, residue_rang
         "object_path": task, "method_name": "fetchUniProt", "args": args})["result"]
     if not out.get("success"):
         raise ApiError(out.get("error") or "the sequence could not be fetched")
+    # What to do next, said: gpt-oss fetched CDK4 into a ProvideAsuContents
+    # job, never ran it, and reported that fetch_sequence "makes no file"
+    # (round r2, cdk4); another fetched three sequences into ProvideSequence,
+    # whose contents went to MrBUMP padded with gaps (cdk1)
+    if task == "ProvideAsuContents":
+        try:
+            rows, _ = _value_at(job_id, "inputData.ASU_CONTENT")
+            names = [f"{(r or {}).get('name') or '?'} x{(r or {}).get('nCopies') or '?'}" for r in rows or []]
+        except Exception:  # noqa: BLE001 - a hint, never a failure of the fetch
+            names = []
+        out["then"] = ("Fetched into this job's contents table (inputData.ASU_CONTENT"
+                       + (f": now {', '.join(names)}" if names else "") + "). Fetch or upload every "
+                       "other component the same way, check each row's nCopies, then run_job(job). "
+                       "Later jobs take its ASUCONTENTFILE once it has run.")
+    else:
+        out["then"] = ("Added to this job's sequence text; run_job(job) makes its sequence files. "
+                       "For molecular replacement the AU contents are what later jobs need: "
+                       "fetch_sequence into a ProvideAsuContents job, which takes every component "
+                       "and its copies.")
     return out
 
 

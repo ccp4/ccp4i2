@@ -378,6 +378,28 @@ verdict:
       job falls here.
       RFREE > 0 guards against a 0.000 written when REFMAC ran without a
       free set (what it writes then was not checked).
+  - when: >
+      TFZ_LAST >= 8 and (INPUT_FIXED == null or INPUT_FIXED != "True")
+      and (COMP_BY == "ASU" or COMP_BY == "SEQUENCES")
+      and ((NCOPIES == null and FRAC_SCATTERING_MODELS < 0.7)
+           or (NCOPIES != null and FRAC_SCATTERING_MODELS * NCOPIES < 0.7))
+    outcome: partial
+    basis: >
+      Placed by Phaser's criterion, but what was searched for accounts for
+      under 0.7 of the AU scattering (FRAC_SCATTERING_MODELS x NCOPIES), so
+      a component or copies of it are missing, and building from here
+      builds a partial model. Seen in our runs: BetaBlip, beta-lactamase
+      alone 0.610 and 0.601 (round r2 gpt-oss jobs 3 and 8, R-free 0.475
+      and 0.516; ModelCraft then made it no better, 0.504 and 0.519);
+      BLIP alone 0.371 (r2 Haiku job 6); CDK1 of a ternary complex 0.352
+      (r2 Haiku job 3); one GerE of six 0.144 (r2 gpt-oss job 5, NCOPIES
+      unset; ModelCraft 0.517). Whole-AU placements sit above it: MDM2 25
+      0.755 (a trimmed Chainsaw model, the lowest), RNase two copies 0.489
+      x 2, GerE six copies 0.144 x 6 (r1-baseline Haiku job 3). The 0.7 is
+      ours, between 0.61 and 0.755; an expert should set it. Not applied
+      with a fixed structure: FRAC is the search model's alone. After the
+      "solved" rules, so a model refining below R-free 0.40 is not called
+      partial on this number.
   - when: TFZ_LAST >= 8
     outcome: placed
     basis: >
@@ -577,7 +599,37 @@ next:
       data's, use phaser_simple_phil[-1].F_SIGF_OUT and .FREERFLAG_OUT (since 2026-10-11 a reference to this job's F_SIGF or FREERFLAG resolves to the _OUT file whenever the job wrote one, so the inputs above are right either way)
       instead. Keep the task name in the reference: a bare [-1].F_SIGF_OUT
       skips back to an older job when this one has none.
-  - when: outcome == "partial"
+  - when: >
+      outcome == "partial" and SEARCH_OUTCOME == "placed"
+      and ((NCOPIES == null and FRAC_SCATTERING_MODELS < 0.7)
+           or (NCOPIES != null and FRAC_SCATTERING_MODELS * NCOPIES < 0.7))
+    task: phaser_simple_phil
+    inputs:
+      F_SIGF: "phaser_simple_phil[-1].F_SIGF"
+      FREERFLAG: "phaser_simple_phil[-1].FREERFLAG"
+      ASUFILE: "phaser_simple_phil[-1].ASUFILE"
+      COMP_BY: ASU
+    advice: >
+      Every copy asked for was placed, but the search model covers under
+      0.7 of the AU (FRAC_SCATTERING_MODELS x NCOPIES): place the rest
+      BEFORE building; a build from this model stays partial (BetaBlip,
+      ModelCraft 0.504 from 0.475). Which rest the AU contents say (the
+      run_job warning 222 names a kind of chain no model covers). If 222
+      named nothing missing and NCOPIES already equals the copies in the
+      contents, the shortfall is the model's own (a trimmed or fragment
+      model of the whole AU): then build from this placement with
+      modelcraft instead of searching again.
+      Another kind of chain (BetaBlip's BLIP, the cyclin of a CDK
+      complex): INPUT_FIXED True, XYZIN_FIXED "phaser_simple_phil[-1].XYZOUT[0]"
+      (this placement), and XYZIN the missing chain's model with its own
+      SEARCHSEQUENCEIDENTITY; round r2 Haiku placed TEM-1 so against BLIP
+      fixed (job 7, search TFZ 19.3, R-free 0.346; it gave job 6's
+      XYZOUT_REFMAC as the fixed file, which works as well). More copies of the same
+      chain (GerE: one of six placed, NCOPIES unset): the same XYZIN again,
+      no fixed structure, NCOPIES the copies in the AU contents; r1-baseline
+      Haiku placed all six so (job 3, search TFZ 18.2, R-free 0.341).
+      phaser_pipeline_phil with SOLIN (below) is the other way.
+  - when: outcome == "partial" and SEARCH_OUTCOME != "placed"
     advice: >
       FIRST check NCOPIES against a Matthews analysis and the AU contents.
       If the crystal holds fewer copies than were asked (the two-copy
@@ -598,14 +650,15 @@ next:
       task gives its model, phaser_simple_phil.py line 36, and the name in
       its SOLOUT) with the same model file and identity, Copies = the
       number still missing; add "KnownStructure" with Copies 0 if this job
-      had INPUT_FIXED. Better here than this task again: phaser_simple_phil
-      would redo the search from scratch, or, with the placed copies given
-      as XYZIN_FIXED, treat them as a fixed model of identity 0.9 whatever
-      they are (phaser_simple_phil.py line 55); the pipeline keeps Phaser's
-      own solution. A different molecule missing is the same route, with a
+      had INPUT_FIXED. The other way to the same end as the step above; the
+      fixed-model route there is the one proven in our runs (round r2 Haiku
+      job 7, TFZ 19.3, R-free 0.346). Here the pipeline keeps Phaser's own
+      solution rather than treating the placed copies as a fixed model of
+      identity 0.9 (phaser_simple_phil.py line 55); use it when that matters
+      or when several kinds remain to be placed together. A different molecule missing is the same route, with a
       second entry for it. Set COMP_BY ASU with the ASUFILE (it exists only
       if this job used one). Same space-group caveat as for "solved".
-  - when: outcome == "placed"
+  - when: outcome == "placed" and RFREE != null
     task: modelcraft
     inputs:
       XYZIN: "phaser_simple_phil[-1].XYZOUT_REFMAC"
@@ -616,6 +669,19 @@ next:
       When the model covers the whole AU but is distant (MDM2 25), build
       from the placement; judge by modelcraft's R-free, not the ten-cycle
       one. Same space-group caveat as for "solved".
+  - when: outcome == "placed" and RFREE == null
+    task: modelcraft
+    inputs:
+      XYZIN: "phaser_simple_phil[-1].XYZOUT[0]"
+      F_SIGF: "phaser_simple_phil[-1].F_SIGF"
+      FREERFLAG: "phaser_simple_phil[-1].FREERFLAG"
+      ASUIN: "phaser_simple_phil[-1].ASUFILE"
+    advice: >
+      This job ran without the quick refinement (RUNREFMAC False), so there
+      is no XYZOUT_REFMAC and no R-free to judge the placement by: build
+      from Phaser's own XYZOUT[0] (round r2 Haiku cdk1 jobs 10-11 were
+      offered a file that did not exist), or rerun with RUNREFMAC True to
+      see an R-free first.
   - when: (outcome == "placed" or outcome == "ambiguous") and LLG < 0.3 * EXPECTED_LLG
     advice: >
       The refined LLG falls short of the expected LLG by more than

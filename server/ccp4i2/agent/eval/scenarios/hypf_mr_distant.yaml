@@ -4,7 +4,7 @@ method: mr
 axes: {resolution: 2.27, resolution_band: medium, complexity: homo_oligomer, homology: distant, data: unmerged, difficulty: hard}
 tags: [demo, data_reduction, distant_homologue]
 held_out: false
-leaks_answer: true   # mrparse finds 1gxt, this crystal's own entry (99% identity, placed at the origin): round r1-baseline, Haiku job 12-13
+leaks_answer: true   # the prompt forbids database searches since r3, but nothing enforces it: MrBUMP found 1gxt, this crystal's own entry (rounds r1, r2)
 data:
   source: demo_data/hypf
   files: [hypf_unmerged.mtz, hypF_Ndom.fasta, 2acy.pdb, 1v3z_B.pdb, 1w2i_A.pdb]
@@ -14,7 +14,9 @@ prompt: |
   hypF_Ndom.fasta. The files 2acy.pdb, 1v3z_B.pdb and 1w2i_A.pdb are acylphosphatase
   structures from other organisms with low sequence identity to HypF, to use as
   search models. Please reduce the data, solve the structure by molecular replacement
-  and refine it. Do not use experimental phasing.
+  with these models only (trim or combine them as you see fit, but do not search
+  databases or predicted-model servers for other models), and refine it. Do not use
+  experimental phasing.
 expect:
   spacegroup: H 3 2   # as hypf_sad.yaml: 1gxt is H 3 2, one copy
   rfree_max: 0.35

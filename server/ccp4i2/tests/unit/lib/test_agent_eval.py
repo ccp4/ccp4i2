@@ -114,6 +114,8 @@ def test_model_specs():
     ("I4132", "I 41 3 2", True),
     ("P6522", "P 61 2 2", True),
     ("H 3 2", "R 3 2", True),
+    ("H32", "R 3 2", True),
+    ("H3", "R 3", True),
     ("P 21 21 2", "P 2 2 21", True),
     ("P 3 1 2", "P 3 2 1", False),
 ])

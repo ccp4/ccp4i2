@@ -173,6 +173,25 @@ results:
     type: float
     optional: true
     meaning: Identity fraction of the second model, to compare with the first.
+  SECOND_MODEL_COVERAGE:
+    file: program.xml
+    xpath: .//Models/Model[2]
+    attribute: coverage
+    type: float
+    optional: true
+    meaning: >
+      Fraction of the target the second model covers (BetaBlip TEM-1, round
+      r2 gpt-oss job 3 and Haiku job 5: 1m40_A 1.00).
+  SECOND_MODEL_ELLG:
+    file: program.xml
+    xpath: .//Models/Model[2]
+    attribute: ellg
+    type: float
+    optional: true
+    meaning: >
+      MrParse's expected LLG for the second model, comparable with
+      TOP_MODEL_ELLG within the job (BetaBlip TEM-1: 1m40_A 2423.6 against
+      2v1z_A's 2618.2).
   SECOND_MODEL:
     file: params.xml
     xpath: .//outputData/XYZOUT/CPdbDataFile[2]/annotation
@@ -438,7 +457,32 @@ next:
       one search model. COMP_BY ASU with ASUFILE, F_SIGF and FREERFLAG as for any
       Phaser job. phaser_simple_phil searches for one model and is the
       wrong task here.
-  - when: outcome == "models_found" and TARGETS == 1
+  - when: >
+      outcome == "models_found" and TARGETS == 1 and TOP_MODEL_IDENTITY < 0.98
+      and SECOND_MODEL_IDENTITY >= 0.98 and SECOND_MODEL_COVERAGE >= 0.9
+      and SECOND_MODEL_ELLG >= 0.8 * TOP_MODEL_ELLG
+    task: phaser_simple_phil
+    inputs:
+      XYZIN: "mrparse[-1].XYZOUT[1]"
+    advice: >
+      The second model is the target's own sequence over the whole chain,
+      and nearly as strong a search model as the first (eLLG within a
+      fifth), which is a homologue: place the SECOND. Ranked by eLLG, the
+      homologue came first, and refined it keeps its own residues: BetaBlip
+      TEM-1 from 2v1z_A (94%) reached R-free 0.339 at 3.0 A with a chain
+      that reads as the variant, not TEM-1 (round r2 Haiku job 11), where
+      1m40_A (99%, coverage 1.00, eLLG 2424 against 2618) was offered
+      second. At 3.0 A ModelCraft did not rebuild it (no_better_than_input),
+      so the model has to start right. Otherwise as the entry below
+      (NCOPIES, COMP_BY ASU, F_SIGF, FREERFLAG; set_file brings the
+      identity). The 0.98, 0.9 and 0.8 are ours, from this one case.
+  - when: >
+      outcome == "models_found" and TARGETS == 1
+      and (TOP_MODEL_IDENTITY == null or TOP_MODEL_IDENTITY >= 0.98
+           or SECOND_MODEL_IDENTITY == null or SECOND_MODEL_IDENTITY < 0.98
+           or SECOND_MODEL_COVERAGE == null or SECOND_MODEL_COVERAGE < 0.9
+           or SECOND_MODEL_ELLG == null or TOP_MODEL_ELLG == null
+           or SECOND_MODEL_ELLG < 0.8 * TOP_MODEL_ELLG)
     task: phaser_simple_phil
     inputs:
       XYZIN: "mrparse[-1].XYZOUT[0]"

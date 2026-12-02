@@ -118,6 +118,11 @@ def test_a_kind_no_model_accounts_for_gets_advice(tmp_path, data_cell):
     assert "search model 1 covers BLIP (100%)" in details
     assert "nothing accounts for BETA" in details
     assert "one rigid body" in details and "in turn" in details
+    # This task takes one model: the routes it names are ones it can take
+    # (round r2: "placed together in this task" sent gpt-oss to set a second
+    # ensemble, which the task rebuilds from XYZIN and drops)
+    assert "XYZIN_FIXED" in details and "phaser_pipeline_phil" in details
+    assert "placed together in this task" not in details
 
     # one searched for and one already placed (here, in this crystal) covers both
     plugin.container.inputData.INPUT_FIXED.set(True)

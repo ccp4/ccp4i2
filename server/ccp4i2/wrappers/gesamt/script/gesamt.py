@@ -221,6 +221,11 @@ class gesamt(CPluginScript):
                 
                 for row in spamreader:
                     if (inMultiDisplacement or inPairwiseDistance) and len(row)>0 and len(row[0].strip())>0:
+                        if ":" not in row[-1]:
+                            # a chain with no ID (Chainsaw output): "S.   SER   6"
+                            # has no colon and crashed the parse (Haiku, round
+                            # r2, hypf_mr_distant job 15)
+                            continue
                         chain = row[-1].strip().split()[-2].split(":")[0]
                         if chain != currentChain:
                             chainNode = etree.SubElement(perResidueNode,'Chain')

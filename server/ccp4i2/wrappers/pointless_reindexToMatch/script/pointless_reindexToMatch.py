@@ -13,6 +13,31 @@ class pointless_reindexToMatch(CPluginScript):
     
     ERROR_CODES = { 201 : {'description' : 'Failed to make input files' }, 202 : {'description' : 'Failed to make output files' }, 203 : {'description' : 'Failed to identify a best reindexing' }}
 
+    # The input each REFERENCE choice reads (makeCommandAndScript)
+    REFERENCE_FILES = {'HKLIN_FOBS_REF': 'HKLIN_FOBS_REF', 'HKLIN_FC_REF': 'HKLIN_FC_REF',
+                       'HKLIN_FMAP_REF': 'HKLIN_FMAP_REF', 'XYZIN_REF': 'XYZIN_REF'}
+
+    def validity(self):
+        # Every reference file is optional in the def.xml, so a job with the
+        # default REFERENCE (XYZIN_REF) and no model validated clean and died
+        # in Pointless ("MMDBfile: read_file error: HKLIN.pdb"): three jobs in
+        # two agent runs (round r2, gere_mr job 7, betablip_mr_seq jobs 6-7).
+        error = super().validity()
+        par, inp = self.container.controlParameters, self.container.inputData
+        reference = str(par.REFERENCE)
+        needed = self.REFERENCE_FILES.get(reference)
+        if needed and not getattr(inp, needed).isSet():
+            error.append(klass=self.TASKNAME, code=204, name=f'{self.TASKNAME}.container.inputData.{needed}',
+                         details=(f'REFERENCE is {reference}: set {needed}, the reference to match. '
+                                  'To change the space group instead, set REFERENCE SPECIFY and '
+                                  'CHOOSE_SPACEGROUP.'),
+                         severity=CCP4ErrorHandling.SEVERITY_ERROR)
+        elif reference == 'SPECIFY' and not par.CHOOSE_SPACEGROUP.isSet() and not par.USE_REINDEX:
+            error.append(klass=self.TASKNAME, code=205, name=f'{self.TASKNAME}.container.controlParameters.CHOOSE_SPACEGROUP',
+                         details='REFERENCE is SPECIFY: set CHOOSE_SPACEGROUP (or USE_REINDEX with REINDEX_OPERATOR).',
+                         severity=CCP4ErrorHandling.SEVERITY_ERROR)
+        return error
+
     def formatCellLength(self, p):
         return "%7.1f" % float(p)
 

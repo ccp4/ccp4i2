@@ -72,6 +72,8 @@ def point_group(symbol):
     s = re.sub(r"\s+", " ", str(symbol).strip())
     s = ALIASES.get(s, s)
     compact = s.replace(" ", "")
+    if compact.startswith("H"):
+        compact = "R" + compact[1:]   # the hexagonal setting of R 3 / R 3 2, as programs write it ("H32")
     if compact in SPACED:
         s = SPACED[compact]
     s = SCREW.sub(r"\1", s)

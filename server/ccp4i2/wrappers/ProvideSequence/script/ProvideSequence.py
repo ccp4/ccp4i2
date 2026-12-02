@@ -164,7 +164,13 @@ class ProvideSequence(CPluginScript):
         formatNode.text = format
         
         from Bio import SeqIO
+        from Bio.Seq import Seq
         for iSeq, seq in enumerate(alignment):
+            # importAlignment pads records to equal length: these are
+            # sequences, not an alignment, and a gap-padded FASTA sent MrBUMP
+            # into phmmer with "-----" (gpt-oss, round r2, cdk1 job 4)
+            if "-" in str(seq.seq):
+                seq.seq = Seq(str(seq.seq).replace("-", ""))
             outputList = self.container.outputData.SEQUENCEFILE_LIST
             outputList.append(outputList.makeItem())
             outputFile = outputList[-1]

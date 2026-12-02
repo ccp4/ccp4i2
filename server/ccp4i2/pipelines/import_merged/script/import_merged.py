@@ -41,6 +41,21 @@ class import_merged(CPluginScript):
                 name=f'{self.TASKNAME}.container.inputData.MMCIF_SELECTED_BLOCK',
                 severity=CCP4ErrorHandling.SEVERITY_ERROR)
 
+        # HKLIN_OBS_COLUMNS is the labels alone ("FI(+),SIGFI(+),FI(-),SIGFI(-)").
+        # The /crystal/dataset/[...] selector upload_file's column_labels takes
+        # was put here five times in one run (gpt-oss, round r2 rnase_siras),
+        # matched no group, and every job died in contentFlagOfColumns.
+        obs_columns = str(self.container.inputData.HKLIN_OBS_COLUMNS or '')
+        if self.container.inputData.HKLIN_OBS_COLUMNS.isSet() and any(c in obs_columns for c in '/[]'):
+            labels = obs_columns[obs_columns.find('[') + 1:].rstrip(']') if '[' in obs_columns else obs_columns
+            error.append(
+                klass=self.TASKNAME, code=205,
+                details=f'HKLIN_OBS_COLUMNS takes the column labels alone, comma-separated '
+                        f'("{labels}"), not a /crystal/dataset/[...] selector. Name ONE '
+                        f'observation group: one dataset\'s F or I (mean, or +/- pairs).',
+                name=f'{self.TASKNAME}.container.inputData.HKLIN_OBS_COLUMNS',
+                severity=CCP4ErrorHandling.SEVERITY_ERROR)
+
         # Unmerged data is not importable here -- import_merged is for MERGED
         # data. Block it server-side (the sole validation authority) so RUN is
         # disabled, rather than letting the job run and produce nonsense. This
