@@ -1,0 +1,36 @@
+<errorReportList>
+	<errorReport>
+		<class>mrparse</class>
+		<code>101</code>
+		<details>Process mrparse exited with code 2
+
+Possibly relevant, from stderr.txt:
+  Error running mrparse: Sequences in PIR files should include a * terminator!
+  Traceback (most recent call last):
+
+Last lines of stderr.txt:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/mrparse/mr_analyse.py", line 77, in run
+      seq_info = merge_multiple_sequences(seqin)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/mrparse/mr_sequence.py", line 135, in merge_multiple_sequences
+      for seq in SeqIO.parse(seq_file, sequence_type):
+    File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/Bio/SeqIO/Interfaces.py", line 74, in __next__
+      return next(self.records)
+             ^^^^^^^^^^^^^^^^^^
+    File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/Bio/SeqIO/PirIO.py", line 168, in iterate
+      raise ValueError(
+  ValueError: Sequences in PIR files should include a * terminator!
+
+Last lines of log.txt:
+  Version: 0.4.3
+  Program started at: 02/12/26 06:11:41
+  Running from directory: /Users/nmemn/ccp4i2-agent-eval/home/projects/vapd_project/CCP4_JOBS/job_4/mrparse_0
+  Running with seqin /Users/nmemn/ccp4i2-agent-eval/home/projects/vapd_project/CCP4_IMPORTED_FILES/vapd.pir
+  Multiple sequences found seqin: /Users/nmemn/ccp4i2-agent-eval/home/projects/vapd_project/CCP4_IMPORTED_FILES/vapd.pir
+  Attempting to merge sequences</details>
+		<name />
+		<severity>4</severity>
+		<severityName>ERROR</severityName>
+	</errorReport>
+</errorReportList>

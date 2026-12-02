@@ -1,0 +1,19 @@
+scenario: gamma_sad
+model: ollama:gpt-oss:20b
+outcome: attempted
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/gamma_sad/ollama-gpt-oss-20b/r1
+jobs:
+- job: '3'
+  task: aimless_pipe
+  status: Finished
+  outcome: usable
+  next:
+  - ProvideAsuContents
+  - crank2
+  - phaser_simple_phil
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml

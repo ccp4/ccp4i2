@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>02:28 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>ProvideAsuContents</pluginName>
+    <OS>Darwin</OS>
+    <projectName>rnase_mr_project</projectName>
+    <projectId>dcb8db11-78b4-4336-8de1-80b4da89e861</projectId>
+    <jobNumber>5</jobNumber>
+    <jobId>5e90a674-fc5e-4a82-b3a7-d9e98bedbe70</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <HKLIN>
+        <project>dcb8db1178b443368de180b4da89e861</project>
+        <baseName>4_rnase_mr_project_obsout_import_merged.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>6fea3891ecf14a8293ac8faecfd33572</dbFileId>
+        <annotation>Mean SFs from rnase18_nat_complexes.mtz; Crystal: RNASE; Dataset: NATIVE</annotation>
+        <subType>1</subType>
+        <contentFlag>4</contentFlag>
+      </HKLIN>
+      <ASU_CONTENT>
+        <CAsuContentSeq>
+          <sequence>MADYKILNVSSYVAGDPEKELV</sequence>
+          <name>rRNase</name>
+          <description>Model of RNase 18</description>
+          <source>
+            <baseName>{}</baseName>
+          </source>
+        </CAsuContentSeq>
+      </ASU_CONTENT>
+    </inputData>
+    <outputData>
+      <ASUCONTENTFILE>
+        <project>dcb8db11-78b4-4336-8de1-80b4da89e861</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>7a778654-d161-4562-b677-53a36eab172f</dbFileId>
+        <annotation>rRNase (protein, 22 res)</annotation>
+      </ASUCONTENTFILE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>23:53 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>phaser_simple_phil</pluginName>
+    <OS>Darwin</OS>
+    <projectName>gamma_mr_seq_r1_haiku</projectName>
+    <projectId>a9ca4628-0903-4588-a92e-b2208d85d4be</projectId>
+    <jobNumber>4</jobNumber>
+    <jobId>e363322f-13d8-4f9d-8e9f-7be60c428572</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>a9ca462809034588a92eb2208d85d4be</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>e5933af5546f499fb5c7dbac70c46edb</dbFileId>
+        <annotation>/gamma/nat3</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <ENSEMBLES>
+        <CEnsemble>
+          <label>SearchModel</label>
+          <pdbItemList>
+            <CPdbEnsembleItem>
+              <structure>
+                <project>a9ca462809034588a92eb2208d85d4be</project>
+                <baseName>2a7b_A_704-823.pdb</baseName>
+                <relPath>CCP4_JOBS/job_3</relPath>
+                <dbFileId>54c767093e6e447c8d389e2b76f53035</dbFileId>
+                <annotation>PDB hit: 2a7b_A (100% id, eLLG 2144, 15-134)</annotation>
+                <contentFlag>1</contentFlag>
+              </structure>
+              <identity_to_target>1.0</identity_to_target>
+            </CPdbEnsembleItem>
+          </pdbItemList>
+        </CEnsemble>
+      </ENSEMBLES>
+      <XYZIN>
+        <project>a9ca462809034588a92eb2208d85d4be</project>
+        <baseName>2a7b_A_704-823.pdb</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>54c767093e6e447c8d389e2b76f53035</dbFileId>
+        <annotation>PDB hit: 2a7b_A (100% id, eLLG 2144, 15-134)</annotation>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <NCOPIES>1</NCOPIES>
+      <SEARCHSEQUENCEIDENTITY>1.0</SEARCHSEQUENCEIDENTITY>
+      <COMP_BY>ASU</COMP_BY>
+      <ASUFILE>
+        <project>a9ca462809034588a92eb2208d85d4be</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>db2f16c93c8b43ea84275cd68b4f7d1d</dbFileId>
+        <annotation>gamma (protein, 134 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUFILE>
+      <FREERFLAG>
+        <project>a9ca462809034588a92eb2208d85d4be</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>5cf32e05d90441e8a60e4d96dd0a1e91</dbFileId>
+        <annotation>New Freer; Spg:P 21 21 21;Resln:1.81A;Cell:a=34.09 b=54.82 c=68.01 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

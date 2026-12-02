@@ -1,0 +1,52 @@
+scenario: gamma_mr
+model: ollama:gpt-oss:20b
+outcome: solved
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/gamma_mr/ollama-gpt-oss-20b/r1
+jobs:
+- job: '1'
+  task: aimless_pipe
+  status: Finished
+  outcome: usable
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '2'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: plausible
+  next:
+  - phaser_simple_phil
+  - crank2
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '3'
+  task: mrbump_basic
+  status: Finished
+  outcome: solved
+  next:
+  - servalcat_pipe
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '4'
+  task: servalcat_pipe
+  status: Finished
+  outcome: refined
+  next:
+  - coot_find_ligand
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml

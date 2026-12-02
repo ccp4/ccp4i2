@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>23:53 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>prosmart_refmac</pluginName>
+    <OS>Darwin</OS>
+    <projectName>gamma_mr_seq_r1_haiku</projectName>
+    <projectId>a9ca4628-0903-4588-a92e-b2208d85d4be</projectId>
+    <jobNumber>5</jobNumber>
+    <jobId>36c0d590-fd9f-4750-91e8-41605b68610e</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>a9ca462809034588a92eb2208d85d4be</project>
+        <baseName>XYZOUT_REFMAC.pdb</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>cd9606ecfc2a4bd19b80df05301fe7e0</dbFileId>
+        <annotation>Model from refinement</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <F_SIGF>
+        <project>a9ca462809034588a92eb2208d85d4be</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>e5933af5546f499fb5c7dbac70c46edb</dbFileId>
+        <annotation>/gamma/nat3</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>a9ca462809034588a92eb2208d85d4be</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>5cf32e05d90441e8a60e4d96dd0a1e91</dbFileId>
+        <annotation>New Freer; Spg:P 21 21 21;Resln:1.81A;Cell:a=34.09 b=54.82 c=68.01 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <controlParameters>
+      <NCYCLES>30</NCYCLES>
+      <USE_JELLY>True</USE_JELLY>
+    </controlParameters>
+  </ccp4i2_body>
+</ns0:ccp4i2>

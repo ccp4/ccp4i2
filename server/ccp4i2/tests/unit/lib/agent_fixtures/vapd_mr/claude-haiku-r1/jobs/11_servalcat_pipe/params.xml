@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>05:53 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>servalcat_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>vapd_mr_r1_haiku_work</projectName>
+    <projectId>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</projectId>
+    <jobNumber>11</jobNumber>
+    <jobId>507260dd-4008-4a3c-90b3-77449512a880</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>10_vapd_mr_r1_haiku_work_xyzout_servalcat_pipe.pdb</baseName>
+        <relPath>CCP4_JOBS/job_10</relPath>
+        <dbFileId>d55f4e2c7ccf43b6b4d5307474b1c392</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <HKLIN>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_9</relPath>
+        <dbFileId>d0c2f93e831c456ea977e1bd5fcf0063</dbFileId>
+        <annotation>/vapd/native</annotation>
+        <contentFlag>1</contentFlag>
+      </HKLIN>
+      <FREERFLAG>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_9</relPath>
+        <dbFileId>7834f731173b476cbc6a565e964db7d7</dbFileId>
+        <annotation>Extended freeR; Spg:F 4 3 2;Resln:1.56A;Cell:a=142.84 b=142.84 c=142.84 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <outputData>
+      <COMPLETE_MTZ>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_complete_mtz_servalcat_pipe.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>34b37c7e-8c27-4cdb-acea-01f7f6ce892d</dbFileId>
+        <annotation>Complete unsplit reflection file from refinement</annotation>
+      </COMPLETE_MTZ>
+      <CIFFILE>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_ciffile_servalcat_pipe.cif</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>44acfceb-f40a-42b0-b377-6b0192424c2c</dbFileId>
+        <annotation>Model from refinement (mmCIF format)</annotation>
+      </CIFFILE>
+      <XYZOUT>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_xyzout_servalcat_pipe.pdb</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>fbe09540-0ac7-49a0-a540-a36ca3c83580</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+      </XYZOUT>
+      <FPHIOUT>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_fphiout_servalcat_pipe.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>42d9ac0c-6dd4-486c-837f-1716ded8d1e9</dbFileId>
+        <annotation>Density map (Fourier coeff.)</annotation>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_diffphiout_servalcat_pipe.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>1f058a7f-0c93-4faf-9103-6725dd3007b9</dbFileId>
+        <annotation>Difference density map (Fourier coeff.)</annotation>
+        <subType>2</subType>
+      </DIFFPHIOUT>
+      <MAP_FO>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_map_fo_servalcat_pipe.map</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </MAP_FO>
+      <MAP_FOFC>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_map_fofc_servalcat_pipe.map</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </MAP_FOFC>
+      <ANOMFPHIOUT>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_anomfphiout_servalcat_pipe.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>6e806250-f1b3-492e-af8c-1d1a5c01dcfe</dbFileId>
+        <annotation>Anomalous difference map</annotation>
+      </ANOMFPHIOUT>
+      <DIFANOMFPHIOUT>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_difanomfphiout_servalcat_pipe.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </DIFANOMFPHIOUT>
+      <DICT>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_dict_servalcat_pipe.cif</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </DICT>
+      <COOTSCRIPTOUT>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_cootscriptout_servalcat_pipe.scm</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </COOTSCRIPTOUT>
+      <PERFORMANCEINDICATOR>
+        <RFactor>0.22154229926883848</RFactor>
+        <RFree>0.24971668165045216</RFree>
+        <CCFwork_avg>0.7847436573645586</CCFwork_avg>
+        <CCFfree_avg>0.7629957349260755</CCFfree_avg>
+      </PERFORMANCEINDICATOR>
+      <METALCOORD_XYZ>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_metalcoord_xyz_servalcat_pipe.pdb</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </METALCOORD_XYZ>
+      <METALCOORD_RESTRAINTS>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>11_vapd_mr_r1_haiku_work_metalcoord_restraints_servalcat_pipe.txt</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </METALCOORD_RESTRAINTS>
+    </outputData>
+    <controlParameters>
+      <ADD_WATERS>False</ADD_WATERS>
+      <NCYCLES>15</NCYCLES>
+      <F_SIGF_OR_I_SIGI>F_SIGF</F_SIGF_OR_I_SIGI>
+    </controlParameters>
+  </ccp4i2_body>
+</ns0:ccp4i2>

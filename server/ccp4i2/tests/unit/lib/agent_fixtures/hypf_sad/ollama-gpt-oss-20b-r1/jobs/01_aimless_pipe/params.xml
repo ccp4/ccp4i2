@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>01:21 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>aimless_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>hypf_sad_solution</projectName>
+    <projectId>10a0c501-cf07-473b-9bc7-2ef9ad025764</projectId>
+    <jobNumber>1</jobNumber>
+    <jobId>a229b992-0344-4410-8512-01bea0fa2f37</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <UNMERGEDFILES>
+        <CImportUnmerged>
+          <file>
+            <project>10a0c501cf07473b9bc72ef9ad025764</project>
+            <baseName>hypf_unmerged.mtz</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>558fd9cf1622463e961f50306c30f866</dbFileId>
+            <annotation>Imported from hypf_unmerged.mtz</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </file>
+        </CImportUnmerged>
+        <CImportUnmerged>
+          <file>
+            <project>10a0c501cf07473b9bc72ef9ad025764</project>
+            <baseName>hypf_unmerged.mtz</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>558fd9cf1622463e961f50306c30f866</dbFileId>
+            <annotation>Imported from hypf_unmerged.mtz</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </file>
+          <crystalName>hypf_sad</crystalName>
+          <dataset>hypf_sad</dataset>
+        </CImportUnmerged>
+      </UNMERGEDFILES>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <CObsDataFile>
+          <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+          <baseName>HKLOUT_0-observed_data.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>78fed272-9575-4bc7-a956-9cd317330067</dbFileId>
+          <annotation>/hypf_sad/hypf_sad</annotation>
+          <contentFlag>1</contentFlag>
+        </CObsDataFile>
+        <CObsDataFile>
+          <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+          <baseName>HKLOUT_1-observed_data.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>a73b34a0-ba6b-4a34-ba62-1549c62c04d0</dbFileId>
+          <annotation>Observed dataset 2 from hypf_unmerged</annotation>
+          <contentFlag>1</contentFlag>
+        </CObsDataFile>
+      </HKLOUT>
+      <IMEANOUT>
+        <CObsDataFile>
+          <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+          <baseName>HKLOUT_0-observed_data_asIMEAN.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>b2c9455e-ae69-4c3a-8a23-b90ec06324c2</dbFileId>
+          <annotation>Mean intensities for twin refinement (dataset 1)</annotation>
+          <contentFlag>3</contentFlag>
+        </CObsDataFile>
+        <CObsDataFile>
+          <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+          <baseName>HKLOUT_1-observed_data_asIMEAN.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>efb7862d-df9a-4ccd-adee-a19137dcdd0b</dbFileId>
+          <annotation>Mean intensities for twin refinement (dataset 2)</annotation>
+          <contentFlag>3</contentFlag>
+        </CObsDataFile>
+      </IMEANOUT>
+      <FREEROUT>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>ec836ecf-a419-4f68-981a-b428c418771f</dbFileId>
+        <annotation>New Freer; Spg:R 3 2;Resln:2.27A;Cell:a=58.35 b=58.35 c=155.88 α=90.00 β=90.00 γ=120.00</annotation>
+        <contentFlag>1</contentFlag>
+      </FREEROUT>
+      <COMPLETE_MTZ>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>740ebabe-45ab-4e3c-8513-b1912baeb8fb</dbFileId>
+        <annotation>Complete reflection file (observed data + FreeR)</annotation>
+      </COMPLETE_MTZ>
+      <XMLOUT>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>XMLOUT.xml</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>17ede4ba-01ef-4e1d-8bee-8472dc9ad873</dbFileId>
+        <annotation>Pipeline XML</annotation>
+      </XMLOUT>
+      <PERFORMANCE>
+        <spaceGroup>H 3 2</spaceGroup>
+        <highResLimit>2.27</highResLimit>
+        <rMeas>0.088</rMeas>
+      </PERFORMANCE>
+      <UNMERGEDOUT>
+        <CUnmergedDataFile>
+          <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+          <baseName>HKLOUT_unmerged_Hg.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>a708b5f0-60ab-4a28-ad54-ae5c41347c49</dbFileId>
+          <annotation>Scaled unmerged data: Hg</annotation>
+        </CUnmergedDataFile>
+        <CUnmergedDataFile>
+          <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+          <baseName>HKLOUT_unmerged_hypf_sad.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>e794f63b-82bb-40df-8069-a986e1a0c934</dbFileId>
+          <annotation>Scaled unmerged data: hypf_sad</annotation>
+        </CUnmergedDataFile>
+      </UNMERGEDOUT>
+      <CIFSTATSOUT>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>DataStatistics.cif</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>71565321-0950-41a9-a92f-3f7091747563</dbFileId>
+        <annotation>Statistics in mmcif format</annotation>
+      </CIFSTATSOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>04:11 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>phaser_simple_phil</pluginName>
+    <OS>Darwin</OS>
+    <projectName>vapd_mr_r1_haiku_work</projectName>
+    <projectId>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</projectId>
+    <jobNumber>3</jobNumber>
+    <jobId>e347cfad-4f1a-4781-ab9b-99794dfa097d</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>cc42d16fd43d46fa8fd4c8858972481c</dbFileId>
+        <annotation>/vapd/native</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <ENSEMBLES>
+        <CEnsemble>
+          <label>SearchModel</label>
+          <pdbItemList>
+            <CPdbEnsembleItem>
+              <structure>
+                <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+                <baseName>mr_model.pdb</baseName>
+                <relPath>CCP4_IMPORTED_FILES</relPath>
+                <dbFileId>64437782f25d4f60ae2262cb8eac7c74</dbFileId>
+                <annotation>Imported from mr_model.pdb</annotation>
+                <subType>1</subType>
+                <contentFlag>1</contentFlag>
+              </structure>
+              <identity_to_target>0.55</identity_to_target>
+            </CPdbEnsembleItem>
+          </pdbItemList>
+        </CEnsemble>
+      </ENSEMBLES>
+      <XYZIN>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>mr_model.pdb</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>64437782f25d4f60ae2262cb8eac7c74</dbFileId>
+        <annotation>Imported from mr_model.pdb</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <SEARCHSEQUENCEIDENTITY>0.55</SEARCHSEQUENCEIDENTITY>
+      <COMP_BY>ASU</COMP_BY>
+      <ASUFILE>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>71b6375f6a07479680d3f389c87dbccb</dbFileId>
+        <annotation>VapD (protein, 123 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUFILE>
+      <FREERFLAG>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>be708f53ab924779a13fffa44a2df513</dbFileId>
+        <annotation>New Freer; Spg:F 4 3 2;Resln:1.33A;Cell:a=142.84 b=142.84 c=142.84 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <outputData>
+      <XYZOUT>
+        <CPdbDataFile>
+          <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+          <baseName>PHASER.1.pdb</baseName>
+          <relPath>CCP4_JOBS/job_3</relPath>
+          <dbFileId>651eeb24-d4bd-49c8-ac0f-390eacbc4c64</dbFileId>
+          <annotation>Positioned coordinates for solution 1</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+      </XYZOUT>
+      <SOLOUT>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>SOLOUT.phaser_sol.pkl</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>ad6645f7-9efc-4958-b0b8-86f4987aae77</dbFileId>
+        <annotation>Solutions from Phaser</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </SOLOUT>
+      <MAPOUT>
+        <CMapCoeffsDataFile>
+          <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+          <baseName>MAPOUT_1.mtz</baseName>
+          <relPath>CCP4_JOBS/job_3</relPath>
+          <dbFileId>641bddec-42dc-42f0-88cc-d6dcd099dece</dbFileId>
+          <annotation>Map for solution 1</annotation>
+          <contentFlag>1</contentFlag>
+        </CMapCoeffsDataFile>
+      </MAPOUT>
+      <DIFMAPOUT>
+        <CMapCoeffsDataFile>
+          <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+          <baseName>DIFMAPOUT_1.mtz</baseName>
+          <relPath>CCP4_JOBS/job_3</relPath>
+          <dbFileId>835ba6b5-3b24-4e1c-8abb-a07639568e7b</dbFileId>
+          <annotation>Difference map for solution 1</annotation>
+          <subType>2</subType>
+          <contentFlag>1</contentFlag>
+        </CMapCoeffsDataFile>
+      </DIFMAPOUT>
+      <PHASEOUT>
+        <CPhsDataFile>
+          <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+          <baseName>PHASEOUT_1.mtz</baseName>
+          <relPath>CCP4_JOBS/job_3</relPath>
+          <dbFileId>172e999b-b567-4567-bf4f-98986b23ae53</dbFileId>
+          <annotation>Calculated phases for solution 1</annotation>
+          <contentFlag>2</contentFlag>
+        </CPhsDataFile>
+      </PHASEOUT>
+      <F_SIGF_OUT>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>F_SIGF_OUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+      </F_SIGF_OUT>
+      <FREERFLAG_OUT>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>FREERFLAG_OUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+      </FREERFLAG_OUT>
+      <XYZOUT_CSYMMATCH>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>XYZOUT_CSYMMATCH.pdb</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+      </XYZOUT_CSYMMATCH>
+      <XYZOUT_SHEETBEND>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>XYZOUT_SHEETBEND.pdb</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>436d8e61-77c2-472a-ac5e-a1364de54c4c</dbFileId>
+        <annotation>Model after shift-field refinement</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </XYZOUT_SHEETBEND>
+      <XYZOUT_REFMAC>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>XYZOUT_REFMAC.pdb</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>11671f27-8ee6-45b9-87ee-e7972ce843d4</dbFileId>
+        <annotation>Model from refinement</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </XYZOUT_REFMAC>
+      <DIFMAPOUT_REFMAC>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>DIFMAPOUT_REFMAC.mtz</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>4eb5e739-bf57-4b47-a630-ec0b1686d5e8</dbFileId>
+        <annotation>Weighted difference map from refinement</annotation>
+        <subType>2</subType>
+        <contentFlag>1</contentFlag>
+      </DIFMAPOUT_REFMAC>
+      <MAPOUT_REFMAC>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>MAPOUT_REFMAC.mtz</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>1b4164d0-a28d-479d-ab19-1cf26fe9fc38</dbFileId>
+        <annotation>Weighted map from refinement</annotation>
+        <contentFlag>1</contentFlag>
+      </MAPOUT_REFMAC>
+      <PERFORMANCEINDICATOR>
+        <RFactor>0.37</RFactor>
+        <RFree>0.407</RFree>
+      </PERFORMANCEINDICATOR>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

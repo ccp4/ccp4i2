@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>23:38 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>aimless_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>gamma_mr_project</projectName>
+    <projectId>805800d6-0d9d-468e-b748-93d6ea8b94d9</projectId>
+    <jobNumber>1</jobNumber>
+    <jobId>46263067-5579-46d0-92e6-089a72c2ae98</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <UNMERGEDFILES>
+        <CImportUnmerged>
+          <file>
+            <project>805800d60d9d468eb74893d6ea8b94d9</project>
+            <baseName>gamma_native.mtz</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>adc646e47ca74433abe3311aae743450</dbFileId>
+            <annotation>Imported from gamma_native.mtz</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </file>
+        </CImportUnmerged>
+      </UNMERGEDFILES>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <CObsDataFile>
+          <project>805800d6-0d9d-468e-b748-93d6ea8b94d9</project>
+          <baseName>HKLOUT_0-observed_data.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>c74778dc-0eb6-4357-9d7c-5a12ef9e20ec</dbFileId>
+          <annotation>/Nat3/nat3</annotation>
+          <contentFlag>1</contentFlag>
+        </CObsDataFile>
+      </HKLOUT>
+      <IMEANOUT>
+        <CObsDataFile>
+          <project>805800d6-0d9d-468e-b748-93d6ea8b94d9</project>
+          <baseName>HKLOUT_0-observed_data_asIMEAN.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>18fb94d6-b486-4e9f-b852-938bec8ba238</dbFileId>
+          <annotation>Mean intensities for twin refinement</annotation>
+          <contentFlag>3</contentFlag>
+        </CObsDataFile>
+      </IMEANOUT>
+      <FREEROUT>
+        <project>805800d6-0d9d-468e-b748-93d6ea8b94d9</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>ec8ac75d-0219-4d35-828a-111a55bfc881</dbFileId>
+        <annotation>New Freer; Spg:P 21 21 21;Resln:1.81A;Cell:a=34.09 b=54.82 c=68.01 α=90.00 β=90.00 γ=90.00</annotation>
+        <contentFlag>1</contentFlag>
+      </FREEROUT>
+      <COMPLETE_MTZ>
+        <project>805800d6-0d9d-468e-b748-93d6ea8b94d9</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>956acb83-30fc-4294-8dfb-c8d44e8f32d2</dbFileId>
+        <annotation>Complete reflection file (observed data + FreeR)</annotation>
+      </COMPLETE_MTZ>
+      <XMLOUT>
+        <project>805800d6-0d9d-468e-b748-93d6ea8b94d9</project>
+        <baseName>XMLOUT.xml</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>d4b49c66-6ca7-40f2-aa89-30cf0c4eaa29</dbFileId>
+        <annotation>Pipeline XML</annotation>
+      </XMLOUT>
+      <PERFORMANCE>
+        <spaceGroup>P 21 21 21</spaceGroup>
+        <highResLimit>1.81</highResLimit>
+        <rMeas>0.062</rMeas>
+      </PERFORMANCE>
+      <UNMERGEDOUT>
+        <CUnmergedDataFile>
+          <project>805800d6-0d9d-468e-b748-93d6ea8b94d9</project>
+          <baseName>HKLOUT_unmerged.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>21219aec-e7f3-4920-96b7-93e8f902721c</dbFileId>
+          <annotation>Scaled unmerged data: nat3</annotation>
+        </CUnmergedDataFile>
+      </UNMERGEDOUT>
+      <CIFSTATSOUT>
+        <project>805800d6-0d9d-468e-b748-93d6ea8b94d9</project>
+        <baseName>DataStatistics.cif</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>0d131b65-9a33-4915-b521-e4e861d98fe7</dbFileId>
+        <annotation>Statistics in mmcif format</annotation>
+      </CIFSTATSOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

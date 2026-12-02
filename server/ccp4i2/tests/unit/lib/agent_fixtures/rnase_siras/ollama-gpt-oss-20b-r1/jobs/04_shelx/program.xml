@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process>crank<inp>
+    <model typ="substr">
+      <attr_set_by_crank>['xname']</attr_set_by_crank>
+      <xname>RNASE3</xname>
+      <atomtype>HG<fp>-5.0006</fp>
+        <fpp>7.6782</fpp>
+        <d_name>DERIV_HG</d_name>
+        <guessed_dtype>lrem</guessed_dtype>
+      </atomtype>
+    </model>
+    <sequence typ="protein">
+      <attr_set_by_crank>['xname', 'solvent_content', 'monomers_asym', 'seq_monomers', 'residues_mon']</attr_set_by_crank>
+      <xname>RNASE3</xname>
+      <solvent_content>0.474</solvent_content>
+      <monomers_asym>2</monomers_asym>
+      <seq_monomers>1</seq_monomers>
+      <residues_mon>96</residues_mon>
+      <file typ="fasta">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/SEQIN.fasta</file>
+    </sequence>
+    <fsigf typ="average">
+      <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+      <dname>DERIV_HG</dname>
+      <xname>RNASE3</xname>
+      <spgr>P 21 21 21</spgr>
+      <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+      <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/mtzMADmod/OBSOUT_mtzMADm.mtz</file>
+      <f>F</f>
+      <sigf>SIGF</sigf>
+    </fsigf>
+    <fsigf typ="plus">
+      <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+      <dname>DERIV_HG</dname>
+      <xname>RNASE3</xname>
+      <spgr>P 21 21 21</spgr>
+      <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+      <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_1/OBSOUT.mtz</file>
+      <f>Fplus</f>
+      <sigf>SIGFplus</sigf>
+    </fsigf>
+    <fsigf typ="minus">
+      <attr_set_by_crank>['xname', 'dname', 'wavel', 'spgr', 'cell']</attr_set_by_crank>
+      <dname>DERIV_HG</dname>
+      <xname>RNASE3</xname>
+      <wavel>1.54</wavel>
+      <spgr>P 21 21 21</spgr>
+      <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+      <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_1/OBSOUT.mtz</file>
+      <f>Fminus</f>
+      <sigf>SIGFminus</sigf>
+    </fsigf>
+    <fsigf typ="fa">
+      <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+      <dname>DERIV_HG</dname>
+      <xname>RNASE3</xname>
+      <spgr>P212121</spgr>
+      <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+      <file typ="hkl">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX_fa.hkl</file>
+      <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/convert/f2mtz.mtz</file>
+      <f>FA</f>
+      <sigf>SIGFA</sigf>
+      <alpha>ALPHA</alpha>
+    </fsigf>
+  </inp>
+  <process>phdmmb<param_set_by_crank>['thorough_build']</param_set_by_crank>
+    <param>
+      <thorough_build>True</thorough_build>
+    </param>
+    <inp>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms']</attr_set_by_crank>
+        <xname>RNASE3</xname>
+        <exp_num_atoms>4</exp_num_atoms>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX_fa.pdb</file>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX_fa.res</file>
+        <atomtype>HG<fp>-5.0006</fp>
+          <fpp>7.6782</fpp>
+          <d_name>DERIV_HG</d_name>
+          <guessed_dtype>lrem</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms']</attr_set_by_crank>
+        <xname>RNASE3</xname>
+        <exp_num_atoms>4</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_3/fixsubstrpdb/heavy.pdb</file>
+        <atomtype>HG<fp>-5.0006</fp>
+          <fpp>7.6782</fpp>
+          <d_name>DERIV_HG</d_name>
+          <guessed_dtype>lrem</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms']</attr_set_by_crank>
+        <xname>RNASE3</xname>
+        <exp_num_atoms>4</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_3/fixsubstrpdb/pdbcur/PDBCUR.pdb</file>
+        <atomtype>HG<fp>-5.0006</fp>
+          <fpp>7.6782</fpp>
+          <d_name>DERIV_HG</d_name>
+          <guessed_dtype>lrem</guessed_dtype>
+        </atomtype>
+      </model>
+      <fsigf typ="fa">
+        <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+        <dname>DERIV_HG</dname>
+        <xname>RNASE3</xname>
+        <spgr>P212121</spgr>
+        <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+        <file typ="hkl">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX_fa.hkl</file>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/convert/f2mtz.mtz</file>
+        <f>FA</f>
+        <sigf>SIGFA</sigf>
+        <alpha>ALPHA</alpha>
+      </fsigf>
+      <fsigf typ="average">
+        <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+        <dname>DERIV_HG</dname>
+        <xname>RNASE3</xname>
+        <spgr>P212121</spgr>
+        <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+        <file typ="hkl">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX.hkl</file>
+      </fsigf>
+    </inp>
+    <program>shelxe<param>
+        <binary>/Applications/ccp4-9/bin/shelxe</binary>
+      </param>
+      <inp>
+        <model typ="substr">
+          <attr_set_by_crank>['xname', 'exp_num_atoms']</attr_set_by_crank>
+          <xname>RNASE3</xname>
+          <exp_num_atoms>4</exp_num_atoms>
+          <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX_fa.pdb</file>
+          <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX_fa.res</file>
+          <atomtype>HG<fp>-5.0006</fp>
+            <fpp>7.6782</fpp>
+            <d_name>DERIV_HG</d_name>
+            <guessed_dtype>lrem</guessed_dtype>
+          </atomtype>
+        </model>
+        <model typ="substr">
+          <attr_set_by_crank>['xname', 'exp_num_atoms']</attr_set_by_crank>
+          <xname>RNASE3</xname>
+          <exp_num_atoms>4</exp_num_atoms>
+          <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX_fa.res</file>
+          <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_3/fixsubstrpdb/heavy.pdb</file>
+          <atomtype>HG<fp>-5.0006</fp>
+            <fpp>7.6782</fpp>
+            <d_name>DERIV_HG</d_name>
+            <guessed_dtype>lrem</guessed_dtype>
+          </atomtype>
+        </model>
+        <model typ="substr">
+          <attr_set_by_crank>['xname', 'exp_num_atoms']</attr_set_by_crank>
+          <xname>RNASE3</xname>
+          <exp_num_atoms>4</exp_num_atoms>
+          <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX_fa.res</file>
+          <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_3/fixsubstrpdb/pdbcur/PDBCUR.pdb</file>
+          <atomtype>HG<fp>-5.0006</fp>
+            <fpp>7.6782</fpp>
+            <d_name>DERIV_HG</d_name>
+            <guessed_dtype>lrem</guessed_dtype>
+          </atomtype>
+        </model>
+        <fsigf typ="fa">
+          <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+          <dname>DERIV_HG</dname>
+          <xname>RNASE3</xname>
+          <spgr>P212121</spgr>
+          <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+          <file typ="hkl">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX_fa.hkl</file>
+          <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/convert/f2mtz.mtz</file>
+          <f>FA</f>
+          <sigf>SIGFA</sigf>
+          <alpha>ALPHA</alpha>
+        </fsigf>
+        <fsigf typ="average">
+          <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+          <dname>DERIV_HG</dname>
+          <xname>RNASE3</xname>
+          <spgr>P212121</spgr>
+          <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+          <file typ="hkl">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_2/SHELX.hkl</file>
+        </fsigf>
+      </inp>
+    </program>
+  </process>
+</process>

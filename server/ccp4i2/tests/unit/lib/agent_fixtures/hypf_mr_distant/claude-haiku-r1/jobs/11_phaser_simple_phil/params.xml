@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>00:51 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>phaser_simple_phil</pluginName>
+    <OS>Darwin</OS>
+    <projectName>hypf_Ndom_MR_r1</projectName>
+    <projectId>fc54a5de-7a0a-4933-ba1b-e2211f248206</projectId>
+    <jobNumber>11</jobNumber>
+    <jobId>d62f2972-517a-4a62-9fe7-aaaf9869ed8e</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>fc54a5de7a0a4933ba1be2211f248206</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>bc0714f3778040b38c1c0b6a24b04f94</dbFileId>
+        <annotation>/HypF/Ndom</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <ENSEMBLES>
+        <CEnsemble>
+          <label>SearchModel</label>
+          <pdbItemList>
+            <CPdbEnsembleItem>
+              <structure>
+                <project>fc54a5de7a0a4933ba1be2211f248206</project>
+                <baseName>1w2i_a.pdb</baseName>
+                <relPath>CCP4_IMPORTED_FILES</relPath>
+                <dbFileId>caac18eb7128422d8cdef1a061f03816</dbFileId>
+                <annotation>Imported from 1w2i_A.pdb</annotation>
+                <subType>1</subType>
+                <contentFlag>1</contentFlag>
+              </structure>
+              <identity_to_target>0.2</identity_to_target>
+            </CPdbEnsembleItem>
+          </pdbItemList>
+        </CEnsemble>
+      </ENSEMBLES>
+      <XYZIN>
+        <project>fc54a5de7a0a4933ba1be2211f248206</project>
+        <baseName>1w2i_a.pdb</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>caac18eb7128422d8cdef1a061f03816</dbFileId>
+        <annotation>Imported from 1w2i_A.pdb</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <SEARCHSEQUENCEIDENTITY>0.2</SEARCHSEQUENCEIDENTITY>
+      <COMP_BY>ASU</COMP_BY>
+      <ASUFILE>
+        <project>fc54a5de7a0a4933ba1be2211f248206</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>49628a7131fc42b2a13c9948fef7cdb6</dbFileId>
+        <annotation>Chain_UniProt_Swiss_Prot_P30131_HYPF_ECOLI (protein, 91 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUFILE>
+      <FREERFLAG>
+        <project>fc54a5de7a0a4933ba1be2211f248206</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>66d54f90c51144718023aade88240ac6</dbFileId>
+        <annotation>New Freer; Spg:R 3 2;Resln:2.27A;Cell:a=58.35 b=58.35 c=155.88 α=90.00 β=90.00 γ=120.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <outputData>
+      <dataReindexed>True</dataReindexed>
+      <XYZOUT>
+        <CPdbDataFile>
+          <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+          <baseName>PHASER.1.pdb</baseName>
+          <relPath>CCP4_JOBS/job_11</relPath>
+          <dbFileId>7fc2a931-f4d8-4656-989a-7a82cacc38fc</dbFileId>
+          <annotation>Positioned coordinates for solution 1</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+      </XYZOUT>
+      <SOLOUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>11_hypf_ndom_mr_r1_solout_phaser_simple_phil.phaser_sol.pkl</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>27e423f3-4b18-4075-964b-b1b6bef584aa</dbFileId>
+        <annotation>Solutions from Phaser</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </SOLOUT>
+      <MAPOUT>
+        <CMapCoeffsDataFile>
+          <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+          <baseName>MAPOUT_1.mtz</baseName>
+          <relPath>CCP4_JOBS/job_11</relPath>
+          <dbFileId>d0d81da8-f68d-4c69-8e13-799c34abe776</dbFileId>
+          <annotation>Map for solution 1</annotation>
+          <contentFlag>1</contentFlag>
+        </CMapCoeffsDataFile>
+      </MAPOUT>
+      <DIFMAPOUT>
+        <CMapCoeffsDataFile>
+          <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+          <baseName>DIFMAPOUT_1.mtz</baseName>
+          <relPath>CCP4_JOBS/job_11</relPath>
+          <dbFileId>86432d4b-ea7e-4d27-834e-f420a3a8b531</dbFileId>
+          <annotation>Difference map for solution 1</annotation>
+          <subType>2</subType>
+          <contentFlag>1</contentFlag>
+        </CMapCoeffsDataFile>
+      </DIFMAPOUT>
+      <PHASEOUT>
+        <CPhsDataFile>
+          <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+          <baseName>PHASEOUT_1.mtz</baseName>
+          <relPath>CCP4_JOBS/job_11</relPath>
+          <dbFileId>ce831337-a4d3-42c3-944f-e4270ca2c877</dbFileId>
+          <annotation>Calculated phases for solution 1</annotation>
+          <contentFlag>2</contentFlag>
+        </CPhsDataFile>
+      </PHASEOUT>
+      <F_SIGF_OUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>11_hypf_ndom_mr_r1_f_sigf_out_phaser_simple_phil.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>a96358e0-f6ac-4387-ac02-68970ceacff6</dbFileId>
+        <annotation>/HypF/Ndom, not reindexed (R 3 2, 2.27 A)</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF_OUT>
+      <FREERFLAG_OUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>11_hypf_ndom_mr_r1_freerflag_out_phaser_simple_phil.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>b696e3f2-24d9-4cbd-aaac-b82607032384</dbFileId>
+        <annotation>Free R set, not reindexed (R 3 2, 2.27 A)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </FREERFLAG_OUT>
+      <XYZOUT_CSYMMATCH>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>11_hypf_ndom_mr_r1_xyzout_csymmatch_phaser_simple_phil.pdb</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </XYZOUT_CSYMMATCH>
+      <XYZOUT_SHEETBEND>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>11_hypf_ndom_mr_r1_xyzout_sheetbend_phaser_simple_phil.pdb</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>eb0f6176-8707-4477-8535-cfcf682bd29d</dbFileId>
+        <annotation>Model after shift-field refinement</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </XYZOUT_SHEETBEND>
+      <XYZOUT_REFMAC>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>11_hypf_ndom_mr_r1_xyzout_refmac_phaser_simple_phil.pdb</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>daa48e72-6cc1-4df3-be81-f046bf24830a</dbFileId>
+        <annotation>Model from refinement</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </XYZOUT_REFMAC>
+      <DIFMAPOUT_REFMAC>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>11_hypf_ndom_mr_r1_difmapout_refmac_phaser_simple_phil.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>3ca94c0b-269d-4369-9417-6bf2d233dd0d</dbFileId>
+        <annotation>Weighted difference map from refinement</annotation>
+        <subType>2</subType>
+        <contentFlag>1</contentFlag>
+      </DIFMAPOUT_REFMAC>
+      <MAPOUT_REFMAC>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>11_hypf_ndom_mr_r1_mapout_refmac_phaser_simple_phil.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>8b3b33b5-8427-40eb-b5d3-41d82792c104</dbFileId>
+        <annotation>Weighted map from refinement</annotation>
+        <contentFlag>1</contentFlag>
+      </MAPOUT_REFMAC>
+      <PERFORMANCEINDICATOR>
+        <RFactor>0.549</RFactor>
+        <RFree>0.578</RFree>
+      </PERFORMANCEINDICATOR>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

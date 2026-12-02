@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>00:55 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>prosmart_refmac</pluginName>
+    <OS>Darwin</OS>
+    <projectName>hypf_Ndom_MR_r1</projectName>
+    <projectId>fc54a5de-7a0a-4933-ba1b-e2211f248206</projectId>
+    <jobNumber>15</jobNumber>
+    <jobId>e81876d5-b4e6-4c87-b390-b4c6bd415eb9</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>fc54a5de7a0a4933ba1be2211f248206</project>
+        <baseName>XYZOUT_REFMAC.pdb</baseName>
+        <relPath>CCP4_JOBS/job_13</relPath>
+        <dbFileId>464cf8461dbb46dfae7d2f593acfd05b</dbFileId>
+        <annotation>Model from refinement</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <F_SIGF>
+        <project>fc54a5de7a0a4933ba1be2211f248206</project>
+        <baseName>F_SIGF_OUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_13</relPath>
+        <dbFileId>5328bf0d267e4e1b8abc0c020f56aae2</dbFileId>
+        <annotation>/HypF/Ndom, not reindexed (R 3 2, 2.27 A)</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>fc54a5de7a0a4933ba1be2211f248206</project>
+        <baseName>FREERFLAG_OUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_13</relPath>
+        <dbFileId>efa6da4d808943969144910a222ba42f</dbFileId>
+        <annotation>Free R set, not reindexed (R 3 2, 2.27 A)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <outputData>
+      <COMPLETE_MTZ>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_complete_mtz_prosmart_refmac.mtz</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+        <dbFileId>6f92955b-07e4-48d9-8597-665c66ebd9b6</dbFileId>
+        <annotation>Complete unsplit reflection file from refinement</annotation>
+      </COMPLETE_MTZ>
+      <XYZOUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_xyzout_prosmart_refmac.pdb</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+        <dbFileId>01d061ed-d3fe-441c-9aed-9f2a8df05cc8</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+      </XYZOUT>
+      <CIFFILE>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_ciffile_prosmart_refmac.cif</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+        <dbFileId>165a7a02-d86b-4753-be53-041215fe08f6</dbFileId>
+        <annotation>Model from refinement (mmCIF format)</annotation>
+      </CIFFILE>
+      <CIFFILEDEP>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_ciffiledep_prosmart_refmac.cif</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+        <annotation>Model from refinement (mmCIF format for deposition)</annotation>
+      </CIFFILEDEP>
+      <FPHIOUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_fphiout_prosmart_refmac.mtz</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+        <dbFileId>762a36e1-9069-4258-8807-c60f6555bbb0</dbFileId>
+        <annotation>Weighted map from refinement</annotation>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_diffphiout_prosmart_refmac.mtz</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+        <dbFileId>b0b7fe7c-6eae-431d-ab4a-1108c181726e</dbFileId>
+        <annotation>Weighted difference map from refinement</annotation>
+        <subType>2</subType>
+      </DIFFPHIOUT>
+      <ANOMFPHIOUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_anomfphiout_prosmart_refmac.mtz</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+        <annotation>Weighted anomalous difference map from refinement</annotation>
+      </ANOMFPHIOUT>
+      <DIFANOMFPHIOUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_difanomfphiout_prosmart_refmac.mtz</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+        <annotation>Weighted differences of anomalous difference map</annotation>
+      </DIFANOMFPHIOUT>
+      <ABCDOUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_abcdout_prosmart_refmac.mtz</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+        <dbFileId>8154ed05-d431-43ae-ad5a-2f4701388eb2</dbFileId>
+        <annotation>Calculated phases from refinement</annotation>
+        <contentFlag>1</contentFlag>
+      </ABCDOUT>
+      <TLSOUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_tlsout_prosmart_refmac.tls</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+        <dbFileId>ae41b8dd-dd92-4a76-b3cf-a3466c056126</dbFileId>
+        <annotation>TLS parameters from refinement</annotation>
+      </TLSOUT>
+      <LIBOUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_libout_prosmart_refmac.cif</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+      </LIBOUT>
+      <DICT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_dict_prosmart_refmac.cif</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+      </DICT>
+      <COOTSCRIPTOUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_cootscriptout_prosmart_refmac.scm</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+        <dbFileId>10764e14-3d7c-4634-8b1b-57f3165a4ff4</dbFileId>
+        <annotation>Coot script written from refinement</annotation>
+      </COOTSCRIPTOUT>
+      <PSOUT>
+        <project>fc54a5de-7a0a-4933-ba1b-e2211f248206</project>
+        <baseName>15_hypf_ndom_mr_r1_psout_prosmart_refmac.ps</baseName>
+        <relPath>CCP4_JOBS/job_15</relPath>
+      </PSOUT>
+      <PERFORMANCEINDICATOR>
+        <RFactor>0.32</RFactor>
+        <RFree>0.404</RFree>
+      </PERFORMANCEINDICATOR>
+    </outputData>
+    <controlParameters>
+      <NCYCLES>50</NCYCLES>
+      <TLSMODE>AUTO</TLSMODE>
+      <AUTOTLS>True</AUTOTLS>
+      <B_REFINEMENT_MODE>ISOT</B_REFINEMENT_MODE>
+    </controlParameters>
+  </ccp4i2_body>
+</ns0:ccp4i2>

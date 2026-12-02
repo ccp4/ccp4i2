@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>06:04 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>aimless_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>vapd_project</projectName>
+    <projectId>4f452631-930b-4411-8905-93a3d2c3b6b9</projectId>
+    <jobNumber>1</jobNumber>
+    <jobId>522f322e-a3b1-4b35-9bd1-8e282584aa1b</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <UNMERGEDFILES>
+        <CImportUnmerged>
+          <file>
+            <project>4f452631-930b-4411-8905-93a3d2c3b6b9</project>
+            <baseName>vapd_native.hkl</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>6ae51289-a510-4c60-8411-3c291346d6e7</dbFileId>
+          </file>
+        </CImportUnmerged>
+        <CImportUnmerged>
+          <file>
+            <project>4f452631930b4411890593a3d2c3b6b9</project>
+            <baseName>vapd_native.hkl</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>6ae51289a5104c6084113c291346d6e7</dbFileId>
+            <annotation>Imported from vapd_native.hkl</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </file>
+          <crystalName>vapd</crystalName>
+          <dataset>vapd</dataset>
+        </CImportUnmerged>
+      </UNMERGEDFILES>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <CObsDataFile>
+          <project>4f452631-930b-4411-8905-93a3d2c3b6b9</project>
+          <baseName>HKLOUT_0-observed_data.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>2108c7c9-9f44-4e62-a13e-493301909418</dbFileId>
+          <annotation>/vapd/vapd</annotation>
+          <contentFlag>1</contentFlag>
+        </CObsDataFile>
+        <CObsDataFile>
+          <project>4f452631-930b-4411-8905-93a3d2c3b6b9</project>
+          <baseName>HKLOUT_1-observed_data.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>43179a24-baff-435f-9e89-b9659f277a47</dbFileId>
+          <annotation>Observed dataset 2 from vapd_native</annotation>
+          <contentFlag>1</contentFlag>
+        </CObsDataFile>
+      </HKLOUT>
+      <IMEANOUT>
+        <CObsDataFile>
+          <project>4f452631-930b-4411-8905-93a3d2c3b6b9</project>
+          <baseName>HKLOUT_0-observed_data_asIMEAN.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>65826f3c-3a59-463f-aae2-611cd75e3301</dbFileId>
+          <annotation>Mean intensities for twin refinement (dataset 1)</annotation>
+          <contentFlag>3</contentFlag>
+        </CObsDataFile>
+        <CObsDataFile>
+          <project>4f452631-930b-4411-8905-93a3d2c3b6b9</project>
+          <baseName>HKLOUT_1-observed_data_asIMEAN.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>0344f269-00a2-471e-a2af-514e6848e4f8</dbFileId>
+          <annotation>Mean intensities for twin refinement (dataset 2)</annotation>
+          <contentFlag>3</contentFlag>
+        </CObsDataFile>
+      </IMEANOUT>
+      <FREEROUT>
+        <project>4f452631-930b-4411-8905-93a3d2c3b6b9</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>d5fdec1b-c39e-48c5-9425-cc3be40c46b3</dbFileId>
+        <annotation>New Freer; Spg:P 1;Resln:1.33A;Cell:a=101.01 b=101.01 c=101.01 α=120.00 β=90.00 γ=120.00</annotation>
+        <contentFlag>1</contentFlag>
+      </FREEROUT>
+      <COMPLETE_MTZ>
+        <project>4f452631-930b-4411-8905-93a3d2c3b6b9</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>78c4ddab-304e-480e-b3ab-237863a15175</dbFileId>
+        <annotation>Complete reflection file (observed data + FreeR)</annotation>
+      </COMPLETE_MTZ>
+      <XMLOUT>
+        <project>4f452631-930b-4411-8905-93a3d2c3b6b9</project>
+        <baseName>XMLOUT.xml</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>8afedf09-91c5-4657-8b9a-ed819bc6747b</dbFileId>
+        <annotation>Pipeline XML</annotation>
+      </XMLOUT>
+      <PERFORMANCE>
+        <spaceGroup>P 1</spaceGroup>
+        <highResLimit>1.33</highResLimit>
+        <rMeas>0.508</rMeas>
+      </PERFORMANCE>
+      <UNMERGEDOUT>
+        <CUnmergedDataFile>
+          <project>4f452631-930b-4411-8905-93a3d2c3b6b9</project>
+          <baseName>HKLOUT_unmerged_XDSdataset.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>1b67a8e4-51ba-4358-ab17-a6481fd8313d</dbFileId>
+          <annotation>Scaled unmerged data: XDSdataset</annotation>
+        </CUnmergedDataFile>
+        <CUnmergedDataFile>
+          <project>4f452631-930b-4411-8905-93a3d2c3b6b9</project>
+          <baseName>HKLOUT_unmerged_vapd.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>ebeddb92-b344-4eba-b50c-511b0d6b5b28</dbFileId>
+          <annotation>Scaled unmerged data: vapd</annotation>
+        </CUnmergedDataFile>
+      </UNMERGEDOUT>
+      <CIFSTATSOUT>
+        <project>4f452631-930b-4411-8905-93a3d2c3b6b9</project>
+        <baseName>DataStatistics.cif</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>7bc0af71-7b53-47b7-91d8-fadcd2e7a963</dbFileId>
+        <annotation>Statistics in mmcif format</annotation>
+      </CIFSTATSOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>04:08 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>phaser_simple_phil</pluginName>
+    <OS>Darwin</OS>
+    <projectName>vapd_mr_r1_haiku_work</projectName>
+    <projectId>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</projectId>
+    <jobNumber>3</jobNumber>
+    <jobId>e347cfad-4f1a-4781-ab9b-99794dfa097d</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>cc42d16fd43d46fa8fd4c8858972481c</dbFileId>
+        <annotation>/vapd/native</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <ENSEMBLES>
+        <CEnsemble>
+          <label>SearchModel</label>
+          <pdbItemList>
+            <CPdbEnsembleItem>
+              <structure>
+                <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+                <baseName>mr_model.pdb</baseName>
+                <relPath>CCP4_IMPORTED_FILES</relPath>
+                <dbFileId>64437782f25d4f60ae2262cb8eac7c74</dbFileId>
+                <annotation>Imported from mr_model.pdb</annotation>
+                <subType>1</subType>
+                <contentFlag>1</contentFlag>
+              </structure>
+              <identity_to_target>0.55</identity_to_target>
+            </CPdbEnsembleItem>
+          </pdbItemList>
+        </CEnsemble>
+      </ENSEMBLES>
+      <XYZIN>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>mr_model.pdb</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>64437782f25d4f60ae2262cb8eac7c74</dbFileId>
+        <annotation>Imported from mr_model.pdb</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <SEARCHSEQUENCEIDENTITY>0.55</SEARCHSEQUENCEIDENTITY>
+      <COMP_BY>ASU</COMP_BY>
+      <ASUFILE>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>71b6375f6a07479680d3f389c87dbccb</dbFileId>
+        <annotation>VapD (protein, 123 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUFILE>
+      <FREERFLAG>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>be708f53ab924779a13fffa44a2df513</dbFileId>
+        <annotation>New Freer; Spg:F 4 3 2;Resln:1.33A;Cell:a=142.84 b=142.84 c=142.84 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

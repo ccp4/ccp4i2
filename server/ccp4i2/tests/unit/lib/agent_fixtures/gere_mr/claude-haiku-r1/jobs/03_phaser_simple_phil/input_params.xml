@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>00:17 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>phaser_simple_phil</pluginName>
+    <OS>Darwin</OS>
+    <projectName>gere_mr_r1_haiku</projectName>
+    <projectId>d2153ac3-dd06-4b93-9c12-c87a63fb7204</projectId>
+    <jobNumber>3</jobNumber>
+    <jobId>25989940-b69e-4e8e-a365-510f714bdeeb</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>d2153ac3dd064b939c12c87a63fb7204</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>c5caa9b587754a498595ccb064179a3e</dbFileId>
+        <annotation>Anomalous Is from gere_nat.mtz; Crystal: Gere; Dataset: nat</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <ENSEMBLES>
+        <CEnsemble>
+          <label>SearchModel</label>
+          <number>6</number>
+          <pdbItemList>
+            <CPdbEnsembleItem>
+              <structure>
+                <project>d2153ac3dd064b939c12c87a63fb7204</project>
+                <baseName>gere_mola.pdb</baseName>
+                <relPath>CCP4_IMPORTED_FILES</relPath>
+                <dbFileId>a24766d9904a4174b8d9d1f8f236c9e4</dbFileId>
+                <annotation>Imported from gere_molA.pdb</annotation>
+                <subType>1</subType>
+                <contentFlag>1</contentFlag>
+              </structure>
+              <identity_to_target>0.97</identity_to_target>
+            </CPdbEnsembleItem>
+          </pdbItemList>
+        </CEnsemble>
+      </ENSEMBLES>
+      <XYZIN>
+        <project>d2153ac3dd064b939c12c87a63fb7204</project>
+        <baseName>gere_mola.pdb</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>a24766d9904a4174b8d9d1f8f236c9e4</dbFileId>
+        <annotation>Imported from gere_molA.pdb</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <NCOPIES>6</NCOPIES>
+      <SEARCHSEQUENCEIDENTITY>0.97</SEARCHSEQUENCEIDENTITY>
+      <COMP_BY>ASU</COMP_BY>
+      <ASUFILE>
+        <project>d2153ac3dd064b939c12c87a63fb7204</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>fe7352fd9d054beda58dd3c25dbcd82b</dbFileId>
+        <annotation>6x Chain_gere (protein, 70 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUFILE>
+      <FREERFLAG>
+        <project>d2153ac3dd064b939c12c87a63fb7204</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>a8880818bf0340df86e69b9b76af9b1c</dbFileId>
+        <annotation>FreeR - Spg:C 1 2 1;Resln:2.15A;Cell:a=108.74 b=61.68 c=71.65 α=90.00 β=97.15 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

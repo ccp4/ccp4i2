@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>20:07 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>ProvideAsuContents</pluginName>
+    <OS>Darwin</OS>
+    <projectName>cdk1_ternary_mr_r1_haiku</projectName>
+    <projectId>84e7d963-b3ef-48ed-9e13-9bbf4d122c3d</projectId>
+    <jobNumber>2</jobNumber>
+    <jobId>a96ce633-74c1-4eba-b53a-b487fc0f5252</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <HKLIN>
+        <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>5db2adfe498c4168add051c4e299482a</dbFileId>
+        <annotation>Anomalous Is from cdk1cyclinbcks2compound23.mtz; Crystal: CDK1CyclinBCKS1; Dataset: Cmpn23</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </HKLIN>
+      <ASU_CONTENT>
+        <CAsuContentSeq>
+          <sequence>MEDYTKIEKIGEGTYGVVYKGRHKTTGQVVAMKKIRLESEEEGVPSTAIREISLLKELRHPNIVSLQDVLMQDSRLYLIFEFLSMDLKKYLDSIPPGQYMDSSLVKSYLYQILQGIVFCHSRRVLHRDLKPQNLLIDDKGTIKLADFGLARAFGIPIRVYTHEVVTLWYRSPEVLLGSARYSTPVDIWSIGTIFAELATKKPLFHGDSEIDQLFRIFRALGTPNNEVWPEVESLQDYKNTFPKWKPGSLASHVKNLDENGLDLLSKMLIYDPAKRISGKMALNHPYFNDLDNQIKKM</sequence>
+          <name>sp_P06493_CDK1_HUMAN</name>
+          <description>Imported from P06493.fasta</description>
+          <source>
+            <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+            <baseName>p06493.fasta</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>c61b98f1cb1e45568c7bb88d6f807efc</dbFileId>
+            <annotation>Imported from P06493.fasta</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </source>
+        </CAsuContentSeq>
+        <CAsuContentSeq>
+          <sequence>MALRVTRNSKINAENKAKINMAGAKRVPTAPAATSKPGLRPRTALGDIGNKVSEQLQAKMPMKKEAKPSATGKVIDKKLPKPLEKVPMLVPVPVSEPVPEPEPEPEPEPVKEEKLSPEPILVDTASPSPMETSGCAPAEEDLCQAFSDVILAVNDVDAEDGADPNLCSEYVKDIYAYLRQLEEEQAVRPKYLLGREVTGNMRAILIDWLVQVQMKFRLLQETMYMTVSIIDRFMQNNCVPKKMLQLVGVTAMFIASKYEEMYPPEIGDFAFVTDNTYTKHQIRQMEMKILRALNFGLGRPLPLHFLRRASKIGEVDVEQHTLAKYLMELTMLDYDMVHFPPSQIAAGAFCLALKILDNGEWTPTLQHYLSYTEESLLPVMQHLAKNVVMVNQGLTKHMTVKNKYATSKHAKISTLPQLNSALVQDLAKAVAKV</sequence>
+          <name>sp_P14635_CCNB1_HUMAN</name>
+          <description>Imported from P14635.fasta</description>
+          <source>
+            <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+            <baseName>p14635.fasta</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>cc7c7cfa2d7f463cb57b40d780e6ebe7</dbFileId>
+            <annotation>Imported from P14635.fasta</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </source>
+        </CAsuContentSeq>
+        <CAsuContentSeq>
+          <sequence>MAHKQIYYSDKYFDEHYEYRHVMLPRELSKQVPKTHLMSEEEWRRLGVQQSLGWVHYMIHEPEPHILLFRRPLPKDQQK</sequence>
+          <name>sp_P33552_CKS2_HUMAN</name>
+          <description>Imported from P33552.fasta</description>
+          <source>
+            <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+            <baseName>p33552.fasta</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>db3ac082a5724f30b4b87193eeb840e4</dbFileId>
+            <annotation>Imported from P33552.fasta</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </source>
+        </CAsuContentSeq>
+      </ASU_CONTENT>
+    </inputData>
+    <outputData>
+      <ASUCONTENTFILE>
+        <project>84e7d963-b3ef-48ed-9e13-9bbf4d122c3d</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>4f4588a0-dd09-45de-9c8f-4b390c86585a</dbFileId>
+        <annotation>sp_P06493_CDK1_HUMAN (protein, 297 res), sp_P14635_CCNB1_HUMAN (protein, 433 res), sp_P33552_CKS2_HUMAN (protein, 79 res)</annotation>
+      </ASUCONTENTFILE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

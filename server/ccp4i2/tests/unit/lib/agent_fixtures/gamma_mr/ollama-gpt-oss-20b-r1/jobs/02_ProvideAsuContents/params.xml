@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>23:40 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>ProvideAsuContents</pluginName>
+    <OS>Darwin</OS>
+    <projectName>gamma_mr_project</projectName>
+    <projectId>805800d6-0d9d-468e-b748-93d6ea8b94d9</projectId>
+    <jobNumber>2</jobNumber>
+    <jobId>f645aa59-f96f-4c45-96df-688897bb37f8</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <SEQIN>
+        <project>805800d60d9d468eb74893d6ea8b94d9</project>
+        <baseName>gamma.pir</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>938eea7bd837432395819f82e52c7647</dbFileId>
+        <annotation>Imported from gamma.pir</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </SEQIN>
+      <HKLIN>
+        <project>805800d60d9d468eb74893d6ea8b94d9</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>956acb8330fc42948dfbc8d44e8f32d2</dbFileId>
+        <annotation>Complete reflection file (observed data + FreeR)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </HKLIN>
+      <ASU_CONTENT>
+        <CAsuContentSeq>
+          <sequence>MHHHHHHLVPRGSHMIPSITAYSKNGLKIEFTFERSNTNPSVTVITIQASNSTELDMTDFVFQAAVPKTFQLQLLSPSSSVVPAFNTGTITQVIKVLNPQKQQLRMRIKLTYNHKGSAMQDLAEVNNFPPQSWQ</sequence>
+          <name>Chain_gamma</name>
+          <description>Imported from gamma.pir</description>
+        </CAsuContentSeq>
+      </ASU_CONTENT>
+    </inputData>
+    <outputData>
+      <ASUCONTENTFILE>
+        <project>805800d6-0d9d-468e-b748-93d6ea8b94d9</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>8c854843-537a-4dac-8726-84c9625f3408</dbFileId>
+        <annotation>Chain_gamma (protein, 134 res)</annotation>
+      </ASUCONTENTFILE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

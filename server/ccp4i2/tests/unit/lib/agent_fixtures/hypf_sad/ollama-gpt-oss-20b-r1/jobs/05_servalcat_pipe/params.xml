@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>01:38 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>servalcat_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>hypf_sad_solution</projectName>
+    <projectId>10a0c501-cf07-473b-9bc7-2ef9ad025764</projectId>
+    <jobNumber>5</jobNumber>
+    <jobId>fecc95e0-241f-4fb6-8316-00a2a8d28b9a</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>10a0c501cf07473b9bc72ef9ad025764</project>
+        <baseName>XYZOUT_COMPLETE.pdb</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>019e53a970004342ab355f051fba83e0</dbFileId>
+        <annotation>Model with the anomalous substructure (refine this)</annotation>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <HKLIN>
+        <project>10a0c501cf07473b9bc72ef9ad025764</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>78fed27295754bc7a9569cd317330067</dbFileId>
+        <annotation>/hypf_sad/hypf_sad</annotation>
+        <contentFlag>1</contentFlag>
+      </HKLIN>
+      <FREERFLAG>
+        <project>10a0c501cf07473b9bc72ef9ad025764</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>ec836ecfa4194f68981ab428c418771f</dbFileId>
+        <annotation>New Freer; Spg:R 3 2;Resln:2.27A;Cell:a=58.35 b=58.35 c=155.88 α=90.00 β=90.00 γ=120.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <outputData>
+      <COMPLETE_MTZ>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_complete_mtz_servalcat_pipe.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>c2b4cd3a-4c55-443f-a8e2-4c5aad203f35</dbFileId>
+        <annotation>Complete unsplit reflection file from refinement</annotation>
+      </COMPLETE_MTZ>
+      <CIFFILE>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_ciffile_servalcat_pipe.cif</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>ac9d2c03-5309-4516-8906-a0643bddf68e</dbFileId>
+        <annotation>Model from refinement (mmCIF format)</annotation>
+      </CIFFILE>
+      <XYZOUT>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_xyzout_servalcat_pipe.pdb</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>aef700de-5051-4d74-ab15-36cf081d9153</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+      </XYZOUT>
+      <FPHIOUT>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_fphiout_servalcat_pipe.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>31191be6-8b54-4365-9156-15892659cc89</dbFileId>
+        <annotation>Density map (Fourier coeff.)</annotation>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_diffphiout_servalcat_pipe.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>eba38056-252f-44c4-9387-ad45860dec64</dbFileId>
+        <annotation>Difference density map (Fourier coeff.)</annotation>
+        <subType>2</subType>
+      </DIFFPHIOUT>
+      <MAP_FO>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_map_fo_servalcat_pipe.map</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+      </MAP_FO>
+      <MAP_FOFC>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_map_fofc_servalcat_pipe.map</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+      </MAP_FOFC>
+      <ANOMFPHIOUT>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_anomfphiout_servalcat_pipe.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>9fbfcd56-0ba0-4d61-a938-ddcbfb457fff</dbFileId>
+        <annotation>Anomalous difference map</annotation>
+      </ANOMFPHIOUT>
+      <DIFANOMFPHIOUT>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_difanomfphiout_servalcat_pipe.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+      </DIFANOMFPHIOUT>
+      <DICT>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_dict_servalcat_pipe.cif</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+      </DICT>
+      <COOTSCRIPTOUT>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_cootscriptout_servalcat_pipe.scm</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+      </COOTSCRIPTOUT>
+      <PERFORMANCEINDICATOR>
+        <R1Factor>0.33280596527659584</R1Factor>
+        <R1Free>0.3902774100688967</R1Free>
+        <CCIwork_avg>0.7055446411902944</CCIwork_avg>
+        <CCIfree_avg>0.5772000934731021</CCIfree_avg>
+      </PERFORMANCEINDICATOR>
+      <METALCOORD_XYZ>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_metalcoord_xyz_servalcat_pipe.pdb</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+      </METALCOORD_XYZ>
+      <METALCOORD_RESTRAINTS>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>5_hypf_sad_solution_metalcoord_restraints_servalcat_pipe.txt</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+      </METALCOORD_RESTRAINTS>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

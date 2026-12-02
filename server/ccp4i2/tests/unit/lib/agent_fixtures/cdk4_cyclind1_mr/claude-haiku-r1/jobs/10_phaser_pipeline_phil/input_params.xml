@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>21:57 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>phaser_pipeline_phil</pluginName>
+    <OS>Darwin</OS>
+    <projectName>cdk4_cyclind1_haiku_r1</projectName>
+    <projectId>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</projectId>
+    <jobNumber>10</jobNumber>
+    <jobId>4c1eae2d-82f9-46b9-a684-ef2d558e50f0</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>ad8ba9d44bb843bf8adefb583b931de0</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>96c10d01c66445db9b83253ad9e25df6</dbFileId>
+        <annotation>/CDK4CyclinD1/CDK4CyclinD1</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <ENSEMBLES>
+        <CEnsemble>
+          <label>CDK4</label>
+          <number>2</number>
+          <pdbItemList>
+            <CPdbEnsembleItem>
+              <structure>
+                <project>ad8ba9d44bb843bf8adefb583b931de0</project>
+                <baseName>6p8e_B_19-297.pdb</baseName>
+                <relPath>CCP4_JOBS/job_5</relPath>
+                <dbFileId>388458a1ef3443b48a6cec51f88a76e3</dbFileId>
+                <annotation>PDB hit: 6p8e_B (92% id, eLLG 551, 18-299)</annotation>
+                <contentFlag>1</contentFlag>
+              </structure>
+              <identity_to_target>0.92</identity_to_target>
+            </CPdbEnsembleItem>
+          </pdbItemList>
+        </CEnsemble>
+        <CEnsemble>
+          <label>CCND1</label>
+          <number>2</number>
+          <pdbItemList>
+            <CPdbEnsembleItem>
+              <structure>
+                <project>ad8ba9d44bb843bf8adefb583b931de0</project>
+                <baseName>6p8e_A_20-266.pdb</baseName>
+                <relPath>CCP4_JOBS/job_9</relPath>
+                <dbFileId>938db383c4d64f0483ab047d781a0e97</dbFileId>
+                <annotation>PDB hit: 6p8e_A (100% id, eLLG 605, 19-265)</annotation>
+                <contentFlag>1</contentFlag>
+              </structure>
+              <identity_to_target>1.0</identity_to_target>
+            </CPdbEnsembleItem>
+          </pdbItemList>
+        </CEnsemble>
+      </ENSEMBLES>
+      <COMP_BY>ASU</COMP_BY>
+      <ASUFILE>
+        <project>ad8ba9d44bb843bf8adefb583b931de0</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>9d846f681b634b5baf174406f6db4135</dbFileId>
+        <annotation>2x CDK4 (protein, 303 res), 2x CCND1 (protein, 295 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUFILE>
+      <FREERFLAG>
+        <project>ad8ba9d44bb843bf8adefb583b931de0</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>e6e1531a8f8c42e5a9c5dfc821943d08</dbFileId>
+        <annotation>New Freer; Spg:P 1 21 1;Resln:2.31A;Cell:a=57.84 b=64.73 c=186.05 α=90.00 β=91.57 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

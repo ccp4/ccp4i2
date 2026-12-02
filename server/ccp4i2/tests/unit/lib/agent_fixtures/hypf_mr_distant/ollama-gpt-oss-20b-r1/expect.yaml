@@ -1,0 +1,64 @@
+scenario: hypf_mr_distant
+model: ollama:gpt-oss:20b
+outcome: attempted
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/hypf_mr_distant/ollama-gpt-oss-20b/r1
+jobs:
+- job: '1'
+  task: aimless_pipe
+  status: Finished
+  outcome: usable
+  next:
+  - ProvideAsuContents
+  - crank2
+  - phaser_simple_phil
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '3'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: plausible
+  next:
+  - phaser_simple_phil
+  - crank2
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '4'
+  task: phaser_simple_phil
+  status: Unsatisfactory
+  outcome: failed
+  next:
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '5'
+  task: phaser_simple_phil
+  status: Unsatisfactory
+  outcome: failed
+  next:
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '6'
+  task: phaser_pipeline_phil
+  status: Unsatisfactory
+  outcome: failed
+  next:
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml

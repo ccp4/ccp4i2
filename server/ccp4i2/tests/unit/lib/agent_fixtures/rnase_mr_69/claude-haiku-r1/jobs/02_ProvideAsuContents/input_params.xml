@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>02:32 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>ProvideAsuContents</pluginName>
+    <OS>Darwin</OS>
+    <projectName>rnase_sa_native_MR_r1_haiku</projectName>
+    <projectId>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</projectId>
+    <jobNumber>2</jobNumber>
+    <jobId>2e9dd958-e066-45ad-be1a-f6f039040e21</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <SEQIN>
+        <project>a818b6b28ce04a62b66f9302b84a86cf</project>
+        <baseName>rnase.fasta</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>9b367926453e4b20b7a992d8a9bc95d3</dbFileId>
+        <annotation>Imported from rnase.fasta</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </SEQIN>
+      <HKLIN>
+        <project>a818b6b28ce04a62b66f9302b84a86cf</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>c900a9e34d8e4ce59448508b4e9a701e</dbFileId>
+        <annotation>Mean SFs from rnase18_nat_complexes.mtz; Crystal: RNASE; Dataset: NATIVE</annotation>
+        <subType>1</subType>
+        <contentFlag>4</contentFlag>
+      </HKLIN>
+      <ASU_CONTENT>
+        <CAsuContentSeq>
+          <sequence>DVSGTVCLSALPPEATDTLNLIASDGPFPYSQDGVVFQNRESVLPTQSYGYYHEYTVITPGARTRGTRRIICGEATQEDYYTGDHYATFSLIDQTC</sequence>
+          <name>Chain_rnase_A</name>
+          <description>rnase_A</description>
+        </CAsuContentSeq>
+      </ASU_CONTENT>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

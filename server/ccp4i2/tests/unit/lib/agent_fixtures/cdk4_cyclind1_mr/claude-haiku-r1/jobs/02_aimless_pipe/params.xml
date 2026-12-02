@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>21:54 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>aimless_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>cdk4_cyclind1_haiku_r1</projectName>
+    <projectId>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</projectId>
+    <jobNumber>2</jobNumber>
+    <jobId>3be22a18-7689-4f12-84ad-affbc330e158</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <UNMERGEDFILES>
+        <CImportUnmerged>
+          <file>
+            <project>ad8ba9d44bb843bf8adefb583b931de0</project>
+            <baseName>sw45960v19_xcdk4cyclind1x02661_scaled_unmerged.mtz</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>5da4cd23bd9e4116b340641e9bfb47b1</dbFileId>
+            <annotation>Imported from sw45960v19_xcdk4cyclind1x02661_scaled_unmerged.mtz</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </file>
+          <crystalName>CDK4CyclinD1</crystalName>
+          <dataset>CDK4CyclinD1</dataset>
+        </CImportUnmerged>
+      </UNMERGEDFILES>
+      <HKLIN_FORMAT>MTZ</HKLIN_FORMAT>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <CObsDataFile>
+          <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+          <baseName>HKLOUT_0-observed_data.mtz</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>96c10d01-c664-45db-9b83-253ad9e25df6</dbFileId>
+          <annotation>/CDK4CyclinD1/CDK4CyclinD1</annotation>
+          <contentFlag>1</contentFlag>
+        </CObsDataFile>
+      </HKLOUT>
+      <IMEANOUT>
+        <CObsDataFile>
+          <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+          <baseName>HKLOUT_0-observed_data_asIMEAN.mtz</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>ee58bf84-3f95-4769-9f5c-d6f628e27ca4</dbFileId>
+          <annotation>Mean intensities for twin refinement</annotation>
+          <contentFlag>3</contentFlag>
+        </CObsDataFile>
+      </IMEANOUT>
+      <FREEROUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>e6e1531a-8f8c-42e5-a9c5-dfc821943d08</dbFileId>
+        <annotation>New Freer; Spg:P 1 21 1;Resln:2.31A;Cell:a=57.84 b=64.73 c=186.05 α=90.00 β=91.57 γ=90.00</annotation>
+        <contentFlag>1</contentFlag>
+      </FREEROUT>
+      <COMPLETE_MTZ>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>83b32659-c49f-43d0-b9fe-42c9ef51214a</dbFileId>
+        <annotation>Complete reflection file (observed data + FreeR)</annotation>
+      </COMPLETE_MTZ>
+      <XMLOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>2_cdk4_cyclind1_haiku_r1_xmlout_aimless_pipe.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>f92c156e-af52-4e11-b3cb-fd08f44d61fe</dbFileId>
+        <annotation>Pipeline XML</annotation>
+      </XMLOUT>
+      <PERFORMANCE>
+        <spaceGroup>P 1 21 1</spaceGroup>
+        <highResLimit>2.31</highResLimit>
+        <rMeas>0.171</rMeas>
+      </PERFORMANCE>
+      <UNMERGEDOUT>
+        <CUnmergedDataFile>
+          <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+          <baseName>HKLOUT_unmerged.mtz</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>76252dfc-77b9-437b-9dba-fff5af7f22e0</dbFileId>
+          <annotation>Scaled unmerged data: CDK4CyclinD1</annotation>
+        </CUnmergedDataFile>
+      </UNMERGEDOUT>
+      <CIFSTATSOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>DataStatistics.cif</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>35c7a30a-1dc7-4940-94e2-6d88183c792f</dbFileId>
+        <annotation>Statistics in mmcif format</annotation>
+      </CIFSTATSOUT>
+    </outputData>
+    <controlParameters>
+      <MODE>CHOOSE</MODE>
+      <CHOOSE_MODE>LAUEGROUP</CHOOSE_MODE>
+      <CHOOSE_LAUEGROUP>P 1 2/m 1</CHOOSE_LAUEGROUP>
+    </controlParameters>
+  </ccp4i2_body>
+</ns0:ccp4i2>

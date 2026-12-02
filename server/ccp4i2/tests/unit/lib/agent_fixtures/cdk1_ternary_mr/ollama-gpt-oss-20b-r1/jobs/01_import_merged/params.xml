@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>20:46 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>import_merged</pluginName>
+    <OS>Darwin</OS>
+    <projectName>cdk1_cyclinb_cks2</projectName>
+    <projectId>05d48e87-74aa-4aa6-85e2-1ebf91217cf5</projectId>
+    <jobNumber>1</jobNumber>
+    <jobId>43cc6ef1-79c1-447b-9602-6d4f60195232</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <HKLIN>
+        <project>05d48e8774aa4aa685e21ebf91217cf5</project>
+        <baseName>cdk1cyclinbcks2compound23.mtz</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>7f6f8a42e9324e7f802fa0292968bf25</dbFileId>
+        <annotation>Imported from CDK1CyclinBCKS2Compound23.mtz</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </HKLIN>
+      <CRYSTALNAME>CDK1CyclinBCKS1</CRYSTALNAME>
+      <DATASETNAME>Cmpn23</DATASETNAME>
+      <HASFREER>False</HASFREER>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <project>05d48e87-74aa-4aa6-85e2-1ebf91217cf5</project>
+        <baseName>HKLOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+      </HKLOUT>
+      <OBSOUT>
+        <project>05d48e87-74aa-4aa6-85e2-1ebf91217cf5</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>4a011419-cf57-4bd8-b7f0-880d6a2558db</dbFileId>
+        <annotation>Anomalous Is from cdk1cyclinbcks2compound23.mtz; Crystal: CDK1CyclinBCKS1; Dataset: Cmpn23</annotation>
+        <contentFlag>1</contentFlag>
+      </OBSOUT>
+      <FREEOUT>
+        <project>05d48e87-74aa-4aa6-85e2-1ebf91217cf5</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>e865a0fb-3bfd-4f20-8285-bd85efb2dee7</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:2.30A;Cell:a=65.17 b=68.65 c=166.77 α=90.00 β=90.00 γ=90.00</annotation>
+      </FREEOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

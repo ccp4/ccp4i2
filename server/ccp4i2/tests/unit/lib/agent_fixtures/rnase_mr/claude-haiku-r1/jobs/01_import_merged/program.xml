@@ -13,10 +13,10 @@
         <max>1.833</max>
       </ResolutionRange>
     </X2MTZ>
-    <filename>/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_IMPORTED_FILES/rnase18_nat_complexes.mtz</filename>
+    <filename>/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_IMPORTED_FILES/rnase18_nat_complexes.mtz</filename>
     <fileformat>mtz</fileformat>
     <merged>True</merged>
-    <columnlabels></columnlabels>
+    <columnlabels>FNAT,SIGFNAT</columnlabels>
     <IorFtype>Amplitude</IorFtype>
     <newFreeR>False</newFreeR>
     <freeRsource>Input</freeRsource>
@@ -30,9 +30,9 @@
     <DRPIPE_RUNNING>True</DRPIPE_RUNNING>
   </IMPORT_LOG>
   <AIMLESS_PIPE>
-  <POINTLESS version="1.15.2" RunTime="Tue Dec  1 09:31:26 2026">
+  <POINTLESS version="1.15.2" RunTime="Wed Dec  2 02:13:14 2026">
 <SquaredFs>true</SquaredFs>
-<ReflectionFile stream="HKLIN" name="/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_1/OBSOUT.mtz">
+<ReflectionFile stream="HKLIN" name="/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_1/OBSOUT.mtz">
 <FileType>MTZ</FileType>
 <cell>
  <a>  64.897</a> <b>  78.323</b> <c>  38.792</c>
@@ -49,7 +49,7 @@
    <NumberLattices>0</NumberLattices>
    <NumberBatches>1</NumberBatches>
    <NumberDatasets>1</NumberDatasets>
-   <Dataset name="rnase_mr_native_r1/RNASE/NATIVE">
+   <Dataset name="rnase_sa_native_MR/RNASE/NATIVE">
 <cell>
  <a>  64.897</a> <b>  78.323</b> <c>  38.792</c>
  <alpha>  90.000</alpha> <beta>  90.000</beta> <gamma>  90.000</gamma>
@@ -58,7 +58,7 @@
       <Wavelength>1.54000</Wavelength>
       <Run>
       <number>1</number>
-      <Datasetname>rnase_mr_native_r1/RNASE/NATIVE</Datasetname>
+      <Datasetname>rnase_sa_native_MR/RNASE/NATIVE</Datasetname>
       <BatchRange>1 1</BatchRange>
       <BatchOffset>0</BatchOffset>
       <PhiRange>0 0</PhiRange>
@@ -254,7 +254,7 @@ High resolution limit reset to 1.98   using Mn(I/sigmaI) cutoff
    <number> 1</number> <LaueGroupName>   P m m m</LaueGroupName>
    <LatticeType>oP</LatticeType>
    <LaueGroupScoreStars> ***</LaueGroupScoreStars>
-   <Likelihood>    1.000</Likelihood>   <NetZCC>  4.21</NetZCC><ZCC_plus>  4.21</ZCC_plus><ZCC_minus>  0.00</ZCC_minus>
+   <Likelihood>    1.000</Likelihood>   <NetZCC>  4.12</NetZCC><ZCC_plus>  4.12</ZCC_plus><ZCC_minus>  0.00</ZCC_minus>
 <CC>  1.00 </CC><R>  0.00 </R><CellDelta>  0.0</CellDelta>
    <ReindexOperator>[l,h,k]</ReindexOperator>
    <ReindexMatrix>      0      1      0
@@ -463,7 +463,7 @@ systematically absent
 </cell>
 </BestCell>
 </POINTLESS>
-  <AIMLESS version="0.8.3" RunTime="Tue Dec  1 09:31:27 2026">
+  <AIMLESS version="0.8.3" RunTime="Wed Dec  2 02:13:14 2026">
 <ReflectionData>
    <ResolutionHigh>1.83</ResolutionHigh>
    <NumberReflections>17455</NumberReflections>
@@ -472,7 +472,7 @@ systematically absent
    <NumberLattices>0</NumberLattices>
    <NumberBatches>1</NumberBatches>
    <NumberDatasets>1</NumberDatasets>
-   <Dataset name="rnase_mr_native_r1/RNASE/NATIVE">
+   <Dataset name="rnase_sa_native_MR/RNASE/NATIVE">
       <Wavelength>1.540000</Wavelength>
       <Run> <number>   1 </number>
       <BatchRange>       1       1</BatchRange>
@@ -481,7 +481,7 @@ systematically absent
       </Run>
    </Dataset>
 </ReflectionData>
-<ReflectionFile stream="HKLIN" name="/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_1/job_2/job_1/MTZUNMERGEDOUT.mtz">
+<ReflectionFile stream="HKLIN" name="/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_1/job_2/job_1/MTZUNMERGEDOUT.mtz">
 <cell>
  <a>  38.792</a> <b>  64.897</b> <c>  78.323</c>
  <alpha>  90.000</alpha> <beta>  90.000</beta> <gamma>  90.000</gamma>
@@ -1213,7 +1213,7 @@ AnomFrc is the % of measured acentric reflections for which an anomalous differe
 </CCP4Table>
 <AnomalousStatus>There is no anomalous information in the data</AnomalousStatus>
 <Result>
-   <Dataset name="rnase_mr_native_r1/RNASE/NATIVE">
+   <Dataset name="rnase_sa_native_MR/RNASE/NATIVE">
    <ResolutionLow><Overall>   49.97</Overall><Inner>   49.97</Inner><Outer>    1.87</Outer></ResolutionLow>
    <ResolutionHigh><Overall>    1.83</Overall><Inner>    8.98</Inner><Outer>    1.83</Outer></ResolutionHigh>
    <Rmerge><Overall>   0.000</Overall><Inner>   0.000</Inner><Outer>   0.000</Outer></Rmerge>
@@ -1257,13 +1257,13 @@ AnomFrc is the % of measured acentric reflections for which an anomalous differe
 <OutputFiles>
 <OutputType>MERGED</OutputType>
 <SCAOutputType>NONE</SCAOutputType>
-<MTZmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_1/job_2/job_2/HKLOUT.mtz
+<MTZmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_1/job_2/job_2/HKLOUT.mtz
 </MTZmergedfilename>
-<MTZunmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_1/job_2/job_2/HKLOUT_unmerged.mtz
+<MTZunmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_1/job_2/job_2/HKLOUT_unmerged.mtz
 </MTZunmergedfilename>
-<SCAmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_1/job_2/job_2/HKLOUT.sca
+<SCAmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_1/job_2/job_2/HKLOUT.sca
 </SCAmergedfilename>
-<SCAunmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_1/job_2/job_2/HKLOUT_unmerged.sca
+<SCAunmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_1/job_2/job_2/HKLOUT_unmerged.sca
 </SCAunmergedfilename>
 <SplitMerged>True</SplitMerged>
 <SplitUnmerged>True</SplitUnmerged>
@@ -1271,7 +1271,7 @@ AnomFrc is the % of measured acentric reflections for which an anomalous differe
 </OutputFiles>
 </AIMLESS>
   <PHASER_ANALYSES>
-    <PHASER_ANALYSIS name="rnase_mr_native_r1/RNASE/NATIVE">
+    <PHASER_ANALYSIS name="rnase_sa_native_MR/RNASE/NATIVE">
       <CCP4Table groupID="Graph" id="2ndmoment" title=" Weighted second moments after Anisotropy Correction">
         <plot>
           <title>Weighted second moments vs resolution (acentric only)</title>
@@ -1467,7 +1467,7 @@ AnomFrc is the % of measured acentric reflections for which an anomalous differe
 <Resolution unit="Angstrom">1.865</Resolution>
 </ReflectionIndexMax>
 </ReflectionData>
-<ReflectionFile name="/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_1/job_2/job_2/HKLOUT.mtz ">
+<ReflectionFile name="/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_1/job_2/job_2/HKLOUT.mtz ">
 <CrystalDatasetId>/RNASE/NATIVE</CrystalDatasetId>
 <cell>
 <a>38.79</a>

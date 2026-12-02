@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>02:34 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>prosmart_refmac</pluginName>
+    <OS>Darwin</OS>
+    <projectName>rnase_sa_native_MR_r1_haiku</projectName>
+    <projectId>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</projectId>
+    <jobNumber>5</jobNumber>
+    <jobId>d88b52d6-09f2-4052-89c3-b530f202f497</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>a818b6b28ce04a62b66f9302b84a86cf</project>
+        <baseName>XYZOUT_REFMAC.pdb</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>5ea55e8fc0bf4e4f824befedd422c6cc</dbFileId>
+        <annotation>Model from refinement</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <F_SIGF>
+        <project>a818b6b28ce04a62b66f9302b84a86cf</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>c900a9e34d8e4ce59448508b4e9a701e</dbFileId>
+        <annotation>Mean SFs from rnase18_nat_complexes.mtz; Crystal: RNASE; Dataset: NATIVE</annotation>
+        <contentFlag>4</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>a818b6b28ce04a62b66f9302b84a86cf</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>bf57765a5b3041b3911dbd4238277d08</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:1.83A;Cell:a=64.90 b=78.32 c=38.79 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+      <ASUIN>
+        <project>a818b6b28ce04a62b66f9302b84a86cf</project>
+        <baseName>4_rnase_sa_native_mr_r1_haiku_asucontentfile_provideasucontents.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>2d42387b422744c0a9888a171ffb1558</dbFileId>
+        <annotation>2x Chain_rnase_A (protein, 96 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUIN>
+    </inputData>
+    <outputData>
+      <COMPLETE_MTZ>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>a91ce810-d874-4a3d-87bf-7435a10f9ae5</dbFileId>
+        <annotation>Complete unsplit reflection file from refinement</annotation>
+      </COMPLETE_MTZ>
+      <XYZOUT>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>XYZOUT.pdb</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>2f532903-b82a-4068-8113-e62b816360e4</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+      </XYZOUT>
+      <CIFFILE>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>CIFFILE.cif</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>4a220aec-94d4-41df-b344-e0bb95ce51a7</dbFileId>
+        <annotation>Model from refinement (mmCIF format)</annotation>
+      </CIFFILE>
+      <CIFFILEDEP>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>CIFFILEDEP.cif</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <annotation>Model from refinement (mmCIF format for deposition)</annotation>
+      </CIFFILEDEP>
+      <FPHIOUT>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>FPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>51029d95-812f-4b99-b315-e4a2ef51f7dd</dbFileId>
+        <annotation>Weighted map from refinement</annotation>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>DIFFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>2825767c-1388-4ab4-8bdd-91375e5d042e</dbFileId>
+        <annotation>Weighted difference map from refinement</annotation>
+        <subType>2</subType>
+      </DIFFPHIOUT>
+      <ANOMFPHIOUT>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>ANOMFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <annotation>Weighted anomalous difference map from refinement</annotation>
+      </ANOMFPHIOUT>
+      <DIFANOMFPHIOUT>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>DIFANOMFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <annotation>Weighted differences of anomalous difference map</annotation>
+      </DIFANOMFPHIOUT>
+      <ABCDOUT>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>ABCDOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>e78c9425-2479-4181-9f3f-74718eb956a6</dbFileId>
+        <annotation>Calculated phases from refinement</annotation>
+        <contentFlag>1</contentFlag>
+      </ABCDOUT>
+      <TLSOUT>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>TLSOUT.tls</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <annotation>TLS parameters from refinement</annotation>
+      </TLSOUT>
+      <LIBOUT>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>LIBOUT.cif</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+      </LIBOUT>
+      <DICT>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>DICT.cif</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+      </DICT>
+      <COOTSCRIPTOUT>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>COOTSCRIPTOUT.scm</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>0834ea88-e3e1-4166-b20b-a421db20d253</dbFileId>
+        <annotation>Coot script written from refinement</annotation>
+      </COOTSCRIPTOUT>
+      <PSOUT>
+        <project>a818b6b2-8ce0-4a62-b66f-9302b84a86cf</project>
+        <baseName>PSOUT.ps</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+      </PSOUT>
+      <PERFORMANCEINDICATOR>
+        <RFactor>0.292</RFactor>
+        <RFree>0.339</RFree>
+      </PERFORMANCEINDICATOR>
+    </outputData>
+    <controlParameters>
+      <NCYCLES>30</NCYCLES>
+    </controlParameters>
+  </ccp4i2_body>
+</ns0:ccp4i2>

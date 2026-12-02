@@ -1,0 +1,39 @@
+scenario: vapd_mr
+model: ollama:gpt-oss:20b
+outcome: attempted
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/vapd_mr/ollama-gpt-oss-20b/r1
+jobs:
+- job: '1'
+  task: aimless_pipe
+  status: Finished
+  outcome: check_symmetry
+  next:
+  - ProvideAsuContents
+  - null
+  - phaser_simple_phil
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '2'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: too_sparse
+  next:
+  - ProvideAsuContents
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '4'
+  task: mrparse
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - diagnostic.xml

@@ -19,8 +19,8 @@ import yaml
 from .config import REPO_SERVER
 
 FIXTURES = REPO_SERVER / "ccp4i2" / "tests" / "unit" / "lib" / "agent_fixtures"
-FILES = ("params.xml", "input_params.xml", "program.xml", "diagnostic.xml")
-MAX_BYTES = 3_000_000
+FILES = ("params.xml", "input_params.xml", "program.xml", "diagnostic.xml", "i2.xml")
+MAX_BYTES = 40_000_000    # raw; stored gzipped (an MrBUMP program.xml is 9 MB of logs, 0.5 MB gzipped)
 GZIP_OVER = 100_000     # a servalcat program.xml is 800 KB of per-cycle tables; stored gzipped
 
 
@@ -30,6 +30,21 @@ def _judgement():
         sys.path.insert(0, str(REPO_SERVER))
     from ccp4i2.agent import judgement
     return judgement
+
+
+def judged_files(task, judgement=None):
+    """The files a task's judgement reads (its results' ``file:``, e.g.
+    i2.xml or a sub-job's job_3/params.xml) plus the standard four. A
+    fixture without them judges "unjudged": cdk4 gpt-oss job 11
+    (mrbump_basic, round r1-baseline) did."""
+    judgement = judgement or _judgement()
+    names = list(FILES)
+    spec = judgement.load(task) or {}
+    for result in (spec.get("results") or {}).values():
+        name = str((result or {}).get("file") or "").strip()
+        if name and name not in names and ".." not in name and not name.startswith("/"):
+            names.append(name)
+    return names
 
 
 def snapshot_run(run_dir, grade, project_dir, facade=None, dest=FIXTURES, only_judged=True):
@@ -55,9 +70,10 @@ def snapshot_run(run_dir, grade, project_dir, facade=None, dest=FIXTURES, only_j
         dst = out_dir / "jobs" / f"{int(number):02d}_{job['task']}"
         dst.mkdir(parents=True, exist_ok=True)
         copied = []
-        for name in FILES:
+        for name in judged_files(job["task"], judgement):
             f = src / name
             if f.is_file() and f.stat().st_size <= MAX_BYTES:
+                (dst / name).parent.mkdir(parents=True, exist_ok=True)
                 if f.stat().st_size > GZIP_OVER:
                     with open(f, "rb") as fin, gzip.open(dst / (name + ".gz"), "wb", compresslevel=9) as fout:
                         shutil.copyfileobj(fin, fout)
@@ -66,8 +82,13 @@ def snapshot_run(run_dir, grade, project_dir, facade=None, dest=FIXTURES, only_j
                     shutil.copy2(f, dst / name)
                     copied.append(name)
         (dst / "kpis.json").write_text(json.dumps(job.get("kpis") or {}, indent=1))
-        expect["jobs"].append({"job": job["job"], "task": job["task"], "status": job["status"],
-                               "outcome": job.get("outcome"), "next": job.get("next") or [], "files": copied})
+        entry = {"job": job["job"], "task": job["task"], "status": job["status"],
+                 "outcome": job.get("outcome"), "next": job.get("next") or [], "files": copied}
+        too_large = [name for name in judged_files(job["task"], judgement)
+                     if (src / name).is_file() and (src / name).stat().st_size > MAX_BYTES]
+        if too_large:
+            entry["skipped"] = f"too large to keep: {', '.join(too_large)}"
+        expect["jobs"].append(entry)
         kept += 1
     if not kept:
         return None
@@ -82,12 +103,17 @@ def materialise(job_dir, into):
     unpacked into ``into``, the rest linked. Returns the directory to judge."""
     into = Path(into)
     into.mkdir(parents=True, exist_ok=True)
-    for f in Path(job_dir).iterdir():
+    for f in Path(job_dir).rglob("*"):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(job_dir)
+        target = into / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
         if f.suffix == ".gz":
-            with gzip.open(f, "rb") as fin, open(into / f.name[:-3], "wb") as fout:
+            with gzip.open(f, "rb") as fin, open(target.with_name(f.name[:-3]), "wb") as fout:
                 shutil.copyfileobj(fin, fout)
-        elif f.is_file():
-            shutil.copy2(f, into / f.name)
+        else:
+            shutil.copy2(f, target)
     return into
 
 
@@ -101,7 +127,7 @@ def check(root=FIXTURES):
         with open(expect_path, encoding="utf-8") as stream:
             expect = yaml.safe_load(stream) or {}
         for job in expect.get("jobs") or []:
-            if job.get("status") not in ("Finished", "Unsatisfactory"):
+            if job.get("status") not in ("Finished", "Unsatisfactory") or job.get("skipped"):
                 continue
             number = str(job["job"]).split(".")[0]
             job_dir = expect_path.parent / "jobs" / f"{int(number):02d}_{job['task']}"

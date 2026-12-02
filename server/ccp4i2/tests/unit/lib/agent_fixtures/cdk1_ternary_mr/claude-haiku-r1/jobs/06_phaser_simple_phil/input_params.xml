@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>20:09 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>phaser_simple_phil</pluginName>
+    <OS>Darwin</OS>
+    <projectName>cdk1_ternary_mr_r1_haiku</projectName>
+    <projectId>84e7d963-b3ef-48ed-9e13-9bbf4d122c3d</projectId>
+    <jobNumber>6</jobNumber>
+    <jobId>b6f5e2c8-b300-4838-815f-bbad52358500</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>5db2adfe498c4168add051c4e299482a</dbFileId>
+        <annotation>Anomalous Is from cdk1cyclinbcks2compound23.mtz; Crystal: CDK1CyclinBCKS1; Dataset: Cmpn23</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <ENSEMBLES>
+        <CEnsemble>
+          <label>SearchModel</label>
+          <pdbItemList>
+            <CPdbEnsembleItem>
+              <structure>
+                <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+                <baseName>2b9r.pdb</baseName>
+                <relPath>CCP4_IMPORTED_FILES</relPath>
+                <dbFileId>2418264fe2fe4dc9b23f0a7e01125f8e</dbFileId>
+                <annotation>Imported from 2b9r.pdb</annotation>
+                <subType>1</subType>
+                <contentFlag>1</contentFlag>
+              </structure>
+              <identity_to_target>0.9</identity_to_target>
+            </CPdbEnsembleItem>
+          </pdbItemList>
+        </CEnsemble>
+        <CEnsemble>
+          <label>KnownStructure</label>
+          <number>0</number>
+          <use>False</use>
+          <pdbItemList>
+            <CPdbEnsembleItem>
+              <structure>
+                <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+                <baseName>PHASER.1.pdb</baseName>
+                <relPath>CCP4_JOBS/job_4</relPath>
+                <dbFileId>0d035fc1f98f4d3f990854f0d1a2a2f1</dbFileId>
+                <annotation>Positioned coordinates for solution 1</annotation>
+                <contentFlag>1</contentFlag>
+              </structure>
+              <identity_to_target>0.9</identity_to_target>
+            </CPdbEnsembleItem>
+          </pdbItemList>
+        </CEnsemble>
+      </ENSEMBLES>
+      <XYZIN>
+        <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+        <baseName>2b9r.pdb</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>2418264fe2fe4dc9b23f0a7e01125f8e</dbFileId>
+        <annotation>Imported from 2b9r.pdb</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <NCOPIES>1</NCOPIES>
+      <SEARCHSEQUENCEIDENTITY>0.9</SEARCHSEQUENCEIDENTITY>
+      <INPUT_FIXED>True</INPUT_FIXED>
+      <XYZIN_FIXED>
+        <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+        <baseName>PHASER.1.pdb</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>0d035fc1f98f4d3f990854f0d1a2a2f1</dbFileId>
+        <annotation>Positioned coordinates for solution 1</annotation>
+        <contentFlag>1</contentFlag>
+      </XYZIN_FIXED>
+      <FIXENSEMBLES>
+        <str>KnownStructure</str>
+      </FIXENSEMBLES>
+      <COMP_BY>ASU</COMP_BY>
+      <ASUFILE>
+        <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>4f4588a0dd0945de9c8f4b390c86585a</dbFileId>
+        <annotation>sp_P06493_CDK1_HUMAN (protein, 297 res), sp_P14635_CCNB1_HUMAN (protein, 433 res), sp_P33552_CKS2_HUMAN (protein, 79 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUFILE>
+      <FREERFLAG>
+        <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>6235a439214c4ca391d74fe67496c779</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:2.30A;Cell:a=65.17 b=68.65 c=166.77 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </FREERFLAG>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>02:24 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>import_merged</pluginName>
+    <OS>Darwin</OS>
+    <projectName>rnase_mr_project</projectName>
+    <projectId>dcb8db11-78b4-4336-8de1-80b4da89e861</projectId>
+    <jobNumber>4</jobNumber>
+    <jobId>98a49540-7dcd-47b8-a868-f7c59119b93a</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <HKLIN>
+        <project>dcb8db1178b443368de180b4da89e861</project>
+        <baseName>rnase18_nat_complexes.mtz</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>7d9ba4646e404c8b99831a6f88923831</dbFileId>
+        <annotation>Imported from rnase18_Nat_Complexes.mtz</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </HKLIN>
+      <HKLIN_OBS_COLUMNS>FNAT,SIGFNAT</HKLIN_OBS_COLUMNS>
+      <HKLIN_FREER_COLUMN>FreeR_flag</HKLIN_FREER_COLUMN>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <project>dcb8db11-78b4-4336-8de1-80b4da89e861</project>
+        <baseName>4_rnase_mr_project_hklout_import_merged.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </HKLOUT>
+      <OBSOUT>
+        <project>dcb8db11-78b4-4336-8de1-80b4da89e861</project>
+        <baseName>4_rnase_mr_project_obsout_import_merged.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </OBSOUT>
+      <FREEOUT>
+        <project>dcb8db11-78b4-4336-8de1-80b4da89e861</project>
+        <baseName>4_rnase_mr_project_freeout_import_merged.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </FREEOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

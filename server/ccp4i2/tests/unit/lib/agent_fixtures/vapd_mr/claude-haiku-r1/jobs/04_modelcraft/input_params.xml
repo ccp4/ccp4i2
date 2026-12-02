@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>04:11 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>modelcraft</pluginName>
+    <OS>Darwin</OS>
+    <projectName>vapd_mr_r1_haiku_work</projectName>
+    <projectId>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</projectId>
+    <jobNumber>4</jobNumber>
+    <jobId>dce4182c-198e-4ddc-8b02-3a9b8479f3ac</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>cc42d16fd43d46fa8fd4c8858972481c</dbFileId>
+        <annotation>/vapd/native</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>be708f53ab924779a13fffa44a2df513</dbFileId>
+        <annotation>New Freer; Spg:F 4 3 2;Resln:1.33A;Cell:a=142.84 b=142.84 c=142.84 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+      <PHASES>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>PHASEOUT_1.mtz</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>172e999bb5674567bf4f98986b23ae53</dbFileId>
+        <annotation>Calculated phases for solution 1</annotation>
+        <contentFlag>2</contentFlag>
+      </PHASES>
+      <ASUIN>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>71b6375f6a07479680d3f389c87dbccb</dbFileId>
+        <annotation>VapD (protein, 123 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUIN>
+      <XYZIN>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>XYZOUT_REFMAC.pdb</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>11671f278ee645b987eee7972ce843d4</dbFileId>
+        <annotation>Model from refinement</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

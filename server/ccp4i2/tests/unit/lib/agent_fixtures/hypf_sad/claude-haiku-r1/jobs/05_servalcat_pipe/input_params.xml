@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>01:18 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>servalcat_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>hypf_Ndom_SAD_hg</projectName>
+    <projectId>7acca396-64e5-4149-a544-a7579696186a</projectId>
+    <jobNumber>5</jobNumber>
+    <jobId>c0da4a08-79de-46e6-863b-3a2c72cfb67c</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>7acca39664e54149a544a7579696186a</project>
+        <baseName>XYZOUT.pdb</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>33dc0afb34624c91a0304f6b280f18a0</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <HKLIN>
+        <project>7acca39664e54149a544a7579696186a</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>e5f000f5b28740f1ab2e6a31ae9a1698</dbFileId>
+        <annotation>/HypF/Hg</annotation>
+        <contentFlag>1</contentFlag>
+      </HKLIN>
+      <FREERFLAG>
+        <project>7acca39664e54149a544a7579696186a</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>0fa9b6ddd1f540a8928d4e8b737ff8fa</dbFileId>
+        <annotation>New Freer; Spg:R 3 2;Resln:2.27A;Cell:a=58.35 b=58.35 c=155.88 α=90.00 β=90.00 γ=120.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <controlParameters>
+      <ADD_WATERS>True</ADD_WATERS>
+      <NCYCLES>20</NCYCLES>
+    </controlParameters>
+  </ccp4i2_body>
+</ns0:ccp4i2>

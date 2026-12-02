@@ -1,0 +1,36 @@
+<errorReportList>
+	<errorReport>
+		<class>mrparse</class>
+		<code>101</code>
+		<details>Process mrparse exited with code 2
+
+Possibly relevant, from stderr.txt:
+  Error running mrparse: 'X' is not a valid unambiguous letter for protein
+  Traceback (most recent call last):
+
+Last lines of stderr.txt:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/mrparse/mr_hkl.py", line 37, in __init__
+      self.molecular_weight = self.seq_info.molecular_weight
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/mrparse/mr_sequence.py", line 78, in molecular_weight
+      self._calculate_molecular_weight()
+    File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/mrparse/mr_sequence.py", line 82, in _calculate_molecular_weight
+      self._molecular_weight = molecular_weight(self._bio_seq, 'protein')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/Bio/SeqUtils/__init__.py", line 379, in molecular_weight
+      raise ValueError(
+  ValueError: 'X' is not a valid unambiguous letter for protein
+
+Last lines of log.txt:
+  Running: /Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/mrparse
+  Version: 0.4.3
+  Program started at: 01/12/26 21:55:38
+  Running from directory: /Users/nmemn/ccp4i2-agent-eval/home/projects/cdk4_cyclind1_haiku_r1/CCP4_JOBS/job_7/mrparse_0
+  Running with seqin /Users/nmemn/ccp4i2-agent-eval/home/projects/cdk4_cyclind1_haiku_r1/CCP4_JOBS/job_6/SEQUENCE1.fasta
+  Running with hklin /Users/nmemn/ccp4i2-agent-eval/home/projects/cdk4_cyclind1_haiku_r1/CCP4_JOBS/job_7/hklin.mtz</details>
+		<name />
+		<severity>4</severity>
+		<severityName>ERROR</severityName>
+	</errorReport>
+</errorReportList>

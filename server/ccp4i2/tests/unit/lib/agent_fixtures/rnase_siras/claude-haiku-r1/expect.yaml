@@ -1,0 +1,132 @@
+scenario: rnase_siras
+model: claude:haiku
+outcome: solved
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/rnase_siras/claude-haiku/r1
+jobs:
+- job: '1'
+  task: import_merged
+  status: Finished
+  outcome: imported
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - prosmart_refmac
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '2'
+  task: import_merged
+  status: Finished
+  outcome: twinning_suspected
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - prosmart_refmac
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '3'
+  task: import_merged
+  status: Finished
+  outcome: imported
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - prosmart_refmac
+  - crank2
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '4'
+  task: import_merged
+  status: Finished
+  outcome: imported
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - prosmart_refmac
+  - crank2
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '5'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: plausible
+  next:
+  - phaser_simple_phil
+  - crank2
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '6'
+  task: crank2
+  status: Finished
+  outcome: ambiguous
+  next:
+  - null
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+  - i2.xml.gz
+- job: '7'
+  task: crank2
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+  - i2.xml.gz
+- job: '8'
+  task: crank2
+  status: Finished
+  outcome: phased
+  next:
+  - null
+  - modelcraft
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+  - i2.xml.gz
+- job: '9'
+  task: modelcraft
+  status: Finished
+  outcome: built
+  next:
+  - servalcat_pipe
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '10'
+  task: servalcat_pipe
+  status: Finished
+  outcome: refined
+  next:
+  - coot_find_ligand
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml

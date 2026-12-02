@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>20:53 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>phaser_simple_phil</pluginName>
+    <OS>Darwin</OS>
+    <projectName>cdk1_cyclinb_cks2</projectName>
+    <projectId>05d48e87-74aa-4aa6-85e2-1ebf91217cf5</projectId>
+    <jobNumber>6</jobNumber>
+    <jobId>8c7ef4d9-ee06-437b-99cf-220dd9eb4c7c</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>05d48e8774aa4aa685e21ebf91217cf5</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>4a011419cf574bd8b7f0880d6a2558db</dbFileId>
+        <annotation>Anomalous Is from cdk1cyclinbcks2compound23.mtz; Crystal: CDK1CyclinBCKS1; Dataset: Cmpn23</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <ENSEMBLES>
+        <CEnsemble>
+          <label>SearchModel</label>
+          <pdbItemList>
+            <CPdbEnsembleItem>
+              <structure>
+                <project>05d48e8774aa4aa685e21ebf91217cf5</project>
+                <baseName>6gu2_A_2-295.pdb</baseName>
+                <relPath>CCP4_JOBS/job_5</relPath>
+                <dbFileId>9b5f0b25c89a459681dae2a22fb06c61</dbFileId>
+                <annotation>PDB hit: 6gu2_A (99% id, eLLG 1890, 1-294)</annotation>
+                <contentFlag>1</contentFlag>
+              </structure>
+              <identity_to_target>0.99</identity_to_target>
+            </CPdbEnsembleItem>
+          </pdbItemList>
+        </CEnsemble>
+      </ENSEMBLES>
+      <XYZIN>
+        <project>05d48e8774aa4aa685e21ebf91217cf5</project>
+        <baseName>6gu2_A_2-295.pdb</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>9b5f0b25c89a459681dae2a22fb06c61</dbFileId>
+        <annotation>PDB hit: 6gu2_A (99% id, eLLG 1890, 1-294)</annotation>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <SEARCHSEQUENCEIDENTITY>0.99</SEARCHSEQUENCEIDENTITY>
+      <COMP_BY>ASU</COMP_BY>
+      <ASUFILE>
+        <project>05d48e8774aa4aa685e21ebf91217cf5</project>
+        <baseName>CASUCONTENTOUT.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>f4538474c7a747dda8a5103b93c8bbd7</dbFileId>
+        <annotation>AU contents: sp|P06493|CDK1_HUMAN</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUFILE>
+      <FREERFLAG>
+        <project>05d48e8774aa4aa685e21ebf91217cf5</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>e865a0fb3bfd4f208285bd85efb2dee7</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:2.30A;Cell:a=65.17 b=68.65 c=166.77 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

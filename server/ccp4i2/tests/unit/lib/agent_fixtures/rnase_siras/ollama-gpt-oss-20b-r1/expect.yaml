@@ -1,0 +1,43 @@
+scenario: rnase_siras
+model: ollama:gpt-oss:20b
+outcome: attempted
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/rnase_siras/ollama-gpt-oss-20b/r1
+jobs:
+- job: '1'
+  task: import_merged
+  status: Finished
+  outcome: twinning_suspected
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - prosmart_refmac
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '3'
+  task: crank2
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+  - i2.xml.gz
+- job: '4'
+  task: shelx
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+  - i2.xml.gz
+  - job_3/params.xml
+  - job_4/params.xml

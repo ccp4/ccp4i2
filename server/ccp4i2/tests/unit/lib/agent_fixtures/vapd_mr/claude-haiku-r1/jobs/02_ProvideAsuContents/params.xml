@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>04:08 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>ProvideAsuContents</pluginName>
+    <OS>Darwin</OS>
+    <projectName>vapd_mr_r1_haiku_work</projectName>
+    <projectId>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</projectId>
+    <jobNumber>2</jobNumber>
+    <jobId>495b33df-a86b-4552-9277-f4f2e9e5dc81</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <HKLIN>
+        <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>4c8407eda87049fbb53818224ffb5cd5</dbFileId>
+        <annotation>Complete reflection file (observed data + FreeR)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </HKLIN>
+      <ASU_CONTENT>
+        <CAsuContentSeq>
+          <sequence>AIPEDKEYDVSGRVVSALVYQYFIVTVDDAEDKKGKTFQGDAGGVTIPGVDFFWGTLHTPDLEKLYSDTVSFQYNAAATFLNINFFDSKGERLGYVLAGAAGTVSGIGGGTGGWELEHHHHHH</sequence>
+          <name>VapD</name>
+          <description>Imported from vapd.pir</description>
+          <source>
+            <project>e4c06cb8bb004a46a9ccbf7081f96f94</project>
+            <baseName>vapd.pir</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>74eb64c8833d4cbb993f8ceed02dace8</dbFileId>
+            <annotation>Imported from vapd.pir</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </source>
+        </CAsuContentSeq>
+      </ASU_CONTENT>
+    </inputData>
+    <outputData>
+      <ASUCONTENTFILE>
+        <project>e4c06cb8-bb00-4a46-a9cc-bf7081f96f94</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>71b6375f-6a07-4796-80d3-f389c87dbccb</dbFileId>
+        <annotation>VapD (protein, 123 res)</annotation>
+      </ASUCONTENTFILE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

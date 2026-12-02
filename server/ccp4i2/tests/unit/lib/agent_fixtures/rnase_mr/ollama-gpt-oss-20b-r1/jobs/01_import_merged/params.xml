@@ -4,51 +4,44 @@
     <function>PARAMS</function>
     <userId>nmemn</userId>
     <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
-    <creationTime>09:41 01/Dec/26</creationTime>
+    <creationTime>02:23 02/Dec/26</creationTime>
     <ccp4iVersion>3.1.0a111</ccp4iVersion>
     <pluginName>import_merged</pluginName>
     <OS>Darwin</OS>
-    <projectName>rnase_mr_demo</projectName>
-    <projectId>51b4c58a-0579-4dab-954f-5af00fd4d236</projectId>
+    <projectName>rnase_mr_project</projectName>
+    <projectId>dcb8db11-78b4-4336-8de1-80b4da89e861</projectId>
     <jobNumber>1</jobNumber>
-    <jobId>f1ac000f-bc60-4db6-8ee0-b2a0aa14acc8</jobId>
+    <jobId>e9507b68-1f7a-40c5-93f4-4e4497f4f262</jobId>
   </ccp4i2_header>
   <ccp4i2_body>
     <inputData>
       <HKLIN>
-        <project>51b4c58a05794dab954f5af00fd4d236</project>
+        <project>dcb8db1178b443368de180b4da89e861</project>
         <baseName>rnase18_nat_complexes.mtz</baseName>
         <relPath>CCP4_IMPORTED_FILES</relPath>
-        <dbFileId>71c12d4671f94c20b066b60f7e494e34</dbFileId>
+        <dbFileId>7d9ba4646e404c8b99831a6f88923831</dbFileId>
         <annotation>Imported from rnase18_Nat_Complexes.mtz</annotation>
         <subType>1</subType>
         <contentFlag>0</contentFlag>
       </HKLIN>
-      <HKLIN_OBS_COLUMNS>FNAT,SIGFNAT</HKLIN_OBS_COLUMNS>
-      <HKLIN_FREER_COLUMN>FreeR_flag</HKLIN_FREER_COLUMN>
-      <CRYSTALNAME>RNASE</CRYSTALNAME>
-      <DATASETNAME>NATIVE</DATASETNAME>
+      <HKLIN_OBS_COLUMNS>RNASE/RNASE/NATIVE.FNAT</HKLIN_OBS_COLUMNS>
+      <HKLIN_FREER_COLUMN>RNASE/RNASE/NATIVE.FreeR_flag</HKLIN_FREER_COLUMN>
     </inputData>
     <outputData>
       <HKLOUT>
-        <project>51b4c58a-0579-4dab-954f-5af00fd4d236</project>
+        <project>dcb8db11-78b4-4336-8de1-80b4da89e861</project>
         <baseName>HKLOUT.mtz</baseName>
         <relPath>CCP4_JOBS/job_1</relPath>
       </HKLOUT>
       <OBSOUT>
-        <project>51b4c58a-0579-4dab-954f-5af00fd4d236</project>
+        <project>dcb8db11-78b4-4336-8de1-80b4da89e861</project>
         <baseName>OBSOUT.mtz</baseName>
         <relPath>CCP4_JOBS/job_1</relPath>
-        <dbFileId>59ee4386-6136-42fb-b7d7-f0e01a165ac6</dbFileId>
-        <annotation>Mean SFs from rnase18_nat_complexes.mtz; Crystal: RNASE; Dataset: NATIVE</annotation>
-        <contentFlag>4</contentFlag>
       </OBSOUT>
       <FREEOUT>
-        <project>51b4c58a-0579-4dab-954f-5af00fd4d236</project>
+        <project>dcb8db11-78b4-4336-8de1-80b4da89e861</project>
         <baseName>FREEOUT.mtz</baseName>
         <relPath>CCP4_JOBS/job_1</relPath>
-        <dbFileId>2d6e10a9-5cb0-4072-8db3-0b8a423ff8f5</dbFileId>
-        <annotation>FreeR - Spg:P 21 21 21;Resln:1.83A;Cell:a=64.90 b=78.32 c=38.79 α=90.00 β=90.00 γ=90.00</annotation>
       </FREEOUT>
     </outputData>
   </ccp4i2_body>

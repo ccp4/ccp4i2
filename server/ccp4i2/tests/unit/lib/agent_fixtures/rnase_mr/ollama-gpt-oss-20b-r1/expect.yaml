@@ -1,9 +1,36 @@
 scenario: rnase_mr
 model: ollama:gpt-oss:20b
-outcome: refined
-source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/smoke/rnase_mr/ollama-gpt-oss-20b/r1
+outcome: attempted
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/rnase_mr/ollama-gpt-oss-20b/r1
 jobs:
 - job: '1'
+  task: import_merged
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - diagnostic.xml
+- job: '2'
+  task: import_merged
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - diagnostic.xml
+- job: '3'
+  task: import_merged
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - diagnostic.xml
+- job: '4'
   task: import_merged
   status: Finished
   outcome: imported
@@ -16,49 +43,14 @@ jobs:
   - input_params.xml
   - program.xml
   - diagnostic.xml
-- job: '2'
+- job: '5'
   task: ProvideAsuContents
   status: Finished
-  outcome: unchecked
+  outcome: too_sparse
   next:
-  - matthews
+  - ProvideAsuContents
   files:
   - params.xml
   - input_params.xml
   - program.xml
-  - diagnostic.xml
-- job: '4'
-  task: phaser_simple_phil
-  status: Finished
-  outcome: placed
-  next:
-  - modelcraft
-  - null
-  - null
-  files:
-  - params.xml
-  - input_params.xml
-  - program.xml
-  - diagnostic.xml
-- job: '5'
-  task: modelcraft
-  status: Finished
-  outcome: built
-  next:
-  - servalcat_pipe
-  files:
-  - params.xml
-  - input_params.xml
-  - program.xml
-  - diagnostic.xml
-- job: '6'
-  task: servalcat_pipe
-  status: Finished
-  outcome: refined
-  next:
-  - coot_find_ligand
-  files:
-  - params.xml
-  - input_params.xml
-  - program.xml.gz
   - diagnostic.xml

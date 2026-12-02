@@ -2,46 +2,46 @@
 <PhaserPipeline>
   <PhaserMrResults>
     <Modules>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="1.8"/>
-      <Module name="CELL CONTENT ANALYSIS" t="1.8"/>
-      <Module name="ANISOTROPY CORRECTION" t="1.8"/>
-      <Module name="TRANSLATIONAL NON-CRYSTALLOGRAPHIC SYMMETRY" t="2.2"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="2.3"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="2.3"/>
-      <Module name="EXPERIMENTAL ERROR CORRECTION PREPARATION" t="2.3"/>
-      <Module name="EXPECTED LLG OF ENSEMBLES" t="2.4"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="2.5"/>
-      <Module name="MOLECULAR REPLACEMENT ROTATION FUNCTION" t="2.5"/>
-      <Module name="MOLECULAR REPLACEMENT TRANSLATION FUNCTION" t="3.0"/>
-      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="3.2"/>
-      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="3.2"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="1.1"/>
+      <Module name="CELL CONTENT ANALYSIS" t="1.1"/>
+      <Module name="ANISOTROPY CORRECTION" t="1.2"/>
+      <Module name="TRANSLATIONAL NON-CRYSTALLOGRAPHIC SYMMETRY" t="1.5"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="1.6"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="1.6"/>
+      <Module name="EXPERIMENTAL ERROR CORRECTION PREPARATION" t="1.6"/>
+      <Module name="EXPECTED LLG OF ENSEMBLES" t="1.7"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="1.7"/>
+      <Module name="MOLECULAR REPLACEMENT ROTATION FUNCTION" t="1.7"/>
+      <Module name="MOLECULAR REPLACEMENT TRANSLATION FUNCTION" t="2.3"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="2.5"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="2.5"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="3.4"/>
+      <Module name="MOLECULAR REPLACEMENT REFINEMENT AND PHASING" t="3.4"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="3.7"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="3.7"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="3.7"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="3.7"/>
+      <Module name="MOLECULAR REPLACEMENT TRANSLATION FUNCTION" t="3.7"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="4.0"/>
       <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="4.1"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="4.1"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.1"/>
       <Module name="MOLECULAR REPLACEMENT REFINEMENT AND PHASING" t="4.1"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.4"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.4"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.4"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.4"/>
-      <Module name="MOLECULAR REPLACEMENT TRANSLATION FUNCTION" t="4.4"/>
-      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="4.6"/>
-      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="4.7"/>
-      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="4.7"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.8"/>
-      <Module name="MOLECULAR REPLACEMENT REFINEMENT AND PHASING" t="4.8"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="5.1"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="5.1"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="5.1"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="5.1"/>
-      <Module name="MOLECULAR REPLACEMENT REFINEMENT AND PHASING" t="5.1"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="7.7"/>
-      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="7.7"/>
-      <Module name="MOLECULAR REPLACEMENT REFINEMENT AND PHASING" t="7.8"/>
-      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="9.0"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.5"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.5"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.5"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.5"/>
+      <Module name="MOLECULAR REPLACEMENT REFINEMENT AND PHASING" t="4.5"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="7.2"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="7.2"/>
+      <Module name="MOLECULAR REPLACEMENT REFINEMENT AND PHASING" t="7.2"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="8.6"/>
     </Modules>
     <Attempts>
       <Attempt component="1" number="1" outcome="placed"/>
     </Attempts>
     <CurrentModule>AUTOMATED MOLECULAR REPLACEMENT</CurrentModule>
-    <Run start="1.8" end="9.0"/>
+    <Run start="1.1" end="8.6"/>
     <CCP4ApplicationOutput>
       <CCP4Table title="Cell Content Analysis">
         <data>1.0 0.953895
@@ -481,8 +481,8 @@ SOLU 6DIM ENSE SearchModel EULER  190.0   81.6  122.6 FRAC  0.17 -0.30  0.33 BFA
 **    #2   SearchModel  
 ** Automatic (best predicted) search order WILL be used
 
-CPU Time: 0 days 0 hrs 0 mins 0.06 secs (      0.06 secs)
-Finished: Tue Dec  1 09:32:27 2026
+CPU Time: 0 days 0 hrs 0 mins 0.08 secs (      0.08 secs)
+Finished: Wed Dec  2 02:14:04 2026
 
 ******************************************************************************************</Summary>
       <Summary module="CELL CONTENT ANALYSIS">******************************************************************************************
@@ -506,8 +506,8 @@ Finished: Tue Dec  1 09:32:27 2026
    Most probable VM for resolution = 2.18349
    Most probable MW of protein in asu for resolution = 22575.9
 
-CPU Time: 0 days 0 hrs 0 mins 0.24 secs (      0.24 secs)
-Finished: Tue Dec  1 09:32:27 2026
+CPU Time: 0 days 0 hrs 0 mins 0.33 secs (      0.33 secs)
+Finished: Wed Dec  2 02:14:04 2026
 
 ******************************************************************************************</Summary>
       <Summary module="ANISOTROPY CORRECTION">******************************************************************************************
@@ -530,8 +530,8 @@ OUTPUT FILES
 
    No files output
 
-CPU Time: 0 days 0 hrs 0 mins 1.39 secs (      1.39 secs)
-Finished: Tue Dec  1 09:32:27 2026
+CPU Time: 0 days 0 hrs 0 mins 2.14 secs (      2.14 secs)
+Finished: Wed Dec  2 02:14:04 2026
 
 ******************************************************************************************</Summary>
       <Summary module="TRANSLATIONAL NON-CRYSTALLOGRAPHIC SYMMETRY">******************************************************************************************
@@ -560,8 +560,8 @@ TWINNING
    Resolution of All Data (Number):        1.83  49.97 (17455)
    Resolution of Selected Data (Number):   1.83  49.97 (17211)
 
-CPU Time: 0 days 0 hrs 0 mins 1.76 secs (      1.76 secs)
-Finished: Tue Dec  1 09:32:27 2026
+CPU Time: 0 days 0 hrs 0 mins 2.53 secs (      2.53 secs)
+Finished: Wed Dec  2 02:14:04 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -570,8 +570,8 @@ Finished: Tue Dec  1 09:32:27 2026
 ** Z-score test for stopping search is OFF
 ** Deep search is ON
 
-CPU Time: 0 days 0 hrs 0 mins 1.77 secs (      1.77 secs)
-Finished: Tue Dec  1 09:32:27 2026
+CPU Time: 0 days 0 hrs 0 mins 2.53 secs (      2.53 secs)
+Finished: Wed Dec  2 02:14:04 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -584,16 +584,16 @@ Finished: Tue Dec  1 09:32:27 2026
    SearchModel                        48.90%              48.90%
 
 ** Composition not increased
-CPU Time: 0 days 0 hrs 0 mins 1.78 secs (      1.78 secs)
-Finished: Tue Dec  1 09:32:27 2026
+CPU Time: 0 days 0 hrs 0 mins 2.54 secs (      2.54 secs)
+Finished: Wed Dec  2 02:14:04 2026
 
 ******************************************************************************************</Summary>
       <Summary module="EXPERIMENTAL ERROR CORRECTION PREPARATION">******************************************************************************************
 
    Data have been provided as raw amplitudes
 
-CPU Time: 0 days 0 hrs 0 mins 2.01 secs (      2.01 secs)
-Finished: Tue Dec  1 09:32:27 2026
+CPU Time: 0 days 0 hrs 0 mins 2.77 secs (      2.77 secs)
+Finished: Wed Dec  2 02:14:04 2026
 
 ******************************************************************************************</Summary>
       <Summary module="EXPECTED LLG OF ENSEMBLES">******************************************************************************************
@@ -677,8 +677,8 @@ HOMO-OLIGOMERIC ELLG
    eLLG-target   RMSD frac-scat-known frac-scat   num-copies  Ensemble
            225  0.410         0.00000   0.48902            1  SearchModel
 
-CPU Time: 0 days 0 hrs 0 mins 2.27 secs (      2.27 secs)
-Finished: Tue Dec  1 09:32:27 2026
+CPU Time: 0 days 0 hrs 0 mins 3.03 secs (      3.03 secs)
+Finished: Wed Dec  2 02:14:04 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -687,8 +687,8 @@ Finished: Tue Dec  1 09:32:27 2026
 **    #1   SearchModel *
 **    #2   SearchModel  
 
-CPU Time: 0 days 0 hrs 0 mins 2.28 secs (      2.28 secs)
-Finished: Tue Dec  1 09:32:27 2026
+CPU Time: 0 days 0 hrs 0 mins 3.04 secs (      3.04 secs)
+Finished: Wed Dec  2 02:14:04 2026
 
 ******************************************************************************************</Summary>
       <Summary module="MOLECULAR REPLACEMENT ROTATION FUNCTION">******************************************************************************************
@@ -726,8 +726,8 @@ OUTPUT FILES
 
    No files output
 
-CPU Time: 0 days 0 hrs 0 mins 4.48 secs (      4.48 secs)
-Finished: Tue Dec  1 09:32:28 2026
+CPU Time: 0 days 0 hrs 0 mins 5.28 secs (      5.28 secs)
+Finished: Wed Dec  2 02:14:05 2026
 
 ******************************************************************************************</Summary>
       <Summary module="MOLECULAR REPLACEMENT TRANSLATION FUNCTION">******************************************************************************************
@@ -864,8 +864,8 @@ OUTPUT FILES
 
    No files output
 
-CPU Time: 0 days 0 hrs 0 mins 8.52 secs (      8.52 secs)
-Finished: Tue Dec  1 09:32:29 2026
+CPU Time: 0 days 0 hrs 0 mins 9.60 secs (      9.60 secs)
+Finished: Wed Dec  2 02:14:06 2026
 
 ******************************************************************************************</Summary>
       <Summary module="MOLECULAR REPLACEMENT PACKING ANALYSIS">******************************************************************************************
@@ -886,8 +886,8 @@ OUTPUT FILES
 
    No files output
 
-CPU Time: 0 days 0 hrs 0 mins 8.56 secs (      8.56 secs)
-Finished: Tue Dec  1 09:32:29 2026
+CPU Time: 0 days 0 hrs 0 mins 9.65 secs (      9.65 secs)
+Finished: Wed Dec  2 02:14:06 2026
 
 ******************************************************************************************</Summary>
       <Summary module="MOLECULAR REPLACEMENT REFINEMENT AND PHASING">******************************************************************************************
@@ -930,8 +930,8 @@ RESULTS
    Ensemble        Model#   RMS   Delta-VRMS min/max  (VRMS min/max)
    SearchModel          1   0.410   +0.000/+0.000    ( 0.410/ 0.410 )
 
-CPU Time: 0 days 0 hrs 0 mins 9.66 secs (      9.66 secs)
-Finished: Tue Dec  1 09:32:29 2026
+CPU Time: 0 days 0 hrs 0 mins 10.83 secs (     10.83 secs)
+Finished: Wed Dec  2 02:14:06 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -941,8 +941,8 @@ Finished: Tue Dec  1 09:32:29 2026
 ** New Best LLG = 186.5 (resolution = 3.51)
 ** Best Component so far = SearchModel 
 
-CPU Time: 0 days 0 hrs 0 mins 9.67 secs (      9.67 secs)
-Finished: Tue Dec  1 09:32:29 2026
+CPU Time: 0 days 0 hrs 0 mins 10.84 secs (     10.84 secs)
+Finished: Wed Dec  2 02:14:06 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -952,8 +952,8 @@ Finished: Tue Dec  1 09:32:29 2026
 ** Solution TOP LLG = 186.5
 ** Solution TOP TFZ = 14.1
 
-CPU Time: 0 days 0 hrs 0 mins 9.67 secs (      9.67 secs)
-Finished: Tue Dec  1 09:32:29 2026
+CPU Time: 0 days 0 hrs 0 mins 10.84 secs (     10.84 secs)
+Finished: Wed Dec  2 02:14:06 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -963,8 +963,8 @@ Finished: Tue Dec  1 09:32:29 2026
 **    #1   SearchModel +
 **    #2   SearchModel *
 
-CPU Time: 0 days 0 hrs 0 mins 9.68 secs (      9.68 secs)
-Finished: Tue Dec  1 09:32:29 2026
+CPU Time: 0 days 0 hrs 0 mins 10.85 secs (     10.85 secs)
+Finished: Wed Dec  2 02:14:06 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -976,8 +976,8 @@ Finished: Tue Dec  1 09:32:29 2026
    #TRIAL   Euler1 Euler2 Euler3     Ensemble Unique
         1    350.2   98.1  302.6  SearchModel YES
 
-CPU Time: 0 days 0 hrs 0 mins 9.68 secs (      9.68 secs)
-Finished: Tue Dec  1 09:32:29 2026
+CPU Time: 0 days 0 hrs 0 mins 10.85 secs (     10.85 secs)
+Finished: Wed Dec  2 02:14:06 2026
 
 ******************************************************************************************</Summary>
       <Summary module="MOLECULAR REPLACEMENT TRANSLATION FUNCTION">******************************************************************************************
@@ -1022,8 +1022,8 @@ OUTPUT FILES
 
    No files output
 
-CPU Time: 0 days 0 hrs 0 mins 11.12 secs (     11.12 secs)
-Finished: Tue Dec  1 09:32:30 2026
+CPU Time: 0 days 0 hrs 0 mins 12.27 secs (     12.27 secs)
+Finished: Wed Dec  2 02:14:06 2026
 
 ******************************************************************************************</Summary>
       <Summary module="MOLECULAR REPLACEMENT PACKING ANALYSIS">******************************************************************************************
@@ -1043,16 +1043,16 @@ OUTPUT FILES
 
    No files output
 
-CPU Time: 0 days 0 hrs 0 mins 11.20 secs (     11.20 secs)
-Finished: Tue Dec  1 09:32:30 2026
+CPU Time: 0 days 0 hrs 0 mins 12.35 secs (     12.35 secs)
+Finished: Wed Dec  2 02:14:07 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
 
 ** Search: Only parameters of last component will be refined
 
-CPU Time: 0 days 0 hrs 0 mins 11.21 secs (     11.21 secs)
-Finished: Tue Dec  1 09:32:30 2026
+CPU Time: 0 days 0 hrs 0 mins 12.35 secs (     12.35 secs)
+Finished: Wed Dec  2 02:14:07 2026
 
 ******************************************************************************************</Summary>
       <Summary module="MOLECULAR REPLACEMENT REFINEMENT AND PHASING">******************************************************************************************
@@ -1092,8 +1092,8 @@ RESULTS
    Ensemble        Model#   RMS   Delta-VRMS min/max  (VRMS min/max)
    SearchModel          1   0.410   +0.000/+0.000    ( 0.410/ 0.410 )
 
-CPU Time: 0 days 0 hrs 0 mins 12.48 secs (     12.48 secs)
-Finished: Tue Dec  1 09:32:30 2026
+CPU Time: 0 days 0 hrs 0 mins 13.68 secs (     13.68 secs)
+Finished: Wed Dec  2 02:14:07 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -1103,8 +1103,8 @@ Finished: Tue Dec  1 09:32:30 2026
 ** New best solution LLG = 901.5 (resolution = 3.51)
 ** New best solution component = SearchModel
 
-CPU Time: 0 days 0 hrs 0 mins 12.49 secs (     12.49 secs)
-Finished: Tue Dec  1 09:32:30 2026
+CPU Time: 0 days 0 hrs 0 mins 13.68 secs (     13.68 secs)
+Finished: Wed Dec  2 02:14:07 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -1112,8 +1112,8 @@ Finished: Tue Dec  1 09:32:30 2026
 ** There was only 1 possible ensemble for this component
 ** End of possible ensembles for this component
 
-CPU Time: 0 days 0 hrs 0 mins 12.49 secs (     12.49 secs)
-Finished: Tue Dec  1 09:32:30 2026
+CPU Time: 0 days 0 hrs 0 mins 13.69 secs (     13.69 secs)
+Finished: Wed Dec  2 02:14:07 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -1124,8 +1124,8 @@ Finished: Tue Dec  1 09:32:30 2026
 ** New best solution LLG = 901.5
 ** New best solution TFZ = 27.6
 
-CPU Time: 0 days 0 hrs 0 mins 12.50 secs (     12.50 secs)
-Finished: Tue Dec  1 09:32:30 2026
+CPU Time: 0 days 0 hrs 0 mins 13.69 secs (     13.69 secs)
+Finished: Wed Dec  2 02:14:07 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -1135,8 +1135,8 @@ Finished: Tue Dec  1 09:32:30 2026
 ** Protocol for MR refinement is DEFAULT
 ** VRMS (variances) of ensemble(s) WILL be refined
 
-CPU Time: 0 days 0 hrs 0 mins 12.59 secs (     12.59 secs)
-Finished: Tue Dec  1 09:32:30 2026
+CPU Time: 0 days 0 hrs 0 mins 13.78 secs (     13.78 secs)
+Finished: Wed Dec  2 02:14:07 2026
 
 ******************************************************************************************</Summary>
       <Summary module="MOLECULAR REPLACEMENT REFINEMENT AND PHASING">******************************************************************************************
@@ -1176,8 +1176,8 @@ RESULTS
    Ensemble        Model#   RMS   Delta-VRMS min/max  (VRMS min/max)
    SearchModel          1   0.410   +0.015/+0.015    ( 0.428/ 0.428 )
 
-CPU Time: 0 days 0 hrs 0 mins 19.35 secs (     19.35 secs)
-Finished: Tue Dec  1 09:32:33 2026
+CPU Time: 0 days 0 hrs 0 mins 21.03 secs (     21.03 secs)
+Finished: Wed Dec  2 02:14:10 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -1185,8 +1185,8 @@ Finished: Tue Dec  1 09:32:33 2026
 ** Refinement may have introduced clashes
 ** Packing will be checked
 
-CPU Time: 0 days 0 hrs 0 mins 19.36 secs (     19.36 secs)
-Finished: Tue Dec  1 09:32:33 2026
+CPU Time: 0 days 0 hrs 0 mins 21.04 secs (     21.04 secs)
+Finished: Wed Dec  2 02:14:10 2026
 
 ******************************************************************************************</Summary>
       <Summary module="MOLECULAR REPLACEMENT PACKING ANALYSIS">******************************************************************************************
@@ -1206,8 +1206,8 @@ OUTPUT FILES
 
    No files output
 
-CPU Time: 0 days 0 hrs 0 mins 19.47 secs (     19.47 secs)
-Finished: Tue Dec  1 09:32:33 2026
+CPU Time: 0 days 0 hrs 0 mins 21.15 secs (     21.15 secs)
+Finished: Wed Dec  2 02:14:10 2026
 
 ******************************************************************************************</Summary>
       <Summary module="MOLECULAR REPLACEMENT REFINEMENT AND PHASING">******************************************************************************************
@@ -1247,8 +1247,8 @@ RESULTS
    Ensemble        Model#   RMS   Delta-VRMS min/max  (VRMS min/max)
    SearchModel          1   0.410   +0.015/+0.015    ( 0.428/ 0.428 )
 
-CPU Time: 0 days 0 hrs 0 mins 22.75 secs (     22.75 secs)
-Finished: Tue Dec  1 09:32:34 2026
+CPU Time: 0 days 0 hrs 0 mins 24.75 secs (     24.75 secs)
+Finished: Wed Dec  2 02:14:11 2026
 
 ******************************************************************************************</Summary>
       <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
@@ -1258,9 +1258,9 @@ Finished: Tue Dec  1 09:32:34 2026
 ** SINGLE solution
 
 ** Solution written to PDB file: 
-   /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_4/job_1/PHASER.1.pdb
+   /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_4/job_1/PHASER.1.pdb
 ** Solution written to MTZ file: 
-   /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_4/job_1/PHASER.1.mtz
+   /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_4/job_1/PHASER.1.mtz
    Solution annotation (history):
    SOLU SET  RFZ=8.0 TFZ=12.9 PAK=0 LLG=187 TFZ==13.7 RF++ TFZ=28.0 PAK=1 LLG=902 TFZ==27.6 LLG=3207 TFZ==52.5 PAK=1
     LLG=3207 TFZ==52.5
@@ -1270,11 +1270,11 @@ Finished: Tue Dec  1 09:32:34 2026
    SOLU ENSEMBLE SearchModel VRMS DELTA +0.0155 #RMSD  0.41 #VRMS  0.43
 
    $$
-CPU Time: 0 days 0 hrs 0 mins 22.79 secs (     22.79 secs)
-Finished: Tue Dec  1 09:32:34 2026
+CPU Time: 0 days 0 hrs 0 mins 24.79 secs (     24.79 secs)
+Finished: Wed Dec  2 02:14:11 2026
 
-CPU Time: 0 days 0 hrs 0 mins 22.79 secs (     22.79 secs)
-Finished: Tue Dec  1 09:32:34 2026
+CPU Time: 0 days 0 hrs 0 mins 24.79 secs (     24.79 secs)
+Finished: Wed Dec  2 02:14:11 2026
 </Summary>
     </Summaries>
     <ExpectedLLG>
@@ -1530,11 +1530,11 @@ Job <job> refmac </job> <br/>
  <twin_info>
  <ntwin_domain>     1 </ntwin_domain> <br/>
 </twin_info>
- <input_pdb_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_4/job_3/XYZOUT.pdb </input_pdb_file> <br/>
- <solution_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_4/job_3/XYZOUT.pdb </solution_file> <br/>
- <input_mtz_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_4/job_3/hklin.mtz </input_mtz_file> <br/>
+ <input_pdb_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_4/job_3/XYZOUT.pdb </input_pdb_file> <br/>
+ <solution_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_4/job_3/XYZOUT.pdb </solution_file> <br/>
+ <input_mtz_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_4/job_3/hklin.mtz </input_mtz_file> <br/>
  <input_labin> LABIN FP=F SIGFP=SIGF FREE=FREER </input_labin> <br/>
- <mtz_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_mr_native_r1/CCP4_JOBS/job_4/job_3/hklout.mtz </mtz_file> <br/>
+ <mtz_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr/CCP4_JOBS/job_4/job_3/hklout.mtz </mtz_file> <br/>
 <Cycle><number>0</number><WeightUsed>3.90622728E-02</WeightUsed><rmsBonds>0.033</rmsBonds><rmsBondsx10>0.33</rmsBondsx10><r_factor>0.3353</r_factor><r_free>0.3357</r_free></Cycle><OutliersByCriteria><VDW><Criteria>VDW deviations from the ideal &gt;10.000Sigma or dist &lt;  1.000 will be monitored</Criteria><Outlier chainId1="A" resId1="  41" at1=" NZ " ins1="." chainId2="B" resId2="   4" at2=" CA " ins2="." mod=" 1.206" ideal=" 3.250" sigma=" 0.20" operator="  1  0  0  0" type="t"/><Outlier chainId1="A" resId1="  41" at1=" HZ1" ins1="." chainId2="B" resId2="   3" at2=" C  " ins2="." mod=" 0.848" ideal=" 2.950" sigma=" 0.20" operator="  1  0  0  0" type="t"/><Outlier chainId1="A" resId1="  41" at1=" HZ1" ins1="." chainId2="B" resId2="   3" at2=" O  " ins2="." mod=" 0.957" ideal=" 1.620" sigma=" 0.20" operator="  1  0  0  0" type="t"/><Outlier chainId1="A" resId1="  41" at1=" HZ3" ins1="." chainId2="B" resId2="   4" at2=" CA " ins2="." mod=" 0.401" ideal=" 2.900" sigma=" 0.20" operator="  1  0  0  0" type="t"/><Outlier chainId1="A" resId1="  63" at1=" HH1" ins1="." chainId2="B" resId2="  13" at2=" HD3" ins2="." mod=" 0.905" ideal=" 2.400" sigma=" 0.20" operator="  1  0  0  0" type="t"/><Outlier chainId1="A" resId1="  63" at1=" HH1" ins1="." chainId2="B" resId2="  13" at2=" HD2" ins2="." mod=" 0.543" ideal=" 2.400" sigma=" 0.20" operator="  1  0  0  0" type="t"/></VDW></OutliersByCriteria><Cycle><number>1</number><WeightUsed>5.52282259E-02</WeightUsed><rmsBonds>0.011</rmsBonds><rmsBondsx10>0.10999999999999999</rmsBondsx10><r_factor>0.2998</r_factor><r_free>0.3114</r_free></Cycle><Cycle><number>2</number><WeightUsed>6.67873323E-02</WeightUsed><rmsBonds>0.008</rmsBonds><rmsBondsx10>0.08</rmsBondsx10><r_factor>0.2791</r_factor><r_free>0.2986</r_free></Cycle><Cycle><number>3</number><WeightUsed>7.59721324E-02</WeightUsed><rmsBonds>0.007</rmsBonds><rmsBondsx10>0.07</rmsBondsx10><r_factor>0.2650</r_factor><r_free>0.2883</r_free></Cycle><Cycle><number>4</number><WeightUsed>8.38636681E-02</WeightUsed><rmsBonds>0.007</rmsBonds><rmsBondsx10>0.07</rmsBondsx10><r_factor>0.2545</r_factor><r_free>0.2807</r_free></Cycle><Cycle><number>5</number><WeightUsed>8.96764174E-02</WeightUsed><rmsBonds>0.007</rmsBonds><rmsBondsx10>0.07</rmsBondsx10><r_factor>0.2467</r_factor><r_free>0.2749</r_free></Cycle><Cycle><number>6</number><WeightUsed>9.37180519E-02</WeightUsed><rmsBonds>0.007</rmsBonds><rmsBondsx10>0.07</rmsBondsx10><r_factor>0.2429</r_factor><r_free>0.2715</r_free></Cycle><Cycle><number>7</number><WeightUsed>9.66992676E-02</WeightUsed><rmsBonds>0.007</rmsBonds><rmsBondsx10>0.07</rmsBondsx10><r_factor>0.2400</r_factor><r_free>0.2688</r_free></Cycle><Cycle><number>8</number><WeightUsed>9.88938734E-02</WeightUsed><rmsBonds>0.007</rmsBonds><rmsBondsx10>0.07</rmsBondsx10><r_factor>0.2378</r_factor><r_free>0.2667</r_free></Cycle><Cycle><number>9</number><WeightUsed>0.100964814</WeightUsed><rmsBonds>0.007</rmsBonds><rmsBondsx10>0.07</rmsBondsx10><r_factor>0.2360</r_factor><r_free>0.2644</r_free></Cycle><Cycle><number>10</number><rmsBonds>0.007</rmsBonds><rmsBondsx10>0.07</rmsBondsx10><r_factor>0.2343</r_factor><r_free>0.2627</r_free></Cycle><ModelComposition><Chain id="A"/><Chain id="B"/></ModelComposition><SmartieGraphs><CCP4ApplicationOutput><CCP4Table title="Cycle    1. Rfactor analysis, F distribution v resln"><data>0.008 243.0 100.0 350.9 330.1 0.25 0.3 10.0 327.7 335.0 0.14 0.19
 0.023 384.0 100.0 274.6 292.6 0.29 0.37 21.0 267.4 310.3 0.29 0.42
 0.038 477.0 100.0 306.9 323.8 0.24 0.31 28.0 300.4 327.5 0.22 0.27

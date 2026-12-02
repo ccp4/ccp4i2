@@ -1,0 +1,27 @@
+<errorReportList>
+	<errorReport>
+		<class>servalcat_pipe</class>
+		<code>113</code>
+		<details>ADP analysis failed (non-fatal): min() arg is an empty sequence
+Traceback (most recent call last):
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/servalcat_pipe/script/servalcat_pipe.py", line 725, in _runValidationAndAnalysis
+    self._runAdpAnalysis(
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/servalcat_pipe/script/servalcat_pipe.py", line 1018, in _runAdpAnalysis
+    chain_min.text = "{:.2f}".format(min(values))
+                                     ^^^^^^^^^^^
+ValueError: min() arg is an empty sequence
+</details>
+		<name />
+		<description>ADP analysis failed</description>
+		<stack>Traceback (most recent call last):
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/servalcat_pipe/script/servalcat_pipe.py", line 725, in _runValidationAndAnalysis
+    self._runAdpAnalysis(
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/servalcat_pipe/script/servalcat_pipe.py", line 1018, in _runAdpAnalysis
+    chain_min.text = "{:.2f}".format(min(values))
+                                     ^^^^^^^^^^^
+ValueError: min() arg is an empty sequence
+</stack>
+		<severity>2</severity>
+		<severityName>WARNING</severityName>
+	</errorReport>
+</errorReportList>

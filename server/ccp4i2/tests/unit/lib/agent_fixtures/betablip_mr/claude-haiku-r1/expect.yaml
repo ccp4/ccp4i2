@@ -1,0 +1,84 @@
+scenario: betablip_mr
+model: claude:haiku
+outcome: solved
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/betablip_mr/claude-haiku/r1
+jobs:
+- job: '1'
+  task: import_merged
+  status: Finished
+  outcome: imported
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - prosmart_refmac
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '2'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: plausible
+  next:
+  - phaser_simple_phil
+  - crank2
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '3'
+  task: phaser_simple_phil
+  status: Finished
+  outcome: placed
+  next:
+  - modelcraft
+  - null
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '4'
+  task: phaser_simple_phil
+  status: Finished
+  outcome: solved
+  next:
+  - prosmart_refmac
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '5'
+  task: prosmart_refmac
+  status: Finished
+  outcome: needs_building
+  next:
+  - null
+  - prosmart_refmac
+  - modelcraft
+  - null
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '6'
+  task: prosmart_refmac
+  status: Finished
+  outcome: refined
+  next:
+  - coot_find_ligand
+  - adding_stats_to_mmcif_i2
+  - null
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml

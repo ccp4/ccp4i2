@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>21:25 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>modelcraft</pluginName>
+    <OS>Darwin</OS>
+    <projectName>cdk1_cyclinb_cks2</projectName>
+    <projectId>05d48e87-74aa-4aa6-85e2-1ebf91217cf5</projectId>
+    <jobNumber>8</jobNumber>
+    <jobId>c41ef43d-de1f-42f8-92a5-2b82873fd949</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>05d48e8774aa4aa685e21ebf91217cf5</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>4a011419cf574bd8b7f0880d6a2558db</dbFileId>
+        <annotation>Anomalous Is from cdk1cyclinbcks2compound23.mtz; Crystal: CDK1CyclinBCKS1; Dataset: Cmpn23</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>05d48e8774aa4aa685e21ebf91217cf5</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>e865a0fb3bfd4f208285bd85efb2dee7</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:2.30A;Cell:a=65.17 b=68.65 c=166.77 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+      <PHASES>
+        <project>05d48e8774aa4aa685e21ebf91217cf5</project>
+        <baseName>PHASEOUT_1.mtz</baseName>
+        <relPath>CCP4_JOBS/job_6</relPath>
+        <dbFileId>26efd3c50d2b4da89b935ab9034cfb87</dbFileId>
+        <annotation>Calculated phases for solution 1</annotation>
+        <contentFlag>2</contentFlag>
+      </PHASES>
+      <ASUIN>
+        <project>05d48e8774aa4aa685e21ebf91217cf5</project>
+        <baseName>CASUCONTENTOUT.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>f4538474c7a747dda8a5103b93c8bbd7</dbFileId>
+        <annotation>AU contents: sp|P06493|CDK1_HUMAN</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUIN>
+      <XYZIN>
+        <project>05d48e8774aa4aa685e21ebf91217cf5</project>
+        <baseName>PHASER.1.pdb</baseName>
+        <relPath>CCP4_JOBS/job_6</relPath>
+        <dbFileId>94b57b26bfc94059bc6ff35e7fde3e64</dbFileId>
+        <annotation>Positioned coordinates for solution 1</annotation>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+    </inputData>
+    <outputData>
+      <XYZOUT>
+        <project>05d48e87-74aa-4aa6-85e2-1ebf91217cf5</project>
+        <baseName>8_cdk1_cyclinb_cks2_xyzout_modelcraft.cif</baseName>
+        <relPath>CCP4_JOBS/job_8</relPath>
+      </XYZOUT>
+      <FPHIOUT>
+        <project>05d48e87-74aa-4aa6-85e2-1ebf91217cf5</project>
+        <baseName>8_cdk1_cyclinb_cks2_fphiout_modelcraft.mtz</baseName>
+        <relPath>CCP4_JOBS/job_8</relPath>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>05d48e87-74aa-4aa6-85e2-1ebf91217cf5</project>
+        <baseName>8_cdk1_cyclinb_cks2_diffphiout_modelcraft.mtz</baseName>
+        <relPath>CCP4_JOBS/job_8</relPath>
+      </DIFFPHIOUT>
+      <ABCDOUT>
+        <project>05d48e87-74aa-4aa6-85e2-1ebf91217cf5</project>
+        <baseName>8_cdk1_cyclinb_cks2_abcdout_modelcraft.mtz</baseName>
+        <relPath>CCP4_JOBS/job_8</relPath>
+      </ABCDOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

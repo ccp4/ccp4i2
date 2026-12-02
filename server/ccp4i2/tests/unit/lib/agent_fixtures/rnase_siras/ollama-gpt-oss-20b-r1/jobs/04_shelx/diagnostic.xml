@@ -1,0 +1,54 @@
+<errorReportList>
+	<errorReport>
+		<class>shelx</class>
+		<code>0</code>
+		<details>No active exception to reraise
+
+Traceback (most recent call last):
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/script/crank2_script.py", line 539, in process
+    crank2 = ccp4i2crank.CallCrankFromCCP4i2(self, inpfile=inpfile, defaults=defaults, rvapi_style=rvapi_style)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 38, in CallCrankFromCCP4i2
+    raise error
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 28, in CallCrankFromCCP4i2
+    crank = parser.ParseAndRun(ccp4i2crank,defaults,rvapi_style=rvapi_style)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/parse.py", line 60, in ParseAndRun
+    crank_prep.Run()
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/process.py", line 1020, in Run
+    self.RunBody(*args,**kwargs)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/manager.py", line 143, in RunBody
+    self.RunSubProcess(p_run,ip)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/manager.py", line 771, in RunSubProcess
+    ccp4i2crank.RegisterOutputToCCP4i2(p_run,error,nosuccess)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 346, in RegisterOutputToCCP4i2
+    raise
+RuntimeError: No active exception to reraise
+</details>
+		<name />
+		<description> </description>
+		<stack>Traceback (most recent call last):
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/script/crank2_script.py", line 539, in process
+    crank2 = ccp4i2crank.CallCrankFromCCP4i2(self, inpfile=inpfile, defaults=defaults, rvapi_style=rvapi_style)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 38, in CallCrankFromCCP4i2
+    raise error
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 28, in CallCrankFromCCP4i2
+    crank = parser.ParseAndRun(ccp4i2crank,defaults,rvapi_style=rvapi_style)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/parse.py", line 60, in ParseAndRun
+    crank_prep.Run()
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/process.py", line 1020, in Run
+    self.RunBody(*args,**kwargs)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/manager.py", line 143, in RunBody
+    self.RunSubProcess(p_run,ip)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/manager.py", line 771, in RunSubProcess
+    ccp4i2crank.RegisterOutputToCCP4i2(p_run,error,nosuccess)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 346, in RegisterOutputToCCP4i2
+    raise
+RuntimeError: No active exception to reraise
+</stack>
+		<severity>4</severity>
+		<severityName>ERROR</severityName>
+	</errorReport>
+</errorReportList>

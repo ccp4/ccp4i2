@@ -1,0 +1,120 @@
+scenario: cdk4_cyclind1_mr
+model: ollama:gpt-oss:20b
+outcome: refined
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/cdk4_cyclind1_mr/ollama-gpt-oss-20b/r1
+jobs:
+- job: '2'
+  task: aimless_pipe
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - diagnostic.xml
+- job: '3'
+  task: aimless_pipe
+  status: Finished
+  outcome: check_symmetry
+  next:
+  - aimless_pipe
+  - ProvideAsuContents
+  - null
+  - phaser_simple_phil
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '7'
+  task: mrparse
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - diagnostic.xml
+- job: '8'
+  task: mrparse
+  status: Finished
+  outcome: models_found
+  next:
+  - phaser_simple_phil
+  - sculptor
+  - phaser_pipeline_phil
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '9'
+  task: phaser_simple_phil
+  status: Unsatisfactory
+  outcome: failed
+  next:
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '10'
+  task: molrep_pipe
+  status: Finished
+  outcome: failed
+  next:
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '11'
+  task: mrbump_basic
+  status: Finished
+  outcome: ambiguous
+  next:
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '12'
+  task: mrparse
+  status: Finished
+  outcome: models_found
+  next:
+  - phaser_simple_phil
+  - sculptor
+  - phaser_pipeline_phil
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '13'
+  task: phaser_simple_phil
+  status: Unsatisfactory
+  outcome: failed
+  next:
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '14'
+  task: mrparse
+  status: Finished
+  outcome: models_found
+  next:
+  - phaser_simple_phil
+  - sculptor
+  - phaser_pipeline_phil
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml

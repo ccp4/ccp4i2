@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>00:04 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>servalcat_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>gamma_Xe_SAD</projectName>
+    <projectId>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</projectId>
+    <jobNumber>4</jobNumber>
+    <jobId>02803064-8fab-4731-8165-e1c215f16939</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>bb2208390a1e49cd8acfaf2fc0d7cf15</project>
+        <baseName>XYZOUT_COMPLETE.pdb</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>5ccf01f21c31487eb25518274c1c8b4f</dbFileId>
+        <annotation>Model with the anomalous substructure (refine this)</annotation>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <HKLIN>
+        <project>bb2208390a1e49cd8acfaf2fc0d7cf15</project>
+        <baseName>HKLOUT_0-observed_data_asIMEAN.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>b792ae6d165e4460b762a4c2ebea00fc</dbFileId>
+        <annotation>Mean intensities for twin refinement</annotation>
+        <contentFlag>3</contentFlag>
+      </HKLIN>
+      <FREERFLAG>
+        <project>bb2208390a1e49cd8acfaf2fc0d7cf15</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>bb5b645ed63b497abce8200bafbc8671</dbFileId>
+        <annotation>New Freer; Spg:P 21 21 21;Resln:1.79A;Cell:a=34.15 b=54.81 c=68.00 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <outputData>
+      <COMPLETE_MTZ>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>24564984-3546-4a89-985a-ad8ed429cce1</dbFileId>
+        <annotation>Complete unsplit reflection file from refinement</annotation>
+      </COMPLETE_MTZ>
+      <CIFFILE>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>CIFFILE.cif</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>a0baba69-4eb7-40cd-9f35-882b973ec104</dbFileId>
+        <annotation>Model from refinement (mmCIF format)</annotation>
+      </CIFFILE>
+      <XYZOUT>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>XYZOUT.pdb</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>7ac28133-9c4c-4f49-acdb-cdf44cc14ea7</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+      </XYZOUT>
+      <FPHIOUT>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>FPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>31dad399-0377-4d50-ab19-6428e0b829b0</dbFileId>
+        <annotation>Density map (Fourier coeff.)</annotation>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>DIFFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>36c19a34-127d-457e-a10c-8dd061e6515b</dbFileId>
+        <annotation>Difference density map (Fourier coeff.)</annotation>
+        <subType>2</subType>
+      </DIFFPHIOUT>
+      <MAP_FO>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>MAP_FO.map</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </MAP_FO>
+      <MAP_FOFC>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>MAP_FOFC.map</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </MAP_FOFC>
+      <ANOMFPHIOUT>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>ANOMFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </ANOMFPHIOUT>
+      <DIFANOMFPHIOUT>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>DIFANOMFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </DIFANOMFPHIOUT>
+      <DICT>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>DICT.cif</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </DICT>
+      <COOTSCRIPTOUT>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>COOTSCRIPTOUT.scm</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </COOTSCRIPTOUT>
+      <PERFORMANCEINDICATOR>
+        <R1Factor>0.23230211793067812</R1Factor>
+        <R1Free>0.2861655774106621</R1Free>
+        <CCIwork_avg>0.8484197942904357</CCIwork_avg>
+        <CCIfree_avg>0.7802956798387409</CCIfree_avg>
+      </PERFORMANCEINDICATOR>
+      <METALCOORD_XYZ>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>METALCOORD_XYZ.pdb</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </METALCOORD_XYZ>
+      <METALCOORD_RESTRAINTS>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>METALCOORD_RESTRAINTS.txt</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </METALCOORD_RESTRAINTS>
+    </outputData>
+    <controlParameters>
+      <HKLIN_IS_I_SIGI>True</HKLIN_IS_I_SIGI>
+      <F_SIGF_OR_I_SIGI>I_SIGI</F_SIGF_OR_I_SIGI>
+    </controlParameters>
+  </ccp4i2_body>
+</ns0:ccp4i2>

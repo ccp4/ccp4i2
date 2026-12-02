@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>02:45 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>ProvideAsuContents</pluginName>
+    <OS>Darwin</OS>
+    <projectName>rnase_native_solution</projectName>
+    <projectId>caa0043f-292f-4ace-9207-4ee2a6666f4e</projectId>
+    <jobNumber>5</jobNumber>
+    <jobId>34ef8843-2981-43d6-9bd9-2840c3f6fb5c</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <SEQIN>
+        <project>caa0043f292f4ace92074ee2a6666f4e</project>
+        <baseName>rnase.fasta</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>3d7c891738704899ba3a4bd46c155a12</dbFileId>
+        <annotation>Imported from rnase.fasta</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </SEQIN>
+      <HKLIN>
+        <project>caa0043f292f4ace92074ee2a6666f4e</project>
+        <baseName>2_rnase_native_solution_obsout_import_merged.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>cb4a9418c91d4837a580458790b67978</dbFileId>
+        <annotation>Mean SFs from rnase18_Nat_Complexes.mtz; Crystal: RNASE; Dataset: NATIVE</annotation>
+        <subType>1</subType>
+        <contentFlag>4</contentFlag>
+      </HKLIN>
+      <ASU_CONTENT>
+        <CAsuContentSeq>
+          <sequence>DVSGTVCLSALPPEATDTLNLIASDGPFPYSQDGVVFQNRESVLPTQSYGYYHEYTVITPGARTRGTRRIICGEATQEDYYTGDHYATFSLIDQTC</sequence>
+          <name>RNase</name>
+          <description>Native RNase Sa</description>
+        </CAsuContentSeq>
+        <CAsuContentSeq>
+          <sequence>DVSGTVCLSALPPEATDTLNLIASDGPFPYSQDGVVFQNRESVLPTQSYGYYHEYTVITPGARTRGTRRIICGEATQEDYYTGDHYATFSLIDQTC</sequence>
+          <name>Chain_rnase_A</name>
+          <description>rnase_A</description>
+        </CAsuContentSeq>
+      </ASU_CONTENT>
+    </inputData>
+    <outputData>
+      <ASUCONTENTFILE>
+        <project>caa0043f-292f-4ace-9207-4ee2a6666f4e</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>6a65e2c5-6026-4f59-a3dc-ccdceabaddf0</dbFileId>
+        <annotation>RNase (protein, 96 res), Chain_rnase_A (protein, 96 res)</annotation>
+      </ASUCONTENTFILE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

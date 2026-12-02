@@ -1,0 +1,53 @@
+scenario: gere_mr
+model: ollama:gpt-oss:20b
+outcome: refined
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/gere_mr/ollama-gpt-oss-20b/r1
+jobs:
+- job: '1'
+  task: import_merged
+  status: Finished
+  outcome: imported
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - prosmart_refmac
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '3'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: too_sparse
+  next:
+  - ProvideAsuContents
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '4'
+  task: molrep_pipe
+  status: Finished
+  outcome: solved
+  next:
+  - prosmart_refmac
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '5'
+  task: prosmart_refmac
+  status: Finished
+  outcome: needs_building
+  next:
+  - modelcraft
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
