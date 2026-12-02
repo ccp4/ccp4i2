@@ -8,6 +8,34 @@ from ccp4i2.core.CCP4PluginScript import CPluginScript
 from ccp4i2.lib.utils.logs.mrparse_log import search_program_failure
 
 
+import re as _re
+
+
+def _is_pir(lines):
+    """A PIR/NBRF file: ">P1;name" (or another two-letter code) and a title line."""
+    return any(_re.match(r"^>[A-Z][A-Z0-9];", line) for line in lines)
+
+
+def fasta_lines_from_pir(lines):
+    """The same records as FASTA: ">name", then the sequence lines, the PIR
+    title line and the '*' terminator dropped."""
+    out, skip_title = [], False
+    for line in lines:
+        if line.startswith(">"):
+            header = line[1:]
+            if _re.match(r"^[A-Z][A-Z0-9];", header):
+                header = header.split(";", 1)[1]
+                skip_title = True
+            out.append(">" + header.strip())
+        elif skip_title:
+            skip_title = False
+        elif line.startswith(";"):
+            continue
+        else:
+            out.append(line.replace("*", ""))
+    return out
+
+
 class mrparse(CPluginScript):
     TASKNAME = 'mrparse'
     TASKCOMMAND = 'mrparse'
@@ -42,6 +70,13 @@ class mrparse(CPluginScript):
         except OSError:
             return source
         changed, out = {}, []
+        pir = _is_pir(lines)
+        if pir:
+            # MrParse wants FASTA: "Sequences in PIR files should include a *
+            # terminator!" stopped a run on vapd.pir (gpt-oss, round
+            # r1-baseline). Rewritten as FASTA, the title line dropped.
+            lines = fasta_lines_from_pir(lines)
+            changed["PIR"] = 1
         for line in lines:
             if line.startswith(">") or line.startswith(";"):
                 out.append(line)
@@ -60,8 +95,11 @@ class mrparse(CPluginScript):
         cleaned = os.path.join(self.getWorkDirectory(), "SEQIN_for_mrparse.fasta")
         with open(cleaned, "w", encoding="utf-8") as handle:
             handle.write("\n".join(out) + "\n")
-        print("Non-standard residue letters replaced for MrParse: "
-              + ", ".join(f"{k} x{n} -> {self._STAND_INS[k]}" for k, n in sorted(changed.items())))
+        if changed.pop("PIR", None):
+            print("PIR sequence file rewritten as FASTA for MrParse")
+        if changed:
+            print("Non-standard residue letters replaced for MrParse: "
+                  + ", ".join(f"{k} x{n} -> {self._STAND_INS[k]}" for k, n in sorted(changed.items())))
         return cleaned
 
     def processInputFiles(self):

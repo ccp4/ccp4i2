@@ -617,3 +617,99 @@ def test_create_job_carries_the_identity_of_a_prefilled_mrparse_model(api, monke
                         if path.endswith("job_4/program.xml") else "")
     out = mcp_server.create_job(3, "phaser_simple_phil")
     assert out["job"] == "7" and out["also_set"] == {"inputData.SEARCHSEQUENCEIDENTITY": 0.51}
+
+
+def test_a_job_that_ends_comes_back_with_its_verdict(api, monkeypatch):
+    # gpt-oss never judged 23 finished jobs in round r1-baseline
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "number": "5", "task_name": "aimless_pipe", "status": 6, "project": 3}
+    answers[("GET", "jobs/7/judgement")] = {"status": "Finished", "verdict": {
+        "task": "aimless_pipe", "outcome": "check_symmetry", "because": "OTHER_LAUE_ACCEPTED != \"\"",
+        "clauses": [], "results": {}},
+        "next": [{"task": "ProvideAsuContents", "advice": "Then MR. It tests the space groups."},
+                 {"advice": "Second."}, {"advice": "Third."}, {"advice": "Fourth."}]}
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    out = mcp_server.wait_for_job(3, "5", max_seconds=5)
+    assert out["verdict"]["outcome"] == "check_symmetry"
+    assert out["verdict"]["next"][0]["task"] == "ProvideAsuContents" and len(out["verdict"]["next"]) == 3
+
+
+def test_a_failed_job_is_pointed_to_job_errors(api, monkeypatch):
+    _, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "number": "5", "task_name": "x", "status": 5, "project": 3}
+    out = mcp_server.wait_for_job(3, "5", max_seconds=5)
+    assert "job_errors" in out["verdict"]["note"]
+
+
+def test_a_refusal_carries_the_servers_reason():
+    assert mcp_server._reason({"error": "job_not_runnable", "status": 6,
+                               "reason": "job 5 is finished; clone it and run the clone"}) == \
+        "job_not_runnable: job 5 is finished; clone it and run the clone"
+    assert mcp_server._reason({"error": "Use clone API first"}) == "Use clone API first"
+
+
+def test_upload_into_a_finished_job_is_refused_with_the_way_on(api, tmp_path):
+    _, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "number": "5", "task_name": "ProvideAsuContents", "status": 6, "project": 3}
+    seq = tmp_path / "rnase.fasta"
+    seq.write_text(">rnase\nDVSGTVCL\n")
+    with pytest.raises(ToolError, match="clone_job"):
+        mcp_server.upload_file(3, "5", "inputData.ASU_CONTENT[0].source", str(seq))
+
+
+def test_a_file_given_as_text_is_answered_with_the_two_ways_to_give_one(api):
+    _, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3}
+    answers[("POST", "jobs/7/set_parameter")] = mcp_server.ApiError(
+        "inputData.HKLIN takes a file: give {\"dbFileId\": <id>} for a project file (what "
+        "resolve_fileuse returns), {\"fullPath\": <path>} or an absolute path, not the text 'beta.mtz'")
+    with pytest.raises(ToolError, match="upload_file") as err:
+        mcp_server.set_parameter(3, "5", "inputData.HKLIN", "beta.mtz")
+    assert "set_file" in str(err.value) and "resolve_fileuse" not in str(err.value)
+
+
+@pytest.mark.parametrize("name, text, expected", [
+    ("gamma.pir", ">P1;gamma\n\nMHHHHHHLVPRGSHM\nIPSITAY*\n", [("gamma", "MHHHHHHLVPRGSHMIPSITAY")]),
+    ("vapd.pir", ">P1;VapD \n\nAIPEDKEY\nDVSG\n", [("VapD", "AIPEDKEYDVSG")]),
+    ("beta.seq", ">Beta-lactamase\nHPETLVKV\nKDAEDQ\n>BLIP\nAGVMTGAK\n",
+     [("Beta-lactamase", "HPETLVKVKDAEDQ"), ("BLIP", "AGVMTGAK")]),
+    ("plain.seq", "MKV LLA\nGGT\n", [("sequence 1", "MKVLLAGGT")]),
+])
+def test_inspect_file_reads_a_sequence_file_and_says_how_to_load_it(tmp_path, name, text, expected):
+    # gpt-oss typed sequences it could not see in 7 of 15 runs (round r1-baseline)
+    path = tmp_path / name
+    path.write_text(text)
+    out = mcp_server.inspect_file(str(path))
+    assert out["format"] == "sequence"
+    assert [(s["name"], s["sequence"]) for s in out["sequences"]] == expected
+    assert "inputData.SEQIN" in out["advice"] and "upload_file" in out["advice"]
+
+
+UNMERGED_INPUTS = {"parameters": [
+    {"path": "inputData.UNMERGEDFILES", "class": "CImportUnmergedList", "set": True, "value": [None],
+     "item_fields": {"file": {"class": "CUnmergedDataFile", "label": "File"},
+                     "crystalName": {"class": "CString"}, "dataset": {"class": "CString"}}}]}
+
+
+def test_a_list_holding_one_empty_row_has_that_row_filled(api):
+    # Adding beside aimless_pipe's empty row, then filling the empty row with
+    # the same file, merged VapD with itself into P 1 (round r1-baseline)
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3}
+    answers[("GET", "jobs/7/parameters")] = UNMERGED_INPUTS
+    out = mcp_server.add_list_item(3, "5", "inputData.UNMERGEDFILES", {"crystalName": "vapd"})
+    assert out["item"] == "inputData.UNMERGEDFILES[0]" and out["length"] == 1
+    assert out["files"] == ["inputData.UNMERGEDFILES[0].file"]
+    assert not any(c[1] == "jobs/7/add_list_item" for c in calls)
+    post = next(c for c in calls if c[1] == "jobs/7/set_parameter")
+    assert post[2] == {"object_path": "inputData.UNMERGEDFILES[0].crystalName", "value": "vapd"}
+
+
+def test_a_list_with_a_filled_row_gets_a_second(api):
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3}
+    filled = {"parameters": [dict(UNMERGED_INPUTS["parameters"][0],
+                                  value=[{"file": {"file": "a.mtz"}, "crystalName": "x"}])]}
+    answers[("GET", "jobs/7/parameters")] = filled
+    answers[("POST", "jobs/7/add_list_item")] = {"item": "inputData.UNMERGEDFILES[1]"}
+    assert mcp_server.add_list_item(3, "5", "inputData.UNMERGEDFILES")["item"] == "inputData.UNMERGEDFILES[1]"

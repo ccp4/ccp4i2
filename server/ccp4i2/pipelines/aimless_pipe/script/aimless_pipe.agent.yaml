@@ -512,6 +512,34 @@ traps:
     about 0.48 is worth a look, whatever the call.
 
 next:
+  - when: >
+      (outcome == "check_symmetry" or outcome == "twinning_suspected")
+      and (TWIN_LTEST != "No" and (OTHER_LAUE_ACCEPTED != "" or LAUE_CONFIDENCE < 0.5))
+    # First, as a task: weak agents take the first task offered, and gpt-oss
+    # went on in P 2 21 21 with CDK4 (round r1-baseline, job 3 never judged)
+    # where Haiku reran in P 1 2/m 1 from job 1 (Laue confidence 0.112, L-test
+    # Yes) and solved it (R-free 0.326).
+    task: aimless_pipe
+    inputs:
+      MODE: CHOOSE
+      CHOOSE_MODE: LAUEGROUP
+    advice: >
+      clone_job(this job), then set controlParameters.MODE to CHOOSE,
+      CHOOSE_MODE to LAUEGROUP and CHOOSE_LAUEGROUP to the value of
+      OTHER_LAUE_ACCEPTED above (the clone carries the files; a new job
+      would not). That reruns the reduction in the lower Laue group
+      before trusting MR in the chosen one: the space group is
+      uncertain AND the L-test calls the data twinned. Together these are
+      the signature of a twinned crystal merged in too high a symmetry, or
+      of the wrong lattice. A held-out agent run
+      had Laue confidence 0.14 (against 0.999 in our evidence runs), an
+      accepted monoclinic alternative and an L-test "Yes", went on to MR
+      and building, and stalled (Haiku again, 2026-10-13: Phaser failed
+      in the chosen group, LLG 23 of an expected 1223, and it built on the
+      failure). The right group has the lower Rmeas; if MR is run in the
+      chosen group anyway, refine with twin refinement, and if R-free stays
+      high after a confident placement, go back to the data, not to more
+      building. Run zanuda on a refined model.
   - when: outcome == "usable" or outcome == "check_symmetry" or outcome == "twinning_suspected" or outcome == "tncs"
     task: ProvideAsuContents
     advice: >
@@ -600,24 +628,7 @@ next:
       CTRUNCATE saw an off-origin Patterson peak that Phaser did not
       (LassoPeptide 1.2, cell 19 x 21 x 30 A, not confirmed by its MR). Look
       at CTRUNCATE's peak list in the report; take no action on it.
-  - when: >
-      (outcome == "check_symmetry" or outcome == "twinning_suspected")
-      and (TWIN_LTEST != "No" and (OTHER_LAUE_ACCEPTED != "" or LAUE_CONFIDENCE < 0.5))
-    advice: >
-      Rerun aimless_pipe in the lower Laue group (MODE CHOOSE, CHOOSE_MODE
-      LAUEGROUP) before trusting MR in the chosen one: the space group is
-      uncertain AND the L-test calls the data twinned. Together these are
-      the signature of a twinned crystal merged in too high a symmetry, or
-      of the wrong lattice. A held-out agent run
-      had Laue confidence 0.14 (against 0.999 in our evidence runs), an
-      accepted monoclinic alternative and an L-test "Yes", went on to MR
-      and building, and stalled (Haiku again, 2026-10-13: Phaser failed
-      in the chosen group, LLG 23 of an expected 1223, and it built on the
-      failure). The right group has the lower Rmeas; if MR is run in the
-      chosen group anyway, refine with twin refinement, and if R-free stays
-      high after a confident placement, go back to the data, not to more
-      building. Run zanuda on a refined model.
-  - when: outcome == "check_symmetry"
+  - when: outcome == "check_symmetry" and (TWIN_LTEST == "No" or TWIN_LTEST == null)
     advice: >
       If MR in the chosen group fails, rerun aimless_pipe with MODE CHOOSE,
       CHOOSE_MODE LAUEGROUP and CHOOSE_LAUEGROUP set to OTHER_LAUE_ACCEPTED,

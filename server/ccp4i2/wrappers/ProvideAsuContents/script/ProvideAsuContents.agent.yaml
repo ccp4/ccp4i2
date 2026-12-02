@@ -109,6 +109,7 @@ results:
     meaning: Unit-cell volume in A^3 from HKLIN. Present only when HKLIN was
       given (BetaBlip 2 651312; absent in the other five evidence jobs). Its
       presence is what tells "Matthews was run" from "not run".
+    optional: true   # absent without HKLIN (the verdict is then unchecked)
   SOLVENT_1:
     file: program.xml
     xpath: ".//matthewsCompositions/composition[nMolecules='1']/solventPercentage"
@@ -117,6 +118,7 @@ results:
       as entered (one multiple). This is the number judged. BetaBlip 2 47.40.
       Absent if HKLIN was not given, or if the contents do not fit the cell
       at all (solvent would be <= 0, and the code lists no composition).
+    optional: true   # absent without HKLIN (the verdict is then unchecked)
   VM_1:
     file: program.xml
     xpath: ".//matthewsCompositions/composition[nMolecules='1']/matthewsCoeff"
@@ -131,6 +133,7 @@ results:
       fit (they sum to 1), from the mode's density curve; no resolution
       dependence. It is 1.00 whenever only one multiple fits (BetaBlip 2),
       however typical or atypical that Vm is.
+    optional: true   # absent without HKLIN (the verdict is then unchecked)
   PROB_2:
     optional: true     # absent is normal: not listed as missing
     file: program.xml
@@ -330,16 +333,20 @@ next:
       finds more, correct the contents (clone this job, double nCopies)
       before density modification and building.
   - when: outcome == "too_sparse" and TOTAL_WEIGHT < 5000
+    task: ProvideAsuContents
     advice: >
       The sequences are wrong, not the copies: the whole AU comes to under
-      5 kDa, a peptide, not a crystallised protein. Upload the real sequence
-      file into each entry's source (upload_file to
-      inputData.ASU_CONTENT[i].source fills the entry), or fetch it
-      (fetch_sequence), and run again; do NOT multiply copies of what is
-      there. An agent typed "MNNI" as both components of BetaBlip
+      5 kDa, a peptide, not a crystallised protein. Make a NEW
+      ProvideAsuContents job (a clone keeps the wrong rows, and this
+      finished job takes no more inputs) and upload_file the sequence file
+      into its inputData.SEQIN, which adds one row per chain; or fetch it
+      (fetch_sequence). Never type a sequence out. Do NOT multiply copies of
+      what is there. An agent typed "MNNI" as both components of BetaBlip
       (gpt-oss, 2026-10-13), went on to MR with that composition (an
-      expected LLG far too large) and never placed BLIP.
-  - when: outcome == "too_sparse"
+      expected LLG far too large) and never placed BLIP; another typed 22
+      residues for RNase Sa, then uploaded the file into the finished job
+      (round r1-baseline).
+  - when: outcome == "too_sparse" and TOTAL_WEIGHT >= 5000
     task: ProvideAsuContents
     advice: >
       Clone this job, multiply every nCopies by the multiple with the highest

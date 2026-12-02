@@ -38,8 +38,12 @@ CCP4i2 runs crystallographic tasks as jobs in projects. Work like this:
    import_merged (create_job, upload_file, run_job; for unmerged data the
    task aimless_pipe), which checks them and makes or keeps the free-R set
    every later job needs (inspect_file says which, before you start).
-   Models and sequences can be uploaded where used. With only a protein's
-   name, create a ProvideAsuContents (or ProvideSequence) job, find_sequence
+   Models and sequences can be uploaded where used. A sequence file is
+   never typed out: upload_file it into a ProvideAsuContents job's
+   inputData.SEQIN, which adds one contents row per chain in it (upload
+   several files in turn: each adds its rows), then set each row's
+   nCopies (inspect_file shows what a sequence file holds). With only a
+   protein's name, create a ProvideAsuContents (or ProvideSequence) job, find_sequence
    for the candidates, choose (say which, and why), and fetch_sequence it,
    with the construct's residue range if known. With only a sequence
    and no search model, run mrparse: it finds homologues and predicted
@@ -74,8 +78,10 @@ CCP4i2 runs crystallographic tasks as jobs in projects. Work like this:
 5. wait_for_job(job) until it is Finished, Failed or Unsatisfactory. It
    returns after max_seconds (default 45, below most clients' limit on one
    call) with waited_out true and the step running now; call it again.
-   Jobs can run for an hour. Then judge_job(job). "Finished" means it ran, not
-   that it worked: the judgement decides. Every judgement so far is a
+   Jobs can run for an hour. A job that has ended comes back with its
+   verdict (outcome, the rule that fired, the first next steps): read it
+   before the next job; judge_job(job) gives the numbers. "Finished" means
+   it ran, not that it worked: the judgement decides. Every judgement so far is a
    draft calibrated on a few test projects: read the basis of the rule that
    fired (judge_job's "because" and the judgement's basis text) to see how
    much it rests on. Do not argue a verdict away with the numbers it
@@ -151,12 +157,26 @@ def _request(method, path, body=None, query=None, content_type="application/json
             payload = json.loads(err.read())
         except ValueError:
             raise ApiError(f"{method} {path}: HTTP {err.code}") from None
-        raise ApiError(payload.get("error") or payload.get("detail") or str(payload)) from None
+        raise ApiError(_reason(payload)) from None
     if isinstance(payload, dict) and payload.get("success") is False:
-        raise ApiError(payload.get("error") or str(payload))
+        raise ApiError(_reason(payload))
     if isinstance(payload, dict) and "data" in payload and "success" in payload:
         return payload["data"]
     return payload
+
+
+def _reason(payload):
+    """A refusal as the agent should read it: the error and, when the server
+    gave one, its reason. run_job on a finished job came back as the bare
+    code "job_not_runnable", and gpt-oss read it as a fault to work around
+    (round r1-baseline), not as "job 5 is finished; clone it"."""
+    if not isinstance(payload, dict):
+        return str(payload)
+    error = payload.get("error") or payload.get("detail")
+    reason = payload.get("reason")
+    if error and reason and str(reason) not in str(error):
+        return f"{error}: {reason}"
+    return str(error or reason or payload)
 
 
 def _text(path):
@@ -182,6 +202,15 @@ def _jid(project_id, job):
     """The server's id for job number ``job`` (e.g. "3", or a sub-job "3.1")
     of this project: a job outside the project cannot be reached by mistake."""
     number = str(job).strip()
+    if number.startswith("-") and number[1:].isdigit():
+        # "-1" is the latest job, as in "[-1].PARAM" references: both Haiku
+        # and gpt-oss passed job=-1 to a tool (round r1-baseline)
+        tree = _get(f"projects/{project_id}/job_tree")["job_tree"]
+        tops = sorted(tree, key=lambda e: int(str(e["number"]).split(".")[0]))
+        index = int(number)
+        if not tops or -index > len(tops):
+            raise ApiError(f"No job {number}: the project has {len(tops)} jobs")
+        return tops[index]["id"]
 
     def find(jobs):
         for entry in jobs:
@@ -240,7 +269,9 @@ def list_tasks(query: str = "") -> dict:
     # Word by word: the whole query as one phrase matched nothing for
     # "phaser molrep molecular replacement", and Haiku never saw
     # phaser_pipeline_phil
-    words = query.lower().split()
+    # "mr_bump_basic" found nothing (gpt-oss, round r1-baseline): match with
+    # the underscores and hyphens taken out as well
+    words = [w for w in re.split(r"[\s_-]+", query.lower()) if w]
     scored = []
     for order, (name, task) in enumerate(_get("task_lookup").items()):
         if task.get("supersededBy") or task.get("interactive"):
@@ -535,6 +566,14 @@ def set_parameter(project_id: int, job: str | int, path: str,
         _post(f"jobs/{job_id}/set_parameter",
               {"object_path": path, "value": _resolve_files(value, project_id)})
     except ApiError as err:
+        if "takes a file" in str(err) and "not the text" in str(err):
+            # The server's wording names resolve_fileuse, which is no tool of
+            # this facade: a file name or "?" given as the value, 23 times in
+            # 12 runs of gpt-oss (round r1-baseline)
+            raise ApiError(f"{path} takes a file, not text ({value!r}). A file another job made "
+                           f"or imported: set_file(job, {path!r}, \"[n].PARAM\") with n its job "
+                           f"number (project_jobs lists each job's files). A file on disk: "
+                           f"upload_file(job, {path!r}, local_path=\"<its absolute path>\").") from err
         if "[" in path and "not found" in str(err):
             # gpt-oss set ASU_CONTENT[0].name field by field on an empty
             # list, six times over (2026-10-12).
@@ -577,10 +616,57 @@ def add_list_item(project_id: int, job: str | int, path: str, values: dict | Non
     job_id = _jid(project_id, job)
     project_id = _job(job_id)["project"]
     path = _resolve_path(job_id, path)
+    reused = _fill_empty_row(job_id, path, values, project_id)
+    if reused is not None:
+        return reused
     body = {"object_path": path}
     if values:
         body["values"] = _resolve_files(values, project_id)
     return _post(f"jobs/{job_id}/add_list_item", body)
+
+
+def _is_empty(value):
+    if isinstance(value, dict):
+        return all(_is_empty(v) for v in value.values())
+    if isinstance(value, list):
+        return all(_is_empty(v) for v in value)
+    return value in (None, "")
+
+
+def _fill_empty_row(job_id, path, values, project_id):
+    """A list that starts with one empty row (aimless_pipe's UNMERGEDFILES
+    shows [null]) gets that row filled, not a second one added beside it.
+    Added beside it, the empty row failed validation, and the fix agents
+    found was to put the same file in it too: aimless_pipe then merged the
+    data with themselves, and VapD came out in P 1 (gpt-oss, four runs of
+    round r1-baseline). None when the list is not in that state. So two
+    add_list_item calls without values both answer row [0]: fill a row
+    before asking for the next."""
+    if "[" in path:
+        return None
+    current, _ = _value_at(job_id, path)
+    if not (isinstance(current, list) and len(current) == 1 and _is_empty(current[0])):
+        return None
+    top = path.rsplit(".", 1)[-1]
+    entry = next((e for e in (_get(f"jobs/{job_id}/parameters", query=top) or {}).get("parameters") or []
+                  if e.get("path") == path), None)
+    fields = (entry or {}).get("item_fields") or {}
+    if not fields:
+        return None
+    item = f"{path}[0]"
+    for field, value in (values or {}).items():
+        if field not in fields:
+            raise ApiError(f"Item not changed: {item} has no field {field!r}. "
+                           f"Its fields: {', '.join(fields)}")
+        _post(f"jobs/{job_id}/set_parameter",
+              {"object_path": f"{item}.{field}", "value": _resolve_files(value, project_id)})
+    out = {"item": item, "index": 0, "length": 1, "fields": [], "files": [], "lists": []}
+    for name, field in fields.items():
+        kind = ("lists" if field.get("item_fields") else
+                "files" if str(field.get("class", "")).endswith("DataFile") else "fields")
+        out[kind].append(f"{item}.{name}")
+    out["note"] = "The list held one empty row: that row is the one filled, not a second added."
+    return out
 
 
 @server.tool()
@@ -652,6 +738,13 @@ def upload_file(project_id: int, job: str | int, path: str, local_path: str, col
     source = Path(local_path).expanduser()
     if not source.is_file():
         raise ApiError(f"no file {source}")
+    status = (_job(job_id) or {}).get("status")
+    if status not in (None, 0, 1):
+        # The upload endpoint does not check: gpt-oss uploaded a sequence into
+        # a finished ProvideAsuContents job, was answered as if it had worked,
+        # and ran into "job_not_runnable" (round r1-baseline, rnase_mr)
+        raise ApiError(f"job {job} is {STATUS.get(status, status)}: only a pending job takes "
+                       f"inputs. clone_job(job={job}) makes a pending copy to upload into and run.")
     path = _resolve_path(job_id, path, files=True)
     boundary = uuid.uuid4().hex
     fields = {"objectPath": path}
@@ -778,8 +871,32 @@ def wait_for_job(project_id: int, job: str | int, max_seconds: int = 45) -> dict
                     status["progress"] = _progress(project_id, str(job).strip())
                 except ApiError:
                     pass  # progress is extra; the status stands
+            else:
+                status.update(_on_end(project_id, job, status["status"]))
             return status
         time.sleep(min(10, max(1, deadline - time.monotonic())))
+
+
+def _on_end(project_id, job, status):
+    """What a job that has just ended came to, so the agent sees the verdict
+    without having to ask: gpt-oss never judged 23 finished jobs in 11 of 15
+    runs (round r1-baseline), among them a data reduction judged
+    check_symmetry that it went on to use in P 1, and AU contents judged
+    too_sparse that it placed four copies against. Short: the outcome, the
+    rule that fired and the first next steps; judge_job gives the rest."""
+    if status == "Failed":
+        return {"verdict": {"note": "The job failed: job_errors(job) says why."}}
+    try:
+        verdict = judge_job(project_id, job)
+    except ApiError:
+        return {}
+    if not isinstance(verdict, dict) or not verdict.get("outcome"):
+        return {}
+    out = {k: verdict[k] for k in ("outcome", "because", "missing") if verdict.get(k)}
+    out["next"] = [{k: v for k, v in step.items() if k in ("task", "inputs", "advice")}
+                   for step in (verdict.get("next") or [])[:3]]
+    out["more"] = "judge_job(job) for the numbers it read and every next step"
+    return {"verdict": out}
 
 
 @server.tool()
@@ -799,6 +916,8 @@ def wait_for_any(project_id: int, jobs: list, max_seconds: int = 45) -> dict:
                     "note": f"Not started: {', '.join(pending)}. run_job starts a job."}
         ended = [n for n, st in statuses.items() if st["status"] in TERMINAL]
         if ended or time.monotonic() >= deadline or not numbers:
+            for n in ended:
+                statuses[n].update(_on_end(project_id, n, statuses[n]["status"]))
             out = {"jobs": statuses, "ended": ended, "waited_out": not ended}
             if not ended:
                 for n in numbers:
@@ -1014,13 +1133,21 @@ def inspect_file(path: str) -> dict:
     resolution, and for an MTZ its datasets and their columns (to choose
     HKLIN_OBS_COLUMNS when it holds a native and derivatives). Says which
     task imports it: aimless_pipe for unmerged data, import_merged for
-    merged. ``path`` is read where this server runs (the desktop: your own
-    disk)."""
+    merged. For a sequence file (.seq, .fasta, .pir ...) its sequences, and
+    how to load them without typing them. ``path`` is read where this
+    server runs (the desktop: your own disk)."""
     import os
     from ccp4i2.lib.utils.files.reflection_diagnosis import diagnose_reflection_file
     path = os.path.expanduser(path)
     if not os.path.isfile(path):
         raise ApiError(f"{path}: no such file here")
+    sequences = _read_sequence_file(path)
+    if sequences is not None:
+        return {"path": path, "format": "sequence", "sequences": sequences,
+                "advice": "Do not type these out: upload_file(job, 'inputData.SEQIN', "
+                          f"local_path={path!r}) on a ProvideAsuContents job adds one contents "
+                          "row per sequence; then set each row's nCopies. mrparse and "
+                          "ProvideSequence take the same file as their SEQIN."}
     diagnosis = diagnose_reflection_file(path)
     if diagnosis.get("format") == "unknown":
         return {"path": path, "format": "unknown",
@@ -1054,6 +1181,46 @@ def inspect_file(path: str) -> dict:
     out["import_with"] = task
     out["advice"] = " ".join(advice)
     return out
+
+
+SEQUENCE_SUFFIXES = (".seq", ".fasta", ".fa", ".faa", ".pir", ".ali")
+
+
+def _read_sequence_file(path):
+    """The sequences in a FASTA, PIR or plain sequence file, as [{name,
+    length, sequence}]; None for a file that is not one. inspect_file said
+    only "unknown" for beta.seq, gamma.pir and rnase.fasta, and a small model
+    that could not see them typed sequences instead: a 22-residue RNase, a
+    placeholder "YOUR_SEQUENCE", an invented GerE (gpt-oss, round r1-baseline,
+    seven of fifteen runs)."""
+    if not str(path).lower().endswith(SEQUENCE_SUFFIXES):
+        return None
+    try:
+        text = Path(path).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    records, name, lines, skip_title = [], None, [], False
+    for line in text.splitlines():
+        if line.startswith(">"):
+            if lines or name is not None:
+                records.append((name, lines))
+            header = line[1:].strip()
+            # PIR: ">P1;name", and the next line is a title, not sequence
+            skip_title = bool(re.match(r"^[A-Z][A-Z0-9];", header))
+            name, lines = (header.split(";", 1)[1] if skip_title else header).strip(), []
+        elif skip_title:
+            skip_title = False
+        else:
+            lines.append(line)
+    if lines or name is not None:
+        records.append((name, lines))
+    out = []
+    for i, (name, lines) in enumerate(records):
+        sequence = re.sub(r"[^A-Za-z]", "", "".join(lines)).upper()
+        if sequence:
+            out.append({"name": name or f"sequence {i + 1}", "length": len(sequence),
+                        "sequence": sequence})
+    return out or None
 
 
 SEQUENCE_TASKS = ("ProvideSequence", "ProvideAsuContents")

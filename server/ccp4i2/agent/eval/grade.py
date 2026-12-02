@@ -45,6 +45,23 @@ ALIASES = {"P 1 2 1": "P 2", "P 1 21 1": "P 21", "C 1 2 1": "C 2", "H 3": "R 3",
            "C 1 2 1": "C 2", "I 1 2 1": "C 2"}
 
 
+# The eleven enantiomorphic pairs: the same point group, opposite hands.
+# Refinement does not settle a hand; MR does, so a scenario that names a
+# hand expects that hand. A scenario unsure of the hand names the point
+# group ("P 6 2 2"), which matches either.
+ENANTIOMORPHS = [frozenset(pair.split("/")) for pair in (
+    "P41/P43 P4122/P4322 P41212/P43212 P31/P32 P3112/P3212 P3121/P3221 "
+    "P61/P65 P62/P64 P6122/P6522 P6222/P6422 P4132/P4332").split()]
+
+
+def opposite_hands(a, b):
+    """True when the two symbols are an enantiomorphic pair."""
+    if not a or not b:
+        return False
+    ca, cb = (re.sub(r"\s+", "", str(x)) for x in (a, b))
+    return ca != cb and frozenset((ca, cb)) in ENANTIOMORPHS
+
+
 def point_group(symbol):
     """'P 21 21 21', 'P212121' and 'P 2 2 2' all give 'P 2 2 2'; 'C 1 2 1'
     and 'C 2' give 'C 2'; 'R 3' and 'H 3' give 'R 3'. Enough to call a
@@ -218,7 +235,8 @@ def grade_run(run_dir, scenario, facade, project_ids):
 
     sg_ok = None
     if expect.get("spacegroup") and final["spacegroup"]:
-        sg_ok = point_group(expect["spacegroup"]) == point_group(final["spacegroup"])
+        sg_ok = (point_group(expect["spacegroup"]) == point_group(final["spacegroup"])
+                 and not opposite_hands(expect["spacegroup"], final["spacegroup"]))
     rfree_ok = final["rfree"] is not None and final["rfree"] <= float(expect["rfree_max"])
 
     outcomes = [j.get("outcome") for j in jobs if j.get("outcome")]

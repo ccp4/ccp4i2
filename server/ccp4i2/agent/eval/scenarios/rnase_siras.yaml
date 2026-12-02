@@ -21,5 +21,8 @@ expect:
   rfree_max: 0.35
   components:
     - {name: RNase Sa, sequence: rnase.fasta, copies: 2}
-  route_hint: import_merged for native and each derivative (separate files), crank2 SIRAS with the Hg derivative, refine
+  route_hint: import_merged for native and each derivative (separate files), crank2 SIRAS with the iodine derivative, modelcraft, refine
+  # Not Hg: its import measured no anomalous signal (L-test 0.426), and Crank2
+  # with it failed at dmfull in both runs of round r1-baseline; Haiku solved
+  # it with I (anomalous measurable to 2.93 A, crank2 job 8, R-free 0.293).
 budget_hours: 4

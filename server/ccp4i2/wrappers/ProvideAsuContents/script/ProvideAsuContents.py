@@ -104,8 +104,13 @@ class ProvideAsuContents(CPluginScript):
 
         items = self.container.inputData.ASU_CONTENT
         key = lambda polymer, sequence: f"{str(polymer).upper()}:{re.sub(r'[^A-Za-z]', '', str(sequence))}"
-        for i in reversed(range(len(items))):  # rows with no sequence give way
-            if not str(items[i].sequence).strip():
+        for i in reversed(range(len(items))):
+            # Rows with no sequence give way, and so do placeholder rows: a
+            # typed "YOUR_SEQUENCE" or "%TITLE ..." with no name blocked the
+            # run while the uploaded file's row sat beside it (gpt-oss, round
+            # r1-baseline, gamma_mr_seq: one step from a solve)
+            seq = re.sub(r"\s", "", str(items[i].sequence))
+            if not seq or re.search(r"[^A-Za-z*-]", seq) or not str(items[i].name).strip():
                 items.pop(i)
         present = {key(item.polymerType, item.sequence): item for item in items}
         added = folded = 0

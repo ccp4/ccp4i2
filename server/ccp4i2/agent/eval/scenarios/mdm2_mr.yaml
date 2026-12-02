@@ -16,10 +16,12 @@ prompt: |
   data, solve the structure by molecular replacement and refine the protein. The
   ligand may be left unmodelled.
 expect:
-  spacegroup: P 61 2 2
-  rfree_max: 0.26
+  spacegroup: P 6 2 2   # point group: the hand (61 or 65) is not verified against the deposited entry
+  rfree_max: 0.30       # the ligand stays unmodelled and no waters are asked for; both r1-baseline runs placed in P 65 2 2 and sat at 0.305-0.338
   components:
     - {name: MDM2, sequence: 4hg7.seq, copies: 1}
   route_hint: aimless_pipe, phaser_simple_phil (remove the ligand from the model), refine
-notes: The unmerged file carries P 6 2 2; the point group is 622 and aimless decides the screw axis.
+notes: |
+  The unmerged file carries P 6 2 2; aimless cannot tell 61 from 65, MR does.
+  Round r1-baseline: Haiku 0.305, gpt-oss 0.338, both in P 65 2 2.
 budget_hours: 2

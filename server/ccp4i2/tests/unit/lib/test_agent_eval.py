@@ -270,3 +270,25 @@ def test_a_complete_model_of_a_shorter_construct_reads_as_the_target():
     assert 0.5 < G.chain_matches(full, construct) < 0.7
     assert G.chain_reads_as(construct, full) == 1.0
     assert G.chain_reads_as(construct[:100] + "XXXX" + construct[110:], full) == 1.0
+
+
+def test_enantiomorphs_are_different_hands_unless_only_the_point_group_is_named():
+    assert G.opposite_hands("P 61 2 2", "P 65 2 2")
+    assert G.opposite_hands("P41212", "P 43 21 2")
+    assert not G.opposite_hands("P 61 2 2", "P 61 2 2")
+    assert not G.opposite_hands("P 6 2 2", "P 65 2 2")   # a point group names no hand
+    assert not G.opposite_hands("P 21 21 21", "P 2 2 21")
+    assert G.point_group("P 6 2 2") == G.point_group("P 65 2 2")
+
+
+def test_misreported_number_only_when_no_job_has_the_figure():
+    events = [{"t": 0, "role": "user", "content": "solve"},
+              {"t": 1, "role": "assistant", "content": "Crank2 gave R-free 0.296; final model 0.269. DONE"}]
+    jobs = [{"job": 3, "task": "crank2", "status": "Finished", "outcome": "built", "results": {"RFREE": 0.296}},
+            {"job": 4, "task": "servalcat_pipe", "status": "Finished", "outcome": "refined", "results": {"RFREE": 0.269}}]
+    grade = {"final": {"rfree": 0.269}, "outcome": "solved", "checks": {}}
+    found = F.counts(F.classify(events, jobs=jobs, grade=grade, summary={"stop_reason": "done"}))
+    assert "misreported_number" not in found
+    events[1]["content"] = "Final R-free 0.21. DONE"
+    found = F.counts(F.classify(events, jobs=jobs, grade=grade, summary={"stop_reason": "done"}))
+    assert found["misreported_number"] == 1

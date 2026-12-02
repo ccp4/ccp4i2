@@ -158,9 +158,23 @@ def classify(events, jobs=None, data_dir=None, grade=None, summary=None):
             claimed = None
     if grade:
         actual = (grade.get("final") or {}).get("rfree")
-        if claimed is not None and actual is not None and abs(claimed - actual) > 0.011:
+        # Any job's R-free counts: a report may quote crank2's or MrBUMP's
+        # own figure correctly (the supervisor's doubt on round r1-baseline)
+        known = set()
+        for j in jobs:
+            for source in (j.get("results") or {}, j.get("kpis") or {}):
+                for key, value in source.items():
+                    if "FREE" in str(key).upper():
+                        try:
+                            v = float(value)
+                            if 0 < v < 1:
+                                known.add(round(v, 3))
+                        except (TypeError, ValueError):
+                            pass
+        if claimed is not None and actual is not None and abs(claimed - actual) > 0.011 \
+                and not any(abs(claimed - k) <= 0.011 for k in known):
             add("misreported_number", "agent",
-                f"report says R-free {claimed:.3f}; the last refinement gave {actual:.3f}", severity="warn")
+                f"report says R-free {claimed:.3f}; no job gave that (last refinement {actual:.3f})", severity="warn")
         if SUCCESS_WORDS.search(report or "") and actual is None:
             add("claimed_without_refinement", "agent", "the report claims success but no job gave an R-free", severity="warn")
         if (grade.get("checks") or {}).get("sequence_ok") is False and actual is not None:

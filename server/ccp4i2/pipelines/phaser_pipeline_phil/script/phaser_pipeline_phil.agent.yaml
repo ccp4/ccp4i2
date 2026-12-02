@@ -165,6 +165,7 @@ results:
     xpath: .//Strategy/Attempt[1]
     attribute: llg
     type: float
+    optional: true   # a single-search run writes no Strategy/Attempt
     meaning: >
       LLG when the first component was placed, at that search's resolution
       (BetaBlip 4 190.1 at 4.96 A). Cumulative, not per component.
