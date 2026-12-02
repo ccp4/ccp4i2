@@ -237,6 +237,38 @@ class phaser_pipeline_phil(AsuCompositionFromContext, PhilPluginScript):
                                               encoding="utf-8")
         os.replace(tmp, target)
 
+    def recordModelSequence(self, model):
+        """program.xml <ModelSequence>: each chain of the refined model, the
+        AU kind it aligns to and the identity, and MinIdentity. The judgement
+        reads MinIdentity to send a placed homologue to be rebuilt into the
+        target sequence before final refinement: with nothing recording it,
+        agents refined 3a5e's sequence into RNase Sa (R-free 0.232) and a
+        TEM variant into BetaBlip and called the structures solved (rounds
+        r1-baseline and r2, 2026-12-02). Nothing is written without an
+        ASUFILE or a model."""
+        inp = self.container.inputData
+        asufile = getattr(inp, "ASUFILE", None)
+        if asufile is None or not asufile.isSet() or model is None or not model.isSet():
+            return
+        try:
+            from ccp4i2.lib.utils.formats.model_coverage import (
+                asu_kinds, chain_assignments, model_sequence_summary)
+            summary = model_sequence_summary(chain_assignments(str(model.fullPath), asu_kinds(asufile)))
+        except Exception as err:  # noqa: BLE001 - a record, never a failure of the job
+            print(f"ModelSequence not recorded: {err}")
+            return
+        if not summary["chains"]:
+            return
+        for old in self.xmlroot.findall("ModelSequence"):
+            self.xmlroot.remove(old)
+        element = etree.SubElement(self.xmlroot, "ModelSequence")
+        for chain in summary["chains"]:
+            etree.SubElement(element, "Chain", id=str(chain["id"]), kind=str(chain["kind"] or ""),
+                             identity=f"{chain['identity']:.1f}")
+        if summary["min_identity"] is not None:
+            etree.SubElement(element, "MinIdentity").text = f"{summary['min_identity']:.1f}"
+        self._writeXML()
+
     # -- the steps after Phaser ------------------------------------------------
     def harvestPhaser(self):
         outputs, mine = self.phaserPlugin.container.outputData, self.container.outputData
@@ -369,6 +401,7 @@ class phaser_pipeline_phil(AsuCompositionFromContext, PhilPluginScript):
             self.harvestFile(outputs.XYZOUT, mine.XYZOUT_REFMAC)
             self.appendXML(plugin.makeFileName("PROGRAMXML"), "REFMAC")
             mine.PERFORMANCEINDICATOR.set(outputs.PERFORMANCEINDICATOR)
+            self.recordModelSequence(mine.XYZOUT_REFMAC)
         except Exception as err:
             self.appendErrorReport(210, str(err), severity=CCP4ErrorHandling.SEVERITY_ERROR)
             self.reportStatus(CPluginScript.FAILED)

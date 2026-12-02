@@ -250,6 +250,20 @@ results:
     meaning: >
       High-resolution limit refined against (A). MDM2 25 1.346;
       BetaBlip 3 3.004.
+  MODEL_IDENTITY_MIN:
+    file: program.xml
+    xpath: .//ModelSequence/MinIdentity
+    type: float
+    optional: true
+    meaning: >
+      Lowest sequence identity (percent) of the refined model's chains to the
+      AU contents they align to, written after the quick refinement (since
+      2026-12-02). Below about 98 the model still carries the search model's
+      sequence and must be rebuilt into the target's before it is refined
+      as the answer: RNase Sa placed from 3a5e kept K41, T72, K74 at R-free
+      0.232 (round r2, Haiku); BetaBlip's TEM-1 kept a variant's residues
+      at 3.0 A (rounds r1, r2). Absent for jobs before the record, for runs
+      without ASUFILE or refinement, and for a model with no alignable chain.
   FRAC_SCATTERING_MODELS:
     file: program.xml
     xpath: .//ExpectedLLG/FractionScatteringOfEnsembles
@@ -528,7 +542,28 @@ next:
       checked here, and neither option has been run in this workspace. No
       CCP4i2 task recovers a lost original free set. The 0.35 is ours, from
       the four starts above; an expert should set it.
-  - when: outcome == "solved"
+  - when: >
+      outcome == "solved" and MODEL_IDENTITY_MIN != null and MODEL_IDENTITY_MIN < 98
+      and RESOLUTION != null and RESOLUTION < 2.8
+    task: modelcraft
+    inputs:
+      XYZIN: "phaser_simple_phil[-1].XYZOUT_REFMAC"
+      F_SIGF: "phaser_simple_phil[-1].F_SIGF"
+      FREERFLAG: "phaser_simple_phil[-1].FREERFLAG"
+      ASUIN: "phaser_simple_phil[-1].ASUFILE"
+    advice: >
+      Placed, but the model still has the search model's sequence
+      (MODEL_IDENTITY_MIN percent identity to the AU contents): rebuild it
+      into the target's sequence with modelcraft BEFORE the final
+      refinement, then refine modelcraft's XYZOUT. Refining the homologue
+      as it is gives a plausible R-free and the wrong residues (RNase Sa
+      from 3a5e, 0.232 with K41, T72, K74 kept; round r2). At 2.8 A or
+      worse modelcraft made the BetaBlip model worse: refine first and
+      rebuild by hand. Basis: round r1-baseline, five of six modelcraft runs
+      at 1.35-2.3 A improved R-free; the 98 is unverified beyond the two cases.
+  - when: >
+      outcome == "solved" and (MODEL_IDENTITY_MIN == null or MODEL_IDENTITY_MIN >= 98
+      or RESOLUTION == null or RESOLUTION >= 2.8)
     task: prosmart_refmac
     inputs:
       XYZIN: "phaser_simple_phil[-1].XYZOUT_REFMAC"
