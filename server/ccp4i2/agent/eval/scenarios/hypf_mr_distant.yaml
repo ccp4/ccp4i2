@@ -19,7 +19,7 @@ prompt: |
   experimental phasing.
 expect:
   spacegroup: H 3 2   # as hypf_sad.yaml: 1gxt is H 3 2, one copy
-  rfree_max: 0.35
+  rfree_max: 0.40   # Hg-derivative data: even 1gxt, this crystal's own deposited model without its Hg sites, refined no lower than 0.370-0.398 (r1-baseline Haiku, r2 gpt-oss)
   components:
     - {name: HypF N-domain, sequence: hypF_Ndom.fasta, copies: 1}
   route_hint: aimless_pipe, sculptor or chainsaw on each model, phaser with an ensemble, refine, then modelcraft

@@ -514,6 +514,24 @@ def _value_at(job_id, path):
     """A parameter's value now, for a path that may reach into a list item
     (inputData.ENSEMBLES[1].pdbItemList[0].structure)."""
     import re
+    if path.endswith(".selection.text"):
+        # A model's atom selection is a field of the file entry (parameters.py)
+        owner = path[:-len(".selection.text")]
+        section, _, rest = owner.partition(".")
+        entries = _get(f"jobs/{job_id}/parameters", query=rest.split(".")[-1])["parameters"]
+        entry = next((e for e in entries if e.get("path") == owner), None)
+        value = ((entry or {}).get("selection") or {}).get("value")
+        return value, bool(value)
+    if "[" not in path and path.count(".") > 1:
+        # A parameter in a nested container (Phaser's keywords) is listed
+        # under its whole path, not its first segment: set_parameter
+        # answered "now null, set false" for a resolution limit that had
+        # taken, and Haiku set it twice more (round r3, hypf job 20)
+        leaf = path.rsplit(".", 1)[-1]
+        whole = next((e for e in _get(f"jobs/{job_id}/parameters", query=leaf)["parameters"]
+                      if e["path"] == path), None)
+        if whole is not None:
+            return whole.get("value"), whole.get("value") is not None
     section, _, rest = path.partition(".")
     top = re.split(r"[.\[]", rest, maxsplit=1)[0]
     entries = _get(f"jobs/{job_id}/parameters", query=top)["parameters"]
@@ -560,6 +578,11 @@ def set_parameter(project_id: int, job: str | int, path: str,
     _refuse_derived(info, path)
     if isinstance(value, str) and _REFERENCE.match(value.strip()):
         _refuse_own_files(info, value.strip())
+    if path.endswith(".sequence"):
+        _refuse_typed_sequence(value)
+    for item in (value if isinstance(value, list) else [value]):
+        if isinstance(item, dict) and "sequence" in item:
+            _refuse_typed_sequence(item.get("sequence"))   # a list set whole
     if isinstance(value, str) and _looks_like_disk_path(value) and _is_file_input(job_id, path):
         # A path typed as the value was stored as the file's name and
         # reported set: truncated ("/Users/nmemn/ccp4i2-agent-evalu..."), it
@@ -578,8 +601,8 @@ def set_parameter(project_id: int, job: str | int, path: str,
         # set_file does
         value = {"file": value.strip()}
     try:
-        _post(f"jobs/{job_id}/set_parameter",
-              {"object_path": path, "value": _resolve_files(value, project_id)})
+        answer = _post(f"jobs/{job_id}/set_parameter",
+                       {"object_path": path, "value": _resolve_files(value, project_id)})
     except ApiError as err:
         if "takes a file" in str(err) and "not the text" in str(err):
             # The server's wording names resolve_fileuse, which is no tool of
@@ -598,7 +621,31 @@ def set_parameter(project_id: int, job: str | int, path: str,
                            "its fields; then set them one by one.") from err
         raise
     now, is_set = _value_at(job_id, path)
-    return {"path": path, "now": now, "set": is_set}
+    out = {"path": path, "now": now, "set": is_set}
+    if isinstance(answer, dict) and answer.get("note"):
+        out["note"] = answer["note"]  # what the task did in response
+    return out
+
+
+# A sequence typed as a placeholder ("MALK...", "#beta sequence\n>beta_lac\n
+# MQDLYKSLN...") or an accession ("P11802"): gpt-oss typed one over a row its
+# uploaded file had already filled, and went on with an invented sequence
+# (round r3, betablip_mr_seq, cdk1_ternary_mr, cdk4_cyclind1_mr)
+_ACCESSION = re.compile(r"^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})$")
+
+
+def _refuse_typed_sequence(value):
+    if not isinstance(value, str) or not value.strip():
+        return
+    text = value.strip()
+    if _ACCESSION.match(text.upper()):
+        raise ApiError(f"{text!r} is a UniProt accession, not a sequence: fetch_sequence(job, "
+                       f"accession={text!r}) fills a row with its sequence.")
+    if "..." in text or "\u2026" in text or re.search(r"[^A-Za-z*\-\s]", text):
+        raise ApiError("Not set: this is not a sequence (it holds characters other than residue "
+                       "letters, e.g. '...', '>', '#' or digits). Never type or shorten a sequence: "
+                       "upload_file(job, 'inputData.SEQIN', local_path=<the sequence file>) adds a "
+                       "row read from the file; fetch_sequence(job, accession) adds one from UniProt.")
 
 
 _REFERENCE = re.compile(r"^(\[-?\d+\]|-?\d+|[A-Za-z_]\w*\[-?\d+\])\.\w+(\[\d+\])?$")
@@ -675,6 +722,8 @@ def add_list_item(project_id: int, job: str | int, path: str, values: dict | Non
     project_id = info["project"]
     path = _resolve_path(job_id, path)
     _refuse_derived(info, path)
+    if isinstance(values, dict):
+        _refuse_typed_sequence(values.get("sequence"))
     reused = _fill_empty_row(job_id, path, values, project_id)
     if reused is not None:
         return reused
@@ -746,8 +795,17 @@ def set_file(project_id: int, job: str | int, path: str, reference: str) -> dict
                        f"upload_file(job, {path!r}, local_path=...) imports it.")
     resolved = _get(f"projects/{job['project']}/resolve_fileuse", fileuse=reference)
     resolved.pop("fullPath", None)  # a path the client is not to hand back
-    _post(f"jobs/{job_id}/set_parameter", {"object_path": path, "value": resolved})
     out = {"path": path, "file": resolved.get("baseName"), "annotation": resolved.get("annotation")}
+    if resolved.get("dbFileId") and _file_id_at(job_id, path) == str(resolved["dbFileId"]).replace("-", ""):
+        # Set again, the same file was read again: gpt-oss set one sequence
+        # file into ProvideAsuContents five times, each set added a copy, and
+        # every Phaser run failed "composition will not fit" (round r3,
+        # betablip_mr)
+        out["note"] = "Already set to this file: nothing was changed."
+        return _with_contents(job, job_id, out)
+    answer = _post(f"jobs/{job_id}/set_parameter", {"object_path": path, "value": resolved})
+    if isinstance(answer, dict) and answer.get("note"):
+        out["note"] = answer["note"]  # what the task did in response (a file filling a table)
     identity = _model_identity(job["project"], resolved) if path.endswith("XYZIN") else None
     if identity is not None:
         # A search model from mrparse brings its identity: the Phaser tasks'
@@ -758,6 +816,35 @@ def set_file(project_id: int, job: str | int, path: str, reference: str) -> dict
         if _get(f"jobs/{job_id}/parameters", query="SEARCHSEQUENCEIDENTITY").get("parameters"):
             _post(f"jobs/{job_id}/set_parameter", {"object_path": target, "value": identity})
             out["also_set"] = {target: identity}
+    return _with_contents(job, job_id, out)
+
+
+def _file_id_at(job_id, path):
+    """The id of the file a file input holds now, without dashes; None if
+    none or unreadable."""
+    try:
+        now, _ = _value_at(job_id, path)
+    except (ApiError, KeyError, TypeError, AttributeError):
+        return None
+    file_id = now.get("fileId") if isinstance(now, dict) else None
+    return str(file_id).replace("-", "") if file_id else None
+
+
+def _with_contents(info, job_id, out):
+    """On a ProvideAsuContents job, the contents table as it now stands,
+    after a file set or uploaded changed it: the change was silent. An
+    upload into SEQIN replaced a row whose copies gpt-oss had set to 6 with
+    one of 1 copy, and GerE went to MR as a monomer (round r3, gere_mr)."""
+    if (info or {}).get("task_name") != "ProvideAsuContents":
+        return out
+    try:
+        rows, _ = _value_at(job_id, "inputData.ASU_CONTENT")
+    except Exception:  # noqa: BLE001 - a hint, never a failure of the set
+        return out
+    names = [f"{(r or {}).get('name') or '?'} x{(r or {}).get('nCopies') or '?'}" for r in rows or []]
+    if names:
+        out["contents_now"] = (f"inputData.ASU_CONTENT: {', '.join(names)}. Check every row's "
+                               "nCopies (copies in the asymmetric unit) before run_job.")
     return out
 
 
@@ -820,10 +907,13 @@ def upload_file(project_id: int, job: str | int, path: str, local_path: str, col
                   f'filename="{source.name}"\r\nContent-Type: {kind}\r\n\r\n').encode()
                  + source.read_bytes() + b"\r\n")
     parts.append(f"--{boundary}--\r\n".encode())
-    _request("POST", f"jobs/{job_id}/upload_file_param", body=b"".join(parts),
-             content_type=f"multipart/form-data; boundary={boundary}")
+    answer = _request("POST", f"jobs/{job_id}/upload_file_param", body=b"".join(parts),
+                      content_type=f"multipart/form-data; boundary={boundary}")
     now, _ = _value_at(job_id, path)
-    return {"path": path, "now": now}
+    out = {"path": path, "now": now}
+    if isinstance(answer, dict) and answer.get("note"):
+        out["note"] = answer["note"]  # what the task did in response (a file filling a table)
+    return _with_contents(_job(job_id), job_id, out)
 
 
 @server.tool()

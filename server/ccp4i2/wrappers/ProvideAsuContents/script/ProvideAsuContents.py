@@ -104,14 +104,26 @@ class ProvideAsuContents(CPluginScript):
 
         items = self.container.inputData.ASU_CONTENT
         key = lambda polymer, sequence: f"{str(polymer).upper()}:{re.sub(r'[^A-Za-z]', '', str(sequence))}"
+        carried, gave_way = None, 0
         for i in reversed(range(len(items))):
             # Rows with no sequence give way, and so do placeholder rows: a
             # typed "YOUR_SEQUENCE" or "%TITLE ..." with no name blocked the
             # run while the uploaded file's row sat beside it (gpt-oss, round
-            # r1-baseline, gamma_mr_seq: one step from a solve)
+            # r1-baseline, gamma_mr_seq: one step from a solve). A copy count
+            # set on the row that gives way is kept for the one that
+            # replaces it: gpt-oss set nCopies 6 for GerE, then uploaded the
+            # sequence, and the AU went to MR as a monomer (round r3)
             seq = re.sub(r"\s", "", str(items[i].sequence))
             if not seq or re.search(r"[^A-Za-z*-]", seq) or not str(items[i].name).strip():
+                try:
+                    if items[i].nCopies.isSet() and int(items[i].nCopies) > 1:
+                        carried = int(items[i].nCopies)
+                except (TypeError, ValueError):
+                    pass
+                gave_way += 1
                 items.pop(i)
+        if gave_way != 1:
+            carried = None   # several rows gave way: whose count was meant is not known
         present = {key(item.polymerType, item.sequence): item for item in items}
         added = folded = 0
         for entry in entries:
@@ -128,7 +140,8 @@ class ProvideAsuContents(CPluginScript):
             item.name.set(re.sub(r"[^A-Za-z0-9_]", "_", str(entry.get("name") or "sequence")))
             if entry.get("description"):
                 item.description.set(str(entry["description"]))
-            item.nCopies.set(copies)
+            # the one row that gave way lends its copies to the one row that replaces it
+            item.nCopies.set(carried if carried and len(entries) == 1 else copies)
             present[key(entry["polymerType"], entry["sequence"])] = item
             added += 1
         parts = [f"{chains} chain{'' if chains == 1 else 's'} from {label}"]

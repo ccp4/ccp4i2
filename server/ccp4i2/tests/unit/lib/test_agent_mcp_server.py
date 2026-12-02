@@ -782,3 +782,69 @@ def test_a_fetched_sequence_says_what_comes_next(api):
     assert "CDK4 x2" in out["then"] and "run_job" in out["then"] and "MAT" not in out["then"]
     answers[("GET", "jobs/7")] = {"id": 7, "project": 3, "task_name": "ProvideSequence"}
     assert "ProvideAsuContents" in mcp_server.fetch_sequence(3, "5", "P11802")["then"]
+
+
+def test_set_file_of_the_file_already_held_changes_nothing(api):
+    # gpt-oss set one sequence file into ProvideAsuContents five times; each
+    # set added a copy of TEM-1 and Phaser refused the composition (round r3)
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3, "task_name": "ProvideAsuContents"}
+    answers[("GET", "projects/3/resolve_fileuse")] = {
+        "project": "p", "baseName": "beta.seq", "dbFileId": "2f88f2a75a5c46639a398117f66dac1d"}
+    answers[("GET", "jobs/7/parameters")] = {"parameters": [
+        {"path": "inputData.SEQIN", "value": {"file": "beta.seq",
+                                              "fileId": "2f88f2a7-5a5c-4663-9a39-8117f66dac1d"}},
+        {"path": "inputData.ASU_CONTENT", "value": [{"name": "Beta", "nCopies": 1}]}]}
+    out = mcp_server.set_file(3, "5", "inputData.SEQIN", "2f88f2a75a5c46639a398117f66dac1d")
+    assert "nothing was changed" in out["note"]
+    assert "Beta x1" in out["contents_now"]
+    assert not any(c[0] == "POST" for c in calls)
+
+
+def test_set_file_says_what_the_task_did_and_the_contents_now(api):
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3, "task_name": "ProvideAsuContents"}
+    answers[("GET", "projects/3/resolve_fileuse")] = {"project": "p", "baseName": "gere.fasta", "dbFileId": "f"}
+    answers[("POST", "jobs/7/set_parameter")] = {"note": "1 chain from gere.fasta: 1 new row"}
+    answers[("GET", "jobs/7/parameters")] = {"parameters": [
+        {"path": "inputData.SEQIN"},
+        {"path": "inputData.ASU_CONTENT", "value": [{"name": "Chain_gere", "nCopies": 1}]}]}
+    out = mcp_server.set_file(3, "5", "inputData.SEQIN", "[1].SEQIN")
+    assert out["note"] == "1 chain from gere.fasta: 1 new row"
+    assert "Chain_gere x1" in out["contents_now"]
+
+
+@pytest.mark.parametrize("typed, says", [
+    ("P11802", "fetch_sequence"),
+    ("MALK...", "upload_file"),
+    ("#beta sequence\n>beta_lac\nMQDLYKSLN...", "upload_file"),
+])
+def test_a_typed_placeholder_or_accession_is_not_a_sequence(api, typed, says):
+    # round r3: "P11802" (cdk4), "MALK..." (cdk1), "#beta sequence..." (betablip_mr_seq)
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3, "task_name": "ProvideAsuContents"}
+    with pytest.raises(ToolError, match=says):
+        mcp_server.set_parameter(3, "5", "inputData.ASU_CONTENT[0].sequence", typed)
+    with pytest.raises(ToolError, match=says):
+        mcp_server.add_list_item(3, "5", "inputData.ASU_CONTENT", {"name": "CDK4", "sequence": typed})
+    assert not any(c[0] == "POST" for c in calls)
+
+
+def test_a_typed_sequence_of_residue_letters_is_set(api):
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3, "task_name": "ProvideAsuContents"}
+    answers[("GET", "jobs/7/parameters")] = {"parameters": [{"path": "inputData.ASU_CONTENT", "value": [{}]}]}
+    mcp_server.set_parameter(3, "5", "inputData.ASU_CONTENT[0].sequence", "MAHKQIYYSD\nKYFDEHYEY")
+    assert any(c[:2] == ("POST", "jobs/7/set_parameter") for c in calls)
+
+
+def test_a_nested_keyword_reads_back_as_set(api):
+    # Phaser's keywords are listed under their whole path: set_parameter said
+    # "now null, set false" for a limit that had taken (round r3, hypf job 20)
+    _, answers = api
+    path = ("controlParameters.phaser.phaser__keywords.phaser__keywords__resolution."
+            "phaser__keywords__resolution__high")
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3}
+    answers[("GET", "jobs/7/parameters")] = {"parameters": [{"path": path, "value": 3.0, "set": True}]}
+    out = mcp_server.set_parameter(3, "5", path, 3)
+    assert out["now"] == 3.0 and out["set"] is True

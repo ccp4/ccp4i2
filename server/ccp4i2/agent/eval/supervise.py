@@ -64,8 +64,9 @@ def survey(round_dir, config, max_excerpts=6):
     for g in grades:
         final = g.get("final") or {}
         route = " -> ".join(f"{j['task']}[{j.get('outcome') or j.get('status')}]" for j in g.get("jobs") or [])
+        rfree_text = f" R-free {final['rfree']:.3f}" if final.get("rfree") is not None else ""
         lines.append(f"- **{g['scenario']}** / {g.get('model')} / {g.get('run')}: **{g.get('outcome')}**"
-                     f"{f' R-free {final['rfree']:.3f}' if final.get('rfree') is not None else ''}"
+                     f"{rfree_text}"
                      f" (bound {(g.get('expect') or {}).get('rfree_max')}); stop: {g.get('stop_reason')}; "
                      f"{g.get('tool_calls')} tool calls")
         lines.append(f"  - route: {route or 'no jobs'}")

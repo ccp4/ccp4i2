@@ -118,6 +118,14 @@ def describe(obj, path):
         mime = _qualifier(obj, "mimeTypeName")
         if mime:
             entry["file_type"] = str(mime)
+        selection = getattr(getattr(obj, "selection", None), "text", None)
+        if selection is not None and path.startswith("inputData."):
+            # A model's atom selection ("A/" for one chain) is a field of the
+            # file, so it was listed nowhere: Haiku looked for it on Phaser and
+            # coordinate_selector, whose only purpose it is, found none, and
+            # made three selector jobs it never ran (round r3, cdk1 jobs 5-7)
+            entry["selection"] = {"path": f"{path}.selection.text",
+                                  "value": str(selection) if _is_set(selection) else ""}
     if isinstance(obj, CList):
         # Set a list whole, as the interface does: a JSON array of items
         try:

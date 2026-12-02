@@ -292,6 +292,27 @@ results:
       Copies of the search model asked for. FRAC_SCATTERING_MODELS is for
       one copy: multiply by this for the fraction of the AU the search
       covers (cdk4-cyclind1 job 10: 0.416 x 2 = 0.83).
+  SEARCHSEQUENCEIDENTITY:
+    file: params.xml
+    xpath: .//inputData/SEARCHSEQUENCEIDENTITY
+    type: float
+    optional: true     # absent at its default, 0.9
+    meaning: >
+      The identity Phaser was told the search model has, as a fraction.
+      Absent at the default 0.9 (HypF gpt-oss r1-baseline jobs 4-5, 2acy
+      given as it was); 0.35 in HypF Haiku r3 job 4; 0.92 for CDK4's 6p8e_B
+      from mrparse (gpt-oss r1-baseline jobs 9, 13).
+  XYZIN_ANNOTATION:
+    file: params.xml
+    xpath: .//inputData/XYZIN/annotation
+    type: str
+    optional: true
+    meaning: >
+      The search model's annotation: "Imported from 2acy.pdb" for a file
+      uploaded as it was (HypF Haiku jobs 4-6, round r3), "Edited search
+      model" for a sculptor output (CDK1 Haiku jobs 8-11, round r3), "PDB
+      hit: ..." for an mrparse model. Tells an untrimmed homologue from an
+      edited one.
   INPUT_FIXED:
     file: params.xml
     xpath: .//inputData/INPUT_FIXED
@@ -699,6 +720,29 @@ next:
       phaser_rnp_pipeline_phil refines the placed domains as rigid bodies.
       MDM2 25 also trips this (104 against 600) for the first reason: a
       57%-identity model of a single small domain.
+  - when: >
+      outcome == "failed" and XYZIN_ANNOTATION != null
+      and XYZIN_ANNOTATION != "Edited search model"
+      and XYZIN_ANNOTATION != "Positioned coordinates for solution 1"
+      and (SEARCHSEQUENCEIDENTITY == null or SEARCHSEQUENCEIDENTITY < 0.5)
+    task: sculptor
+    inputs:
+      XYZIN: "phaser_simple_phil[-1].XYZIN"
+    advice: >
+      The model went to Phaser as it was given, untrimmed. For a distant
+      homologue (identity below about 30-40%) trim it first: set
+      ALIGNMENTORSEQUENCEIN to SEQUENCE, SEQUENCEIN the target's sequence
+      file and CHAINIDS the model chain, then search again with sculptor's
+      XYZOUT and its IDENTITY / 100 as SEARCHSEQUENCEIDENTITY (sculptor's
+      own next step). Do this for each model you were given. Several
+      trimmed models of the same molecule can then go to phaser_pipeline_phil
+      as ONE ensemble only after they are superposed (phaser_ensembler
+      superposes a list of models; not yet run in this workspace); an
+      ensemble of unsuperposed files is refused or fails. Basis: HypF
+      (round r3, both agents): three untrimmed acylphosphatases at
+      25-38% identity, eleven searches, search TFZ 4.0-4.6 and LLG 16-22
+      against an expected 45-213; no agent trimmed a model. That trimming
+      rescues HypF is not yet shown.
   - when: outcome != "solved" and FRAC_SCATTERING_MODELS >= 0.9 and RFREE >= 0.45
     advice: >
       CHECK the composition before trusting the expected LLG: Phaser took
@@ -754,6 +798,7 @@ next:
       phaser_pipeline_phil.
 
 sources:
+  - "run: round r3 hypf_mr_distant, Haiku jobs 4-6 and 18, gpt-oss jobs 4-5 (untrimmed 25-38% models, every search failed)"
   - docs/multi-component-mr.md (the three routes for a complex; what "already placed" means)
   - server/ccp4i2/lib/utils/formats/model_coverage.py (which AU kinds a model covers; warning 222)
   - "run: CDK4_CyclinD1 jobs 3 and 9 (phaser_simple_phil, complex template cdk4_cycd1_ab.pdb, 1 and 2 copies; TFZ 27.5; 22.1 and 32.0; R-free 0.404)"
