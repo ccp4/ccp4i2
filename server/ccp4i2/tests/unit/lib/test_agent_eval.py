@@ -108,6 +108,14 @@ def test_model_specs():
     ("P 21 21 21", "P 2 2 21", True),
     ("P 21 21 21", "C 2 2 21", False),
     ("F 4 3 2", "I 4 3 2", False),
+    ("P212121", "P 21 21 21", True),
+    ("P3221", "P 32 2 1", True),
+    ("P4212", "P 4 21 2", True),
+    ("I4132", "I 41 3 2", True),
+    ("P6522", "P 61 2 2", True),
+    ("H 3 2", "R 3 2", True),
+    ("P 21 21 2", "P 2 2 21", True),
+    ("P 3 1 2", "P 3 2 1", False),
 ])
 def test_point_group(a, b, same):
     assert (G.point_group(a) == G.point_group(b)) is same

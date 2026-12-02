@@ -28,16 +28,37 @@ SCREW = re.compile(r"\b([2346])[1-5]\b")
 SEQUENCE_OK = 0.9    # k-mer fraction below which a built chain still reads as the homologue
 
 
+# The 65 Sohncke (chiral) space groups, the only ones a protein crystallises
+# in, spaced as CCP4 writes them. A compact symbol ("P212121", as some
+# programs record it) is looked up here; the compact form is ambiguous in
+# general but not within this list.
+SOHNCKE = """P 1  P 2  P 21  C 2  P 2 2 2  P 2 2 21  P 21 21 2  P 21 21 21  C 2 2 21  C 2 2 2  F 2 2 2
+I 2 2 2  I 21 21 21  P 4  P 41  P 42  P 43  I 4  I 41  P 4 2 2  P 4 21 2  P 41 2 2  P 41 21 2  P 42 2 2
+P 42 21 2  P 43 2 2  P 43 21 2  I 4 2 2  I 41 2 2  P 3  P 31  P 32  R 3  P 3 1 2  P 3 2 1  P 31 1 2
+P 31 2 1  P 32 1 2  P 32 2 1  R 3 2  P 6  P 61  P 65  P 62  P 64  P 63  P 6 2 2  P 61 2 2  P 65 2 2
+P 62 2 2  P 64 2 2  P 63 2 2  P 2 3  F 2 3  I 2 3  P 21 3  I 21 3  P 4 3 2  P 42 3 2  F 4 3 2  F 41 3 2
+I 4 3 2  P 43 3 2  P 41 3 2  I 41 3 2"""
+SOHNCKE = re.split(r"\s{2,}|\n", SOHNCKE)
+SPACED = {sg.replace(" ", ""): sg for sg in (x.strip() for x in SOHNCKE) if sg}
+ALIASES = {"P 1 2 1": "P 2", "P 1 21 1": "P 21", "C 1 2 1": "C 2", "H 3": "R 3", "H 3 2": "R 3 2",
+           "P 2 21 21": "P 21 21 2", "P 21 2 21": "P 21 21 2", "P 21 2 2": "P 2 2 21", "P 2 21 2": "P 2 2 21",
+           "C 1 2 1": "C 2", "I 1 2 1": "C 2"}
+
+
 def point_group(symbol):
-    """'P 21 21 21' -> 'P 2 2 2'; 'P 32 2 1' -> 'P 3 2 1'; 'P 61 2 2' -> 'P 6 2 2'.
-    Enough to call a space-group choice right when only the screw axes
-    differ (which refinement, not the agent, settles); crude by design."""
+    """'P 21 21 21', 'P212121' and 'P 2 2 2' all give 'P 2 2 2'; 'C 1 2 1'
+    and 'C 2' give 'C 2'; 'R 3' and 'H 3' give 'R 3'. Enough to call a
+    space-group choice right when only the screw axes differ (which
+    refinement, not the agent, settles)."""
     if not symbol:
         return None
     s = re.sub(r"\s+", " ", str(symbol).strip())
+    s = ALIASES.get(s, s)
+    compact = s.replace(" ", "")
+    if compact in SPACED:
+        s = SPACED[compact]
     s = SCREW.sub(r"\1", s)
-    s = s.replace("C 1 2 1", "C 2").replace("P 1 2 1", "P 2").replace("P 1 21 1", "P 2")
-    s = re.sub(r"\bH\b", "R", s)
+    s = ALIASES.get(s, s)
     return s
 
 
