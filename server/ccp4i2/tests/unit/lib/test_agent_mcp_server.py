@@ -290,7 +290,8 @@ def test_sequences_are_found_and_fetched_through_the_jobs_own_methods(api):
     answers[("POST", "jobs/7/object_method")] = {"result": {"success": True, "index": 0}}
     out = mcp_server.fetch_sequence(3, "5", "P14635", residue_range="175-432", n_copies=1)
     assert out["success"]
-    method, path, body, _ = calls[-1]
+    # (then it reads the contents table back, for the "then" it answers with)
+    method, path, body, _ = next(c for c in reversed(calls) if c[1] == "jobs/7/object_method")
     assert body == {"object_path": "ProvideAsuContents", "method_name": "fetchUniProt",
                     "args": ["P14635", "175-432", None, 1]}
     answers[("POST", "jobs/7/object_method")] = {"result": {"read_as": {}, "candidates": []}}
@@ -617,3 +618,233 @@ def test_create_job_carries_the_identity_of_a_prefilled_mrparse_model(api, monke
                         if path.endswith("job_4/program.xml") else "")
     out = mcp_server.create_job(3, "phaser_simple_phil")
     assert out["job"] == "7" and out["also_set"] == {"inputData.SEARCHSEQUENCEIDENTITY": 0.51}
+
+
+def test_a_job_that_ends_comes_back_with_its_verdict(api, monkeypatch):
+    # gpt-oss never judged 23 finished jobs in round r1-baseline
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "number": "5", "task_name": "aimless_pipe", "status": 6, "project": 3}
+    answers[("GET", "jobs/7/judgement")] = {"status": "Finished", "verdict": {
+        "task": "aimless_pipe", "outcome": "check_symmetry", "because": "OTHER_LAUE_ACCEPTED != \"\"",
+        "clauses": [], "results": {}},
+        "next": [{"task": "ProvideAsuContents", "advice": "Then MR. It tests the space groups."},
+                 {"advice": "Second."}, {"advice": "Third."}, {"advice": "Fourth."}]}
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    out = mcp_server.wait_for_job(3, "5", max_seconds=5)
+    assert out["verdict"]["outcome"] == "check_symmetry"
+    assert out["verdict"]["next"][0]["task"] == "ProvideAsuContents" and len(out["verdict"]["next"]) == 3
+
+
+def test_a_failed_job_is_pointed_to_job_errors(api, monkeypatch):
+    _, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "number": "5", "task_name": "x", "status": 5, "project": 3}
+    out = mcp_server.wait_for_job(3, "5", max_seconds=5)
+    assert "job_errors" in out["verdict"]["note"]
+
+
+def test_a_refusal_carries_the_servers_reason():
+    assert mcp_server._reason({"error": "job_not_runnable", "status": 6,
+                               "reason": "job 5 is finished; clone it and run the clone"}) == \
+        "job_not_runnable: job 5 is finished; clone it and run the clone"
+    assert mcp_server._reason({"error": "Use clone API first"}) == "Use clone API first"
+
+
+def test_upload_into_a_finished_job_is_refused_with_the_way_on(api, tmp_path):
+    _, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "number": "5", "task_name": "ProvideAsuContents", "status": 6, "project": 3}
+    seq = tmp_path / "rnase.fasta"
+    seq.write_text(">rnase\nDVSGTVCL\n")
+    with pytest.raises(ToolError, match="clone_job"):
+        mcp_server.upload_file(3, "5", "inputData.ASU_CONTENT[0].source", str(seq))
+
+
+def test_a_file_given_as_text_is_answered_with_the_two_ways_to_give_one(api):
+    _, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3}
+    answers[("POST", "jobs/7/set_parameter")] = mcp_server.ApiError(
+        "inputData.HKLIN takes a file: give {\"dbFileId\": <id>} for a project file (what "
+        "resolve_fileuse returns), {\"fullPath\": <path>} or an absolute path, not the text 'beta.mtz'")
+    with pytest.raises(ToolError, match="upload_file") as err:
+        mcp_server.set_parameter(3, "5", "inputData.HKLIN", "beta.mtz")
+    assert "set_file" in str(err.value) and "resolve_fileuse" not in str(err.value)
+
+
+@pytest.mark.parametrize("name, text, expected", [
+    ("gamma.pir", ">P1;gamma\n\nMHHHHHHLVPRGSHM\nIPSITAY*\n", [("gamma", "MHHHHHHLVPRGSHMIPSITAY")]),
+    ("vapd.pir", ">P1;VapD \n\nAIPEDKEY\nDVSG\n", [("VapD", "AIPEDKEYDVSG")]),
+    ("beta.seq", ">Beta-lactamase\nHPETLVKV\nKDAEDQ\n>BLIP\nAGVMTGAK\n",
+     [("Beta-lactamase", "HPETLVKVKDAEDQ"), ("BLIP", "AGVMTGAK")]),
+    ("plain.seq", "MKV LLA\nGGT\n", [("sequence 1", "MKVLLAGGT")]),
+])
+def test_inspect_file_reads_a_sequence_file_and_says_how_to_load_it(tmp_path, name, text, expected):
+    # gpt-oss typed sequences it could not see in 7 of 15 runs (round r1-baseline)
+    path = tmp_path / name
+    path.write_text(text)
+    out = mcp_server.inspect_file(str(path))
+    assert out["format"] == "sequence"
+    assert [(s["name"], s["sequence"]) for s in out["sequences"]] == expected
+    assert "inputData.SEQIN" in out["advice"] and "upload_file" in out["advice"]
+
+
+UNMERGED_INPUTS = {"parameters": [
+    {"path": "inputData.UNMERGEDFILES", "class": "CImportUnmergedList", "set": True, "value": [None],
+     "item_fields": {"file": {"class": "CUnmergedDataFile", "label": "File"},
+                     "crystalName": {"class": "CString"}, "dataset": {"class": "CString"}}}]}
+
+
+def test_a_list_holding_one_empty_row_has_that_row_filled(api):
+    # Adding beside aimless_pipe's empty row, then filling the empty row with
+    # the same file, merged VapD with itself into P 1 (round r1-baseline)
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3}
+    answers[("GET", "jobs/7/parameters")] = UNMERGED_INPUTS
+    out = mcp_server.add_list_item(3, "5", "inputData.UNMERGEDFILES", {"crystalName": "vapd"})
+    assert out["item"] == "inputData.UNMERGEDFILES[0]" and out["length"] == 1
+    assert out["files"] == ["inputData.UNMERGEDFILES[0].file"]
+    assert not any(c[1] == "jobs/7/add_list_item" for c in calls)
+    post = next(c for c in calls if c[1] == "jobs/7/set_parameter")
+    assert post[2] == {"object_path": "inputData.UNMERGEDFILES[0].crystalName", "value": "vapd"}
+
+
+def test_a_list_with_a_filled_row_gets_a_second(api):
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3}
+    filled = {"parameters": [dict(UNMERGED_INPUTS["parameters"][0],
+                                  value=[{"file": {"file": "a.mtz"}, "crystalName": "x"}])]}
+    answers[("GET", "jobs/7/parameters")] = filled
+    answers[("POST", "jobs/7/add_list_item")] = {"item": "inputData.UNMERGEDFILES[1]"}
+    assert mcp_server.add_list_item(3, "5", "inputData.UNMERGEDFILES")["item"] == "inputData.UNMERGEDFILES[1]"
+
+
+# -- round r2 (2026-12-02) --------------------------------------------------
+
+def test_a_parameter_the_task_rebuilds_is_refused_with_the_routes(api):
+    # gpt-oss built a BLIP ensemble on a phaser_simple_phil job, was told
+    # "set", and Phaser searched for beta-lactamase alone (betablip_mr job 3)
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "number": "5", "project": 3,
+                                  "task_name": "phaser_simple_phil", "status": 1}
+    with pytest.raises(ToolError, match="phaser_pipeline_phil") as err:
+        mcp_server.add_list_item(3, "5", "inputData.ENSEMBLES")
+    assert "XYZIN_FIXED" in str(err.value)
+    with pytest.raises(ToolError, match="builds it from inputData.XYZIN"):
+        mcp_server.set_parameter(3, "5", "inputData.ENSEMBLES[1].label", "BLIP")
+    assert not any(c[1].endswith(("add_list_item", "set_parameter")) for c in calls)
+
+
+def test_a_job_given_its_own_files_is_told_to_run(api):
+    # cdk4 (gpt-oss): "[2].SEQIN" on job 2 itself, three times, then gave up
+    _, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "number": "5", "project": 3,
+                                  "task_name": "ProvideAsuContents", "status": 1}
+    with pytest.raises(ToolError, match="is this job itself") as err:
+        mcp_server.set_file(3, "5", "inputData.SEQIN", "[5].SEQIN")
+    assert "run_job" in str(err.value) and "ASU_CONTENT" in str(err.value)
+    with pytest.raises(ToolError, match="is this job itself"):
+        mcp_server.set_parameter(3, "5", "inputData.SEQIN", "[5].SEQIN")
+
+
+def test_a_disk_path_given_to_set_parameter_is_uploaded_or_refused(api, tmp_path):
+    # rnase_siras (gpt-oss): a truncated path was answered "set" and failed
+    # only at validation; cdk1: a whole one was used where it lay
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "number": "5", "project": 3,
+                                  "task_name": "import_merged", "status": 1}
+    answers[("GET", "jobs/7/parameters")] = {"parameters": [
+        {"path": "inputData.HKLIN", "class": "CGenericReflDataFile"}]}
+    with pytest.raises(ToolError, match="no file"):
+        mcp_server.set_parameter(3, "5", "inputData.HKLIN", "/Users/someone/ccp4i2-agent-evalu...")
+    mtz = tmp_path / "data.mtz"
+    mtz.write_bytes(b"MTZ ")
+    out = mcp_server.set_parameter(3, "5", "inputData.HKLIN", str(mtz))
+    assert "upload_file" in out["note"]
+    assert any(c[1] == "jobs/7/upload_file_param" for c in calls)
+
+
+def test_running_a_job_again_points_to_the_next_task(api):
+    # hypf_mr_distant (gpt-oss): run_job on the solved MrBUMP job, told to
+    # clone it, ran MrBUMP again instead of refining
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "number": "5", "project": 3, "task_name": "mrbump_basic",
+                                  "status": 6}
+    with pytest.raises(ToolError, match="create_job the next task"):
+        mcp_server.run_job(3, "5")
+    assert not any(c[1] == "jobs/7/run" for c in calls)
+
+
+def test_a_fetched_sequence_says_what_comes_next(api):
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3, "task_name": "ProvideAsuContents"}
+    answers[("POST", "jobs/7/object_method")] = {"result": {"success": True, "index": 0}}
+    answers[("GET", "jobs/7/parameters")] = {"parameters": [
+        {"path": "inputData.ASU_CONTENT", "value": [{"name": "CDK4", "nCopies": 2, "sequence": "MAT"}]}]}
+    out = mcp_server.fetch_sequence(3, "5", "P11802")
+    assert "CDK4 x2" in out["then"] and "run_job" in out["then"] and "MAT" not in out["then"]
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3, "task_name": "ProvideSequence"}
+    assert "ProvideAsuContents" in mcp_server.fetch_sequence(3, "5", "P11802")["then"]
+
+
+def test_set_file_of_the_file_already_held_changes_nothing(api):
+    # gpt-oss set one sequence file into ProvideAsuContents five times; each
+    # set added a copy of TEM-1 and Phaser refused the composition (round r3)
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3, "task_name": "ProvideAsuContents"}
+    answers[("GET", "projects/3/resolve_fileuse")] = {
+        "project": "p", "baseName": "beta.seq", "dbFileId": "2f88f2a75a5c46639a398117f66dac1d"}
+    answers[("GET", "jobs/7/parameters")] = {"parameters": [
+        {"path": "inputData.SEQIN", "value": {"file": "beta.seq",
+                                              "fileId": "2f88f2a7-5a5c-4663-9a39-8117f66dac1d"}},
+        {"path": "inputData.ASU_CONTENT", "value": [{"name": "Beta", "nCopies": 1}]}]}
+    out = mcp_server.set_file(3, "5", "inputData.SEQIN", "2f88f2a75a5c46639a398117f66dac1d")
+    assert "nothing was changed" in out["note"]
+    assert "Beta x1" in out["contents_now"]
+    assert not any(c[0] == "POST" for c in calls)
+
+
+def test_set_file_says_what_the_task_did_and_the_contents_now(api):
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3, "task_name": "ProvideAsuContents"}
+    answers[("GET", "projects/3/resolve_fileuse")] = {"project": "p", "baseName": "gere.fasta", "dbFileId": "f"}
+    answers[("POST", "jobs/7/set_parameter")] = {"note": "1 chain from gere.fasta: 1 new row"}
+    answers[("GET", "jobs/7/parameters")] = {"parameters": [
+        {"path": "inputData.SEQIN"},
+        {"path": "inputData.ASU_CONTENT", "value": [{"name": "Chain_gere", "nCopies": 1}]}]}
+    out = mcp_server.set_file(3, "5", "inputData.SEQIN", "[1].SEQIN")
+    assert out["note"] == "1 chain from gere.fasta: 1 new row"
+    assert "Chain_gere x1" in out["contents_now"]
+
+
+@pytest.mark.parametrize("typed, says", [
+    ("P11802", "fetch_sequence"),
+    ("MALK...", "upload_file"),
+    ("#beta sequence\n>beta_lac\nMQDLYKSLN...", "upload_file"),
+])
+def test_a_typed_placeholder_or_accession_is_not_a_sequence(api, typed, says):
+    # round r3: "P11802" (cdk4), "MALK..." (cdk1), "#beta sequence..." (betablip_mr_seq)
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3, "task_name": "ProvideAsuContents"}
+    with pytest.raises(ToolError, match=says):
+        mcp_server.set_parameter(3, "5", "inputData.ASU_CONTENT[0].sequence", typed)
+    with pytest.raises(ToolError, match=says):
+        mcp_server.add_list_item(3, "5", "inputData.ASU_CONTENT", {"name": "CDK4", "sequence": typed})
+    assert not any(c[0] == "POST" for c in calls)
+
+
+def test_a_typed_sequence_of_residue_letters_is_set(api):
+    calls, answers = api
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3, "task_name": "ProvideAsuContents"}
+    answers[("GET", "jobs/7/parameters")] = {"parameters": [{"path": "inputData.ASU_CONTENT", "value": [{}]}]}
+    mcp_server.set_parameter(3, "5", "inputData.ASU_CONTENT[0].sequence", "MAHKQIYYSD\nKYFDEHYEY")
+    assert any(c[:2] == ("POST", "jobs/7/set_parameter") for c in calls)
+
+
+def test_a_nested_keyword_reads_back_as_set(api):
+    # Phaser's keywords are listed under their whole path: set_parameter said
+    # "now null, set false" for a limit that had taken (round r3, hypf job 20)
+    _, answers = api
+    path = ("controlParameters.phaser.phaser__keywords.phaser__keywords__resolution."
+            "phaser__keywords__resolution__high")
+    answers[("GET", "jobs/7")] = {"id": 7, "project": 3}
+    answers[("GET", "jobs/7/parameters")] = {"parameters": [{"path": path, "value": 3.0, "set": True}]}
+    out = mcp_server.set_parameter(3, "5", path, 3)
+    assert out["now"] == 3.0 and out["set"] is True

@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>00:48 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>ProvideAsuContents</pluginName>
+    <OS>Darwin</OS>
+    <projectName>hypf_Ndom_MR_r1</projectName>
+    <projectId>fc54a5de-7a0a-4933-ba1b-e2211f248206</projectId>
+    <jobNumber>2</jobNumber>
+    <jobId>af2d0299-b029-4118-b56f-07fdaebbeb0a</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <SEQIN>
+        <project>fc54a5de7a0a4933ba1be2211f248206</project>
+        <baseName>hypf_ndom.fasta</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>380d4ca6b4c74cbf8ee1184564d6637f</dbFileId>
+        <annotation>Imported from hypF_Ndom.fasta</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </SEQIN>
+      <HKLIN>
+        <project>fc54a5de7a0a4933ba1be2211f248206</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>a333387ae85341948f52d2a431200d82</dbFileId>
+        <annotation>Complete reflection file (observed data + FreeR)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </HKLIN>
+      <ASU_CONTENT>
+        <CAsuContentSeq>
+          <sequence>MAKNTSCGVQLRIRGKVQGVGFRPFVWQLAQQLNLHGDVCNDGDGVEVRLREDPETFLVQLYQHCPPLARIDSVEREPFIWSQLPTEFTIR</sequence>
+          <name>Chain_UniProt_Swiss_Prot_P30131_HYPF_ECOLI</name>
+          <description>UniProt/Swiss-Prot|P30131|HYPF_ECOLI Carbamoyltransferase hypF</description>
+        </CAsuContentSeq>
+      </ASU_CONTENT>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

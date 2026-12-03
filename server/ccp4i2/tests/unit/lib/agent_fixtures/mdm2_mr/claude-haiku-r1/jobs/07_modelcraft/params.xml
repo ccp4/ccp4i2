@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>01:54 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>modelcraft</pluginName>
+    <OS>Darwin</OS>
+    <projectName>mdm2_Ndom_MR_r1_haiku_work</projectName>
+    <projectId>ef5b0181-1073-4d65-8632-2564044f285a</projectId>
+    <jobNumber>7</jobNumber>
+    <jobId>ac683217-98fb-473e-b20d-790ec96b9c7b</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>ef5b018110734d6586322564044f285a</project>
+        <baseName>F_SIGF_OUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>f52e27288a764b4ea636ef9529c9cf98</dbFileId>
+        <annotation>/mdm2/NATIVE, not reindexed (P 65 2 2, 1.35 A)</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>ef5b018110734d6586322564044f285a</project>
+        <baseName>FREERFLAG_OUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>2ad6fef746a441bfa0865ec4fdc62b49</dbFileId>
+        <annotation>Free R set, not reindexed (P 65 2 2, 1.35 A)</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+      <PHASES>
+        <project>ef5b018110734d6586322564044f285a</project>
+        <baseName>PHASEOUT_1.mtz</baseName>
+        <relPath>CCP4_JOBS/job_6</relPath>
+        <dbFileId>ce911258d0c4498193f35886ea674b2b</dbFileId>
+        <annotation>Calculated phases for solution 1</annotation>
+        <contentFlag>2</contentFlag>
+      </PHASES>
+      <ASUIN>
+        <project>ef5b018110734d6586322564044f285a</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>dff01e7e7ab74eb282980f56cb4895b3</dbFileId>
+        <annotation>4HG7_A_PDBID_CHAIN_SEQUENCE (protein, 97 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUIN>
+      <XYZIN>
+        <project>ef5b018110734d6586322564044f285a</project>
+        <baseName>XYZOUT.pdb</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>38c887337c904cf18a6688904773afa5</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+    </inputData>
+    <outputData>
+      <XYZOUT>
+        <project>ef5b0181-1073-4d65-8632-2564044f285a</project>
+        <baseName>XYZOUT.cif</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>43fccfb1-e0a1-4256-ba48-102923b968f6</dbFileId>
+      </XYZOUT>
+      <FPHIOUT>
+        <project>ef5b0181-1073-4d65-8632-2564044f285a</project>
+        <baseName>FPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>2cf29212-e317-414b-9167-535bd69ed374</dbFileId>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>ef5b0181-1073-4d65-8632-2564044f285a</project>
+        <baseName>DIFFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>b153b0e1-c454-474f-9da6-4a31cdaa80a2</dbFileId>
+      </DIFFPHIOUT>
+      <ABCDOUT>
+        <project>ef5b0181-1073-4d65-8632-2564044f285a</project>
+        <baseName>ABCDOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>c4da1418-73a5-41f8-8ef4-a8add009f9fc</dbFileId>
+      </ABCDOUT>
+      <PERFORMANCE>
+        <RFactor>0.289</RFactor>
+        <RFree>0.323</RFree>
+      </PERFORMANCE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

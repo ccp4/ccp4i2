@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>01:09 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>crank2</pluginName>
+    <OS>Darwin</OS>
+    <projectName>hypf_Ndom_SAD_hg</projectName>
+    <projectId>7acca396-64e5-4149-a544-a7579696186a</projectId>
+    <jobNumber>3</jobNumber>
+    <jobId>1429058d-1555-48ab-a946-c0163d9d97c9</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGFanom>
+        <project>7acca39664e54149a544a7579696186a</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>e5f000f5b28740f1ab2e6a31ae9a1698</dbFileId>
+        <annotation>/HypF/Hg</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGFanom>
+      <ATOM_TYPE>Hg</ATOM_TYPE>
+      <SEQIN>
+        <project>7acca39664e54149a544a7579696186a</project>
+        <baseName>CASUCONTENTOUT.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>f254e41bc9194876aa76934de91a5501</dbFileId>
+        <annotation>AU contents: UniProt/Swiss-Prot|P30131|HYPF_ECOLI</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </SEQIN>
+      <FREE>existing</FREE>
+      <FREERFLAG>
+        <project>7acca39664e54149a544a7579696186a</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>0fa9b6ddd1f540a8928d4e8b737ff8fa</dbFileId>
+        <annotation>New Freer; Spg:R 3 2;Resln:2.27A;Cell:a=58.35 b=58.35 c=155.88 α=90.00 β=90.00 γ=120.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

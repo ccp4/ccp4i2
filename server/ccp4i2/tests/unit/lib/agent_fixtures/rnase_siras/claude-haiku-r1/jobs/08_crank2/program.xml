@@ -1,0 +1,835 @@
+<process>crank<inp>
+    <model typ="substr">
+      <attr_set_by_crank>['xname']</attr_set_by_crank>
+      <xname>RNASE5</xname>
+      <atomtype>I<fp>-0.5849</fp>
+        <fpp>6.8299</fpp>
+        <d_name>DERIV_I</d_name>
+        <guessed_dtype>None</guessed_dtype>
+      </atomtype>
+    </model>
+    <sequence typ="protein">
+      <attr_set_by_crank>['xname', 'solvent_content', 'monomers_asym', 'seq_monomers', 'residues_mon']</attr_set_by_crank>
+      <xname>RNASE5</xname>
+      <solvent_content>0.474</solvent_content>
+      <monomers_asym>2</monomers_asym>
+      <seq_monomers>1</seq_monomers>
+      <residues_mon>96</residues_mon>
+      <file typ="fasta">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/SEQIN.fasta</file>
+    </sequence>
+    <fsigf typ="average">
+      <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+      <dname>DERIV_I</dname>
+      <xname>RNASE5</xname>
+      <spgr>P 21 21 21</spgr>
+      <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+      <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/mtzMADmod/OBSOUT_mtzMADm.mtz</file>
+      <f>F</f>
+      <sigf>SIGF</sigf>
+    </fsigf>
+    <fsigf typ="plus">
+      <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+      <dname>DERIV_I</dname>
+      <xname>RNASE5</xname>
+      <spgr>P 21 21 21</spgr>
+      <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+      <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_3/OBSOUT.mtz</file>
+      <f>Fplus</f>
+      <sigf>SIGFplus</sigf>
+    </fsigf>
+    <fsigf typ="minus">
+      <attr_set_by_crank>['xname', 'dname', 'wavel', 'spgr', 'cell']</attr_set_by_crank>
+      <dname>DERIV_I</dname>
+      <xname>RNASE5</xname>
+      <wavel>1.54</wavel>
+      <spgr>P 21 21 21</spgr>
+      <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+      <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_3/OBSOUT.mtz</file>
+      <f>Fminus</f>
+      <sigf>SIGFminus</sigf>
+    </fsigf>
+    <fsigf typ="fa">
+      <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+      <dname>DERIV_I</dname>
+      <xname>RNASE5</xname>
+      <spgr>P212121</spgr>
+      <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+      <file typ="hkl">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.hkl</file>
+      <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/convert/f2mtz.mtz</file>
+      <f>FA</f>
+      <sigf>SIGFA</sigf>
+      <alpha>ALPHA</alpha>
+    </fsigf>
+  </inp>
+  <process>ref<param>
+      <target>mlhl</target>
+    </param>
+    <inp>
+      <datafile typ="ins">
+        <attr_set_by_crank>['custom']</attr_set_by_crank>
+        <custom>['refmac']</custom>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+      </datafile>
+      <datafile typ="ins">
+        <attr_set_by_crank>['custom']</attr_set_by_crank>
+        <custom>['refmac']</custom>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+      </datafile>
+      <datafile typ="ins">
+        <attr_set_by_crank>['custom']</attr_set_by_crank>
+        <custom>['refmac']</custom>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+      </datafile>
+      <datafile typ="ins">
+        <attr_set_by_crank>['custom']</attr_set_by_crank>
+        <custom>['refmac']</custom>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/end.REFMAC5.mtz</file>
+      </datafile>
+      <datafile typ="ins">
+        <attr_set_by_crank>['custom']</attr_set_by_crank>
+        <custom>['refmac']</custom>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/refmac/REFMAC5.mtz</file>
+      </datafile>
+      <exclude typ="freeR">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_1/FREEOUT.mtz</file>
+        <free>FREER</free>
+      </exclude>
+      <exclude typ="freebias">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/betafromfree/sftools_free.mtz</file>
+        <free>BIASFREE</free>
+      </exclude>
+      <model typ="partial">
+        <attr_set_by_crank>['xname']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/mb/buccaneer.pdb</file>
+      </model>
+      <model typ="partial+substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial+substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/heavy.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/part.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial+substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial+substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/heavy.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/part.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial+substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial+substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/heavy.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/part.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial+substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial+substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/end.REFMAC5.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/heavy.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/sepsubstrprot/part.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/sepsubstrprot/heavy.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/sepsubstrprot/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/sepsubstrprot/part.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial">
+        <attr_set_by_crank>['xname']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/mb/buccaneer.pdb</file>
+      </model>
+      <model typ="partial+substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial+substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/refmac/REFMAC5.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/sepsubstrprot/heavy.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/sepsubstrprot/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/sepsubstrprot/part.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/sepsubstrprot/heavy.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/sepsubstrprot/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="partial">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/sepsubstrprot/part.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <model typ="substr">
+        <attr_set_by_crank>['xname', 'exp_num_atoms', 'custom']</attr_set_by_crank>
+        <xname>RNASE5</xname>
+        <custom>['otherhand', 'otherhand']</custom>
+        <exp_num_atoms>9.6</exp_num_atoms>
+        <file typ="res">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.res</file>
+        <file typ="pdb">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/pdbcur/PDBCUR.pdb</file>
+        <atomtype>I<fp>-0.5849</fp>
+          <fpp>6.8299</fpp>
+          <d_name>DERIV_I</d_name>
+          <guessed_dtype>None</guessed_dtype>
+        </atomtype>
+      </model>
+      <mapcoef typ="densmod">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/dm/parrot.mtz</file>
+        <f>PARR_FMOD</f>
+        <ph>PARR_PHMOD</ph>
+      </mapcoef>
+      <mapcoef typ="combined">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <ph>REFM_PHCOMB</ph>
+        <fom>REFM_FOMCOMB</fom>
+        <hla>REFM_HLACOMB</hla>
+        <hlb>REFM_HLBCOMB</hlb>
+        <hlc>REFM_HLCCOMB</hlc>
+        <hld>REFM_HLDCOMB</hld>
+      </mapcoef>
+      <mapcoef typ="diff">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <f>REFM_DELFWT</f>
+        <ph>REFM_PHDELWT</ph>
+      </mapcoef>
+      <mapcoef typ="anom-diff">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <f>REFM_DELFAN</f>
+        <ph>REFM_PHDELAN</ph>
+      </mapcoef>
+      <mapcoef typ="densmod">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/dm/parrot.mtz</file>
+        <f>PARR_FMOD</f>
+        <ph>PARR_PHMOD</ph>
+      </mapcoef>
+      <mapcoef typ="combined">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <ph>REFM_PHCOMB</ph>
+        <fom>REFM_FOMCOMB</fom>
+        <hla>REFM_HLACOMB</hla>
+        <hlb>REFM_HLBCOMB</hlb>
+        <hlc>REFM_HLCCOMB</hlc>
+        <hld>REFM_HLDCOMB</hld>
+      </mapcoef>
+      <mapcoef typ="diff">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <f>REFM_DELFWT</f>
+        <ph>REFM_PHDELWT</ph>
+      </mapcoef>
+      <mapcoef typ="anom-diff">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <f>REFM_DELFAN</f>
+        <ph>REFM_PHDELAN</ph>
+      </mapcoef>
+      <mapcoef typ="densmod">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/dm/parrot.mtz</file>
+        <f>PARR_FMOD</f>
+        <ph>PARR_PHMOD</ph>
+      </mapcoef>
+      <mapcoef typ="combined">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <ph>REFM_PHCOMB</ph>
+        <fom>REFM_FOMCOMB</fom>
+        <hla>REFM_HLACOMB</hla>
+        <hlb>REFM_HLBCOMB</hlb>
+        <hlc>REFM_HLCCOMB</hlc>
+        <hld>REFM_HLDCOMB</hld>
+      </mapcoef>
+      <mapcoef typ="diff">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <f>REFM_DELFWT</f>
+        <ph>REFM_PHDELWT</ph>
+      </mapcoef>
+      <mapcoef typ="anom-diff">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <f>REFM_DELFAN</f>
+        <ph>REFM_PHDELAN</ph>
+      </mapcoef>
+      <mapcoef typ="densmod">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/dm/parrot.mtz</file>
+        <f>PARR_FMOD</f>
+        <ph>PARR_PHMOD</ph>
+      </mapcoef>
+      <mapcoef typ="diff">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/end.REFMAC5.mtz</file>
+        <f>REFM_DELFWT</f>
+        <ph>REFM_PHDELWT</ph>
+      </mapcoef>
+      <mapcoef typ="anom-diff">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/end.REFMAC5.mtz</file>
+        <f>REFM_DELFAN</f>
+        <ph>REFM_PHDELAN</ph>
+      </mapcoef>
+      <mapcoef typ="combined">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/end.REFMAC5.mtz</file>
+        <ph>REFM_PHCOMB</ph>
+        <fom>REFM_FOMCOMB</fom>
+        <hla>REFM_HLACOMB</hla>
+        <hlb>REFM_HLBCOMB</hlb>
+        <hlc>REFM_HLCCOMB</hlc>
+        <hld>REFM_HLDCOMB</hld>
+      </mapcoef>
+      <mapcoef typ="combined">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/refmac/REFMAC5.mtz</file>
+        <ph>REFM_PHCOMB</ph>
+        <fom>REFM_FOMCOMB</fom>
+        <hla>REFM_HLACOMB</hla>
+        <hlb>REFM_HLBCOMB</hlb>
+        <hlc>REFM_HLCCOMB</hlc>
+        <hld>REFM_HLDCOMB</hld>
+      </mapcoef>
+      <mapcoef typ="diff">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/refmac/REFMAC5.mtz</file>
+        <f>REFM_DELFWT</f>
+        <ph>REFM_PHDELWT</ph>
+      </mapcoef>
+      <fsigf typ="average">
+        <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <spgr>P 21 21 21</spgr>
+        <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/mtzMADmod/OBSOUT_mtzMADm.mtz</file>
+        <f>F</f>
+        <sigf>SIGF</sigf>
+      </fsigf>
+      <fsigf typ="plus">
+        <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <spgr>P 21 21 21</spgr>
+        <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_3/OBSOUT.mtz</file>
+        <f>Fplus</f>
+        <sigf>SIGFplus</sigf>
+      </fsigf>
+      <fsigf typ="minus">
+        <attr_set_by_crank>['xname', 'dname', 'wavel', 'spgr', 'cell']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <wavel>1.54</wavel>
+        <spgr>P 21 21 21</spgr>
+        <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_3/OBSOUT.mtz</file>
+        <f>Fminus</f>
+        <sigf>SIGFminus</sigf>
+      </fsigf>
+      <fsigf typ="fa">
+        <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <spgr>P212121</spgr>
+        <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+        <file typ="hkl">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.hkl</file>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/convert/f2mtz.mtz</file>
+        <f>FA</f>
+        <sigf>SIGFA</sigf>
+        <alpha>ALPHA</alpha>
+      </fsigf>
+      <fsigf typ="fa">
+        <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <spgr>P212121</spgr>
+        <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+        <file typ="hkl">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.hkl</file>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/convert/f2mtz.mtz</file>
+        <f>FA</f>
+        <sigf>SIGFA</sigf>
+        <alpha>ALPHA</alpha>
+      </fsigf>
+      <fsigf typ="average-derived">
+        <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <spgr>P 21 21 21</spgr>
+        <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_3/REFMAC5.mtz</file>
+        <f>REFM_F</f>
+        <sigf>REFM_SIGF</sigf>
+      </fsigf>
+      <fsigf typ="fa">
+        <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <spgr>P212121</spgr>
+        <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+        <file typ="hkl">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX_fa.hkl</file>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/convert/f2mtz.mtz</file>
+        <f>FA</f>
+        <sigf>SIGFA</sigf>
+        <alpha>ALPHA</alpha>
+      </fsigf>
+      <fsigf typ="average">
+        <attr_set_by_crank>['xname', 'dname', 'spgr', 'cell']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <spgr>P212121</spgr>
+        <cell>[64.897, 78.323, 38.792, 90.0, 90.0, 90.0]</cell>
+        <file typ="hkl">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_1/SHELX.hkl</file>
+      </fsigf>
+      <fsigf typ="average-derived">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <f>REFM_F</f>
+        <sigf>REFM_SIGF</sigf>
+      </fsigf>
+      <fsigf typ="average-derived">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <f>REFM_F</f>
+        <sigf>REFM_SIGF</sigf>
+      </fsigf>
+      <fsigf typ="average-derived">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/REFMAC5.mtz</file>
+        <f>REFM_F</f>
+        <sigf>REFM_SIGF</sigf>
+      </fsigf>
+      <fsigf typ="average-derived">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/dmfull/ref/end.REFMAC5.mtz</file>
+        <f>REFM_F</f>
+        <sigf>REFM_SIGF</sigf>
+      </fsigf>
+      <fsigf typ="average-derived">
+        <attr_set_by_crank>['xname', 'dname']</attr_set_by_crank>
+        <dname>DERIV_I</dname>
+        <xname>RNASE5</xname>
+        <file typ="mtz">/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras_r1_claude_haiku/CCP4_JOBS/job_8/job_6/ref/refmac/REFMAC5.mtz</file>
+        <f>REFM_F</f>
+        <sigf>REFM_SIGF</sigf>
+      </fsigf>
+    </inp>
+  </process>
+<CrankSteps><Step name="faest"/><Step name="substrdet"><CFOM>60.099999999999994</CFOM></Step><Step name="phas"><FOM>0.3672</FOM></Step><Step name="handdet"><Hand1Score>1.0</Hand1Score><Hand2Score>18.5</Hand2Score></Step><Step name="dmfull"/><Step name="comb_phdmmb"><RFactor>0.4108</RFactor><RFree>0.4668</RFree></Step><Step name="ref"><RFactor>0.4056</RFactor><RFree>0.4689</RFree></Step></CrankSteps><CompleteModel added="4" on_model="0" converted="0" not_placed="0" clashes="3" removed="0" all_mse="0"><added>IOD occupancy 0.51</added><added>IOD occupancy 0.48</added><added>IOD occupancy 0.30</added><added>IOD occupancy 0.32</added><clashes>I 0.50 A from C/GLU74/OE1</clashes><clashes>I 0.74 A from C/GLU74/OE2</clashes><clashes>I 1.04 A from C/ARG63/NH2</clashes></CompleteModel></process>

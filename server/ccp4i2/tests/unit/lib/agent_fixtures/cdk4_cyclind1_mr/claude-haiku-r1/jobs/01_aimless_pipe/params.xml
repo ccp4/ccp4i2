@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>21:53 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>aimless_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>cdk4_cyclind1_haiku_r1</projectName>
+    <projectId>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</projectId>
+    <jobNumber>1</jobNumber>
+    <jobId>0c4e10dd-7cea-4207-8a6d-595f5f930e44</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <UNMERGEDFILES>
+        <CImportUnmerged>
+          <file>
+            <project>ad8ba9d44bb843bf8adefb583b931de0</project>
+            <baseName>sw45960v19_xcdk4cyclind1x02661_scaled_unmerged.mtz</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>5da4cd23bd9e4116b340641e9bfb47b1</dbFileId>
+            <annotation>Imported from sw45960v19_xcdk4cyclind1x02661_scaled_unmerged.mtz</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </file>
+          <crystalName>CDK4CyclinD1</crystalName>
+          <dataset>CDK4CyclinD1</dataset>
+        </CImportUnmerged>
+      </UNMERGEDFILES>
+      <HKLIN_FORMAT>MTZ</HKLIN_FORMAT>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <CObsDataFile>
+          <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+          <baseName>HKLOUT_0-observed_data.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>0a16c024-0721-4ef7-a20d-efb54bc7ff5b</dbFileId>
+          <annotation>/CDK4CyclinD1/CDK4CyclinD1</annotation>
+          <contentFlag>1</contentFlag>
+        </CObsDataFile>
+      </HKLOUT>
+      <IMEANOUT>
+        <CObsDataFile>
+          <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+          <baseName>HKLOUT_0-observed_data_asIMEAN.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>eec1a15d-88df-4e91-8532-c1572b1d473b</dbFileId>
+          <annotation>Mean intensities for twin refinement</annotation>
+          <contentFlag>3</contentFlag>
+        </CObsDataFile>
+      </IMEANOUT>
+      <FREEROUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>d0bb8b93-75ed-42ab-b3fd-4bf1ddb9ea61</dbFileId>
+        <annotation>New Freer; Spg:P 2 21 21;Resln:2.28A;Cell:a=57.84 b=64.73 c=186.05 α=90.00 β=90.00 γ=90.00</annotation>
+        <contentFlag>1</contentFlag>
+      </FREEROUT>
+      <COMPLETE_MTZ>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>10f766e9-3aab-42c1-ab25-d06cca28d9d4</dbFileId>
+        <annotation>Complete reflection file (observed data + FreeR)</annotation>
+      </COMPLETE_MTZ>
+      <XMLOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>XMLOUT.xml</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>8b15dc38-8d08-4bf8-9d6d-dfa66807f907</dbFileId>
+        <annotation>Pipeline XML</annotation>
+      </XMLOUT>
+      <PERFORMANCE>
+        <spaceGroup>P 2 21 21</spaceGroup>
+        <highResLimit>2.28</highResLimit>
+        <rMeas>0.345</rMeas>
+      </PERFORMANCE>
+      <UNMERGEDOUT>
+        <CUnmergedDataFile>
+          <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+          <baseName>HKLOUT_unmerged.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>65b466af-b608-4ed7-a08e-f15d4051a49b</dbFileId>
+          <annotation>Scaled unmerged data: CDK4CyclinD1</annotation>
+        </CUnmergedDataFile>
+      </UNMERGEDOUT>
+      <CIFSTATSOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>DataStatistics.cif</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>c43fd70b-c2e3-4ee8-8c39-c716abea58ed</dbFileId>
+        <annotation>Statistics in mmcif format</annotation>
+      </CIFSTATSOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

@@ -160,6 +160,7 @@ results:
     file: program.xml
     xpath: ./IMPORT_LOG/freeRsource
     type: str
+    optional: true   # written only when a set was kept or completed
     meaning: Where the kept set came from - "Explicit" (FREERFLAG given;
       GammaXe 1), "Input" (a column in the file; LassoPeptide, LckKinase),
       "None" (SKIP_FREER). Absent when no set was offered (BetaBlip, Gamma 1
@@ -168,6 +169,7 @@ results:
     file: program.xml
     xpath: ./IMPORT_LOG/FreeRfailed[last()]
     type: str
+    optional: true   # absent in the normal case; listed as missing in every r1-baseline import
     meaning: Present only if completing the offered set failed - "True"
       (a new set was then made) or "Again" (the job fails). Absent in all six
       evidence jobs.
@@ -218,6 +220,7 @@ results:
     file: program.xml
     xpath: .//CTRUNCATE/Twinning/TwinOps/Operator/Description
     type: str
+    optional: true   # absent when the lattice admits no twin law (most jobs)
     meaning: First twin law the lattice and point group admit, if any
       (BetaBlip "h+k,-k,-l", pseudo-merohedral; absent for the five
       P 21 21 21 jobs). Says twinning is possible, not that it is present.

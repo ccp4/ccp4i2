@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>02:09 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>prosmart_refmac</pluginName>
+    <OS>Darwin</OS>
+    <projectName>MDM2_MR_Project</projectName>
+    <projectId>1c63fae2-aa15-431f-839f-6eccc817f033</projectId>
+    <jobNumber>7</jobNumber>
+    <jobId>75bf3a8d-32b2-43a4-8254-84537a76dfa0</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>1c63fae2aa15431f839f6eccc817f033</project>
+        <baseName>XYZOUT.pdb</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>32b0a875ae4d47e7984f59a7401e5b37</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <F_SIGF>
+        <project>1c63fae2aa15431f839f6eccc817f033</project>
+        <baseName>F_SIGF_OUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>e9c30add0bf14343af6a32c8ba38635a</dbFileId>
+        <annotation>/DEFAULT/NATIVE, not reindexed (P 65 2 2, 1.25 A)</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>1c63fae2aa15431f839f6eccc817f033</project>
+        <baseName>FREERFLAG_OUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>d9cc6678fad743e2bda03123db0bbed4</dbFileId>
+        <annotation>Free R set, not reindexed (P 65 2 2, 1.25 A)</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <outputData>
+      <COMPLETE_MTZ>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>b8714ac4-6269-46a9-a58b-9cb1bfecc7ec</dbFileId>
+        <annotation>Complete unsplit reflection file from refinement</annotation>
+      </COMPLETE_MTZ>
+      <XYZOUT>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>XYZOUT.pdb</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>381cd9d9-429a-4d26-a822-a6522c8ee866</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+      </XYZOUT>
+      <CIFFILE>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>CIFFILE.cif</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>407b8f85-3df7-41fe-a7e4-a4d5d318624e</dbFileId>
+        <annotation>Model from refinement (mmCIF format)</annotation>
+      </CIFFILE>
+      <CIFFILEDEP>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>CIFFILEDEP.cif</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <annotation>Model from refinement (mmCIF format for deposition)</annotation>
+      </CIFFILEDEP>
+      <FPHIOUT>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>FPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>b86e138b-5f00-4488-8609-68ab449e9966</dbFileId>
+        <annotation>Weighted map from refinement</annotation>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>DIFFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>476aa428-a412-4649-a3dd-7abaf048efdd</dbFileId>
+        <annotation>Weighted difference map from refinement</annotation>
+        <subType>2</subType>
+      </DIFFPHIOUT>
+      <ANOMFPHIOUT>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>ANOMFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <annotation>Weighted anomalous difference map from refinement</annotation>
+      </ANOMFPHIOUT>
+      <DIFANOMFPHIOUT>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>DIFANOMFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <annotation>Weighted differences of anomalous difference map</annotation>
+      </DIFANOMFPHIOUT>
+      <ABCDOUT>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>ABCDOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>ca529e00-c52d-431b-b889-57c75e8fedf0</dbFileId>
+        <annotation>Calculated phases from refinement</annotation>
+        <contentFlag>1</contentFlag>
+      </ABCDOUT>
+      <TLSOUT>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>TLSOUT.tls</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <annotation>TLS parameters from refinement</annotation>
+      </TLSOUT>
+      <LIBOUT>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>LIBOUT.cif</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+      </LIBOUT>
+      <DICT>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>DICT.cif</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+      </DICT>
+      <COOTSCRIPTOUT>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>COOTSCRIPTOUT.scm</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>1f425e00-eeb8-4c5d-8d08-a25d481803cb</dbFileId>
+        <annotation>Coot script written from refinement</annotation>
+      </COOTSCRIPTOUT>
+      <PSOUT>
+        <project>1c63fae2-aa15-431f-839f-6eccc817f033</project>
+        <baseName>PSOUT.ps</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+      </PSOUT>
+      <PERFORMANCEINDICATOR>
+        <RFactor>0.332</RFactor>
+        <RFree>0.346</RFree>
+      </PERFORMANCEINDICATOR>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

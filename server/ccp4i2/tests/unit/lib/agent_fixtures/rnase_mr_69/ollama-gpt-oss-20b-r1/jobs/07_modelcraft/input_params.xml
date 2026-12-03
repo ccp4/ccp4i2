@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>02:54 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>modelcraft</pluginName>
+    <OS>Darwin</OS>
+    <projectName>rnase_native_solution</projectName>
+    <projectId>caa0043f-292f-4ace-9207-4ee2a6666f4e</projectId>
+    <jobNumber>7</jobNumber>
+    <jobId>408df6c5-0033-4442-ba98-8ca78b0d21d7</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>caa0043f292f4ace92074ee2a6666f4e</project>
+        <baseName>2_rnase_native_solution_obsout_import_merged.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>cb4a9418c91d4837a580458790b67978</dbFileId>
+        <annotation>Mean SFs from rnase18_Nat_Complexes.mtz; Crystal: RNASE; Dataset: NATIVE</annotation>
+        <contentFlag>4</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>caa0043f292f4ace92074ee2a6666f4e</project>
+        <baseName>2_rnase_native_solution_freeout_import_merged.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>ccbbe0ec46ff402a8a38cd50f614f2fa</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:1.83A;Cell:a=64.90 b=78.32 c=38.79 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+      <PHASES>
+        <project>caa0043f292f4ace92074ee2a6666f4e</project>
+        <baseName>PHASEOUT_1.mtz</baseName>
+        <relPath>CCP4_JOBS/job_6</relPath>
+        <dbFileId>5e8cc02cef7a4566a8a99fcf023c7d44</dbFileId>
+        <annotation>Calculated phases for solution 1</annotation>
+        <contentFlag>2</contentFlag>
+      </PHASES>
+      <ASUIN>
+        <project>caa0043f292f4ace92074ee2a6666f4e</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>6a65e2c560264f59a3dcccdceabaddf0</dbFileId>
+        <annotation>RNase (protein, 96 res), Chain_rnase_A (protein, 96 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUIN>
+      <XYZIN>
+        <project>caa0043f292f4ace92074ee2a6666f4e</project>
+        <baseName>PHASER.1.pdb</baseName>
+        <relPath>CCP4_JOBS/job_6</relPath>
+        <dbFileId>b6fa8c1e6d74444684899b2659b50853</dbFileId>
+        <annotation>Positioned coordinates for solution 1</annotation>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

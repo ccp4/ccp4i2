@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>20:39 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>modelcraft</pluginName>
+    <OS>Darwin</OS>
+    <projectName>cdk1_ternary_mr_r1_haiku</projectName>
+    <projectId>84e7d963-b3ef-48ed-9e13-9bbf4d122c3d</projectId>
+    <jobNumber>7</jobNumber>
+    <jobId>f01b1f56-0079-4ad8-9fbb-090b725e0278</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>5db2adfe498c4168add051c4e299482a</dbFileId>
+        <annotation>Anomalous Is from cdk1cyclinbcks2compound23.mtz; Crystal: CDK1CyclinBCKS1; Dataset: Cmpn23</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>6235a439214c4ca391d74fe67496c779</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:2.30A;Cell:a=65.17 b=68.65 c=166.77 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+      <PHASES>
+        <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+        <baseName>PHASEOUT_1.mtz</baseName>
+        <relPath>CCP4_JOBS/job_6</relPath>
+        <dbFileId>158b4156c73d4a3083f6507fe759a0f1</dbFileId>
+        <annotation>Calculated phases for solution 1</annotation>
+        <contentFlag>2</contentFlag>
+      </PHASES>
+      <ASUIN>
+        <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>4f4588a0dd0945de9c8f4b390c86585a</dbFileId>
+        <annotation>sp_P06493_CDK1_HUMAN (protein, 297 res), sp_P14635_CCNB1_HUMAN (protein, 433 res), sp_P33552_CKS2_HUMAN (protein, 79 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUIN>
+      <XYZIN>
+        <project>84e7d963b3ef48ed9e139bbf4d122c3d</project>
+        <baseName>XYZOUT_REFMAC.pdb</baseName>
+        <relPath>CCP4_JOBS/job_6</relPath>
+        <dbFileId>1dc567ed7eee4543a8510a0c130e96c5</dbFileId>
+        <annotation>Model from refinement</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+    </inputData>
+    <outputData>
+      <XYZOUT>
+        <project>84e7d963-b3ef-48ed-9e13-9bbf4d122c3d</project>
+        <baseName>XYZOUT.cif</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>96d80cf8-ced1-4d96-834f-9fbd44c2d2cd</dbFileId>
+      </XYZOUT>
+      <FPHIOUT>
+        <project>84e7d963-b3ef-48ed-9e13-9bbf4d122c3d</project>
+        <baseName>FPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>9820fcca-1057-4024-8de6-96231b8742d1</dbFileId>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>84e7d963-b3ef-48ed-9e13-9bbf4d122c3d</project>
+        <baseName>DIFFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>620b3536-75ee-4602-b592-acafdfbccb88</dbFileId>
+      </DIFFPHIOUT>
+      <ABCDOUT>
+        <project>84e7d963-b3ef-48ed-9e13-9bbf4d122c3d</project>
+        <baseName>ABCDOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>ea8a6465-d82b-415f-8d6d-e2526e2f9573</dbFileId>
+      </ABCDOUT>
+      <PERFORMANCE>
+        <RFactor>0.234</RFactor>
+        <RFree>0.3</RFree>
+      </PERFORMANCE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

@@ -1,0 +1,37 @@
+<errorReportList>
+	<errorReport>
+		<class>import_merged</class>
+		<code>999</code>
+		<details>Python exception during process(): ValueError: No observation group in the file has the columns FNAT; groups: FNAT,SIGFNAT; FreeR_flag; FGMP18,SIGFGMP18; FRNASA2GMP,SIGFRNASA2GMP
+
+Traceback (most recent call last):
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/lib/async_run_job.py", line 143, in run_job_async
+    result = await sync_to_async(plugin.process)()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/asgiref/sync.py", line 506, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/asgiref/current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/asgiref/sync.py", line 561, in thread_handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/import_merged/script/import_merged.py", line 140, in process
+    status = self.importmtz()
+             ^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/import_merged/script/import_merged.py", line 679, in importmtz
+    obsColLabels, freeRcolumnLabel = self.columnthings(filename)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/import_merged/script/import_merged.py", line 912, in columnthings
+    self.contentFlag = self.contentFlagOfColumns(columnGroups, obsColLabels)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/import_merged/script/import_merged.py", line 888, in contentFlagOfColumns
+    raise ValueError(
+ValueError: No observation group in the file has the columns FNAT; groups: FNAT,SIGFNAT; FreeR_flag; FGMP18,SIGFGMP18; FRNASA2GMP,SIGFRNASA2GMP
+</details>
+		<name>process</name>
+		<severity>4</severity>
+		<severityName>ERROR</severityName>
+	</errorReport>
+</errorReportList>

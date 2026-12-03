@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>01:41 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>ProvideAsuContents</pluginName>
+    <OS>Darwin</OS>
+    <projectName>mdm2_Ndom_MR_r1_haiku_work</projectName>
+    <projectId>ef5b0181-1073-4d65-8632-2564044f285a</projectId>
+    <jobNumber>3</jobNumber>
+    <jobId>470a94e0-d8c0-4d49-b969-20ee429aaff5</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <HKLIN>
+        <project>ef5b018110734d6586322564044f285a</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>7090ccd629c94871b1d7199e45161695</dbFileId>
+        <annotation>/mdm2/NATIVE</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </HKLIN>
+      <ASU_CONTENT>
+        <CAsuContentSeq>
+          <sequence>GPLGSSQIPASEQETLVRPKPLLLKLLKSVGAQKDTYTMKEVLFYLGQYIMTKRLYDAAQQHIVYCSNDLLGDLFGVPSFSVKEHRKIYTMIYRNLV</sequence>
+          <name>4HG7_A_PDBID_CHAIN_SEQUENCE</name>
+          <description>Imported from 4hg7.seq</description>
+          <source>
+            <project>ef5b018110734d6586322564044f285a</project>
+            <baseName>4hg7.seq</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>047a1e718c8f4ab4afe6f9677a5ea67d</dbFileId>
+            <annotation>Imported from 4hg7.seq</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </source>
+        </CAsuContentSeq>
+      </ASU_CONTENT>
+    </inputData>
+    <outputData>
+      <ASUCONTENTFILE>
+        <project>ef5b0181-1073-4d65-8632-2564044f285a</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>dff01e7e-7ab7-4eb2-8298-0f56cb4895b3</dbFileId>
+        <annotation>4HG7_A_PDBID_CHAIN_SEQUENCE (protein, 97 res)</annotation>
+      </ASUCONTENTFILE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>19:55 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>ProvideAsuContents</pluginName>
+    <OS>Darwin</OS>
+    <projectName>TEM1_BLIP_solve_refine_haiku_r1</projectName>
+    <projectId>d7db602e-6407-49c7-b1ac-e4dc079eef05</projectId>
+    <jobNumber>4</jobNumber>
+    <jobId>95f9d6f2-0970-43ed-847d-517153a0ca4d</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>d7db602e640749c7b1ace4dc079eef05</project>
+        <baseName>3n4i_B_2-166.pdb</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>488a1d78dfde4d71b64ab01be3666bad</dbFileId>
+        <annotation>PDB hit: 3n4i_B (100% id, eLLG 701, 1-165)</annotation>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <SEQIN>
+        <project>d7db602e640749c7b1ace4dc079eef05</project>
+        <baseName>beta.seq</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>10e1accad3e6416ab015af7baac56962</dbFileId>
+        <annotation>Imported from beta.seq</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </SEQIN>
+      <HKLIN>
+        <project>d7db602e640749c7b1ace4dc079eef05</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>f4c7a840c1f7458989a3c9b845156d63</dbFileId>
+        <annotation>Mean SFs from beta_blip_p3221.mtz</annotation>
+        <subType>1</subType>
+        <contentFlag>4</contentFlag>
+      </HKLIN>
+      <ASU_CONTENT>
+        <CAsuContentSeq>
+          <sequence>HPETLVKVKDAEDQLGARVGYIELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVEYSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRLDRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPLLRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIAEIGASLIKHW</sequence>
+          <name>Chain_Beta_lactamase</name>
+          <description>Beta-lactamase</description>
+        </CAsuContentSeq>
+      </ASU_CONTENT>
+    </inputData>
+    <outputData>
+      <ASUCONTENTFILE>
+        <project>d7db602e-6407-49c7-b1ac-e4dc079eef05</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>3a9918ba-31a2-47e5-a1a5-36ad3cd37d17</dbFileId>
+        <annotation>Chain_Beta_lactamase (protein, 263 res)</annotation>
+      </ASUCONTENTFILE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

@@ -315,14 +315,25 @@ next:
       published value.
   - when: outcome == "no_better_than_input" and INPUT_RFREE > 0.36
     advice: >
-      The build did not improve a poor starting model: suspect the
-      placement before building more (Thaumatin 17.10, 0.461 -> 0.456, was
-      the wrong enantiomorph). Check the space group and enantiomorph
-      (pointless_reindexToMatch, then MR in the other one), the MR scores and
-      the AU contents; dr_mr_modelbuild_pipeline builds in both enantiomorphs
-      and keeps the lower R-free (dr_mr_modelbuild_pipeline.py:321-325). If
-      the placement is sound and the model distant, rerun modelcraft from
-      this XYZOUT with CYCLES 25.
+      The build did not improve a poor starting model: suspect what was
+      placed before building more. FIRST, was the whole AU placed? Read the
+      MR job's judgement: a Phaser job whose FRAC_SCATTERING_MODELS x
+      NCOPIES is well under 1 placed only part of it, and that is the
+      commonest cause here (round r2: BetaBlip with BLIP unplaced, 0.475 ->
+      0.504; GerE with one copy of six, 0.501 -> 0.517; BetaBlip with BLIP
+      missing from the AU contents themselves, 0.504 -> 0.533). Place the
+      rest (the MR judgement's partial steps; ProvideAsuContents first if
+      the contents lack a component), then build. SECOND, the hand: Phaser
+      tests the other space groups of the point group itself (its
+      SPACEGROUP_CHANGE); after MOLREP (which, as far as we have checked, does
+      not: unverified), run MR again in the
+      other enantiomorph (Thaumatin 17.10, 0.461 -> 0.456, was the wrong
+      one); dr_mr_modelbuild_pipeline builds in both enantiomorphs and
+      keeps the lower R-free (dr_mr_modelbuild_pipeline.py:321-325).
+      pointless_reindexToMatch does not test a hand: it relabels data to
+      match a reference, and with none given it fails (round r2, three
+      jobs). If the placement is complete and the model distant, rerun
+      modelcraft from this XYZOUT with CYCLES 25.
   - when: outcome == "built"
     task: servalcat_pipe
     inputs:

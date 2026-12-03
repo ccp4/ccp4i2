@@ -1,0 +1,56 @@
+scenario: rnase_mr
+model: ollama:gpt-oss:20b
+outcome: attempted
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/rnase_mr/ollama-gpt-oss-20b/r1
+jobs:
+- job: '1'
+  task: import_merged
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - diagnostic.xml
+- job: '2'
+  task: import_merged
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - diagnostic.xml
+- job: '3'
+  task: import_merged
+  status: Failed
+  outcome: null
+  next: []
+  files:
+  - params.xml
+  - input_params.xml
+  - diagnostic.xml
+- job: '4'
+  task: import_merged
+  status: Finished
+  outcome: imported
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - prosmart_refmac
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '5'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: too_sparse
+  next:
+  - ProvideAsuContents
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml

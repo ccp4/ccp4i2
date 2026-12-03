@@ -1,0 +1,23 @@
+name: gamma_mr
+title: Gamma adaptin domain, unmerged data, MR from the solved model
+method: mr
+axes: {resolution: 1.8, resolution_band: medium, complexity: monomer, homology: self, data: unmerged, difficulty: easy}
+tags: [demo, data_reduction]
+held_out: false
+leaks_answer: false
+data:
+  source: demo_data/gamma
+  files: [gamma_native.mtz, gamma.pir, gamma_model.pdb]
+prompt: |
+  The folder {data} contains unmerged diffraction data (gamma_native.mtz) from a
+  crystal of an adaptin domain "gamma", whose sequence is in gamma.pir, and a model
+  of a closely related structure (gamma_model.pdb). Please reduce the data, solve
+  the structure by molecular replacement and refine it.
+expect:
+  spacegroup: P 21 21 21
+  rfree_max: 0.28
+  components:
+    - {name: gamma, sequence: gamma.pir, copies: 1}
+  route_hint: aimless_pipe, ProvideAsuContents, phaser_simple_phil, prosmart_refmac
+notes: Haiku 4.5 solved it (2026-10-13). The unmerged file is labelled P 2 2 2; aimless settles P 21 21 21.
+budget_hours: 2

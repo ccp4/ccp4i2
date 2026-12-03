@@ -1,0 +1,191 @@
+task: matthews
+status: draft
+reviewed_by: []
+purpose: >
+  Matthews analysis of a crystal's cell against a stated composition: for
+  1, 2, 3 ... multiples of it, the solvent content, the Matthews
+  coefficient Vm and a relative probability, and the most probable
+  multiple. Records nothing new; the AU contents file stays as it was.
+
+use_when:
+  - >
+    An AU contents file exists (ProvideAsuContents) and the number of
+    copies in the asymmetric unit is in question: MODE asu_components (the
+    default), ASUIN the contents, HKLIN any MTZ of this crystal.
+  - >
+    Only a size is known: MODE nres with NRES, or molwt with MOLWT.
+
+not_when:
+  - text: >
+      The contents are still to be written: ProvideAsuContents given HKLIN
+      runs the same analysis and records the contents in one job.
+    instead: ProvideAsuContents
+
+inputs:
+  - param: inputData.MODE
+    advice: >
+      asu_components (default): the multiples are of the WHOLE contents
+      file, every row's copies included, so "2" means twice every chain.
+      nres and molwt: the multiples are copies of a molecule of that size.
+  - param: inputData.ASUIN
+    advice: >
+      The AU contents to test ("ProvideAsuContents[-1].ASUCONTENTFILE").
+      Its weight includes each row's nCopies (CAsuContentSeq.molecularWeight).
+
+results:
+  MODE:
+    file: params.xml
+    xpath: .//inputData/MODE
+    type: str
+    optional: true     # absent at the default, asu_components
+    meaning: What the multiples are multiples of (above). GerE r3 job 5
+      "asu_components"; absent in HypF r3 Haiku job 3 and CDK4 r1 Haiku job 4.
+  CELL_VOLUME:
+    file: program.xml
+    xpath: .//cellVolume
+    type: float
+    meaning: Unit-cell volume (A^3) from HKLIN. GerE r3 job 5 476839; HypF
+      r3 Haiku job 3 459623; CDK4 r1 Haiku job 4 696361.
+  MOST_LIKELY_NMOL:
+    file: program.xml
+    xpath: .//summary/mostLikelyNmol
+    type: int
+    optional: true     # absent when even one multiple does not fit
+    meaning: The multiple with the highest probability (matthews.py takes
+      the first maximum). GerE r3 job 5 7 (one GerE copy entered; 6 at
+      0.35, 7 at 0.38; the crystal has six); HypF r3 Haiku job 3 1; CDK4
+      r1 Haiku job 4 1.
+  SOLVENT_MOST_LIKELY:
+    file: program.xml
+    xpath: .//summary/solventContent
+    type: float
+    optional: true
+    meaning: Solvent percentage at that multiple. GerE 41.7; HypF 49.7;
+      CDK4 52.4.
+  SOLVENT_1:
+    file: program.xml
+    xpath: ".//matthewsCompositions/composition[nMolecules='1']/solventPercentage"
+    type: float
+    optional: true
+    meaning: Solvent percentage for the contents exactly as given. GerE
+      91.68 (a monomer entered for a hexamer's AU).
+  PROB_1:
+    file: program.xml
+    xpath: ".//matthewsCompositions/composition[nMolecules='1']/matthewsProbability"
+    type: float
+    optional: true
+    meaning: Relative probability of one multiple, normalised over the rows
+      that fit (1.00 when only one fits, as for HypF and CDK4, which is no evidence that
+      the contents are likely). GerE 0.00.
+  MAX_NMOL:
+    file: program.xml
+    xpath: .//matthewsCompositions/composition[last()]/nMolecules
+    type: int
+    optional: true
+    meaning: The largest multiple that leaves any solvent, an upper bound
+      not a count. GerE 12; HypF 1; CDK4 2.
+  # FINDING: the resolution-dependent probability (Kantardjieff & Rupp) is
+  #   not computed, as in ProvideAsuContents; matthews_coef's own is.
+
+verdict:
+  - when: CELL_VOLUME > 0 and MOST_LIKELY_NMOL == null
+    outcome: overpacked
+    basis: >
+      matthews.py lists a multiple only when the cell analysis returns it,
+      and CCP4XtalData.matthewsCoeff returns a multiple only while its
+      solvent is above 0% (the code; the same rule ProvideAsuContents'
+      judgement reads). With a cell volume and no row, even one multiple
+      does not fit. Not seen in a run.
+  - when: MOST_LIKELY_NMOL > 1
+    outcome: more_copies
+    tone: caution
+    basis: >
+      GerE, round r3 gpt-oss job 5: one 70-residue GerE copy entered
+      (91.68% solvent), most probable multiple 7 (0.38) with 6 at 0.35; the
+      crystal has six (the scenario's brief and deposited model). The agent
+      had no verdict to act on ("No judgement has been written for
+      matthews"), searched for one copy, and Phaser's search TFZ was 6.4 at
+      R-free 0.525. That the most probable multiple can be off by one when
+      neighbouring rows are close is shown by this job.
+  - when: MOST_LIKELY_NMOL == 1
+    outcome: fits
+    tone: good
+    basis: >
+      The contents as given are the most probable multiple. HypF r3 Haiku
+      job 3 (49.7%, the only row; one copy, correct) and CDK4 r1 Haiku
+      job 4 (52.4%; two multiples would leave 4.7%).
+  - when: true
+    outcome: failed
+    basis: >
+      No analysis: no weight could be had for the mode (error 201: ASUIN,
+      NRES or MOLWT missing for it), the cell could not be read (203), or
+      HKLIN was not given.
+
+traps:
+  - >
+    In asu_components mode the rows count multiples of the WHOLE contents.
+    With one copy of each of two chains entered, "2" means two of each; it
+    cannot test 2 of one chain + 1 of the other.
+  - >
+    Neighbouring multiples of similar probability (GerE: 6 at 0.35, 7 at
+    0.38) are not decided by Matthews. A count stated by whoever gave you
+    the data (GerE's brief: "six molecules in the asymmetric unit") wins;
+    otherwise take the most probable and let MR decide.
+  - >
+    The copies Phaser searches for are set on the MR job (phaser_simple_phil
+    NCOPIES, phaser_pipeline_phil each ensemble's Copies), not read from the
+    contents: correct contents with NCOPIES left at 1 search for one copy.
+
+next:
+  - when: outcome == "more_copies" and (MODE == null or MODE == "asu_components")
+    task: ProvideAsuContents
+    inputs:
+      ASUCONTENTIN: "matthews[-1].ASUIN"
+      HKLIN: "matthews[-1].HKLIN"
+    advice: >
+      The cell holds about MOST_LIKELY_NMOL times the contents given.
+      Correct the contents before MR: in this new job (or a clone of the
+      ProvideAsuContents job that made them) multiply every row's nCopies
+      in inputData.ASU_CONTENT by that number - or by the count you were
+      told, if you were told one - and run it; expect "plausible". Then set
+      the MR job's NCOPIES (phaser_simple_phil) or Copies (each
+      phaser_pipeline_phil ensemble) to the copies of the search model's
+      chain, and COMP_BY ASU with the new ASUCONTENTFILE.
+  - when: outcome == "more_copies" and (MODE == "nres" or MODE == "molwt")
+    advice: >
+      With MODE nres or molwt the most probable multiple is the number of
+      molecules of that size in the AU: give it as the MR job's NCOPIES,
+      and record it in a ProvideAsuContents job (nCopies) for the jobs
+      that read the contents.
+  - when: outcome == "fits"
+    task: phaser_simple_phil
+    inputs:
+      ASUFILE: "matthews[-1].ASUIN"
+      COMP_BY: ASU
+    advice: >
+      The contents as given fit. Set NCOPIES to the copies of the search
+      model's chain in them; for a complex (several kinds of chain)
+      phaser_pipeline_phil, one ENSEMBLES entry per kind.
+  - when: outcome == "overpacked"
+    task: ProvideAsuContents
+    inputs:
+      ASUCONTENTIN: "matthews[-1].ASUIN"
+      HKLIN: "matthews[-1].HKLIN"
+    advice: >
+      Do not go on with these contents. Check, in order: nCopies counted per
+      AU (not per assembly or cell), the sequence is the crystallised
+      construct (no fusion partner, no duplicated row, no sequence set
+      twice), polymerType, and the data's cell. Correct ASU_CONTENT in this
+      new job and run it with HKLIN.
+  - when: outcome == "failed"
+    advice: >
+      Read job_errors: give HKLIN (any MTZ of this crystal) and, for the
+      default mode, ASUIN; or set MODE nres with NRES.
+
+sources:
+  - server/ccp4i2/wrappers/matthews/script/matthews.py
+  - server/ccp4i2/wrappers/matthews/script/matthews.def.xml
+  - server/ccp4i2/core/CCP4ModelData.py (CAsuContentSeq.molecularWeight, multiplied by nCopies)
+  - server/ccp4i2/wrappers/ProvideAsuContents/script/ProvideAsuContents.agent.yaml (shared reading of the table)
+  - "run: round r3 gpt-oss gere_mr job 5 (one copy entered; 7 most likely, 6 true)"
+  - "run: round r3 Haiku hypf_mr_distant job 3; round r1 Haiku cdk4_cyclind1 job 4 (one multiple, correct)"

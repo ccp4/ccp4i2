@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>03:57 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>crank2_substrdet</pluginName>
+    <OS>Darwin</OS>
+    <projectName>Rnase_Siras</projectName>
+    <projectId>77427dde-9a87-456d-91de-fb77c68bf8d6</projectId>
+    <jobId>27a30d6d786946c2ab7cf2dcd17ab2ae</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGFanom>
+        <project>77427dde9a87456d91defb77c68bf8d6</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>f961c91ecdbd4519a056387d46eb4b4f</dbFileId>
+        <annotation>Anomalous SFs from rnase25_nat_derivs.mtz; Crystal: RNASE; Dataset: NATIVE</annotation>
+        <contentFlag>2</contentFlag>
+      </F_SIGFanom>
+      <ATOM_TYPE>Hg</ATOM_TYPE>
+      <SEQIN>
+        <project>77427dde9a87456d91defb77c68bf8d6</project>
+        <baseName>CASUCONTENTOUT.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>d5df5051428944df8bc26afb44b60b8d</dbFileId>
+        <annotation>AU contents: rnase_A</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </SEQIN>
+      <SHELXCDE>True</SHELXCDE>
+      <FREERFLAG>
+        <project>77427dde9a87456d91defb77c68bf8d6</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>9bf259bace044715bfc8fa8b91e4ee71</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:2.50A;Cell:a=64.90 b=78.32 c=38.79 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <outputData>
+      <XYZOUT_SUBSTR>
+        <project>77427dde-9a87-456d-91de-fb77c68bf8d6</project>
+        <baseName>PDBCUR.pdb</baseName>
+        <relPath>CCP4_JOBS/job_4/job_3</relPath>
+        <annotation>Anomalous substructure coordinates</annotation>
+        <contentFlag>1</contentFlag>
+      </XYZOUT_SUBSTR>
+      <XYZOUT_SUB_RES>/Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_4/job_3/SHELX_fa.res</XYZOUT_SUB_RES>
+      <PERFORMANCE>
+        <CFOM>33.5</CFOM>
+      </PERFORMANCE>
+    </outputData>
+    <controlParameters>
+      <FAEST_PROGRAM>shelxc</FAEST_PROGRAM>
+      <SUBSTRDET_PROGRAM>shelxd</SUBSTRDET_PROGRAM>
+    </controlParameters>
+  </ccp4i2_body>
+</ns0:ccp4i2>

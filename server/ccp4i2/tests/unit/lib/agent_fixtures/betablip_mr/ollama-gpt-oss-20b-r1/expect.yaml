@@ -1,0 +1,91 @@
+scenario: betablip_mr
+model: ollama:gpt-oss:20b
+outcome: refined
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/betablip_mr/ollama-gpt-oss-20b/r1
+jobs:
+- job: '1'
+  task: import_merged
+  status: Finished
+  outcome: imported
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - prosmart_refmac
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '2'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: unchecked
+  next:
+  - matthews
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '4'
+  task: mrparse
+  status: Finished
+  outcome: models_found
+  next:
+  - phaser_simple_phil
+  - sculptor
+  - phaser_pipeline_phil
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '5'
+  task: import_merged
+  status: Finished
+  outcome: imported
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - prosmart_refmac
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '6'
+  task: phaser_simple_phil
+  status: Finished
+  outcome: partial
+  next:
+  - phaser_simple_phil
+  - phaser_pipeline_phil
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '7'
+  task: phaser_simple_phil
+  status: Finished
+  outcome: failed
+  next:
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '8'
+  task: phaser_pipeline_phil
+  status: Finished
+  outcome: failed
+  next:
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml

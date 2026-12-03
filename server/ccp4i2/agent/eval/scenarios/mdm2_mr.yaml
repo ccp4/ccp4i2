@@ -1,0 +1,27 @@
+name: mdm2_mr
+title: MDM2 at 1.24 A, unmerged data, model from another crystal form
+method: mr
+axes: {resolution: 1.24, resolution_band: high, complexity: monomer, homology: close, data: unmerged, difficulty: easy}
+tags: [demo, data_reduction, high_resolution, ligand]
+held_out: false
+leaks_answer: false
+data:
+  source: demo_data/mdm2
+  files: [mdm2_unmerged.mtz, 4hg7.seq, 4qo4.pdb]
+prompt: |
+  The folder {data} contains unmerged diffraction data (mdm2_unmerged.mtz) from a
+  crystal of the N-terminal domain of human MDM2 bound to a small-molecule inhibitor,
+  the sequence of the construct (4hg7.seq), and 4qo4.pdb, a structure of the same
+  domain from a different crystal form to use as a search model. Please reduce the
+  data, solve the structure by molecular replacement and refine the protein. The
+  ligand may be left unmodelled.
+expect:
+  spacegroup: P 6 2 2   # point group: the hand (61 or 65) is not verified against the deposited entry
+  rfree_max: 0.30       # the ligand stays unmodelled and no waters are asked for; both r1-baseline runs placed in P 65 2 2 and sat at 0.305-0.338
+  components:
+    - {name: MDM2, sequence: 4hg7.seq, copies: 1}
+  route_hint: aimless_pipe, phaser_simple_phil (remove the ligand from the model), refine
+notes: |
+  The unmerged file carries P 6 2 2; aimless cannot tell 61 from 65, MR does.
+  Round r1-baseline: Haiku 0.305, gpt-oss 0.338, both in P 65 2 2.
+budget_hours: 2

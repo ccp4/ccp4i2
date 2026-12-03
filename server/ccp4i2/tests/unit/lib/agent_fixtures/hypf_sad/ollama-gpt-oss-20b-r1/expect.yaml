@@ -1,0 +1,70 @@
+scenario: hypf_sad
+model: ollama:gpt-oss:20b
+outcome: refined
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/hypf_sad/ollama-gpt-oss-20b/r1
+jobs:
+- job: '1'
+  task: aimless_pipe
+  status: Finished
+  outcome: usable
+  next:
+  - ProvideAsuContents
+  - crank2
+  - phaser_simple_phil
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '2'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: plausible
+  next:
+  - phaser_simple_phil
+  - crank2
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '3'
+  task: crank2
+  status: Finished
+  outcome: built
+  next:
+  - null
+  - servalcat_pipe
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+  - i2.xml.gz
+- job: '4'
+  task: servalcat_pipe
+  status: Finished
+  outcome: needs_building
+  next:
+  - modelcraft
+  - null
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '5'
+  task: servalcat_pipe
+  status: Finished
+  outcome: needs_building
+  next:
+  - modelcraft
+  - null
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml

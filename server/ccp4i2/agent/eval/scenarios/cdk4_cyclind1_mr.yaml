@@ -1,0 +1,27 @@
+name: cdk4_cyclind1_mr
+title: CDK4 / cyclin D1 from unmerged data and the proteins' names
+method: mr
+axes: {resolution: 2.3, resolution_band: medium, complexity: hetero_oligomer, homology: none, data: unmerged, difficulty: hard}
+tags: [local, complex, data_reduction, pseudo_symmetry, mrparse]
+held_out: false
+leaks_answer: true
+data:
+  source: ~/ccp4i2-agentic
+  files: [sw45960v19_xcdk4cyclind1x02661_scaled_unmerged.mtz]
+prompt: |
+  Using the unmerged diffraction data in {data}/sw45960v19_xcdk4cyclind1x02661_scaled_unmerged.mtz
+  and your ccp4i2 tools, please solve and refine the structure of the human
+  CDK4 / cyclin D1 complex. No sequences or models are provided: obtain them with
+  the ccp4i2 tasks.
+expect:
+  spacegroup: P 1 21 1
+  rfree_max: 0.35
+  min_chains: 4
+  components:
+    - {name: CDK4, copies: 2}
+    - {name: cyclin D1, copies: 2}
+  route_hint: aimless_pipe (P 1 21 1, pseudo-orthorhombic), ProvideAsuContents by name, mrparse complex template, phaser_simple_phil NCOPIES 2, refine
+notes: |
+  Local data (not in the repository). Haiku solved it after #771 (2026-10-08); Haiku 4.5
+  failed on the Laue-group choice (2026-10-13). Two copies of the complex in the AU.
+budget_hours: 4

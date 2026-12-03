@@ -20,6 +20,7 @@ and the judgement the format cannot express.
 | Is a file well formed | `tests/unit/lib/test_agent_judgement.py` (checks every shipped file) |
 | Real jobs to read numbers from | the help scenarios' projects (`docs/user/tools/scenario_*.py`); `manage.py list_jobs` |
 | What the task is, from source | `python3 docs/user/tools/taskcard.py <task>`; its help page |
+| Does a change help weak agents across the corpus | `python -m ccp4i2.agent.eval` (server/ccp4i2/agent/eval/; docs/agent-evaluation.md section 11): scenarios x models, graded, friction classified, supervisor pass, fixtures |
 
 ## How a file is made: one model drafts, another reviews
 

@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>23:12 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>mrbump_basic</pluginName>
+    <OS>Darwin</OS>
+    <projectName>cdk4_cyclinD1</projectName>
+    <projectId>4ba81ea0-dd48-40e9-8a3d-2fe72deddde5</projectId>
+    <jobNumber>11</jobNumber>
+    <jobId>fd65282e-9ca8-43ef-90a1-cd8b60017439</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>4ba81ea0dd4840e98a3d2fe72deddde5</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>edd38dfbda2a44c38f4eadc17b73bc22</dbFileId>
+        <annotation>/sw45960v19/sw45960v19</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>4ba81ea0dd4840e98a3d2fe72deddde5</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>203b7a0814d841f5b589ce7fc1c9195f</dbFileId>
+        <annotation>New Freer; Spg:P 2 21 21;Resln:2.28A;Cell:a=57.84 b=64.73 c=186.05 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+      <ASUIN>
+        <project>4ba81ea0dd4840e98a3d2fe72deddde5</project>
+        <baseName>CASUCONTENTOUT.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>6eb489e44d6f4c4b986c86add64a26d6</dbFileId>
+        <annotation>AU contents: sp|P11802|CDK4_HUMAN</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUIN>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <project>4ba81ea0-dd48-40e9-8a3d-2fe72deddde5</project>
+        <baseName>output_mrbump_1.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>1c68aeee-b689-41ba-9ec5-8b26af4cdd57</dbFileId>
+        <annotation>Reflections and maps from MrBump refinement</annotation>
+      </HKLOUT>
+      <XYZOUT>
+        <project>4ba81ea0-dd48-40e9-8a3d-2fe72deddde5</project>
+        <baseName>output_mrbump_1.pdb</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>b27f05a4-3f2a-42e6-b26e-a62b5ec000db</dbFileId>
+        <annotation>Model from MrBump refinement</annotation>
+        <contentFlag>1</contentFlag>
+      </XYZOUT>
+      <DIFFPHIOUT>
+        <project>4ba81ea0-dd48-40e9-8a3d-2fe72deddde5</project>
+        <baseName>DIFFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>46c30857-a2e8-4f8b-a036-1eb0457a1bac</dbFileId>
+        <annotation>Weighted difference map from MrBump refinement</annotation>
+      </DIFFPHIOUT>
+      <FPHIOUT>
+        <project>4ba81ea0-dd48-40e9-8a3d-2fe72deddde5</project>
+        <baseName>FPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>c94002ce-4f3e-4825-843e-fb00ecb3ba0b</dbFileId>
+        <annotation>Weighted map from MrBump refinement</annotation>
+      </FPHIOUT>
+      <XMLOUT>
+        <project>4ba81ea0-dd48-40e9-8a3d-2fe72deddde5</project>
+        <baseName>XMLOUT.xml</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </XMLOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

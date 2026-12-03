@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>19:36 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>import_merged</pluginName>
+    <OS>Darwin</OS>
+    <projectName>beta_blip_crystal</projectName>
+    <projectId>40ff12d7-a7d4-48eb-9419-207ffea13aa9</projectId>
+    <jobNumber>1</jobNumber>
+    <jobId>e1ee6a53-a61f-46df-b190-1e3805c5ffa9</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <HKLIN>
+        <project>40ff12d7a7d448eb9419207ffea13aa9</project>
+        <baseName>beta_blip_p3221.mtz</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>8f02249dbfab40a992f5dee2cd083910</dbFileId>
+        <annotation>Imported from beta_blip_P3221.mtz</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </HKLIN>
+      <HASFREER>False</HASFREER>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <project>40ff12d7-a7d4-48eb-9419-207ffea13aa9</project>
+        <baseName>HKLOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+      </HKLOUT>
+      <OBSOUT>
+        <project>40ff12d7-a7d4-48eb-9419-207ffea13aa9</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>de22a197-3add-4065-afec-6a870eed6ae6</dbFileId>
+        <annotation>Mean SFs from beta_blip_p3221.mtz</annotation>
+        <contentFlag>4</contentFlag>
+      </OBSOUT>
+      <FREEOUT>
+        <project>40ff12d7-a7d4-48eb-9419-207ffea13aa9</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>b9440bc7-f3ee-4148-b39b-3afef4f86a5e</dbFileId>
+        <annotation>FreeR - Spg:P 32 2 1;Resln:3.00A;Cell:a=75.11 b=75.11 c=133.31 α=90.00 β=90.00 γ=120.00</annotation>
+      </FREEOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

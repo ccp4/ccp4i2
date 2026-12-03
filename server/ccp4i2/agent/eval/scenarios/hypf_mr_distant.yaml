@@ -1,0 +1,27 @@
+name: hypf_mr_distant
+title: HypF N-terminal domain from distant acylphosphatase homologues
+method: mr
+axes: {resolution: 2.27, resolution_band: medium, complexity: homo_oligomer, homology: distant, data: unmerged, difficulty: hard}
+tags: [demo, data_reduction, distant_homologue]
+held_out: false
+leaks_answer: true   # the prompt forbids database searches since r3, but nothing enforces it: MrBUMP found 1gxt, this crystal's own entry (rounds r1, r2)
+data:
+  source: demo_data/hypf
+  files: [hypf_unmerged.mtz, hypF_Ndom.fasta, 2acy.pdb, 1v3z_B.pdb, 1w2i_A.pdb]
+prompt: |
+  The folder {data} contains unmerged diffraction data (hypf_unmerged.mtz) from a
+  crystal of the N-terminal acylphosphatase-like domain of HypF, whose sequence is in
+  hypF_Ndom.fasta. The files 2acy.pdb, 1v3z_B.pdb and 1w2i_A.pdb are acylphosphatase
+  structures from other organisms with low sequence identity to HypF, to use as
+  search models. Please reduce the data, solve the structure by molecular replacement
+  with these models only (trim or combine them as you see fit, but do not search
+  databases or predicted-model servers for other models), and refine it. Do not use
+  experimental phasing.
+expect:
+  spacegroup: H 3 2   # as hypf_sad.yaml: 1gxt is H 3 2, one copy
+  rfree_max: 0.40   # Hg-derivative data: even 1gxt, this crystal's own deposited model without its Hg sites, refined no lower than 0.370-0.398 (r1-baseline Haiku, r2 gpt-oss)
+  components:
+    - {name: HypF N-domain, sequence: hypF_Ndom.fasta, copies: 1}
+  route_hint: aimless_pipe, sculptor or chainsaw on each model, phaser with an ensemble, refine, then modelcraft
+notes: One copy in the AU in H 3 2 (two in the R 3 setting of the file header). The data are the Hg derivative, so an MR model without the Hg sites stalls near R-free 0.40 (Haiku, round r1-baseline, 1gxt placed and refined to 0.40).
+budget_hours: 4

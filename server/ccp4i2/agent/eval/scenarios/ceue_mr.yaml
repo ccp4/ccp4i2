@@ -1,0 +1,24 @@
+name: ceue_mr
+title: CeuE in P1, three copies, from 30%-identical models
+method: mr
+axes: {resolution: 1.71, resolution_band: medium, complexity: homo_oligomer, homology: distant, data: merged, difficulty: hard}
+tags: [demo, distant_homologue, ncs, p1]
+held_out: true
+leaks_answer: false
+data:
+  source: demo_data/ceue
+  files: [Initial_APO_Data.mtz, 3zkw.seq, 3TEF.pdb, 4JCC.pdb]
+prompt: |
+  The folder {data} contains merged diffraction data (Initial_APO_Data.mtz) from a
+  crystal of the periplasmic siderophore-binding protein CeuE, its sequence
+  (3zkw.seq), and two structures of related binding proteins with about 30%
+  sequence identity (3TEF.pdb and 4JCC.pdb) to use as search models. The crystal is
+  in space group P1 with three molecules in the asymmetric unit. Please solve the
+  structure by molecular replacement, build and refine it.
+expect:
+  spacegroup: P 1
+  rfree_max: 0.30
+  components:
+    - {name: CeuE, sequence: 3zkw.seq, copies: 3}
+  route_hint: sculptor on both models, phaser NCOPIES 3 (ensemble), modelcraft, refine
+budget_hours: 5

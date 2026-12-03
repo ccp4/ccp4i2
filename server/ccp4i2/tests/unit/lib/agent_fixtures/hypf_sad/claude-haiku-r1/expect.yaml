@@ -1,0 +1,56 @@
+scenario: hypf_sad
+model: claude:haiku
+outcome: solved
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/hypf_sad/claude-haiku/r1
+jobs:
+- job: '1'
+  task: aimless_pipe
+  status: Finished
+  outcome: usable
+  next:
+  - ProvideAsuContents
+  - crank2
+  - phaser_simple_phil
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '3'
+  task: crank2
+  status: Finished
+  outcome: built
+  next:
+  - null
+  - servalcat_pipe
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+  - i2.xml.gz
+- job: '4'
+  task: servalcat_pipe
+  status: Finished
+  outcome: refined
+  next:
+  - coot_find_ligand
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '5'
+  task: servalcat_pipe
+  status: Finished
+  outcome: refined
+  next:
+  - coot_find_ligand
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml

@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>03:00 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>import_merged</pluginName>
+    <OS>Darwin</OS>
+    <projectName>rnase_siras_r1_claude_haiku</projectName>
+    <projectId>192d2096-3733-4ca4-b8b9-5904f313e54e</projectId>
+    <jobNumber>4</jobNumber>
+    <jobId>f4994417-3238-43cb-84a8-43c34012719b</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <HKLIN>
+        <project>192d209637334ca4b8b95904f313e54e</project>
+        <baseName>rnase25_nat_derivs.mtz</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>44f33f36ab2e47aa9ff6da4d3dd1eb5f</dbFileId>
+        <annotation>Imported from rnase25_Nat_Derivs.mtz</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </HKLIN>
+      <HKLIN_OBS_COLUMNS>FPTNCD25(+),SIGFPTNCD25(+),FPTNCD25(-),SIGFPTNCD25(-)</HKLIN_OBS_COLUMNS>
+      <CRYSTALNAME>RNASE</CRYSTALNAME>
+      <DATASETNAME>NATIVE</DATASETNAME>
+      <FREERFLAG>
+        <project>192d209637334ca4b8b95904f313e54e</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>85659b672d2c44658e64ff2bfeff454a</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:2.50A;Cell:a=64.90 b=78.32 c=38.79 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <project>192d2096-3733-4ca4-b8b9-5904f313e54e</project>
+        <baseName>HKLOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </HKLOUT>
+      <OBSOUT>
+        <project>192d2096-3733-4ca4-b8b9-5904f313e54e</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>518417f9-3fd2-4819-8832-07c102f06710</dbFileId>
+        <annotation>Anomalous SFs from rnase25_nat_derivs.mtz; Crystal: RNASE; Dataset: NATIVE</annotation>
+        <contentFlag>2</contentFlag>
+      </OBSOUT>
+      <FREEOUT>
+        <project>192d2096-3733-4ca4-b8b9-5904f313e54e</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>373d7dd1-2f12-461e-a5eb-475885689e54</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:2.50A;Cell:a=64.90 b=78.32 c=38.79 α=90.00 β=90.00 γ=90.00</annotation>
+      </FREEOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

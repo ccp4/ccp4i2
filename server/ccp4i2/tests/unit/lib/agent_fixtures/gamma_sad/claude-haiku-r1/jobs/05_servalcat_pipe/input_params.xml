@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>00:05 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>servalcat_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>gamma_Xe_SAD</projectName>
+    <projectId>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</projectId>
+    <jobNumber>5</jobNumber>
+    <jobId>de6fe851-524c-4e61-8d61-0c4a2026b82a</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>bb2208390a1e49cd8acfaf2fc0d7cf15</project>
+        <baseName>XYZOUT.pdb</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>7ac281339c4c4f49acdbcdf44cc14ea7</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <HKLIN>
+        <project>bb2208390a1e49cd8acfaf2fc0d7cf15</project>
+        <baseName>HKLOUT_0-observed_data_asIMEAN.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>b792ae6d165e4460b762a4c2ebea00fc</dbFileId>
+        <annotation>Mean intensities for twin refinement</annotation>
+        <contentFlag>3</contentFlag>
+      </HKLIN>
+      <FREERFLAG>
+        <project>bb2208390a1e49cd8acfaf2fc0d7cf15</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>bb5b645ed63b497abce8200bafbc8671</dbFileId>
+        <annotation>New Freer; Spg:P 21 21 21;Resln:1.79A;Cell:a=34.15 b=54.81 c=68.00 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <controlParameters>
+      <ADD_WATERS>True</ADD_WATERS>
+      <HKLIN_IS_I_SIGI>True</HKLIN_IS_I_SIGI>
+      <F_SIGF_OR_I_SIGI>I_SIGI</F_SIGF_OR_I_SIGI>
+    </controlParameters>
+  </ccp4i2_body>
+</ns0:ccp4i2>

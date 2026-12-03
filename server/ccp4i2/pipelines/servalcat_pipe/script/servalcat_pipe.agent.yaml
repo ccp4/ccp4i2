@@ -635,6 +635,29 @@ next:
       again with WEIGHT_OPT MANUAL and WEIGHT below this run's final weight
       (./SERVALCAT_FIRST/cycle[last()]/weight). Keep the run whose R-free is
       no worse.
+  # Far above the "refined" line (about 0.19 + 0.05 x resolution, the bands
+  # above) at better than 2.5 A: automated building first. The basis is the
+  # refinement runs of round r1-baseline (prosmart_refmac.agent.yaml, same
+  # rule): every needs_building model given to modelcraft at 1.35-2.15 A
+  # improved, BetaBlip at 3.0 A got worse. Here R1FREE stands in when
+  # RFREE is not written; R1 has a sigma cut (unverified that the same
+  # 0.22 suits it). gpt-oss refined the Crank2 HypF model (2.27 A, R1free
+  # 0.390) twice over, identically, and stopped.
+  - when: outcome == "needs_building" and RESOLUTION < 2.5 and (RFREE - 0.05 * RESOLUTION >= 0.22 or R1FREE - 0.05 * RESOLUTION >= 0.22)
+    task: modelcraft
+    inputs:
+      XYZIN: "servalcat_pipe[-1].XYZOUT"
+      F_SIGF: "servalcat_pipe[-1].HKLIN"
+      FREERFLAG: "servalcat_pipe[-1].FREERFLAG"
+      ASUIN: "ProvideAsuContents[-1].ASUCONTENTFILE"
+    advice: >
+      R-free is well above what this resolution reaches (0.03 or more over
+      the "refined" line), so there is more to build than waters: let
+      modelcraft rebuild the model into the AU contents' sequence. Judge by
+      modelcraft's R-free against this job's; if it is not lower, keep this
+      model and look upstream (the STALLED checks below). If modelcraft has
+      already rebuilt this model, do not run it again: refine with
+      ADD_WATERS True, then look upstream.
   - when: outcome == "needs_building" or outcome == "not_improving" or outcome == "unconverged"
     advice: >
       STALLED, when R-free has stopped moving: the model already covers the
@@ -669,7 +692,7 @@ next:
       Add waters: refine this model on, with water picking (ADD_WATERS). A
       nearly complete model with no waters is the commonest reason for an
       R-free just above the range for the resolution (MDM2_Nutlin 1.4).
-  - when: outcome == "needs_building" and (RFREE < 0.35 or R1FREE < 0.35)
+  - when: outcome == "needs_building" and (RFREE < 0.35 or R1FREE < 0.35) and (RESOLUTION == null or RESOLUTION >= 2.5 or ((RFREE == null or RFREE - 0.05 * RESOLUTION < 0.22) and (R1FREE == null or R1FREE - 0.05 * RESOLUTION < 0.22)))
     task: servalcat_pipe
     inputs:
       XYZIN: "servalcat_pipe[-1].XYZOUT"
@@ -690,7 +713,9 @@ next:
           in Coot or Moorhen with FPHIOUT and DIFFPHIOUT. Their model is then
           refined here with the same HKLIN, FREERFLAG and DICT_LIST.
       MDM2_Nutlin 1.4 (DIMPLE's model, no ligand or waters) is this case.
-  - when: outcome == "needs_building" and (RFREE >= 0.35 or R1FREE >= 0.35)
+  - when: >
+      outcome == "needs_building" and (RFREE >= 0.35 or R1FREE >= 0.35)
+      and (RESOLUTION == null or RESOLUTION >= 2.5)
     task: servalcat_pipe
     inputs:
       XYZIN: "servalcat_pipe[-1].XYZOUT"

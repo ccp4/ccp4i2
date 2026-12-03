@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>19:54 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>mrparse</pluginName>
+    <OS>Darwin</OS>
+    <projectName>TEM1_BLIP_solve_refine_haiku_r1</projectName>
+    <projectId>d7db602e-6407-49c7-b1ac-e4dc079eef05</projectId>
+    <jobNumber>2</jobNumber>
+    <jobId>521eb926-3d7d-4bf2-8549-1dc32fbc689f</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <SEQIN>
+        <project>d7db602e640749c7b1ace4dc079eef05</project>
+        <baseName>beta.seq</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>10e1accad3e6416ab015af7baac56962</dbFileId>
+        <annotation>Imported from beta.seq</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </SEQIN>
+      <F_SIGF>
+        <project>d7db602e640749c7b1ace4dc079eef05</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>f4c7a840c1f7458989a3c9b845156d63</dbFileId>
+        <annotation>Mean SFs from beta_blip_p3221.mtz</annotation>
+        <contentFlag>4</contentFlag>
+      </F_SIGF>
+    </inputData>
+    <outputData>
+      <XYZOUT>
+        <CPdbDataFile>
+          <project>d7db602e-6407-49c7-b1ac-e4dc079eef05</project>
+          <baseName>2v1z_A_2-269.pdb</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>7c3553fa-1a36-4499-ba34-10a2fb0f669d</dbFileId>
+          <annotation>PDB hit: 2v1z_A (94% id, eLLG 2618, 2-263)</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+        <CPdbDataFile>
+          <project>d7db602e-6407-49c7-b1ac-e4dc079eef05</project>
+          <baseName>1m40_A_27-291.pdb</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>1e63bcbc-0d99-44c5-9d66-eb0f9fd5acad</dbFileId>
+          <annotation>PDB hit: 1m40_A (99% id, eLLG 2424, 1-263)</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+        <CPdbDataFile>
+          <project>d7db602e-6407-49c7-b1ac-e4dc079eef05</project>
+          <baseName>5aqb_A_169-429.pdb</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>1dd3333c-de8e-417b-b024-4a8c1a437688</dbFileId>
+          <annotation>PDB hit: 5aqb_A (94% id, eLLG 2348, 3-263)</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+        <CPdbDataFile>
+          <project>d7db602e-6407-49c7-b1ac-e4dc079eef05</project>
+          <baseName>5aq8_A_168-427.pdb</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>6167a32d-3adc-4126-abff-978422cdd997</dbFileId>
+          <annotation>PDB hit: 5aq8_A (93% id, eLLG 2308, 4-263)</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+        <CPdbDataFile>
+          <project>d7db602e-6407-49c7-b1ac-e4dc079eef05</project>
+          <baseName>4dxb_B_383-596.pdb</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>85de0606-fd8c-415a-bf47-de8dd3c6a795</dbFileId>
+          <annotation>PDB hit: 4dxb_B (95% id, eLLG 1748, 1-214)</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+        <CPdbDataFile>
+          <project>d7db602e-6407-49c7-b1ac-e4dc079eef05</project>
+          <baseName>AF-P62594-F1_v6_24-286.pdb</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>8e98b754-7ead-4255-a123-3b1ac1c6136c</dbFileId>
+          <annotation>AFDB hit: AF-P62594-F1 (100% id, 1-263)</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+        <CPdbDataFile>
+          <project>d7db602e-6407-49c7-b1ac-e4dc079eef05</project>
+          <baseName>AF-P62593-F1_v6_24-286.pdb</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>be18f180-039a-46a4-b737-c7983c2ed22d</dbFileId>
+          <annotation>AFDB hit: AF-P62593-F1 (100% id, 1-263)</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+        <CPdbDataFile>
+          <project>d7db602e-6407-49c7-b1ac-e4dc079eef05</project>
+          <baseName>AF-A0A0H3H688-F1_v6_24-286.pdb</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>237c6fca-a7d1-4e0c-b69d-a6c3b75a8bb4</dbFileId>
+          <annotation>AFDB hit: AF-A0A0H3H688-F1 (100% id, 1-263)</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+        <CPdbDataFile>
+          <project>d7db602e-6407-49c7-b1ac-e4dc079eef05</project>
+          <baseName>AF-Q48406-F1_v6_24-286.pdb</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>bcb4d14b-ad9f-4dba-b7ba-5928f4a368ea</dbFileId>
+          <annotation>AFDB hit: AF-Q48406-F1 (100% id, 1-263)</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+        <CPdbDataFile>
+          <project>d7db602e-6407-49c7-b1ac-e4dc079eef05</project>
+          <baseName>AF-A0A0H3GN17-F1_v6_23-284.pdb</baseName>
+          <relPath>CCP4_JOBS/job_2</relPath>
+          <dbFileId>9e3fa8d8-43d2-4988-b0ce-e56eb83f6629</dbFileId>
+          <annotation>AFDB hit: AF-A0A0H3GN17-F1 (69% id, 2-263)</annotation>
+          <contentFlag>1</contentFlag>
+        </CPdbDataFile>
+      </XYZOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

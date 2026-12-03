@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>22:03 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>prosmart_refmac</pluginName>
+    <OS>Darwin</OS>
+    <projectName>cdk4_cyclind1_haiku_r1</projectName>
+    <projectId>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</projectId>
+    <jobNumber>11</jobNumber>
+    <jobId>5e394638-5a0a-4545-80ee-8c7714019ad6</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <XYZIN>
+        <project>ad8ba9d44bb843bf8adefb583b931de0</project>
+        <baseName>XYZOUT_REFMAC.pdb</baseName>
+        <relPath>CCP4_JOBS/job_10</relPath>
+        <dbFileId>bf438932a1dd41cd9b0144429e4833e8</dbFileId>
+        <annotation>Model from refinement</annotation>
+        <subType>1</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <F_SIGF>
+        <project>ad8ba9d44bb843bf8adefb583b931de0</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>96c10d01c66445db9b83253ad9e25df6</dbFileId>
+        <annotation>/CDK4CyclinD1/CDK4CyclinD1</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>ad8ba9d44bb843bf8adefb583b931de0</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>e6e1531a8f8c42e5a9c5dfc821943d08</dbFileId>
+        <annotation>New Freer; Spg:P 1 21 1;Resln:2.31A;Cell:a=57.84 b=64.73 c=186.05 α=90.00 β=91.57 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <outputData>
+      <COMPLETE_MTZ>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>a425d842-49fd-43aa-b719-7b3e9c06b1d9</dbFileId>
+        <annotation>Complete unsplit reflection file from refinement</annotation>
+      </COMPLETE_MTZ>
+      <XYZOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>XYZOUT.pdb</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>1f9d2618-86b6-42e1-ba20-734473495097</dbFileId>
+        <annotation>Model from refinement (PDB format)</annotation>
+      </XYZOUT>
+      <CIFFILE>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>CIFFILE.cif</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>48581150-e5e5-42bb-ad0c-8eb81713ba59</dbFileId>
+        <annotation>Model from refinement (mmCIF format)</annotation>
+      </CIFFILE>
+      <CIFFILEDEP>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>CIFFILEDEP.cif</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <annotation>Model from refinement (mmCIF format for deposition)</annotation>
+      </CIFFILEDEP>
+      <FPHIOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>FPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>08cebb5e-cf6b-4f65-97ff-6ba592d44b9d</dbFileId>
+        <annotation>Weighted map from refinement</annotation>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>DIFFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>3dbba69c-80b2-439d-a09f-04b39d7d3a6c</dbFileId>
+        <annotation>Weighted difference map from refinement</annotation>
+        <subType>2</subType>
+      </DIFFPHIOUT>
+      <ANOMFPHIOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>ANOMFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <annotation>Weighted anomalous difference map from refinement</annotation>
+      </ANOMFPHIOUT>
+      <DIFANOMFPHIOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>DIFANOMFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <annotation>Weighted differences of anomalous difference map</annotation>
+      </DIFANOMFPHIOUT>
+      <ABCDOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>ABCDOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>03e5fb6d-7128-4999-92ff-603edf0ade68</dbFileId>
+        <annotation>Calculated phases from refinement</annotation>
+        <contentFlag>1</contentFlag>
+      </ABCDOUT>
+      <TLSOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>TLSOUT.tls</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <annotation>TLS parameters from refinement</annotation>
+      </TLSOUT>
+      <LIBOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>LIBOUT.cif</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </LIBOUT>
+      <DICT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>DICT.cif</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </DICT>
+      <COOTSCRIPTOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>COOTSCRIPTOUT.scm</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+        <dbFileId>c1d9117e-3abe-4bd6-879e-d024614e8489</dbFileId>
+        <annotation>Coot script written from refinement</annotation>
+      </COOTSCRIPTOUT>
+      <PSOUT>
+        <project>ad8ba9d4-4bb8-43bf-8ade-fb583b931de0</project>
+        <baseName>PSOUT.ps</baseName>
+        <relPath>CCP4_JOBS/job_11</relPath>
+      </PSOUT>
+      <PERFORMANCEINDICATOR>
+        <RFactor>0.282</RFactor>
+        <RFree>0.339</RFree>
+      </PERFORMANCEINDICATOR>
+    </outputData>
+    <controlParameters>
+      <NCYCLES>40</NCYCLES>
+    </controlParameters>
+  </ccp4i2_body>
+</ns0:ccp4i2>

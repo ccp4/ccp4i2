@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>02:01 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>phaser_simple_phil</pluginName>
+    <OS>Darwin</OS>
+    <projectName>MDM2_MR_Project</projectName>
+    <projectId>1c63fae2-aa15-431f-839f-6eccc817f033</projectId>
+    <jobNumber>4</jobNumber>
+    <jobId>0ab8ba01-5b9e-4631-b2e7-9f3a6e025c70</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>1c63fae2aa15431f839f6eccc817f033</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>3540c26c4eb04ac3a63adc40cbd7ce67</dbFileId>
+        <annotation>/DEFAULT/NATIVE</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <ENSEMBLES>
+        <CEnsemble>
+          <label>SearchModel</label>
+          <pdbItemList>
+            <CPdbEnsembleItem>
+              <structure>
+                <project>1c63fae2aa15431f839f6eccc817f033</project>
+                <baseName>6q9l_B_19-109.pdb</baseName>
+                <relPath>CCP4_JOBS/job_3</relPath>
+                <dbFileId>179ebff73aab43088683d018b4d0ffa8</dbFileId>
+                <annotation>PDB hit: 6q9l_B (98% id, eLLG 4130, 7-97)</annotation>
+                <contentFlag>1</contentFlag>
+              </structure>
+              <identity_to_target>0.98</identity_to_target>
+            </CPdbEnsembleItem>
+          </pdbItemList>
+        </CEnsemble>
+      </ENSEMBLES>
+      <XYZIN>
+        <project>1c63fae2aa15431f839f6eccc817f033</project>
+        <baseName>6q9l_B_19-109.pdb</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>179ebff73aab43088683d018b4d0ffa8</dbFileId>
+        <annotation>PDB hit: 6q9l_B (98% id, eLLG 4130, 7-97)</annotation>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <SEARCHSEQUENCEIDENTITY>0.98</SEARCHSEQUENCEIDENTITY>
+      <FREERFLAG>
+        <project>1c63fae2aa15431f839f6eccc817f033</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>7400568764824398b8a8f089b5f2c898</dbFileId>
+        <annotation>New Freer; Spg:P 61 2 2;Resln:1.25A;Cell:a=71.51 b=71.51 c=104.29 α=90.00 β=90.00 γ=120.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

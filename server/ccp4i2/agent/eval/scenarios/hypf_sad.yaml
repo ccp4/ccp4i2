@@ -1,0 +1,30 @@
+name: hypf_sad
+title: HypF N-terminal domain by Hg SAD
+method: ep
+axes: {resolution: 2.27, resolution_band: medium, complexity: homo_oligomer, homology: none, data: unmerged, difficulty: medium}
+tags: [demo, sad, data_reduction, heavy_atom]
+held_out: false
+leaks_answer: false
+data:
+  source: demo_data/hypf
+  files: [hypf_unmerged.mtz, hypF_Ndom.fasta]
+prompt: |
+  The folder {data} contains unmerged diffraction data (hypf_unmerged.mtz) from a
+  crystal of the N-terminal domain of HypF soaked with a mercury compound; its
+  sequence is in hypF_Ndom.fasta. Please solve the structure using the anomalous
+  signal from the mercury, then build and refine a model. Do not use molecular
+  replacement.
+expect:
+  # H 3 2, one copy: the deposited 1gxt is H 3 2 (CRYST1 58.095 58.095 155.645,
+  # Z 18; mrparse job 12 of round r1-baseline's project 19), aimless chooses
+  # H 3 2 at confidence 0.999, and zanuda (project 19 job 16) keeps it over
+  # H 3 and P 1. The file header's R 3 is a subgroup.
+  spacegroup: H 3 2
+  rfree_max: 0.35
+  components:
+    - {name: HypF N-domain, sequence: hypF_Ndom.fasta, copies: 1}
+  route_hint: aimless_pipe, crank2 (Hg), add_substructure if building drops the sites, refine
+notes: |
+  Haiku 4.5 solved it (2026-10-13). Earlier models stalled at 0.40-0.45 because the
+  built model lost the Hg sites (hence XYZOUT_COMPLETE and add_substructure).
+budget_hours: 4

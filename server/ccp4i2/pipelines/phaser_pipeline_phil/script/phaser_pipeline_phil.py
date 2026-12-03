@@ -146,15 +146,27 @@ class phaser_pipeline_phil(AsuCompositionFromContext, PhilPluginScript):
         if not missing:
             return
         names = ", ".join(k["name"] for k in kinds)
+        if self.TASKNAME == "phaser_simple_phil":
+            # It searches for its one XYZIN: ensembles set by hand are
+            # rebuilt from XYZIN and lost (gpt-oss set BLIP's as a second
+            # one and was told "placed together in this task", round r2)
+            routes = ("This task searches for ONE model (XYZIN). For a complex: one model "
+                      "holding every component as XYZIN, searched as one rigid body (copies = "
+                      "copies of the complex); or the components in turn: place one here, then "
+                      "run this task again with that job's XYZOUT as XYZIN_FIXED (INPUT_FIXED "
+                      "True) and the next component's model as XYZIN; or phaser_pipeline_phil, "
+                      "one ensemble per kind, placed together.")
+        else:
+            routes = ("To place a complex: one model holding every component, searched as one "
+                      "rigid body (copies = copies of the complex); or one search model per "
+                      "kind, placed together in this task; or the components in turn, the "
+                      "placed ones fixed.")
         error.append(
             klass=self.TASKNAME, code=222,
             name=f"{self.TASKNAME}.container.inputData.ENSEMBLES",
             details=(f"The AU contents hold {len(kinds)} kinds of chain ({names}); "
                      f"{'; '.join(described) or 'no model is searched for'}; nothing accounts "
-                     f"for {', '.join(missing)}. To place a complex: one model holding every "
-                     "component, searched as one rigid body (copies = copies of the complex); "
-                     "or one search model per kind, placed together in this task; or the "
-                     "components in turn, the placed ones fixed. Only a structure placed in "
+                     f"for {', '.join(missing)}. {routes} Only a structure placed in "
                      "THIS crystal is ever 'already placed': a model from mrparse, a database "
                      "or a prediction is searched for."),
             severity=CCP4ErrorHandling.SEVERITY_WARNING)
@@ -236,6 +248,38 @@ class phaser_pipeline_phil(AsuCompositionFromContext, PhilPluginScript):
         etree.ElementTree(self.xmlroot).write(tmp, pretty_print=True, xml_declaration=True,
                                               encoding="utf-8")
         os.replace(tmp, target)
+
+    def recordModelSequence(self, model):
+        """program.xml <ModelSequence>: each chain of the refined model, the
+        AU kind it aligns to and the identity, and MinIdentity. The judgement
+        reads MinIdentity to send a placed homologue to be rebuilt into the
+        target sequence before final refinement: with nothing recording it,
+        agents refined 3a5e's sequence into RNase Sa (R-free 0.232) and a
+        TEM variant into BetaBlip and called the structures solved (rounds
+        r1-baseline and r2, 2026-12-02). Nothing is written without an
+        ASUFILE or a model."""
+        inp = self.container.inputData
+        asufile = getattr(inp, "ASUFILE", None)
+        if asufile is None or not asufile.isSet() or model is None or not model.isSet():
+            return
+        try:
+            from ccp4i2.lib.utils.formats.model_coverage import (
+                asu_kinds, chain_assignments, model_sequence_summary)
+            summary = model_sequence_summary(chain_assignments(str(model.fullPath), asu_kinds(asufile)))
+        except Exception as err:  # noqa: BLE001 - a record, never a failure of the job
+            print(f"ModelSequence not recorded: {err}")
+            return
+        if not summary["chains"]:
+            return
+        for old in self.xmlroot.findall("ModelSequence"):
+            self.xmlroot.remove(old)
+        element = etree.SubElement(self.xmlroot, "ModelSequence")
+        for chain in summary["chains"]:
+            etree.SubElement(element, "Chain", id=str(chain["id"]), kind=str(chain["kind"] or ""),
+                             identity=f"{chain['identity']:.1f}")
+        if summary["min_identity"] is not None:
+            etree.SubElement(element, "MinIdentity").text = f"{summary['min_identity']:.1f}"
+        self._writeXML()
 
     # -- the steps after Phaser ------------------------------------------------
     def harvestPhaser(self):
@@ -369,6 +413,7 @@ class phaser_pipeline_phil(AsuCompositionFromContext, PhilPluginScript):
             self.harvestFile(outputs.XYZOUT, mine.XYZOUT_REFMAC)
             self.appendXML(plugin.makeFileName("PROGRAMXML"), "REFMAC")
             mine.PERFORMANCEINDICATOR.set(outputs.PERFORMANCEINDICATOR)
+            self.recordModelSequence(mine.XYZOUT_REFMAC)
         except Exception as err:
             self.appendErrorReport(210, str(err), severity=CCP4ErrorHandling.SEVERITY_ERROR)
             self.reportStatus(CPluginScript.FAILED)

@@ -142,3 +142,16 @@ def describe_coverage(label: str, covered: Dict[str, float]) -> str:
         return f"{label} covers none of them"
     parts = ", ".join(f"{name} ({identity:.0f}%)" for name, identity in covered.items())
     return f"{label} covers {parts}"
+
+
+def model_sequence_summary(assignments) -> dict:
+    """What a model's chains are, for a task's program.xml: each polymer
+    chain, the AU kind it aligns to (or None) and the identity in percent,
+    and the lowest identity among the assigned chains. A placed homologue
+    refined without rebuilding keeps its own sequence (3a5e's K41, T72, K74
+    in an RNase Sa model, R-free 0.232; a TEM variant in BetaBlip at 3 A):
+    this is the number that says so (agent rounds, 2026-12-02)."""
+    chains = [{"id": chain, "kind": kind, "identity": round(float(identity), 1)}
+              for chain, kind, identity in assignments]
+    assigned = [c["identity"] for c in chains if c["kind"] is not None]
+    return {"chains": chains, "min_identity": min(assigned) if assigned else None}

@@ -1,0 +1,24 @@
+name: vapd_sad
+title: VapD by SeMet SAD from XDS data, one Se site, F 4 3 2
+method: ep
+axes: {resolution: 2.0, resolution_band: medium, complexity: monomer, homology: none, data: unmerged, difficulty: medium}
+tags: [demo, sad, data_reduction, high_symmetry, xds]
+held_out: true
+leaks_answer: false
+data:
+  source: demo_data/vapd
+  files: [vapd_semet.hkl, vapd_native.hkl, vapd.pir]
+prompt: |
+  The folder {data} contains unmerged XDS data from two crystals of VapD: vapd_semet.hkl
+  from a selenomethionine derivative (the native protein has no methionine; one was
+  engineered in, so expect one Se site per molecule) and vapd_native.hkl from the
+  native protein. The sequence is in vapd.pir. Please solve the structure by
+  experimental phasing from the selenium anomalous signal, then build and refine a
+  model. Do not use molecular replacement.
+expect:
+  spacegroup: F 4 3 2
+  rfree_max: 0.35
+  components:
+    - {name: VapD, sequence: vapd.pir, copies: 1}
+  route_hint: aimless_pipe on the SeMet data, crank2 (Se, 1 site; or SIRAS with the native), refine
+budget_hours: 4

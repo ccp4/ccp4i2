@@ -1,0 +1,28 @@
+name: rnase_siras
+title: RNase Sa by SIRAS / MIRAS from three heavy-atom derivatives at 2.5 A
+method: ep
+axes: {resolution: 2.5, resolution_band: medium, complexity: homo_oligomer, homology: none, data: merged, difficulty: hard}
+tags: [demo, siras, mir, heavy_atom, ncs]
+held_out: false
+leaks_answer: false
+data:
+  source: demo_data/rnase
+  files: [rnase25_Nat_Derivs.mtz, rnase.fasta]
+prompt: |
+  The folder {data} contains rnase25_Nat_Derivs.mtz with merged data for native RNase
+  Sa (FNAT/SIGFNAT, with a free-R flag) and for three heavy-atom derivatives: mercury
+  (FHG(+)/FHG(-)), iodine (FI(+)/FI(-)) and platinum (FPTNCD25(+)/FPTNCD25(-)),
+  each with anomalous differences. The sequence is in rnase.fasta; there are two
+  molecules in the asymmetric unit. Please solve the structure by experimental
+  phasing (SIRAS or MIRAS), then build and refine a model. Do not use molecular
+  replacement.
+expect:
+  spacegroup: P 21 21 21
+  rfree_max: 0.35
+  components:
+    - {name: RNase Sa, sequence: rnase.fasta, copies: 2}
+  route_hint: import_merged for native and each derivative (separate files), crank2 SIRAS with the iodine derivative, modelcraft, refine
+  # Not Hg: its import measured no anomalous signal (L-test 0.426), and Crank2
+  # with it failed at dmfull in both runs of round r1-baseline; Haiku solved
+  # it with I (anomalous measurable to 2.93 A, crank2 job 8, R-free 0.293).
+budget_hours: 4

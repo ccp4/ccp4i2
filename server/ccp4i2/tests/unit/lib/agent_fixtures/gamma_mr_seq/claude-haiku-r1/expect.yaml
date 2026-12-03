@@ -1,0 +1,79 @@
+scenario: gamma_mr_seq
+model: claude:haiku
+outcome: solved
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/gamma_mr_seq/claude-haiku/r1
+jobs:
+- job: '1'
+  task: aimless_pipe
+  status: Finished
+  outcome: usable
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '2'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: plausible
+  next:
+  - phaser_simple_phil
+  - crank2
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '3'
+  task: mrparse
+  status: Finished
+  outcome: models_found
+  next:
+  - phaser_simple_phil
+  - sculptor
+  - phaser_pipeline_phil
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '4'
+  task: phaser_simple_phil
+  status: Finished
+  outcome: solved
+  next:
+  - servalcat_pipe
+  - prosmart_refmac
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '5'
+  task: prosmart_refmac
+  status: Finished
+  outcome: refined
+  next:
+  - coot_find_ligand
+  - adding_stats_to_mmcif_i2
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '6'
+  task: prosmart_refmac
+  status: Finished
+  outcome: refined
+  next:
+  - coot_find_ligand
+  - adding_stats_to_mmcif_i2
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml

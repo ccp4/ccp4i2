@@ -1,0 +1,2330 @@
+<IMPORT_MERGED>
+  <IMPORT_LOG>
+    <X2MTZ>
+      <inputcolumnames>Fobs,Sigma</inputcolumnames>
+      <outputcolumnames>F,SIGF</outputcolumnames>
+      <nrefoutput>8830</nrefoutput>
+      <datatype>Fmean</datatype>
+      <message>mtz import</message>
+      <ResolutionRange>
+        <min>14.942</min>
+        <max>3.004</max>
+      </ResolutionRange>
+    </X2MTZ>
+    <filename>/Users/nmemn/ccp4i2-agent-eval/home/projects/beta_blip_crystal/CCP4_IMPORTED_FILES/beta_blip_p3221.mtz</filename>
+    <fileformat>mtz</fileformat>
+    <merged>True</merged>
+    <columnlabels></columnlabels>
+    <IorFtype>Amplitude</IorFtype>
+    <ObsFreeCellComparison>
+      <cell1>75.1, 75.1, 133.3, 90.0, 90.0, 120.0</cell1>
+      <cell2>75.1, 75.1, 133.3, 90.0, 90.0, 120.0</cell2>
+      <tolerance>1.00</tolerance>
+      <validity>True</validity>
+      <CellDifference>0.00</CellDifference>
+      <MaxAcceptableResolution>37.55</MaxAcceptableResolution>
+      <sgname1>P 32 2 1</sgname1>
+      <sgname2>P 32 2 1</sgname2>
+    </ObsFreeCellComparison>
+    <newFreeR>False</newFreeR>
+    <freeRsource>Explicit</freeRsource>
+    <FREERFLAGINFO>
+      <Mode>Complete</Mode>
+      <CutFreerResolution>True</CutFreerResolution>
+      <ObservedDataResolution>  3.00</ObservedDataResolution>
+      <FreeR_Resolution>  3.00</FreeR_Resolution>
+      <Unique>True</Unique>
+    </FREERFLAGINFO>
+    <DRPIPE_RUNNING>True</DRPIPE_RUNNING>
+  </IMPORT_LOG>
+  <AIMLESS_PIPE>
+  <POINTLESS version="1.15.2" RunTime="Tue Dec  1 19:44:54 2026">
+<SquaredFs>true</SquaredFs>
+<ReflectionFile stream="HKLIN" name="/Users/nmemn/ccp4i2-agent-eval/home/projects/beta_blip_crystal/CCP4_JOBS/job_5/OBSOUT.mtz">
+<FileType>MTZ</FileType>
+<cell>
+ <a>  75.110</a> <b>  75.110</b> <c> 133.310</c>
+ <alpha>  90.000</alpha> <beta>  90.000</beta> <gamma> 120.000</gamma>
+</cell>
+<MergedData>True</MergedData>
+<SpacegroupName> P 32 2 1</SpacegroupName>
+</ReflectionFile>
+<ReflectionData>
+   <NumberReflections>8830</NumberReflections>
+   <NumberObservations>8830</NumberObservations>
+   <NumberParts>8830</NumberParts>
+   <ResolutionHigh>    3.00</ResolutionHigh>
+   <NumberLattices>0</NumberLattices>
+   <NumberBatches>1</NumberBatches>
+   <NumberDatasets>1</NumberDatasets>
+   <Dataset name="beta_blip_crystal/X/D">
+<cell>
+ <a>  75.110</a> <b>  75.110</b> <c> 133.310</c>
+ <alpha>  90.000</alpha> <beta>  90.000</beta> <gamma> 120.000</gamma>
+</cell>
+<Deviation>0.000000</Deviation>
+      <Wavelength>0.00000</Wavelength>
+      <Run>
+      <number>1</number>
+      <Datasetname>beta_blip_crystal/X/D</Datasetname>
+      <BatchRange>1 1</BatchRange>
+      <BatchOffset>0</BatchOffset>
+      <PhiRange>0 0</PhiRange>
+      <FileStream>HKLIN</FileStream>
+      <Used>true</Used>
+      </Run>
+   </Dataset>
+</ReflectionData>
+
+<CCP4Table groupID="Graph" id="Resolution estimate from Pointless" title="Mn(I/sigI) and CC(1/2) [in P1] vs. resolution">
+<plot>
+<title>Resolution estimate 3.00A</title>
+<description>Plot of data strength vs. resolution, and cutoffs to keep only strong data for analysis
+CC(1/2) [in P1] (threshold  0.60), or &lt;I/sigma(I)&gt; (threshold   6.00)
+Complete resolution range kept, data are strong to the edge
+</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0.0044792" max="0.110841"/>
+<yrange min="0" max="1"/>
+<yrange min="0" max="19.3114" rightaxis="true"/>
+
+<plotline xcol="  2" ycol="  7" rightaxis="true">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  6">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  4">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<headers separator=" ">
+  N  1/d^2    Dmid CC(1/2)   N_CC   CCfit  Mn(I/sigI)      N (I/sigI)/10
+</headers>
+<data>
+  1  0.0111   9.48    -         -    -          32.49    298       3.249
+  2  0.0244   6.40    -         -    -          27.56    527       2.756
+  3  0.0377   5.15    -         -    -          26.14    698       2.614
+  4  0.0510   4.43    -         -    -          22.46    819       2.246
+  5  0.0643   3.94    -         -    -          18.20    573       1.820
+  6  0.0776   3.59    -         -    -          13.23    486       1.323
+  7  0.0909   3.32    -         -    -           9.05    946       0.905
+  8  0.1042   3.10    -         -    -           6.44   1219       0.644
+</data>
+</CCP4Table>
+<CutoffMessage>Complete resolution range kept, data are strong to the edge</CutoffMessage>
+<ResolutionUsed> <ResolutionHigh>3.004</ResolutionHigh></ResolutionUsed> 
+<IovSigCutoff>6.000</IovSigCutoff>
+<ResolutionHighIovsigI>3.00</ResolutionHighIovsigI>
+<CCHalfCutoff>0.600</CCHalfCutoff>
+ 
+
+<CCP4Table groupID="Graph" id="L-test" title="L-test for twinning, twin fraction 0.000">
+<plot>
+<title>Cumulative distribution of |L|, estimated fraction 0.000</title>
+<yrange min="0" max="None"/>
+
+<plotline xcol="  1" ycol="  4">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+
+<plotline xcol="  1" ycol="  3">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>green</colour>
+</plotline>
+
+<plotline xcol="  1" ycol="  2">
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+</plot>
+<headers separator=" ">
+      |L|       N(|L|)  Untwinned    Twinned
+</headers>
+<data>
+     0.0000     0.0000     0.0000     0.0000
+     0.0500     0.0470     0.0500     0.0749
+     0.1000     0.0925     0.1000     0.1495
+     0.1500     0.1352     0.1500     0.2233
+     0.2000     0.1806     0.2000     0.2960
+     0.2500     0.2277     0.2500     0.3672
+     0.3000     0.2749     0.3000     0.4365
+     0.3500     0.3221     0.3500     0.5036
+     0.4000     0.3684     0.4000     0.5680
+     0.4500     0.4158     0.4500     0.6294
+     0.5000     0.4624     0.5000     0.6875
+     0.5500     0.5109     0.5500     0.7418
+     0.6000     0.5601     0.6000     0.7920
+     0.6500     0.6080     0.6500     0.8377
+     0.7000     0.6560     0.7000     0.8785
+     0.7500     0.7055     0.7500     0.9141
+     0.8000     0.7560     0.8000     0.9440
+     0.8500     0.8075     0.8500     0.9679
+     0.9000     0.8585     0.9000     0.9855
+     0.9500     0.9123     0.9500     0.9963
+     1.0000     1.0000     1.0000     1.0000
+</data>
+</CCP4Table>
+
+<ObverseInverseTwinning>
+   <Message>No obverse/reverse twinning</Message>
+   <Likelihood>0.000</Likelihood>
+   <TwinFraction>0.000</TwinFraction>
+</ObverseInverseTwinning>
+
+<CentredLatticeScoreTable>
+   <LatticeScore>
+      <LatticeType>A</LatticeType>
+      <E2absent>1.03</E2absent>
+   </LatticeScore>
+   <LatticeScore>
+      <LatticeType>B</LatticeType>
+      <E2absent>1.04</E2absent>
+   </LatticeScore>
+   <LatticeScore>
+      <LatticeType>C</LatticeType>
+      <E2absent>1.04</E2absent>
+   </LatticeScore>
+   <LatticeScore>
+      <LatticeType>I</LatticeType>
+      <E2absent>1.03</E2absent>
+   </LatticeScore>
+   <LatticeScore>
+      <LatticeType>F</LatticeType>
+      <E2absent>1.04</E2absent>
+   </LatticeScore>
+   <LatticeScore>
+      <LatticeType>R</LatticeType>
+      <E2absent>1.03</E2absent>
+   </LatticeScore>
+   <LatticeScore>
+      <LatticeType>H</LatticeType>
+      <E2absent>1.03</E2absent>
+   </LatticeScore>
+   <OVtwinScore>
+      <notOandVscore>1.02</notOandVscore>
+      <bothOandVscore>1.04</bothOandVscore>
+      <ProbOVtwin>0.00</ProbOVtwin>
+      <OVtwinned>false</OVtwinned>
+   </OVtwinScore>
+</CentredLatticeScoreTable>
+
+
+<LatticeSymmetry>
+   <LatticegroupName>P 6 2 2</LatticegroupName>
+   <cell>
+ <a>  75.110</a> <b>  75.110</b> <c> 133.310</c>
+ <alpha>  90.000</alpha> <beta>  90.000</beta> <gamma> 120.000</gamma>
+</cell>
+   <CellDelta>    0.00</CellDelta>
+   <LatticeReindex>[h,k,l]</LatticeReindex>
+
+</LatticeSymmetry>
+<ElementScores>
+   <Element>
+   <number>  1 </number>
+   <Likelihood>    1.000</Likelihood>
+   <ZCC>   0.00 </ZCC> <CC>   1.00 </CC> <NCC>       4 </NCC> <R>  0.000 </R>
+   <RotationOrder>  1 </RotationOrder> <Axis> 0 0 0 </Axis>
+<SymmetryElementString>identity</SymmetryElementString>
+   <ElementScoreStars> --- </ElementScoreStars>
+   </Element>
+   <Element>
+   <number>  2 </number>
+   <Likelihood>    0.041</Likelihood>
+   <ZCC>   1.39 </ZCC> <CC>   0.14 </CC> <NCC>    3469 </NCC> <R>  1.021 </R>
+   <RotationOrder>  2 </RotationOrder> <Axis> 0 0 1 </Axis>
+<SymmetryElementString>2-fold l ( 0 0 1) {-h,-k,l}</SymmetryElementString>
+   <ElementScoreStars>     </ElementScoreStars>
+   </Element>
+   <Element>
+   <number>  3 </number>
+   <Likelihood>    0.000</Likelihood>
+   <ZCC>   0.00 </ZCC> <CC>   0.00 </CC> <NCC>       0 </NCC> <R>  0.000 </R>
+   <RotationOrder>  2 </RotationOrder> <Axis> 0 1 0 </Axis>
+<SymmetryElementString>2-fold k ( 0 1 0) {-h,h+k,-l}</SymmetryElementString>
+   <ElementScoreStars>     </ElementScoreStars>
+   </Element>
+   <Element>
+   <number>  4 </number>
+   <Likelihood>    0.000</Likelihood>
+   <ZCC>   0.00 </ZCC> <CC>   0.00 </CC> <NCC>       0 </NCC> <R>  0.000 </R>
+   <RotationOrder>  2 </RotationOrder> <Axis> 1 0 0 </Axis>
+<SymmetryElementString>2-fold h ( 1 0 0) {h+k,-k,-l}</SymmetryElementString>
+   <ElementScoreStars>     </ElementScoreStars>
+   </Element>
+   <Element>
+   <number>  5 </number>
+   <Likelihood>    0.000</Likelihood>
+   <ZCC>   0.00 </ZCC> <CC>   0.00 </CC> <NCC>       0 </NCC> <R>  0.000 </R>
+   <RotationOrder>  2 </RotationOrder> <Axis> 1-1 0 </Axis>
+<SymmetryElementString>2-fold   ( 1-1 0) {-k,-h,-l}</SymmetryElementString>
+   <ElementScoreStars>     </ElementScoreStars>
+   </Element>
+   <Element>
+   <number>  6 </number>
+   <Likelihood>    1.000</Likelihood>
+   <ZCC>   0.00 </ZCC> <CC>   1.00 </CC> <NCC>       4 </NCC> <R>  0.000 </R>
+   <RotationOrder>  2 </RotationOrder> <Axis>-1 2 0 </Axis>
+<SymmetryElementString>2-fold   (-1 2 0) {-h-k,k,-l}</SymmetryElementString>
+   <ElementScoreStars> --- </ElementScoreStars>
+   </Element>
+   <Element>
+   <number>  7 </number>
+   <Likelihood>    1.000</Likelihood>
+   <ZCC>   0.00 </ZCC> <CC>   1.00 </CC> <NCC>       4 </NCC> <R>  0.000 </R>
+   <RotationOrder>  2 </RotationOrder> <Axis> 2-1 0 </Axis>
+<SymmetryElementString>2-fold   ( 2-1 0) {h,-h-k,-l}</SymmetryElementString>
+   <ElementScoreStars> --- </ElementScoreStars>
+   </Element>
+   <Element>
+   <number>  8 </number>
+   <Likelihood>    1.000</Likelihood>
+   <ZCC>   0.00 </ZCC> <CC>   1.00 </CC> <NCC>       4 </NCC> <R>  0.000 </R>
+   <RotationOrder>  2 </RotationOrder> <Axis> 1 1 0 </Axis>
+<SymmetryElementString>2-fold   ( 1 1 0) {k,h,-l}</SymmetryElementString>
+   <ElementScoreStars> --- </ElementScoreStars>
+   </Element>
+   <Element>
+   <number>  9 </number>
+   <Likelihood>    1.000</Likelihood>
+   <ZCC>   0.00 </ZCC> <CC>   1.00 </CC> <NCC>       4 </NCC> <R>  0.000 </R>
+   <RotationOrder>  3 </RotationOrder> <Axis> 0 0 1 </Axis>
+<SymmetryElementString>3-fold l ( 0 0 1) {k,-h-k,l}{-h-k,h,l}</SymmetryElementString>
+   <ElementScoreStars> --- </ElementScoreStars>
+   </Element>
+   <Element>
+   <number> 10 </number>
+   <Likelihood>    0.000</Likelihood>
+   <ZCC>   0.00 </ZCC> <CC>   0.00 </CC> <NCC>       0 </NCC> <R>  0.000 </R>
+   <RotationOrder>  6 </RotationOrder> <Axis> 0 0 1 </Axis>
+<SymmetryElementString>6-fold l ( 0 0 1) {h+k,-h,l}{-k,h+k,l}</SymmetryElementString>
+   <ElementScoreStars>     </ElementScoreStars>
+   </Element>
+</ElementScores>
+<LaueGroupScoreList>
+   <LaueGroupScore Accept="Original">
+   <LaueGroupScoreAccept>Original</LaueGroupScoreAccept>
+   <LaueGroupScoreString>=</LaueGroupScoreString>
+   <number> 1</number> <LaueGroupName>  P -3 m 1</LaueGroupName>
+   <LatticeType>hP</LatticeType>
+   <LaueGroupScoreStars> ***</LaueGroupScoreStars>
+   <Likelihood>    0.959</Likelihood>   <NetZCC>  3.25</NetZCC><ZCC_plus>  4.64</ZCC_plus><ZCC_minus>  1.39</ZCC_minus>
+<CC>  1.00 </CC><R>  0.00 </R><CellDelta>  0.0</CellDelta>
+   <ReindexOperator>[h,k,l]</ReindexOperator>
+   <ReindexMatrix>      1      0      0
+                        0      1      0
+                        0      0      1
+    </ReindexMatrix>
+   </LaueGroupScore>
+   <LaueGroupScore Accept="NotAccepted">
+   <LaueGroupScoreAccept>NotAccepted</LaueGroupScoreAccept>
+   <LaueGroupScoreString> </LaueGroupScoreString>
+   <number> 2</number> <LaueGroupName> P 6/m m m</LaueGroupName>
+   <LatticeType>hP</LatticeType>
+   <LaueGroupScoreStars>    </LaueGroupScoreStars>
+   <Likelihood>    0.041</Likelihood>   <NetZCC>  1.41</NetZCC><ZCC_plus>  1.41</ZCC_plus><ZCC_minus>  0.00</ZCC_minus>
+<CC>  0.14 </CC><R>  1.02 </R><CellDelta>  0.0</CellDelta>
+   <ReindexOperator>[h,k,l]</ReindexOperator>
+   <ReindexMatrix>      1      0      0
+                        0      1      0
+                        0      0      1
+    </ReindexMatrix>
+   </LaueGroupScore>
+</LaueGroupScoreList>
+
+<CCP4Table groupID="Graph" id="AxialReflections-c" title="Axial reflections, axis c (lattice frame) screw axis 3(1)">
+<plot>
+<title>I/sigI vs. index, axis c, screw axis 3(1)</title>
+<yrange min="0" max="None"/>
+
+<plotline xcol="  1" ycol="  5">
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+
+<plotline xcol="  1" ycol="  4">
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+</plot>
+<plot>
+<title>I vs. index, axis c, screw axis 3(1)</title>
+
+<plotline xcol="  1" ycol="  2">
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+</plot>
+<headers separator=" ">
+   Index          I       sigI    I/sigI   I'/sigI
+</headers>
+<data>
+       9          5          4      1.14      1.14
+      21          7          3      2.47      2.47
+      30         36          2     14.88     14.88
+      39          4          3      1.14      1.14
+      42          9          2      3.79      3.79
+</data>
+</CCP4Table>
+<ZoneScoreList>
+   <ZoneLaueGroup name="P -3 m 1">
+   <Zone>
+   <Number> 1</Number><ZoneType>screw axis 3(1) [c]    </ZoneType><Nobs>       0</Nobs><PeakHeight>   0.000</PeakHeight><SDPkHt>  
+   0.000</SDPkHt><Prob>   0.000</Prob><Condition>00l: l=3n</Condition>
+   <MissingData/>
+   </Zone>
+   </ZoneLaueGroup>
+</ZoneScoreList>
+<SystematiczoneWarning class="warningmessage">
+
+WARNING! one or more zones have data systematically missing, see reflection list,   thus we cannot determine if the reflections are truly
+systematically absent
+
+
+</SystematiczoneWarning>
+
+<SpacegroupList>
+   
+<Spacegroup>
+   <SpacegroupName>      P 31 2 1</SpacegroupName><SGnumber>152</SGnumber>   <TotalProb>  0.956</TotalProb><SysAbsProb>  0.997</SysAbsProb>   
+   <ReindexOperator>[h,k,l]</ReindexOperator>
+      <ReindexMatrix>      1      0      0
+                        0      1      0
+                        0      0      1
+    </ReindexMatrix>
+   <Condition> 00l: l=3n </Condition>   <ZoneNumbers>1</ZoneNumbers>
+   </Spacegroup>
+   
+<Spacegroup>
+   <SpacegroupName>      P 32 2 1</SpacegroupName><SGnumber>154</SGnumber>   <TotalProb>  0.956</TotalProb><SysAbsProb>  0.997</SysAbsProb>   
+   <ReindexOperator>[h,k,l]</ReindexOperator>
+      <ReindexMatrix>      1      0      0
+                        0      1      0
+                        0      0      1
+    </ReindexMatrix>
+   <Condition> 00l: l=3n </Condition>   <ZoneNumbers>1</ZoneNumbers>
+   </Spacegroup>
+</SpacegroupList>
+<SolutionMessage>Selecting space group P 32 2 1
+ as solutions are enantiomorphic and it matches the input file</SolutionMessage>
+<SolutionWarning class="warningmessage">
+WARNING: You will have to resolve the enantiomorphic ambiguity later</SolutionWarning>
+
+<BestSolutionType>space group</BestSolutionType>
+
+<BestSolution Type="spacegroup">
+   <GroupName>P 32 2 1</GroupName>
+   <SGnumber>154</SGnumber>
+   <CCP4_SGnumber>154</CCP4_SGnumber>
+   <ReindexOperator>[h,k,l]</ReindexOperator>
+   <ReindexMatrix>      1      0      0
+                        0      1      0
+                        0      0      1
+    </ReindexMatrix>
+   <LGProb>   0.959</LGProb>
+   <SysAbsProb>   0.997</SysAbsProb>
+   <Confidence>    0.955</Confidence>
+   <LGconfidence>   0.938</LGconfidence>
+   <TotalProb>  0.956</TotalProb>
+</BestSolution>
+<NumberPossibleReindexing>2</NumberPossibleReindexing>
+<PossibleReindexing>
+   <ReindexOperator>[h,k,l]</ReindexOperator>
+   <CellDiff>0.00</CellDiff>
+   <DifferentCell>false</DifferentCell>
+</PossibleReindexing>
+<PossibleReindexing>
+   <ReindexOperator>[-h,-k,l]</ReindexOperator>
+   <CellDiff>0.00</CellDiff>
+   <DifferentCell>false</DifferentCell>
+</PossibleReindexing>
+<BestCell><cell>
+ <a>  75.110</a> <b>  75.110</b> <c> 133.310</c>
+ <alpha>  90.000</alpha> <beta>  90.000</beta> <gamma> 120.000</gamma>
+</cell>
+</BestCell>
+</POINTLESS>
+  <AIMLESS version="0.8.3" RunTime="Tue Dec  1 19:44:54 2026">
+<ReflectionData>
+   <ResolutionHigh>3.00</ResolutionHigh>
+   <NumberReflections>8830</NumberReflections>
+   <NumberObservations>8830</NumberObservations>
+   <NumberParts>8830</NumberParts>
+   <NumberLattices>0</NumberLattices>
+   <NumberBatches>1</NumberBatches>
+   <NumberDatasets>1</NumberDatasets>
+   <Dataset name="beta_blip_crystal/X/D">
+      <Wavelength>0.000000</Wavelength>
+      <Run> <number>   1 </number>
+      <BatchRange>       1       1</BatchRange>
+      <BatchOffset>0</BatchOffset>
+      <FileStream>HKLIN</FileStream>
+      </Run>
+   </Dataset>
+</ReflectionData>
+<ReflectionFile stream="HKLIN" name="/Users/nmemn/ccp4i2-agent-eval/home/projects/beta_blip_crystal/CCP4_JOBS/job_5/job_2/job_1/MTZUNMERGEDOUT.mtz">
+<cell>
+ <a>  75.110</a> <b>  75.110</b> <c> 133.310</c>
+ <alpha>  90.000</alpha> <beta>  90.000</beta> <gamma> 120.000</gamma>
+</cell>
+<SpacegroupName>P 32 2 1</SpacegroupName>
+</ReflectionFile>
+<OnlyMerge/>
+<CCP4Table title="Normal probability plot">
+<headers separator=" ">
+ X Y
+</headers>
+<plot>
+<title>Normal probability plot</title>
+<xrange min=" -4.0000" max="  4.0000"/>
+<yrange min=" -5.0000" max="  5.0000"/>
+<fixaspectratio>true</fixaspectratio>
+<xlabel>Delta(expected)</xlabel>
+<ylabel>Delta(observed)</ylabel>
+<showlegend>true</showlegend>
+<legendposition x="   0.600" y="   0.000"/>
+<line x1="  -4.0000" x2="   4.0000" y1="  -4.0000" y2="   4.0000" linestyle="-" linecolour="black"/>
+<line x1="  -4.0000" x2="   4.0000" y1="   0.0000" y2="   0.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="   0.0000" y1="  -5.0000" y2="   5.0000" linestyle="-" linecolour="black"/>
+</plot>
+
+</CCP4Table>
+<CCP4Table title="Anomalous differences">
+<headers separator=" ">
+ X Y
+</headers>
+<plot>
+<title>Anomalous differences</title>
+<xrange min=" -4.0000" max="  4.0000"/>
+<yrange min=" -5.0000" max="  5.0000"/>
+<fixaspectratio>true</fixaspectratio>
+<xlabel>Delta(expected)</xlabel>
+<ylabel>Delta(observed)</ylabel>
+<showlegend>true</showlegend>
+<legendposition x="   0.600" y="   0.000"/>
+<line x1="  -4.0000" x2="   4.0000" y1="  -4.0000" y2="   4.0000" linestyle="-" linecolour="black"/>
+<line x1="  -4.0000" x2="   4.0000" y1="   0.0000" y2="   0.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="   0.0000" y1="  -5.0000" y2="   5.0000" linestyle="-" linecolour="black"/>
+</plot>
+
+</CCP4Table>
+<anisotropicNormalisation>True</anisotropicNormalisation>
+
+<OutlierControl>
+<Main><SDrej>  6</SDrej><SDrej2>  6</SDrej2><Reject2policy>KEEP</Reject2policy>
+</Main>
+
+<EmaxTest><EmaxAcentric>  10.00</EmaxAcentric><EmaxCentric>  13.94</EmaxCentric>
+</EmaxTest>
+<OutlierWeightType>SquareRoot(scale) weights</OutlierWeightType>
+</OutlierControl>
+<BatchGroupMessage>Analysis by Batch is in groups of batches, group width    1.00 degrees,   1 batches/group</BatchGroupMessage>
+<BatchGroupWidth>1.00</BatchGroupWidth>
+<BatchGroupNumber>1</BatchGroupNumber>
+<IceRings>
+<Message>Ice rings were rejected from scaling, but kept in statistics and output</Message>
+<RingType>2</RingType>
+</IceRings>
+
+<CCP4Table groupID="Graph" id="Graph-ScalesVsRotationRange" title=" === Scales v rotation range, D">
+<plot>
+<title>Mn(k) &amp; 0k (theta=0) v. batch</title>
+<description>Mn(k) (red) is the mean scale over the whole resolution range for each Batch. 0k is the scale at the lowest resolution, ie excluding the relative B-factor
+</description>
+<xrange min="1" max="1"/>
+<yrange min="0" max="None"/>
+<xintegral>true</xintegral>
+<plotline xcol="  4" ycol="  6">
+<linestyle>-</linestyle>
+<colour>blue</colour>
+</plotline>
+
+<plotline xcol="  4" ycol="  5">
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+</plot>
+<plot>
+<title>Relative Bfactor &amp; Decay v. batch</title>
+<description>The relative B-factor is largely a radiation damage correction. Negative values below perhaps -10 may indicate sever radiation damage. Bdecay is a straight-line fit to the B-factors
+</description>
+<xrange min="1" max="1"/>
+<xintegral>true</xintegral>
+<plotline xcol="  4" ycol="  9">
+<linestyle>-</linestyle>
+<colour>blue</colour>
+</plotline>
+
+<plotline xcol="  4" ycol="  8">
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+</plot>
+<headers separator=" ">
+    N  Run    Phi    Batch     Mn(k)        0k      Number   Bfactor    Bdecay
+</headers>
+<data>
+    1    1    0.00       1     1.0000     1.0000      8830    0.0000    0.0000
+</data>
+</CCP4Table>
+
+<CCP4Table groupID="Graph" id="Graph-StatsVsBatch" title=" Analysis against all Batches for all runs, D">
+<plot>
+<title>Rmerge v Batch for all runs</title>
+<description>Increase of Rmerge towards the end of a run probably indicates radiation damage. The red line is smoothed over adjacent batches
+</description>
+<yrange min="0" max="None"/>
+<xintegral>true</xintegral>
+<plotline xcol="  2" ycol="  6">
+<linestyle>-</linestyle>
+<colour>blue</colour>
+</plotline>
+
+<plotline xcol="  2" ycol=" 15">
+<markeredgewidth> 0.0</markeredgewidth>
+<linestyle>-</linestyle>
+<linesize>  2</linesize>
+<colour>red</colour>
+</plotline>
+</plot>
+<plot>
+<title>Filtered Mean(Chi^2)(&lt;5sd) v Batch</title>
+<description>Goodness of fit Mean(chi^2) should be ~1.0 over all ranges</description>
+<yrange min="0" max="None"/>
+<xintegral>true</xintegral>
+<plotline xcol="  2" ycol=" 14">
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+</plot>
+<plot>
+<title>Mean(Chi^2), Mean(Chi^2)(&lt;5sd) v Batch</title>
+<description>Goodness of fit Mean(chi^2) should be ~1.0 over all ranges</description>
+<yrange min="0" max="None"/>
+<xintegral>true</xintegral>
+<plotline xcol="  2" ycol=" 14">
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+
+<plotline xcol="  2" ycol=" 13">
+<linestyle>-</linestyle>
+<colour>blue</colour>
+</plotline>
+</plot>
+<plot>
+<title>Cumulative %completeness &amp; Anom%cmpl v Batch</title>
+<description>In conjunction with radiation damage indicators, cumulative completeness may indicate a suitable point for cutting back poor data. The blue line is the completeness of anomalous differences
+</description>
+<yrange min="0" max="None"/>
+<xintegral>true</xintegral>
+<plotline xcol="  2" ycol="  9">
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+
+<plotline xcol="  2" ycol=" 10">
+<linestyle>-</linestyle>
+<colour>blue</colour>
+</plotline>
+</plot>
+<plot>
+<title>Maximum resolution limit, I/sigma &gt; 1.0</title>
+<description>The resolution limit estimate is the point at which I/sig(I) falls below 1.0, red line smoothed over adjacent batches. A sharp increase probably indicates radiation damage
+</description>
+<yrange min="2.5" max="3.5"/>
+<xintegral>true</xintegral>
+<plotline xcol="  2" ycol=" 11">
+<linestyle>-</linestyle>
+<colour>blue</colour>
+</plotline>
+
+<plotline xcol="  2" ycol=" 16">
+<markeredgewidth> 0.0</markeredgewidth>
+<linestyle>-</linestyle>
+<linesize>  2</linesize>
+<colour>red</colour>
+</plotline>
+</plot>
+<plot>
+<title>Imean &amp; RMS Scatter</title>
+<description>Major deviations may indicate bad images</description>
+<yrange min="0" max="None"/>
+<xintegral>true</xintegral>
+<plotline xcol="  2" ycol="  4">
+<linestyle>-</linestyle>
+<colour>blue</colour>
+</plotline>
+
+<plotline xcol="  2" ycol="  3">
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+</plot>
+<plot>
+<title>Imean/RMS scatter</title>
+<description>Major deviations may indicate bad images</description>
+<yrange min="0" max="None"/>
+<xintegral>true</xintegral>
+<plotline xcol="  2" ycol="  5">
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+</plot>
+<plot>
+<title>Number of rejects</title>
+<yrange min="0" max="None"/>
+<xintegral>true</xintegral>
+<plotline xcol="  2" ycol="  8">
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+</plot>
+<plot>
+<title>Cumulative multiplicity</title>
+<yrange min="0" max="None"/>
+<xintegral>true</xintegral>
+<plotline xcol="  2" ycol=" 12">
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+</plot>
+<headers separator=" ">
+    N   Batch    Mn(I)   RMSdev  I/rms  Rmerge    Number  Nrej Cm%poss  AnoCmp MaxRes CMlplc   Chi^2  Chi^2c SmRmerge SmMaxRes
+
+</headers>
+<data>
+</data>
+</CCP4Table>
+
+<CCP4Table groupID="Graph" id="Graph-CChalf" title=" Correlations CC(1/2) within dataset, D">
+<plot>
+<title> CC(1/2) v resolution, max resolution 0.00, anom 0.00</title>
+<description>Resolution estimate: Insufficient data to determine resolution limit
+Anomalous resolution: Insufficient data to determine resolution limit
+</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="1"/>
+
+<plotline xcol="  2" ycol="  9">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  7">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  4">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<plot>
+<title> RMS anomalous correlation ratio </title>
+<description>RMS correlation ratio &gt; 1.0 indicates significant anomalous differences</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="1"/>
+
+<plotline xcol="  2" ycol="  6">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<plot>
+<title> Rsplit </title>
+<description>Rsplit is the R-factor equivalent of CC(1/2), but less useful</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="1"/>
+
+<plotline xcol="  2" ycol="  9">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<headers separator=" ">
+  N  1/d^2    Dmid CCanom    Nanom   RCRanom   CC1/2   NCC1/2  CC1/2v   Rsplit
+</headers>
+<data>
+  1  0.0069  12.01   -           0      -       -           0    -        -   
+  2  0.0208   6.94   -           0      -       -           0    -        -   
+  3  0.0346   5.37   -           0      -       -           0    -        -   
+  4  0.0485   4.54   -           0      -       -           0    -        -   
+  5  0.0623   4.00   -           0      -       -           0    -        -   
+  6  0.0762   3.62   -           0      -       -           0    -        -   
+  7  0.0901   3.33   -           0      -       -           0    -        -   
+  8  0.1039   3.10   -           0      -       -           0    -        -   
+</data>
+</CCP4Table>
+
+<CCP4Table groupID="Graph" id="Graph-Anisotropy" title=" Anisotropy analysis of CC(1/2) and I/sd, D">
+<plot>
+<title> Anisotropic CC(1/2) v resolution</title>
+<description>CC(1/2) in cones along principle directions. Estimated maximum resolution limits, d12:  0.00, d3:  0.00
+</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="1"/>
+
+<plotline xcol="  2" ycol="  5">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  4">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<plot>
+<title> Anisotropic Mn(I/sd) v resolution</title>
+<description>Mn(I/sd) in cones along principle directions</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="36.2524"/>
+
+<plotline xcol="  2" ycol="  7">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  6">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<plot>
+<title> Projected CC(1/2) v resolution</title>
+<description>CC(1/2) projected on principle directions</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="1"/>
+
+<plotline xcol="  2" ycol="  9">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  8">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<headers separator=" ">
+  N  1/d^2    Dmid   CC:d12   CC:d3 I/sd:d12  I/sd:d3    CCp1    CCp3
+</headers>
+<data>
+  1  0.0069  12.01     -       -       28.46    28.46    -       -   
+  2  0.0208   6.94     -       -       22.58    32.83    -       -   
+  3  0.0346   5.37     -       -       19.00    36.25    -       -   
+  4  0.0485   4.54     -       -       17.89    31.08    -       -   
+  5  0.0623   4.00     -       -       11.94    30.18    -       -   
+  6  0.0762   3.62     -       -        8.56    24.12    -       -   
+  7  0.0901   3.33     -       -        4.61    19.67    -       -   
+  8  0.1039   3.10     -       -        2.89    14.88    -       -   
+</data>
+</CCP4Table>
+
+<CCP4Table groupID="Graph" id="Graph-CumulativeCC(1/2)" title=" Cumulative CC(1/2) in resolution ranges vs. Batch">
+<plot>
+<title>Cumulative CC(1/2)</title>
+<description>Cumulative CC(1/2) in coarse resolution ranges</description>
+<xrange min="1" max="1"/>
+<yrange min="0" max="None"/>
+<xintegral>true</xintegral>
+<plotline xcol="  4" ycol="  7">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  4" ycol="  6">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  4" ycol="  5">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  4" ycol="  4">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<headers separator=" ">
+    N  Run   Batch 6.72-4.75 4.75-3.88 3.88-3.36 3.36-3.00
+</headers>
+<data>
+    1    1       1       -         -         -         -  
+</data>
+</CCP4Table>
+
+<CCP4Table groupID="Graph" id="Graph-StatsVsResolution" title=" Analysis against resolution, D">
+<plot>
+<title>I/sigma, Mean Mn(I)/sd(Mn(I))</title>
+<description>I/sigma = I/RMS = I/(rms scatter before merging). Mean(I/sd) after averaging, ~= signal/noise</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="28.4574"/>
+
+<plotline xcol="  2" ycol=" 14">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol=" 13">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<plot>
+<title>Filtered Mean(Chi^2)(&lt;5sd) v Resolution</title>
+<description>Goodness of fit Mean(chi^2) should be close to 1.0</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="None"/>
+
+<plotline xcol="  2" ycol=" 17">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<plot>
+<title>Mean(Chi^2), Mean(Chi^2)(&lt;5sd) v Resolution</title>
+<description>Goodness of fit Mean(chi^2) should be close to 1.0</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="None"/>
+
+<plotline xcol="  2" ycol=" 17">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol=" 16">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<plot>
+<title>Rmerge, Rfull, Rmeas, Rpim v Resolution</title>
+<description>Rmerge, classic R-factor; Rmeas, multiplicity-weighted R; Rpim, precision-indicating R</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="1"/>
+
+<plotline xcol="  2" ycol="  8">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  7">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  5">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  4">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<plot>
+<title>Average I, RMSdeviation and Sd</title>
+<description>RMSdev is RMS scatter, sd is average corrected sig(I) estimate</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="22.5055"/>
+<yrange min="0" max="0.905078" rightaxis="true"/>
+
+<plotline xcol="  2" ycol=" 12" rightaxis="true">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol=" 11" rightaxis="true">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol=" 10">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<plot>
+<title>Fractional bias</title>
+<description>FrcBias = Mean( Mn(If) - Ip )/Mean( Mn(I) ), where If is a full if present, else the partials with the smallest number of parts
+</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="1"/>
+
+<plotline xcol="  2" ycol=" 15">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<headers separator=" ">
+  N  1/d^2    Dmid   Rmrg  Rfull   Rcum  Rmeas   Rpim    Nmeas      AvI  RMSdev    sd  I/RMS Mn(I/sd)  FrcBias  Chi^2 Chi^2c
+
+</headers>
+<data>
+  1  0.0069  12.01   -      -      -      -      -           0       23      -      1     -      28.5     -       -      -  
+  2  0.0208   6.94   -      -      -      -      -           0        7      -      -     -      26.9     -       -      -  
+  3  0.0346   5.37   -      -      -      -      -           0        6      -      -     -      24.2     -       -      -  
+  4  0.0485   4.54   -      -      -      -      -           0        7      -      -     -      22.6     -       -      -  
+  5  0.0623   4.00   -      -      -      -      -           0        4      -      -     -      17.8     -       -      -  
+  6  0.0762   3.62   -      -      -      -      -           0        3      -      -     -      13.5     -       -      -  
+  7  0.0901   3.33   -      -      -      -      -           0        2      -      -     -       9.7     -       -      -  
+  8  0.1039   3.10   -      -      -      -      -           0        1      -      -     -       6.4     -       -      -  
+</data>
+</CCP4Table>
+
+<CCP4Table groupID="Graph" id="Graph-StatsAllVsResolution" title=" Analysis against resolution, with &amp; without anomalous (Ov), D">
+<plot>
+<title>Rmerge, Rmeas, Rpim v Resolution</title>
+<description>within I+/I- sets, and over all data (Ov values)</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="1"/>
+
+<plotline xcol="  2" ycol=" 11">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol=" 10">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  9">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  8">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  5">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  4">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<headers separator=" ">
+  N  1/d^2    Dmid    Rmrg  RmrgOv    Rcum  RcumOv   Rmeas RmeasOv    Rpim  RpimOv    Nmeas
+</headers>
+<data>
+  1  0.0069  12.01    -       -       -       -       -       -       -       -           0
+  2  0.0208   6.94    -       -       -       -       -       -       -       -           0
+  3  0.0346   5.37    -       -       -       -       -       -       -       -           0
+  4  0.0485   4.54    -       -       -       -       -       -       -       -           0
+  5  0.0623   4.00    -       -       -       -       -       -       -       -           0
+  6  0.0762   3.62    -       -       -       -       -       -       -       -           0
+  7  0.0901   3.33    -       -       -       -       -       -       -       -           0
+  8  0.1039   3.10    -       -       -       -       -       -       -       -           0
+</data>
+</CCP4Table>
+
+<CCP4Table groupID="Graph" id="Graph-StatsVsIntensity" title=" Analysis against intensity, D">
+<plot>
+<title>Rmerge v Intensity</title>
+<description>The important values are in the top bin:  Rmerge:   0.000 Rmeas:   0.000 Rpim:   0.000</description>
+<yrange min="0" max="None"/>
+
+<plotline xcol="  1" ycol="  5">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  1" ycol="  4">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  1" ycol="  2">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<headers separator=" ">
+      Imax   Rmrg   Rcum  Rmeas   Rpim    Nmeas      AvI  RMSdev    sd  I/RMS Mn(I/sd)  FrcBias
+</headers>
+<data>
+         0   -      -      -      -           0        -      -      -     -       2.6     -   
+         1   -      -      -      -           0        1      -      -     -       9.3     -   
+         2   -      -      -      -           0        2      -      -     -      15.2     -   
+         3   -      -      -      -           0        3      -      -     -      19.8     -   
+         3   -      -      -      -           0        3      -      -     -      23.7     -   
+         5   -      -      -      -           0        5      -      -     -      26.6     -   
+         6   -      -      -      -           0        6      -      -     -      29.1     -   
+         8   -      -      -      -           0        8      -      -     -      31.3     -   
+        11   -      -      -      -           0       11      -      -     -      33.6     -   
+        27   -      -      -      -           0       27      -      1     -      34.2     -   
+</data>
+</CCP4Table>
+
+<CCP4Table groupID="Graph" id="Graph-CompletenessVsResolution" title=" Completeness &amp; multiplicity v. resolution, D">
+<plot>
+<title>Completeness v Resolution </title>
+<description>%poss, completeness in shell; C%poss, cumulative completeness. 
+Anomalous completeness (AnomCmpl) is the percentage of possible anomalous differences measured. 
+AnomFrc is the % of measured acentric reflections for which an anomalous difference has been measured
+</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="None"/>
+
+<plotline xcol="  2" ycol=" 11">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol=" 10">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  8">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  7">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<plot>
+<title>Multiplicity v Resolution</title>
+<description>Total multiplicity and anomalous multiplicity</description>
+<xscale>oneoversqrt</xscale>
+<xrange min="0" max="0.110841"/>
+<yrange min="0" max="1"/>
+
+<plotline xcol="  2" ycol=" 12">
+<linestyle>-</linestyle>
+</plotline>
+
+<plotline xcol="  2" ycol="  9">
+<linestyle>-</linestyle>
+</plotline>
+</plot>
+<headers separator=" ">
+  N  1/d^2    Dmid    Nmeas     Nref    Ncent  %poss C%poss Mlplct   AnoCmp AnoFrc AnoMlt
+</headers>
+<data>
+  1  0.0069  12.01      355      355      111   80.9   80.9    1.0       -      -      - 
+  2  0.0208   6.94      773      773      179   99.9   93.2    1.0       -      -      - 
+  3  0.0346   5.37      970      970      189  100.0   96.3    1.0       -      -      - 
+  4  0.0485   4.54     1092     1092      168   97.2   96.6    1.0       -      -      - 
+  5  0.0623   4.00     1227     1227      169   97.6   96.9    1.0       -      -      - 
+  6  0.0762   3.62     1379     1379      169   98.7   97.3    1.0       -      -      - 
+  7  0.0901   3.33     1502     1502      175   99.2   97.7    1.0       -      -      - 
+  8  0.1039   3.10     1532     1532      166   96.0   97.4    1.0       -      -      - 
+</data>
+</CCP4Table>
+<AnomalousStatus>There is no anomalous information in the data</AnomalousStatus>
+<Result>
+   <Dataset name="beta_blip_crystal/X/D">
+   <ResolutionLow><Overall>   14.94</Overall><Inner>   14.94</Inner><Outer>    3.21</Outer></ResolutionLow>
+   <ResolutionHigh><Overall>    3.00</Overall><Inner>    8.50</Inner><Outer>    3.00</Outer></ResolutionHigh>
+   <Rmerge><Overall>   0.000</Overall><Inner>   0.000</Inner><Outer>   0.000</Outer></Rmerge>
+   <RmergeOverall><Overall>   0.000</Overall><Inner>   0.000</Inner><Outer>   0.000</Outer></RmergeOverall>
+   <Rmeas><Overall>   0.000</Overall><Inner>   0.000</Inner><Outer>   0.000</Outer></Rmeas>
+   <RmeasOverall><Overall>   0.000</Overall><Inner>   0.000</Inner><Outer>   0.000</Outer></RmeasOverall>
+   <Rpim><Overall>   0.000</Overall><Inner>   0.000</Inner><Outer>   0.000</Outer></Rpim>
+   <RpimOverall><Overall>   0.000</Overall><Inner>   0.000</Inner><Outer>   0.000</Outer></RpimOverall>
+   <RmergeTopI>   0.000</RmergeTopI>
+   <NumberObservations><Overall>     8830</Overall><Inner>      355</Inner><Outer>     1532</Outer></NumberObservations>
+   <NumberReflections><Overall>     8830</Overall><Inner>      355</Inner><Outer>     1532</Outer></NumberReflections>
+   <MeanIoverSD><Overall>   16.3</Overall><Inner>   28.5</Inner><Outer>    6.4</Outer></MeanIoverSD>
+   <CChalf><Overall> 0.000</Overall><Inner> 0.000</Inner><Outer> 0.000</Outer></CChalf>
+   <Completeness><Overall>  97.4</Overall><Inner>  80.9</Inner><Outer>  96.0</Outer></Completeness>
+   <Multiplicity><Overall>     1.0</Overall><Inner>     1.0</Inner><Outer>     1.0</Outer></Multiplicity>
+   <MeanChiSq><Overall>  0.00</Overall><Inner>  0.00</Inner><Outer>  0.00</Outer></MeanChiSq>
+   <AnomalousCompleteness><Overall>   0.0</Overall><Inner>   0.0</Inner><Outer>   0.0</Outer></AnomalousCompleteness>
+   <AnomalousMultiplicity><Overall>     0.0</Overall><Inner>     0.0</Inner><Outer>     0.0</Outer></AnomalousMultiplicity>
+   <AnomalousCChalf><Overall>   0.000</Overall><Inner>   0.000</Inner><Outer>   0.000</Outer></AnomalousCChalf>
+   <AnomalousNPslope>   0.000</AnomalousNPslope>
+   <AnomalousLimitEstimate type="CCanom"><Direction>Overall</Direction><Threshold> 0.15</Threshold><MaximumResolution> 0.00</MaximumResolution>
+<Message>insufficient data</Message></AnomalousLimitEstimate>
+   <ResolutionLimitEstimate type="CChalf"><Direction>Overall</Direction><Threshold> 0.20</Threshold><MaximumResolution> 0.00</MaximumResolution>
+<Message>insufficient data</Message></ResolutionLimitEstimate>
+   <ResolutionLimitEstimate type="I/sd"><Direction>Overall</Direction><Threshold> 1.50</Threshold><MaximumResolution> 3.00</MaximumResolution>
+<Message> == maximum resolution</Message></ResolutionLimitEstimate>
+   <ResolutionLimitEstimate type="I/sd gt 2"><Direction>Overall</Direction><Threshold> 2.00</Threshold><MaximumResolution> 3.00</MaximumResolution>
+<Message> == maximum resolution</Message></ResolutionLimitEstimate>
+   <cell>
+ <a>  75.110</a> <b>  75.110</b> <c> 133.310</c>
+ <alpha>  90.000</alpha> <beta>  90.000</beta> <gamma> 120.000</gamma>
+</cell>
+   <SpacegroupName>P 32 2 1</SpacegroupName>
+   <Mosaicity>  0.00</Mosaicity>
+   <MinimumSDcorrectionFulls>  1.00</MinimumSDcorrectionFulls>
+   <MaximumSDcorrectionFulls>  1.00</MaximumSDcorrectionFulls>
+   <MinimumSDcorrectionPartials>  0.00</MinimumSDcorrectionPartials>
+   <MaximumSDcorrectionPartials>  0.00</MaximumSDcorrectionPartials>
+   </Dataset>
+</Result>
+<OutputFiles>
+<OutputType>MERGED</OutputType>
+<SCAOutputType>NONE</SCAOutputType>
+<MTZmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/beta_blip_crystal/CCP4_JOBS/job_5/job_2/job_2/HKLOUT.mtz
+</MTZmergedfilename>
+<MTZunmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/beta_blip_crystal/CCP4_JOBS/job_5/job_2/job_2/HKLOUT_unmerged.mtz
+</MTZunmergedfilename>
+<SCAmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/beta_blip_crystal/CCP4_JOBS/job_5/job_2/job_2/HKLOUT.sca
+</SCAmergedfilename>
+<SCAunmergedfilename>/Users/nmemn/ccp4i2-agent-eval/home/projects/beta_blip_crystal/CCP4_JOBS/job_5/job_2/job_2/HKLOUT_unmerged.sca
+</SCAunmergedfilename>
+<SplitMerged>True</SplitMerged>
+<SplitUnmerged>True</SplitUnmerged>
+<OriginalHKL>False</OriginalHKL>
+</OutputFiles>
+</AIMLESS>
+  <PHASER_ANALYSES>
+    <PHASER_ANALYSIS name="beta_blip_crystal/X/D">
+      <CCP4Table groupID="Graph" id="2ndmoment" title=" Weighted second moments after Anisotropy Correction">
+        <plot>
+          <title>Weighted second moments vs resolution (acentric only)</title>
+          <plotline xcol="1" ycol="2"/>
+          <plotline xcol="1" ycol="3"/>
+          <plotline xcol="1" ycol="4"/>
+          <xscale>oneoversqrt</xscale>
+        </plot>
+        <headers>
+1/d^2 ACent_theor ACent_twin ACent_obser
+</headers>
+        <data>
+0.0076 2.00257 1.50257 2.20049 
+0.0138 2.00178 1.50178 1.82516 
+0.0201 2.00198 1.50198 2.10387 
+0.0263 2.0051 1.5051 2.13585 
+0.0326 2.00248 1.50248 2.02429 
+0.0388 2.00221 1.50221 1.95679 
+0.0451 2.00278 1.50278 2.32035 
+0.0513 2.00348 1.50348 2.13538 
+0.0576 2.00395 1.50395 2.03651 
+0.0638 2.00429 1.50429 1.83742 
+0.0701 2.01062 1.51062 2.14575 
+0.0763 2.01191 1.51191 2.0802 
+0.0826 2.02966 1.52966 2.16402 
+0.0888 2.04413 1.54413 2.02708 
+0.0950 2.07833 1.57833 1.98123 
+0.1013 2.11281 1.61281 2.04345 
+0.1075 2.18576 1.68576 2.0862 
+</data>
+      </CCP4Table>
+      <CCP4Table groupID="Graph" id="informationcontent" title=" Information content of data">
+        <plot>
+          <title>Info (bits) per reflection vs resolution</title>
+          <plotline xcol="1" ycol="2"/>
+          <plotline xcol="1" ycol="3"/>
+          <xscale>oneoversqrt</xscale>
+        </plot>
+        <headers>
+1/d^2 Selected All
+</headers>
+        <data>
+0.0076 5.0472 5.0472
+0.0138 5.0503 5.0503
+0.0201 4.81456 4.81456
+0.0263 4.55416 4.55416
+0.0326 4.46166 4.46166
+0.0388 4.55576 4.55576
+0.0451 4.51592 4.51592
+0.0513 4.4205 4.4205
+0.0576 4.10786 4.10786
+0.0638 3.90858 3.90858
+0.0701 3.6055 3.6055
+0.0763 3.42438 3.42438
+0.0826 3.09602 3.09602
+0.0888 2.72675 2.72675
+0.0950 2.43649 2.43649
+0.1013 2.20311 2.20311
+0.1075 1.85124 1.85124
+</data>
+      </CCP4Table>
+      <Analysis>
+        <InformationContent>
+          <Text>   Estimate of information depends on:
+      accuracy of experimental sigmas
+      accuracy of anisotropy and tNCS parameters
+      status of twinning (which reduces information)
+
+   Estimated total information = 31379.8 bits, or 21750.8 nats in 8826 reflections
+      average of 3.55538 bits per reflection
+   Number of reflections exceeding information threshold:
+      0.01 bit:  8804
+      0.05 bit:  8762
+      0.1  bit:  8729
+      0.5  bit:  8474
+      1    bit:  8095
+      2    bits: 7144</Text>
+          <TotalBits>31379.8</TotalBits>
+          <Nreflections>8826</Nreflections>
+          <Averagebits>3.55538</Averagebits>
+        </InformationContent>
+        <Resolution>
+          <ResolutionAll>3.01</ResolutionAll>
+          <NResolutionAll>8826</NResolutionAll>
+          <SelectedResolution>3.01</SelectedResolution>
+          <NSelectedResolution>8823</NSelectedResolution>
+          <InputResolution>3.00</InputResolution>
+        </Resolution>
+        <tNCS tNCS="False"/>
+        <Twinning>
+          <CentricMoments>
+            <Theoretical>3.02</Theoretical>
+            <TheoreticalTwin>2.00</TheoreticalTwin>
+            <Observed>2.79</Observed>
+          </CentricMoments>
+          <AcentricMoments>
+            <Theoretical>2.00</Theoretical>
+            <TheoreticalTwin>1.50</TheoreticalTwin>
+            <Observed>2.07</Observed>
+            <SDobserved>0.067</SDobserved>
+          </AcentricMoments>
+          <Pvalues>1  1</Pvalues>
+        </Twinning>
+        <Anisotropy>
+          <deltaB>32.125</deltaB>
+          <Eigenvalues> 10.708 10.708 -21.416</Eigenvalues>
+          <Eigenvectors>   0.5415   0.8407   -0.0000   0.8407   -0.5415   0.0000   -0.0000   0.0000   1.0000</Eigenvectors>
+        </Anisotropy>
+      </Analysis>
+      <ResolutionEstimate type="informationcontent">
+        <Threshold>  0.10</Threshold>
+        <Columns>1/d^2 Selected</Columns>
+        <ResolutionLimitEstimate>  3.01</ResolutionLimitEstimate>
+        <Message>== maximum resolution</Message>
+      </ResolutionEstimate>
+    </PHASER_ANALYSIS>
+  </PHASER_ANALYSES>
+  <CTRUNCATES>
+    <CTRUNCATE version="1.17.29" RunTime="$Date: 2018/01/02">
+<Truncation>
+  <prior>WILSON</prior>
+  <mode>AUTO</mode>
+  <AnisoCorrection>yes</AnisoCorrection>
+  <ResolutionRange id="Truncation" unit="Angstrom">
+    <min>14.94</min>
+    <max>3.01</max>
+  </ResolutionRange>
+</Truncation>
+<ReflectionData>
+<ReflectionDataType>I_sigI</ReflectionDataType>
+<NumberObservations>8826</NumberObservations>
+<NumberReflections>8826</NumberReflections>
+<NumberAcentric>7502</NumberAcentric>
+<NumberCentric>1324</NumberCentric>
+<ResolutionLow>14.942</ResolutionLow>
+<ResolutionHigh>3.006</ResolutionHigh>
+<FileReflectionIndexMax id="h">
+<Index>21</Index>
+<Resolution unit="Angstrom">3.097</Resolution>
+</FileReflectionIndexMax>
+<FileReflectionIndexMax id="k">
+<Index>12</Index>
+<Resolution unit="Angstrom">5.421</Resolution>
+</FileReflectionIndexMax>
+<FileReflectionIndexMax id="l">
+<Index>44</Index>
+<Resolution unit="Angstrom">3.030</Resolution>
+</FileReflectionIndexMax>
+<ReflectionIndexMax id="h">
+<Index>24</Index>
+<Resolution unit="Angstrom">2.710</Resolution>
+</ReflectionIndexMax>
+<ReflectionIndexMax id="k">
+<Index>24</Index>
+<Resolution unit="Angstrom">2.710</Resolution>
+</ReflectionIndexMax>
+<ReflectionIndexMax id="l">
+<Index>44</Index>
+<Resolution unit="Angstrom">3.030</Resolution>
+</ReflectionIndexMax>
+</ReflectionData>
+<ReflectionFile name="/Users/nmemn/ccp4i2-agent-eval/home/projects/beta_blip_crystal/CCP4_JOBS/job_5/job_2/job_2/HKLOUT.mtz ">
+<CrystalDatasetId>/X/D</CrystalDatasetId>
+<cell>
+<a>75.11</a>
+<b>75.11</b>
+<c>133.31</c>
+<alpha>90.00</alpha>
+<beta>90.00</beta>
+<gamma>120.00</gamma>
+</cell>
+<SpacegroupName>P 32 2 1</SpacegroupName>
+</ReflectionFile>
+<DataStatistics type="intensity">
+  <ResolutionRange id="Completeness" unit="Angstrom">
+    <min>9.84</min>
+    <max>3.01</max>
+    <percentage>100</percentage>
+  </ResolutionRange>
+  <ResolutionRange id="Completeness15" unit="Angstrom" title="Completeness I/sigmaI &gt; 15.00">
+    <min>7.31</min>
+    <max>7.03</max>
+         <percentage>5</percentage>
+  </ResolutionRange>
+  <ResolutionRange id="Completeness10" unit="Angstrom" title="Completeness I/sigmaI &gt; 10.00">
+    <min>8.39</min>
+    <max>4.74</max>
+         <percentage>27</percentage>
+  </ResolutionRange>
+  <ResolutionRange id="Completeness5" unit="Angstrom" title="Completeness I/sigmaI &gt; 5.00">
+    <min>9.06</min>
+    <max>4.25</max>
+         <percentage>38</percentage>
+  </ResolutionRange>
+  <ResolutionRange id="Completeness3" unit="Angstrom" title="Completeness I/sigmaI &gt; 3.00">
+    <min>9.28</min>
+    <max>3.80</max>
+         <percentage>55</percentage>
+  </ResolutionRange>
+  <ResolutionRange id="Completeness2" unit="Angstrom" title="Completeness I/sigmaI &gt; 2.00">
+    <min>9.41</min>
+    <max>3.55</max>
+         <percentage>66</percentage>
+  </ResolutionRange>
+  <ResolutionRange id="Completeness1" unit="Angstrom" title="Completeness I/sigmaI &gt; 1.50">
+    <min>9.47</min>
+    <max>3.44</max>
+         <percentage>72</percentage>
+  </ResolutionRange>
+  <ResolutionRange id="Completeness1" unit="Angstrom" title="Completeness I/sigmaI &gt; 1.00">
+    <min>9.58</min>
+    <max>3.31</max>
+         <percentage>77</percentage>
+  </ResolutionRange>
+ <Comment id="CompletenessReso">
+The Completeness max and min resolution indicte the resolution extremes where obs/sig(obs) &gt; N accounts for more than 85 % of observations.
+  </Comment>
+  <Comment id="Completeness3">
+The Completeness with I/sigma above 3 indicates a strong signal, 
+here it is from 9.28 to 3.80A.
+(The CC1/2 on unmerged intensities gives, perhaps, the best estimate of the useable data.)
+  </Comment>
+<Comment id="ActiveRange">
+&lt;li&gt; This will be used in the analysis of the data. &lt;/li&gt;
+&lt;li&gt; Strong data does not extend to low resolutions. &lt;/li&gt;
+&lt;li&gt; Strong data does not extend to high resolutions. &lt;/li&gt;
+</Comment>
+<Comment id="CompletenessQuality">
+Completeness test shows some issues.
+</Comment>
+</DataStatistics>
+<CCP4Table groupID="graph" id="completeness" title="intensity completeness vs resolution">
+<plot>
+<title>Resolution plots for completeness at various I/sigmaI levels</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="8">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>yellow</colour>
+</plotline>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="7">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>blue</colour>
+</plotline>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="6">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>pink</colour>
+</plotline>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="5">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>brown</colour>
+</plotline>
+<plotline xcol="1" ycol="4">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<plotline xcol="1" ycol="3">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>green</colour>
+</plotline>
+<plotline xcol="  1" ycol="  2">
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+</plot>
+<plot>
+<title>Resolution plots for completeness and Rstandard</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="9">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<plotline xcol="  1" ycol="  2">
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+</plot>
+<headers separator=" ">
+ 1/resol^2 completeness I/sigI&gt;15 I/sigI&gt;10 I/sigI&gt;5 I/sigI&gt;3 I/sigI&gt;2 I/sigI&gt;1 I/sigI&gt;1 Rstandard
+ </headers>
+<data>
+    0.0089 0.827  0.766 0.790 0.804 0.810 0.815 0.816 0.820 0.004
+    0.0196 0.998  0.858 0.911 0.955 0.968 0.971 0.977 0.980 0.007
+    0.0282 1.000  0.745 0.830 0.909 0.935 0.945 0.960 0.967 0.043
+    0.0357 1.000  0.749 0.839 0.925 0.956 0.972 0.979 0.983 0.065
+    0.0426 1.000  0.776 0.869 0.947 0.963 0.974 0.976 0.982 0.012
+    0.0489 0.962  0.687 0.805 0.894 0.915 0.932 0.936 0.939 0.016
+    0.0549 0.969  0.644 0.769 0.855 0.897 0.917 0.930 0.934 0.018
+    0.0605 0.965  0.556 0.678 0.794 0.859 0.881 0.904 0.914 0.036
+    0.0660 0.980  0.527 0.663 0.794 0.866 0.892 0.908 0.933 0.047
+    0.0713 0.987  0.454 0.603 0.767 0.839 0.873 0.897 0.914 0.081
+    0.0764 0.989  0.412 0.576 0.765 0.831 0.872 0.887 0.917 0.086
+    0.0813 0.986  0.337 0.495 0.692 0.784 0.834 0.863 0.894 0.168
+    0.0862 0.996  0.281 0.430 0.634 0.742 0.802 0.842 0.882 0.216
+    0.0908 0.987  0.229 0.340 0.585 0.714 0.765 0.802 0.859 0.372
+    0.0954 0.991  0.178 0.306 0.523 0.624 0.709 0.761 0.802 0.447
+    0.0998 0.993  0.166 0.292 0.472 0.593 0.689 0.740 0.803 0.532
+    0.1042 0.990  0.118 0.210 0.427 0.558 0.653 0.698 0.768 0.848
+    0.1085 0.918  0.094 0.158 0.318 0.458 0.576 0.652 0.715 1.048
+</data>
+</CCP4Table>
+<DataStatistics>
+<Comment id="Completeness">
+The completeness at various resolution limit plots gives the completeness after applying a I/sigI cutoff.  The profiles give an indication of the quality of the data.  The Rstandard plot (&lt;sigF&gt;/ &lt;F&gt;) gives an alternative indicator.  Strongly recorded resolution bins would typically have values below 0.1
+</Comment>
+<LowResoCompleteness>
+<bin id="LowResoCompleteness">1</bin>
+  <ResolutionRange id="LowResoCompleteness" unit="Angstrom">
+    <min>inf</min>
+    <max>14.81</max>
+  </ResolutionRange>
+  <Completeness id="LowResoCompleteness">0.09</Completeness>
+  <nTot>70.6</nTot>
+  <nObs>6.2</nObs>
+<bin id="LowResoCompleteness">2</bin>
+  <ResolutionRange id="LowResoCompleteness" unit="Angstrom">
+    <min>14.61</min>
+    <max>11.51</max>
+  </ResolutionRange>
+  <Completeness id="LowResoCompleteness">0.95</Completeness>
+  <nTot>81.0</nTot>
+  <nObs>77.0</nObs>
+<bin id="LowResoCompleteness">3</bin>
+  <ResolutionRange id="LowResoCompleteness" unit="Angstrom">
+    <min>11.45</min>
+    <max>9.92</max>
+  </ResolutionRange>
+  <Completeness id="LowResoCompleteness">0.99</Completeness>
+  <nTot>82.7</nTot>
+  <nObs>81.5</nObs>
+<bin id="LowResoCompleteness">4</bin>
+  <ResolutionRange id="LowResoCompleteness" unit="Angstrom">
+    <min>9.89</min>
+    <max>8.92</max>
+  </ResolutionRange>
+  <Completeness id="LowResoCompleteness">1.00</Completeness>
+  <nTot>87.0</nTot>
+  <nObs>87.0</nObs>
+<bin id="LowResoCompleteness">5</bin>
+  <ResolutionRange id="LowResoCompleteness" unit="Angstrom">
+    <min>8.91</min>
+    <max>8.21</max>
+  </ResolutionRange>
+  <Completeness id="LowResoCompleteness">0.99</Completeness>
+  <nTot>87.2</nTot>
+  <nObs>86.5</nObs>
+<bin id="LowResoCompleteness">6</bin>
+  <ResolutionRange id="LowResoCompleteness" unit="Angstrom">
+    <min>8.20</min>
+    <max>7.69</max>
+  </ResolutionRange>
+  <Completeness id="LowResoCompleteness">0.99</Completeness>
+  <nTot>87.5</nTot>
+  <nObs>87.0</nObs>
+<bin id="LowResoCompleteness">7</bin>
+  <ResolutionRange id="LowResoCompleteness" unit="Angstrom">
+    <min>7.68</min>
+    <max>7.31</max>
+  </ResolutionRange>
+  <Completeness id="LowResoCompleteness">1.00</Completeness>
+  <nTot>88.7</nTot>
+  <nObs>88.5</nObs>
+<bin id="LowResoCompleteness">8</bin>
+  <ResolutionRange id="LowResoCompleteness" unit="Angstrom">
+    <min>7.28</min>
+    <max>6.98</max>
+  </ResolutionRange>
+  <Completeness id="LowResoCompleteness">1.00</Completeness>
+  <nTot>85.5</nTot>
+  <nObs>85.5</nObs>
+<bin id="LowResoCompleteness">9</bin>
+  <ResolutionRange id="LowResoCompleteness" unit="Angstrom">
+    <min>6.95</min>
+    <max>6.67</max>
+  </ResolutionRange>
+  <Completeness id="LowResoCompleteness">1.00</Completeness>
+  <nTot>92.0</nTot>
+  <nObs>92.0</nObs>
+<bin id="LowResoCompleteness">10</bin>
+  <ResolutionRange id="LowResoCompleteness" unit="Angstrom">
+    <min>6.66</min>
+    <max>6.43</max>
+  </ResolutionRange>
+  <Completeness id="LowResoCompleteness">0.98</Completeness>
+  <nTot>88.5</nTot>
+  <nObs>86.9</nObs>
+</LowResoCompleteness>
+ <Comment id="CompletenessLow">
+Low completeness at low resolution can lead to map distortions and other difficulties.  This often arises through experimental effects such as incorrectly alligned crystal, poorly positioned backstop, or over exposure.
+</Comment>
+</DataStatistics>
+<IceRingsAnalysis>
+  <Ring>
+    <Number>1</Number>
+    <Resolution> 3.90</Resolution>
+    <Reject>  no   </Reject>
+    <Imean>      3.43</Imean>
+    <SigImean>0.18</SigImean>
+    <Ratio>1.01</Ratio>
+    <Z-score>0.18</Z-score>
+    <Completeness>0.97</Completeness>
+    <ExpectCompleteness>0.97</ExpectCompleteness>
+  </Ring>
+  <Ring>
+    <Number>2</Number>
+    <Resolution> 3.67</Resolution>
+    <Reject>  no   </Reject>
+    <Imean>      2.55</Imean>
+    <SigImean>0.17</SigImean>
+    <Ratio>0.98</Ratio>
+    <Z-score>-0.34</Z-score>
+    <Completeness>0.98</Completeness>
+    <ExpectCompleteness>0.97</ExpectCompleteness>
+  </Ring>
+  <Ring>
+    <Number>3</Number>
+    <Resolution> 3.44</Resolution>
+    <Reject>  no   </Reject>
+    <Imean>      1.74</Imean>
+    <SigImean>0.18</SigImean>
+    <Ratio>1.02</Ratio>
+    <Z-score>0.17</Z-score>
+    <Completeness>0.99</Completeness>
+    <ExpectCompleteness>0.98</ExpectCompleteness>
+  </Ring>
+<Comment id="IceRingsAnalysis">
+ The ice rings table shows data Z-scores and completeness for ice ring sensitive resolutions in comparison with neighbouring ice-ring insensitive resolutions. Large z-scores and low completeness at give a strong hint to the presence of ice rings. It may be required to exclude these resolution ranges.
+</Comment>
+</IceRingsAnalysis>
+<DataStatistics type="intensity">
+  <WilsonB>60.94</WilsonB>
+  <WilsonScale>35145.59</WilsonScale>
+  <Comment id="WilsonB">
+The isotropic Wilson temperature estimate (B-value) is an approximation to the fall-off of scattering with resolution.  This should be correlated with the refined atomic B-values.  This averages out any anisotropy in the experimental observations.  This approximation will be misleading for strongly anisotropic data.
+  </Comment>
+</DataStatistics>
+<CCP4Table groupID="graph" id="WilsonB" title="Wilson plot">
+<plot>
+<title>Wilson B estimate, 60.94</title>
+<xscale>oneoversqrt</xscale>
+<plotline xcol="1" ycol="3">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>green</colour>
+</plotline>
+<plotline xcol="  1" ycol="  2">
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+</plot>
+<headers separator=" ">
+ 1/resol^2 ln(I/I_th) Reference_prot
+</headers>
+<data>
+ 0.0088   -10.4419   nan
+ 0.0156   -11.0750   -11.1006
+ 0.0212   -11.6753   -11.5747
+ 0.0262   -11.8946   -11.7775
+ 0.0308   -11.9312   -11.7834
+ 0.0351   -11.7560   -11.6921
+ 0.0392   -11.4453   -11.5833
+ 0.0430   -11.2903   -11.5103
+ 0.0468   -11.4530   -11.4846
+ 0.0506   -11.3318   -11.5157
+ 0.0542   -11.6103   -11.5913
+ 0.0577   -11.7384   -11.6933
+ 0.0611   -11.7901   -11.7980
+ 0.0645   -11.8500   -11.9063
+ 0.0676   -12.0472   -12.0075
+ 0.0707   -12.1534   -12.1081
+ 0.0737   -12.1849   -12.2113
+ 0.0768   -12.2614   -12.3191
+ 0.0797   -12.3701   -12.4231
+ 0.0825   -12.4953   -12.5249
+ 0.0854   -12.5084   -12.6389
+ 0.0881   -12.6505   -12.7489
+ 0.0909   -12.7399   -12.8695
+ 0.0937   -12.8923   -12.9940
+ 0.0962   -12.9506   -13.1072
+ 0.0989   -12.9701   -13.2244
+ 0.1015   -13.1082   -13.3323
+ 0.1041   -13.2554   -13.4357
+ 0.1066   -13.3587   -13.5372
+ 0.1091   -13.3411   -13.6389
+</data>
+</CCP4Table>
+<DataStatistics>
+  <Comment id="WilsonPlot">
+The wilson plot shows the fall off of the mean intensity with resolution.   This is then used calculate an absolute scale and temperature factor for a set of observed intensities, using the theory of A C Wilson.  The reference_plot is based upon an analysis of high resolution datasets in the PDB (BEST or RNA equivalent), which takes into account the none random distribution of atoms within the crystal.  Some deviation from the reference plot is to be expected, however, significant deviation may indicate problems, such as ice rings, detector issues, or missprocessed.
+ </Comment>
+ <Reference id="Best">
+Popov and Bourenkov, Acta D (2003) D59, 1145
+ </Reference>
+</DataStatistics>
+<OutlierRingsAnalysis>
+  <present>  no   </present>
+  <percentage>  0.0</percentage>
+<Comment id="OutlierRingsAnalysis">
+ The outlier rings table shows data Z-scores and completeness for problem resolution bins in comparison with the Wilson B-factor fit. Large z-scores and low completeness at give a strong hint to the presence of problems. It may be required to exclude these resolution ranges.
+</Comment>
+</OutlierRingsAnalysis>
+<AnomStatistics type="intensity">
+  <ResolutionRange id="Signal to Noise Ratio" unit="Angstrom">
+    <min> NaN</min>
+    <max> NaN</max>
+  </ResolutionRange>
+  <ResolutionRange id="Measurability Limit" unit="Angstrom">
+    <min> NaN</min>
+    <max> NaN</max>
+  </ResolutionRange>
+  <Comment id="AnomDescription">
+  These calculations are performed using scaled and merged data.  More accurate estimates of the limit of the anomalous signal
+  can be obtained using scaled and unmerged data in the half dataset correlation calculation of aimless. 
+
+ The measurability is defined as the fraction of the anomalous differences for which the signal to noise for deltaI,
+  I(+) and I(-) are all &gt; 3. The resolution limits are derived from I/sigI of 1.2 for the signal to noise, and measurability above 5% For well processed data having more than 5% of the measured data satisfying this criteria is a good
+   indicator, particularly when combined with a significate mean signal to noise of the anomalous difference in a
+  resolution shell.
+  </Comment>
+  <Comment id="AnomResult">
+  Warning: NO anomalous signal.
+  </Comment>
+</AnomStatistics>
+<CCP4Table groupID="graph" id="anomalous intensity plot" title="intensity anomalous analysis plots">
+<plot>
+<title>Resolution plots for anomalous scattering indicators</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="4">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<plotline xcol="1" ycol="3">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>green</colour>
+</plotline>
+<plotline xcol="  1" ycol="  2">
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+</plot>
+<headers separator=" ">
+ 1/resol^2 Mn(dI/sigdI)) Mn(dI/I) measurability 
+ </headers>
+<data>
+0.0114606 0 0 0
+0.0218948 0 0 0
+0.0303488 0 0 0
+0.0378407 0 0 0
+0.0447173 0 0 0
+0.0513409 0 0 0
+0.0575766 0 0 0
+0.063553 0 0 0
+0.0691513 0 0 0
+0.0745066 0 0 0
+0.07976 0 0 0
+0.0848322 0 0 0
+0.0896615 0 0 0
+0.0944846 0 0 0
+0.0991113 0 0 0
+0.103679 0 0 0
+0.108132 0 0 0
+</data>
+</CCP4Table>
+<translationalNCS>
+  <detected>No</detected>
+  <Comment id="tncs">
+No translational NCS detected.
+  </Comment>
+  <Comment id="tncsExplain">
+ The analysis uses the peak heights in the patterson map that are further than 14 A (approx. 4 Ca-Ca) from the origin.  The presence of a large off origin peak (above 20%) and/or a very low Q-score, below 1.0, is a string indicator of the presence of tNCS.  An intermidiate Q-score, between 5.0 and 1.0, may indicate weak tNCS or be the result of cross vector of a large scatterer such as a cluster or heavy metal.
+  </Comment>
+<Reference id="tncsExplain">Reference: P. Zwarts CCP4 Newsletter 42</Reference>
+</translationalNCS>
+<AnisotropyAnalysis>
+  <UAniso id="obs" type="intensity">
+    <Orthogonal>
+  1.680927   0.000000   0.000000
+  0.000000   1.680927   0.000000
+  0.000000   0.000000   1.230984
+    </Orthogonal>
+    <Fractional>
+  0.000397 0.000199 0.000000
+  0.000199 0.000397 0.000000
+  0.000000 0.000000 0.000069
+    </Fractional>
+  </UAniso>
+   <Eigenvalue id="0">  1.6809</Eigenvalue>
+  <EigenVector id="0">  1.000000 0.000000 0.000000</EigenVector>
+   <Eigenvalue id="1">  1.6809</Eigenvalue>
+  <EigenVector id="1">  0.000000 1.000000 0.000000</EigenVector>
+   <Eigenvalue id="2">  1.2310</Eigenvalue>
+  <EigenVector id="2">  0.000000 0.000000 1.000000</EigenVector>
+  <BAniso id="obs" type="amplitude">
+    <Orthogonal>
+ 66.360320 0.000000 0.000000
+  0.000000 66.360320 0.000000
+  0.000000 0.000000 48.597301
+    </Orthogonal>
+    <Fractional>
+  0.015684 0.007842 0.000000
+  0.007842 0.015684 0.000000
+  0.000000 0.000000 0.002735
+    </Fractional>
+  </BAniso>
+  <UAniso id="correction" type="amplitude">
+    <Orthogonal>
+  0.073952 0.000000 -0.000000
+  0.000000 0.073952 0.000000
+ -0.000000 0.000000 -0.147904
+    </Orthogonal>
+    <Fractional>
+  0.000017 0.000009 0.000000
+  0.000009 0.000017 0.000000
+  0.000000 0.000000 -0.000008
+    </Fractional>
+  </UAniso>
+  <Comment id="AnisotropyResult">
+Some anisotropy detetect.  This may have an effect on statistics.
+The presence of anisotropy may indicate that the crystal is poorly ordered along one of the axes.
+  </Comment>
+</AnisotropyAnalysis>
+<CCP4Table groupID="graph" id="AnisotropyAnalysis" title="Intensities Anisotropy Analysis">
+<plot>
+<title>Directional plots for mean(I)</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="5">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>yellow</colour>
+</plotline>
+<plotline xcol="1" ycol="4">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<plotline xcol="1" ycol="3">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>green</colour>
+</plotline>
+<plotline xcol="  1" ycol="  2">
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+</plot>
+<plot>
+<title>Directorional plots for mean(I)/mean(Sigma)</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="9">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>yellow</colour>
+</plotline>
+<plotline xcol="1" ycol="8">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<plotline xcol="1" ycol="7">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>green</colour>
+</plotline>
+<plotline xcol="  1" ycol="6">
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+</plot>
+<plot>
+<title>Directorional plots for number of reflections</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="13">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>yellow</colour>
+</plotline>
+<plotline xcol="1" ycol="12">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<plotline xcol="1" ycol="11">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>green</colour>
+</plotline>
+<plotline xcol="  1" ycol="10">
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+</plot>
+<headers separator=" ">
+ 1/resol^2 Mn(I(d1)) Mn(I(d2)) Mn(I(d3)) Mn(I(ov) Mn(I/sd(d1)) Mn(I/sd(d2)) Mn(I/sd(d3)) Mn(I/sd(ov)) N(d1) N(d2) N(d3) N 
+ </headers>
+<data>
+ 0.0163    13.20    11.84     6.86    11.11    28.87    23.75    31.80    27.78   1336.0   1536.0   1848.0  11832.0
+ 0.0331     4.19     3.83     7.66     4.89    20.86    18.21    35.64    24.22   1460.0   1560.0   1848.0  12036.0
+ 0.0466     5.28     4.77    10.19     6.70    19.71    17.85    33.36    23.30   1456.0   1548.0   1764.0  11736.0
+ 0.0584     3.28     3.08     7.47     4.52    14.76    13.31    29.03    18.94   1336.0   1436.0   1692.0  11532.0
+ 0.0692     2.08     1.90     5.70     2.94    11.13    10.13    26.24    15.52   1512.0   1564.0   1752.0  11712.0
+ 0.0792     1.55     1.46     3.57     2.16     8.51     7.95    22.34    12.96   1496.0   1560.0   1740.0  11784.0
+ 0.0887     0.98     0.94     2.80     1.51     5.77     5.43    18.51    10.11   1456.0   1512.0   1836.0  11856.0
+ 0.0977     0.61     0.59     2.11     1.05     3.92     3.68    16.68     7.82   1468.0   1580.0   1704.0  11868.0
+ 0.1063     0.50     0.47     1.32     0.71     2.94     2.70    12.88     5.87   1412.0   1448.0   1740.0  11556.0
+</data>
+</CCP4Table>
+<AnisotropyAnalysis id="YorgoModis">
+<Comment id="YorgoModisPlot">
+The directional plots are along the directions of the moments of the anisotropy temperature matrix.  These are ordered such that d1 has maximum alignment with a*, d2 with b*, etc.
+</Comment>
+</AnisotropyAnalysis>
+<Twinning>
+<TwinOps>
+<Operator number="0">
+  <Description>h+k,-k,-l</Description>
+  <Score>0.00</Score>
+  <Type>pm</Type>
+</Operator>
+<Comment id="TwinOps"> m  merohedral
+ pm pseudo-merohedral
+The score gives an indication of the closure of the twinning operation.  The lower the values
+ the more higher the overlap.</Comment>
+</TwinOps>
+<Comment id="IfTwinOpsPresent">
+The appearance of twinning operators only indicates that the crystal symmetry and lattice symmetry permit twinning.  It does not mean that there is twinning present.  Only the presence of statistics consistent with twinning gives a strong indicator.
+</Comment>
+  <L-test>
+     <Twinned>No</Twinned>
+     <Result>0.51</Result>
+     <TwinFraction>0.03</TwinFraction>
+     <Comment id="L-test">Relation between L statistics and twinning fraction:
+  Twinning fraction = 0.000  L statistics = 0.500:
+  Twinning fraction = 0.100  L statistics = 0.440:
+  Twinning fraction = 0.500  L statistics = 0.375:</Comment>
+  </L-test>
+  <Moments id="acentric" type="intensity">
+    <Moment id="&lt;I^2&gt;/&lt;I&gt;^2">
+       <value id="&lt;I^2&gt;/&lt;I&gt;^2"> 2.017</value>
+       <untwinned id="&lt;I^2&gt;/&lt;I&gt;^2"> 2.000 </untwinned>
+       <twinned id="&lt;I^2&gt;/&lt;I&gt;^2"> 1.500 </twinned>
+    </Moment>
+    <Moment id="&lt;I^3&gt;/&lt;I&gt;^3">
+       <value id="&lt;I^3&gt;/&lt;I&gt;^3"> 6.529</value>
+       <untwinned id="&lt;I^3&gt;/&lt;I&gt;^3"> 6.000 </untwinned>
+       <twinned id="&lt;I^3&gt;/&lt;I&gt;^3"> 3.000 </twinned>
+    </Moment>
+    <Moment id="&lt;I^4&gt;/&lt;I&gt;^4">
+       <value id="&lt;I^4&gt;/&lt;I&gt;^4">28.142</value>
+       <untwinned id="&lt;I^4&gt;/&lt;I&gt;^4">24.000 </untwinned>
+       <twinned id="&lt;I^4&gt;/&lt;I&gt;^4"> 7.500 </twinned>
+    </Moment>
+  </Moments>
+  <Moments id="centric" type="intensity">
+    <Moment id="&lt;I^2&gt;/&lt;I&gt;^2">
+       <value id="&lt;I^2&gt;/&lt;I&gt;^2"> 2.708</value>
+       <untwinned id="&lt;I^2&gt;/&lt;I&gt;^2"> 3.000 </untwinned>
+       <twinned id="&lt;I^2&gt;/&lt;I&gt;^2"> 2.000 </twinned>
+    </Moment>
+    <Moment id="&lt;I^3&gt;/&lt;I&gt;^3">
+       <value id="&lt;I^3&gt;/&lt;I&gt;^3">12.560</value>
+       <untwinned id="&lt;I^3&gt;/&lt;I&gt;^3">15.000 </untwinned>
+       <twinned id="&lt;I^3&gt;/&lt;I&gt;^3"> 6.000 </twinned>
+    </Moment>
+    <Moment id="&lt;I^4&gt;/&lt;I&gt;^4">
+       <value id="&lt;I^4&gt;/&lt;I&gt;^4">87.028</value>
+       <untwinned id="&lt;I^4&gt;/&lt;I&gt;^4">105.000 </untwinned>
+       <twinned id="&lt;I^4&gt;/&lt;I&gt;^4">24.000 </twinned>
+    </Moment>
+  </Moments>
+<CCP4Table groupID="graphMoments" id="acentricMoments" title="intensity moments vs resolution">
+<plot>
+<title>Intensity second moment &lt;|I^2|&gt;: 2.02</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="2">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<line x1="   0.0000" x2="  0.1180" y1="   2.0000" y2="   2.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="   1.5000" y2="   1.5000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="   2.0171" y2="   2.0171" linestyle="-" linecolour="red"/>
+</plot>
+<plot>
+<title>Intensity third moment &lt;|I^3|&gt;: 6.53</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="3">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<line x1="   0.0000" x2="  0.1180" y1="   6.0000" y2="   6.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="   3.0000" y2="   3.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="   6.5294" y2="   6.5294" linestyle="-" linecolour="red"/>
+</plot>
+<plot>
+<title>Intensity fourth moment &lt;|I^4|&gt;: 28.14</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="4">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<line x1="   0.0000" x2="  0.1180" y1="  24.0000" y2="  24.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="   7.5000" y2="   7.5000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="  28.1415" y2="  28.1415" linestyle="-" linecolour="red"/>
+</plot>
+<headers separator=" ">
+ 1/resol^2 &lt;I^2&gt; &lt;I^3&gt; &lt;I^4&gt;
+ </headers>
+<data>
+  0.0136 2.4167  9.7606 52.2673
+  0.0260 2.0245  6.0712 23.8538
+  0.0354 2.1022  7.1187 33.7414
+  0.0436 2.2264  7.8501 36.3180
+  0.0512 2.2024  7.6325 34.0743
+  0.0582 2.1025  6.8833 30.9794
+  0.0648 2.0990  6.4911 24.8540
+  0.0710 2.3504  10.1835 70.7183
+  0.0768 2.1964  7.7090 35.6892
+  0.0824 2.1468  7.2002 31.4642
+  0.0878 2.1840  7.8470 39.5561
+  0.0931 2.1111  6.6197 26.4712
+  0.0981 2.1318  6.8651 29.1597
+  0.1031 2.2122  8.4147 50.1140
+  0.1080 2.0872  6.6260 29.1017
+</data>
+</CCP4Table>
+<CCP4Table groupID="graphMoments" id="centricMoments" title="intensity moments vs resolution">
+<plot>
+<title>Intensity second moment &lt;|I^2|&gt;: 2.71</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="2">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<line x1="   0.0000" x2="  0.1180" y1="   3.0000" y2="   3.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="   2.0000" y2="   2.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="   2.7082" y2="   2.7082" linestyle="-" linecolour="red"/>
+</plot>
+<plot>
+<title>Intensity third moment &lt;|I^3|&gt;: 12.56</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="3">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<line x1="   0.0000" x2="  0.1180" y1="  15.0000" y2="  15.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="   6.0000" y2="   6.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="  12.5604" y2="  12.5604" linestyle="-" linecolour="red"/>
+</plot>
+<plot>
+<title>Intensity fourth moment &lt;|I^4|&gt;: 87.03</title>
+<xscale>oneoversqrt</xscale>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="4">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<line x1="   0.0000" x2="  0.1180" y1=" 105.0000" y2=" 105.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="  24.0000" y2="  24.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="  0.1180" y1="  87.0285" y2="  87.0285" linestyle="-" linecolour="red"/>
+</plot>
+<headers separator=" ">
+ 1/resol^2 &lt;I^2&gt; &lt;I^3&gt; &lt;I^4&gt;
+ </headers>
+<data>
+  0.0090 2.8068  12.7238 75.4984
+  0.0171 4.2693  36.3884 387.8180
+  0.0249 2.0431  5.4891 17.8723
+  0.0325 2.6218  10.8672 56.4676
+  0.0402 2.4875  9.0754 41.6746
+  0.0483 2.3234  7.7081 31.3531
+  0.0567 2.6073  9.0282 36.1898
+  0.0653 2.9406  11.5166 51.2014
+  0.0735 2.2116  6.5271 22.5389
+  0.0817 3.3587  19.8354 159.9159
+  0.0899 4.6210  41.4329 479.8930
+  0.0983 2.4337  8.1432 32.2692
+  0.1066 2.5764  9.6224 44.1405
+</data>
+</CCP4Table>
+<Moments>
+  <Comment id="MomentsReso">
+The acentric moments plot can also give an indication of the quality of the high resolution data.  Large deviations often indicate bias in the data.
+  </Comment>
+</Moments>
+  <Rtwin operator="h+k, -k, -l">0.46 </Rtwin>
+  <H-test operator="h+k, -k, -l">
+    <TwinFraction>0.02</TwinFraction>
+ </H-test>
+  <ML-Britton operator="h+k, -k, -l">
+    <TwinFraction>0.00</TwinFraction>
+ </ML-Britton>
+  <Comment id="TwinningSummary">
+No twinning or very low twinning fraction.
+Twinning, if any, can be safely be ignored. However, twin refinement may be attempted, but not before the
+ model is completely build.
+  </Comment>
+  <Comment id="TwinningGlobal">
+ These tests rely on the fact that it is highly improbably that very weak or very strong reflections will coincide, therefore, the tails for the distribution of twinned datasets will be less pronounced
+ </Comment>
+<CCP4Table groupID="graph" id="Cumulative intensity distribution" title="Cumulative intensity distribution">
+<plot>
+<title>Cumulative intensity distribution (Acentric and centric)</title>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="6">
+<symbolsize>  2</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<plotline xcol="1" ycol="5">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<plotline xcol="1" ycol="4">
+<symbolsize>  2</symbolsize>
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+<plotline xcol="1" ycol="3">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>blue</colour>
+</plotline>
+<plotline xcol="  1" ycol="2">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+</plot>
+<headers separator=" ">
+ Z Acent_theor Acent_twin Acent_obser Cent_theor Cent_obser 
+ </headers>
+<data>
+      0.0000 0.0000 0.0000 0.0000 0.00000.0000
+      0.0400 0.0392 0.0030 0.0643 0.15850.1524
+      0.0800 0.0769 0.0115 0.0967 0.22270.2033
+      0.1200 0.1131 0.0246 0.1301 0.27100.2529
+      0.1600 0.1479 0.0415 0.1638 0.31080.2892
+      0.2000 0.1813 0.0616 0.1988 0.34530.3268
+      0.2400 0.2134 0.0842 0.2283 0.37580.3552
+      0.2800 0.2442 0.1089 0.2581 0.40330.3798
+      0.3200 0.2739 0.1352 0.2893 0.42840.4041
+      0.3600 0.3023 0.1628 0.3125 0.45150.4303
+      0.4000 0.3297 0.1912 0.3380 0.47290.4551
+      0.4400 0.3560 0.2202 0.3670 0.49290.4719
+      0.4800 0.3812 0.2495 0.3947 0.51160.4842
+      0.5200 0.4055 0.2790 0.4210 0.52920.4947
+      0.5600 0.4288 0.3083 0.4439 0.54570.5110
+      0.6000 0.4512 0.3374 0.4657 0.56140.5246
+      0.6400 0.4727 0.3661 0.4860 0.57630.5402
+      0.6800 0.4934 0.3943 0.5082 0.59040.5586
+      0.7200 0.5132 0.4219 0.5309 0.60390.5728
+      0.7600 0.5323 0.4488 0.5495 0.61670.5877
+      0.8000 0.5507 0.4751 0.5663 0.62890.5998
+      0.8400 0.5683 0.5005 0.5843 0.64060.6077
+      0.8800 0.5852 0.5252 0.6011 0.65180.6189
+      0.9200 0.6015 0.5490 0.6166 0.66250.6289
+      0.9600 0.6171 0.5719 0.6328 0.67280.6368
+      1.0000 0.6321 0.5940 0.6477 0.68270.6455
+      1.0400 0.6465 0.6152 0.6622 0.69220.6515
+      1.0800 0.6604 0.6356 0.6730 0.70130.6600
+      1.1200 0.6737 0.6551 0.6858 0.71010.6671
+      1.1600 0.6865 0.6737 0.6980 0.71850.6779
+      1.2000 0.6988 0.6916 0.7082 0.72670.6854
+      1.2400 0.7106 0.7086 0.7196 0.73450.6962
+      1.2800 0.7220 0.7248 0.7288 0.74210.7032
+      1.3200 0.7329 0.7402 0.7400 0.74940.7089
+      1.3600 0.7433 0.7549 0.7496 0.75650.7180
+      1.4000 0.7534 0.7689 0.7599 0.76330.7291
+      1.4400 0.7631 0.7822 0.7712 0.76990.7371
+      1.4800 0.7724 0.7948 0.7819 0.77620.7460
+      1.5200 0.7813 0.8067 0.7908 0.78240.7512
+      1.5600 0.7899 0.8181 0.7977 0.78830.7566
+      1.6000 0.7981 0.8288 0.8051 0.79410.7654
+      1.6400 0.8060 0.8390 0.8123 0.79970.7722
+      1.6800 0.8136 0.8486 0.8192 0.80510.7788
+      1.7200 0.8209 0.8576 0.8269 0.81030.7899
+      1.7600 0.8280 0.8662 0.8330 0.81540.7963
+      1.8000 0.8347 0.8743 0.8382 0.82030.8027
+      1.8400 0.8412 0.8820 0.8431 0.82500.8092
+      1.8800 0.8474 0.8892 0.8499 0.82970.8148
+      1.9200 0.8534 0.8960 0.8554 0.83410.8205
+      1.9600 0.8591 0.9024 0.8609 0.83850.8269
+      2.0000 0.8647 0.9084 0.8661 0.84270.8298
+</data>
+</CCP4Table>
+<Comment id="NZ">
+The culmulative intensity, N(Z), plot is diagnostic for both twinning and tNCS.  For twinned data there are fewer weak reflections, therefore, N(Z) is sigmoidal for twinned data.  However, if both twinning and tNCS are present, the effects may cancel each out. Therefore the results of the L-test and patterson test should be consulted
+</Comment>
+<CCP4Table groupID="graph" id="L-test" title="L-test for twinning">
+<plot>
+<title>cumulative distribution function for |L|, twin fraction of 0.03</title>
+<yrange min="0" max="None"/>
+<plotline xcol="1" ycol="4">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>red</colour>
+</plotline>
+<plotline xcol="1" ycol="3">
+<symbolsize>  0</symbolsize>
+<linestyle>-</linestyle>
+<colour>green</colour>
+</plotline>
+<plotline xcol="  1" ycol="  2">
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+</plot>
+<headers separator=" ">
+ |L| N(L) Untwinned Twinned 
+ </headers>
+<data>
+ 0.0000 0.0000 0.0000 0.0000
+ 0.0500 0.0490 0.0500 0.0749
+ 0.1000 0.0976 0.1000 0.1495
+ 0.1500 0.1453 0.1500 0.2233
+ 0.2000 0.1953 0.2000 0.2960
+ 0.2500 0.2454 0.2500 0.3672
+ 0.3000 0.2943 0.3000 0.4365
+ 0.3500 0.3425 0.3500 0.5036
+ 0.4000 0.3906 0.4000 0.5680
+ 0.4500 0.4396 0.4500 0.6294
+ 0.5000 0.4847 0.5000 0.6875
+ 0.5500 0.5360 0.5500 0.7418
+ 0.6000 0.5851 0.6000 0.7920
+ 0.6500 0.6333 0.6500 0.8377
+ 0.7000 0.6815 0.7000 0.8785
+ 0.7500 0.7318 0.7500 0.9141
+ 0.8000 0.7812 0.8000 0.9440
+ 0.8500 0.8295 0.8500 0.9679
+ 0.9000 0.8804 0.9000 0.9855
+ 0.9500 0.9315 0.9500 0.9963
+ 1.0000 1.0000 1.0000 1.0000
+</data>
+</CCP4Table>
+<Comment id="LTestDesc">
+The Cumulative |L| plot for acentric data, where L = (I1-I2)/(I1+I2). This depends on the local difference in intensities.  The difference operators used link to the neighbouring reflections taking into account possible tNCS operators.  Note that this estimate is not as reliable as obtained via the H-test or ML Britton test if twin laws are available.  However, it is less prone to the effects of anisotropy than the H-test.
+</Comment>
+<Reference id="LTest">
+Reference: Padilla, Yeates. A statistic for local intensity differences: robustness to anisotropy and pseudo-centering and utility for detecting twinning. Acta Cryst. D59, 1124-30, 2003
+</Reference>
+<Comment id="TwinningOperatorBased">
+The following operator based twinning estimates analyse data with each of the possible twin operators.  If twinning is present the most likely operator will have a low RTwin score (&lt;I-T(I)&gt;/&lt;I+T(I)&gt;) and estimates of the twin fraction above 0.
+</Comment>
+<CCP4Table groupID="graph" id="H-test" title="cumulative distribution function for |H|">
+<plot>
+<title>cumulative distribution function for |H| (operator h+k, -k, -l) alpha = 0.018 </title>
+<xrange min="0" max="1"/>
+<yrange min="0" max="1"/>
+<plotline xcol="1" ycol="2">
+<symbolsize>  2</symbolsize>
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+<line x1="   0.0000" x2="   1.0000" y1="   0.0000" y2="   5.0000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="   1.0000" y1="   0.0000" y2="   2.5000" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="   1.0000" y1="   0.0000" y2="   1.6700" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="   1.0000" y1="   0.0000" y2="   2.2500" linestyle="-" linecolour="black"/>
+<line x1="   0.0000" x2="   1.0000" y1="   0.0000" y2="   1.0000" linestyle="-" linecolour="black"/>
+</plot>
+<headers separator=" ">
+ |H|  h+k,-k,-l
+ </headers>
+<data>
+0.05    0.14
+0.10    0.18
+0.15    0.23
+0.20    0.28
+0.25    0.32
+0.30    0.35
+0.35    0.40
+0.40    0.45
+0.45    0.50
+0.50    0.54
+0.55    0.59
+0.60    0.63
+0.65    0.67
+0.70    0.72
+0.75    0.77
+0.80    0.82
+0.85    0.86
+0.90    0.91
+0.95    0.94
+1.00    1.00
+</data>
+</CCP4Table>
+<Comment id="HTest">
+Cumulative plot of H=|I-T(I)|/(I-T(I)) for twin related reflections.  This should be linear with slope 1/(1-2a).
+</Comment>
+<CCP4Table groupID="graph" id="ML-Britton" title="count of none negative reflections">
+<plot>
+<title>aI1+(1-a)I2 &gt; 0  (operator h+k, -k, -l) alpha = 0.000 </title>
+<xrange min="0" max="0.5"/>
+<yrange min="None" max="None"/>
+<plotline xcol="1" ycol="2">
+<symbolsize>  2</symbolsize>
+<linestyle>-</linestyle>
+<colour>black</colour>
+</plotline>
+<line x1="   0.0000 " x2="   0.5000" y1="   0.0000" y2="   910382.2223" linestyle="-" linecolour="black"/>
+</plot>
+<headers separator=" ">
+ alpha  h+k,-k,-l
+ </headers>
+<data>
+0.00       0.09
+0.03    8156.60
+0.05   32785.87
+0.07   66800.42
+0.10  101978.42
+0.12  139356.36
+0.15  181249.50
+0.17  228111.07
+0.20  276877.53
+0.23  318791.72
+0.25  372702.18
+0.28  417666.18
+0.30  472620.63
+0.33  534232.42
+0.35  587597.04
+0.38  646164.69
+0.40  716590.61
+0.42  775879.62
+0.45  837212.06
+</data>
+</CCP4Table>
+<Comment id="MLBritton">
+Plot of number of negative detwinned intensities.  The ML element corrects for the sigma in the observed intensity and for the effects of a single tNCS operator, if it is present.
+</Comment>
+</Twinning>
+</CTRUNCATE>
+  </CTRUNCATES>
+</AIMLESS_PIPE>
+</IMPORT_MERGED>

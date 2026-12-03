@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>01:22 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>ProvideAsuContents</pluginName>
+    <OS>Darwin</OS>
+    <projectName>hypf_sad_solution</projectName>
+    <projectId>10a0c501-cf07-473b-9bc7-2ef9ad025764</projectId>
+    <jobNumber>2</jobNumber>
+    <jobId>4e74079c-0025-4a94-b9a3-d84977dcb1d7</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <SEQIN>
+        <project>10a0c501cf07473b9bc72ef9ad025764</project>
+        <baseName>hypf_ndom.fasta</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>40751fda62504f0496f141325ead1b8f</dbFileId>
+        <annotation>Imported from hypF_Ndom.fasta</annotation>
+        <subType>1</subType>
+        <contentFlag>0</contentFlag>
+      </SEQIN>
+      <HKLIN>
+        <project>10a0c501cf07473b9bc72ef9ad025764</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>740ebabe45ab4e3c8513b1912baeb8fb</dbFileId>
+        <annotation>Complete reflection file (observed data + FreeR)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </HKLIN>
+      <ASU_CONTENT>
+        <CAsuContentSeq>
+          <sequence>MAKNTSCGVQLRIRGKVQGVGFRPFVWQLAQQLNLHGDVCNDGDGVEVRLREDPETFLVQLYQHCPPLARIDSVEREPFIWSQLPTEFTIR</sequence>
+          <name>Chain_UniProt_Swiss_Prot_P30131_HYPF_ECOLI</name>
+          <description>UniProt/Swiss-Prot|P30131|HYPF_ECOLI Carbamoyltransferase hypF</description>
+        </CAsuContentSeq>
+      </ASU_CONTENT>
+    </inputData>
+    <outputData>
+      <ASUCONTENTFILE>
+        <project>10a0c501-cf07-473b-9bc7-2ef9ad025764</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>05a6fc1f-6736-4e66-9ec9-b0fc4298ba8f</dbFileId>
+        <annotation>Chain_UniProt_Swiss_Prot_P30131_HYPF_ECOLI (protein, 91 res)</annotation>
+      </ASUCONTENTFILE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

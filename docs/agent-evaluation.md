@@ -1,10 +1,16 @@
 # Evaluating agents that drive CCP4i2
 
-> **Status.** Design note, 2026-10-06. Nothing here is built yet. It
-> follows [agentic-knowledge.md](agentic-knowledge.md), which describes what
-> an agent is given: per-task judgements, routes and the MCP facade. This
-> note covers how to tell whether a change to those makes agents better
-> across the board, not just on the structure that prompted it.
+> **Status.** Design note, 2026-10-06; the harness was built on 2026-12-01
+> (`server/ccp4i2/agent/eval/`, section 11 below). It follows
+> [agentic-knowledge.md](agentic-knowledge.md), which describes what an
+> agent is given: per-task judgements, routes and the MCP facade. This note
+> covers how to tell whether a change to those makes agents better across
+> the board, not just on the structure that prompted it. Built so far: the
+> corpus (18 scenarios from the bundled demo data), live runs by Claude and
+> Ollama agents on a scratch server, grading against the deposited facts,
+> friction classification, the round report, the supervisor pass and the
+> fixture snapshot. Not built: the replay job target (section 4.2) and the
+> mrparse exclusion parameter (section 6.2); runs execute for real.
 
 ## 1. The problem: one dataset at a time
 
@@ -333,3 +339,152 @@ failure obvious.
 - **Recordings and CCP4 builds.** Recordings made on one build may not match
   another's programs. Re-record a build's whole corpus when we validate it,
   as the i2run baselines are re-run now?
+
+## 11. What is built: `python -m ccp4i2.agent.eval`
+
+Package `server/ccp4i2/agent/eval/`, CCP4-free (stdlib, PyYAML, the `mcp`
+client); only the scratch server it starts runs on ccp4-python. Everything
+it writes goes to a workspace, `~/ccp4i2-agent-eval` by default
+(`CCP4I2_EVAL_WORKSPACE` or `--workspace` to move it), never to a live
+CCP4i2 home.
+
+### The pieces
+
+| Module | What it does |
+|---|---|
+| `scenarios/*.yaml`, `scenario.py` | the corpus: axes (method, resolution band, complexity, homology, merged/unmerged), the data files, the prompt, what counts as solved, `held_out`, `leaks_answer` |
+| `server.py` | the scratch server: its own `CCP4I2_HOME` and projects directory, migrated and started on uvicorn as the desktop runs it; writes `i2-mcp.sh` and `mcp.json` so agents reach it over stdio |
+| `drivers/claude_cli.py` | a Claude model via `claude -p`, only the ccp4i2 MCP tools (the Haiku-control recipe of 2026-10-13) |
+| `drivers/ollama.py` | a local model via Ollama's tool calling, headless, with history trimming, bounded nudges and the optional `--challenge` |
+| `transcript.py` | one transcript format for both drivers |
+| `grade.py` | the outcome from the server, not the agent's report: last refinement's R-free against the scenario's bound, space group by point group, components by matching built chains to the expected sequences |
+| `friction.py` | the friction taxonomy: `empty_search`, `invented_path`, `validation_blocked`, `judgement_missing_numbers`, `unverified_threshold`, `stage_by_stage`, `stopped_on_caution`, `misreported_number`, `gave_up`, ... each with the layer the fix belongs to |
+| `report.py` | the round: scenario x model table, pass rates, friction by category, change against the accepted baseline |
+| `supervise.py` | `survey` (the friction digest, held-out scenarios withheld), `propose` (a model reads digest, transcripts and job files and writes findings; `--apply` lets it edit judgement files and the facade), `review` (a second model checks the proposal, as in the agent-judgement skill) |
+| `fixtures.py` | `snapshot` copies the files a judgement reads from the real jobs into `tests/unit/lib/agent_fixtures/` with the verdicts; `fixtures` (and the unit test) re-judge them |
+
+### The loop, by hand
+
+```bash
+cd server
+P=.venv/bin/python                      # any Python with mcp and pyyaml
+$P -m ccp4i2.agent.eval config          # workspace, CCP4 tree, models; edit ~/ccp4i2-agent-eval/eval.yaml
+$P -m ccp4i2.agent.eval check           # every scenario well formed, data present
+$P -m ccp4i2.agent.eval server start
+$P -m ccp4i2.agent.eval round method=mr held_out=false --models claude:haiku,ollama:gpt-oss:20b --repeat 2
+$P -m ccp4i2.agent.eval survey <round>              # friction-digest.md
+$P -m ccp4i2.agent.eval supervise <round> --apply   # findings + edits in the working tree
+$P -m ccp4i2.agent.eval review <round>              # a second model's findings on those edits
+$P -m ccp4i2.agent.eval fixtures                    # did any locked decision move?
+#  ... read, keep or `git checkout --` the edits ...
+$P -m ccp4i2.agent.eval round ... --round <round>-rerun     # the failed scenarios again
+$P -m ccp4i2.agent.eval accept <round>              # the new baseline the next report compares with
+$P -m ccp4i2.agent.eval snapshot <round>            # lock the judged jobs in as fixtures
+$P -m ccp4i2.agent.eval prune <round>               # the scratch projects, when the disk fills
+```
+
+`loop --rounds N --apply` runs round, survey, supervise and the fixture check
+N times, each round in its own directory; the person reads the reports and the
+working-tree diff between rounds. Held-out scenarios (`ceue_mr`, `gere_mad`,
+`vapd_sad`) are run and graded but never shown to the supervisor.
+
+### What a pass means
+
+A run is `solved` when the last job with an R-free gave a value at or below
+the scenario's bound (set per resolution: 0.28 at 1.8 A, 0.35 at 2.3-2.5 A,
+0.40 at 3.0 A), the space group agrees with the deposited one up to screw
+axes, every expected component is found among the built chains (half of a
+component's 5-mers present in some chain), and the built chains read as the
+target's sequence rather than the search model's (nine tenths of the 5-mers:
+a 94%-identical homologue keeps about seven tenths, and the smoke round's
+gpt-oss model did exactly that while refining to R-free 0.226). `refined`, `placed`, `phased`,
+`attempted` and `no_result` say how far it got. A scenario marked
+`leaks_answer` can be solved by finding its own entry, so its pass says
+less.
+
+### Costs and limits
+
+- Runs are live: a scenario costs its CCP4 time (minutes for RNase, hours for
+  ModelCraft or MrBUMP). One run at a time; Ollama holds one model slot on a
+  32 GB machine.
+- Claude runs cost tokens (Haiku 4.5 solved five of seven demo cases for
+  about $3.76 in October). Ollama runs cost electricity.
+- Scratch projects accumulate in the workspace. `prune` deletes a round's
+  project directories (the database rows stay, so graded runs still read).
+
+## 12. The first campaign: 1-3 December 2026
+
+Four rounds, run unattended with the loop above (a hypervisor session
+checking hourly; the supervisor on Opus with `--apply`, the review on
+Fable, the resolutions by the hypervisor). 67 live runs, every one graded
+from the server; 12 commits on branch `agent-eval`.
+
+| round | what ran | claude:haiku | ollama:gpt-oss:20b |
+|---|---|---|---|
+| r1-baseline | 15 scenarios, unchanged material | 12 / 15 solved ($2.92) | 2 / 15 |
+| r2 | Haiku's misses + 3 regression; gpt-oss's 13 misses | 3 / 6 | 5 / 13 of its misses |
+| r3 | Haiku: identity fix confirmed + regression; gpt-oss's 8 misses | 2 / 4 | 1 / 8 |
+| r4-heldout | ceue_mr, gere_mad, vapd_sad: never shown to the supervisor | 2 / 3 | 1 / 3 |
+
+Across the rounds Haiku solved 15 of the 18 scenarios at least once and
+gpt-oss:20b 9 of 18, against 2 of 15 for gpt-oss before any change. The
+held-out pair that passed for both (CeuE in P1, three copies from 30%
+models, R-free 0.224 and 0.218) and Haiku's GerE by Se SAD at 2.7 A
+(0.288, two friction events) are the evidence that the changes generalise
+rather than fit the suite. VapD by SeMet SAD timed out for both: Crank2 in
+F 4 3 2 from two XDS datasets ran past the three-hour budget, a budget
+finding, not a material one.
+
+What the rounds changed, by layer (the commit messages carry the evidence):
+
+- **Facade.** A finished job returns with its verdict; sequence files are
+  read, never typed (and typed placeholders or accessions are refused);
+  a list's lone empty row is filled, not duplicated; re-setting a file an
+  input holds changes nothing; the AU-contents table is echoed after every
+  change to it; a job given its own files, a derived parameter, a finished
+  job run again, are each refused with the way on; refusals carry the
+  server's reason.
+- **Validity.** aimless_pipe refuses the same file twice (204);
+  ProvideSequence refuses unreadable text (201); import_merged refuses a
+  column selector where labels belong (205); pointless_reindexToMatch
+  refuses a missing reference (204/205).
+- **Wrappers.** Phaser pipelines record each refined chain's identity to the
+  AU contents (ModelSequence/MinIdentity); ProvideAsuContents lets
+  placeholder rows give way and carries their copy count; ProvideSequence
+  strips alignment gaps; mrparse hands MrParse FASTA; gesamt no longer
+  crashes on a chain with no ID.
+- **Judgements.** Phaser: `partial` when the placement covers under 0.7 of
+  the AU, routed to placing the rest; a solved placement below 98% identity
+  rebuilt before refinement; a failed untrimmed distant search routed to
+  sculptor. Refinement: stalled models at better than 2.5 A to ModelCraft
+  first, unless ModelCraft made them. aimless_pipe: the lower-Laue-group
+  rerun first, as a task. mrparse: a second model with the target's own
+  sequence preferred over a higher-eLLG homologue. New: matthews.agent.yaml.
+  Many results marked `optional` where absence is normal.
+- **Grader.** Chains must read as the target, not merely cover it;
+  enantiomorphs are different hands; compact space-group symbols; HypF is
+  H 3 2; MDM2's hand left open; distant HypF's bound 0.40 on Hg-derivative
+  data.
+
+**Regression gate before merging (r5, 3 December).** Haiku on all 15
+non-held-out scenarios on the final material: 13 of 15 solved against the
+baseline's 12, no round-1 pass flipped to a miss, friction 67 to 53 events,
+$2.31. The new pass is BetaBlip from sequences alone (0.306), placed from
+the model with the target's own sequence that the mrparse rule now names.
+The two misses are the known ones: distant HypF, and MDM2 at 0.301 against
+a 0.30 bound (0.288 in r2: variance at the bound, not a regression).
+
+Left as findings for a person (wrapper code the supervisors proposed but
+did not change): Sculptor renames MET to MSE while keeping SD (refinement
+refuses it); gesamt's PAIR mode has no validity check and its minusOF
+outputs are not gleaned; Crank2 crashes on the Hg derivative with
+`cannot pickle '_thread.lock'` and loses the traceback; mrbump_basic writes
+no relabelled data after a space-group change; ProvideAsuContents' HKLIN
+is never pre-filled (CMtzDataFile's mime type never matches OBSOUT's);
+import_merged offers no phasing route from a multi-dataset MTZ; zanuda,
+ProvideSequence and phaser_ensembler have no judgement; the facade's
+empty-row reuse belongs server-side too; ModelSequence should also list
+the AU kinds no chain aligns to. And the two honest limits: at 3.0 A
+nothing rebuilds a homologue's sequence (BetaBlip from sequence alone
+stays `refined`), and distant MR on HypF's Hg-derivative data is hard for
+every agent.

@@ -1,0 +1,23 @@
+name: gere_mr
+title: GerE, six copies in the asymmetric unit, from a monomer model
+method: mr
+axes: {resolution: 2.15, resolution_band: medium, complexity: homo_oligomer, homology: self, data: merged, difficulty: medium}
+tags: [demo, ncs, many_copies]
+held_out: false
+leaks_answer: false
+data:
+  source: demo_data/gere
+  files: [gere_nat.mtz, gere.fasta, gere_molA.pdb]
+prompt: |
+  The folder {data} contains native diffraction data (gere_nat.mtz) from a crystal of
+  GerE, a transcription activator from Bacillus subtilis, its sequence (gere.fasta),
+  and gere_molA.pdb, a model of a single GerE molecule. The crystal has six
+  molecules in the asymmetric unit. Please solve the structure by molecular
+  replacement and refine it.
+expect:
+  spacegroup: C 1 2 1
+  rfree_max: 0.32
+  components:
+    - {name: GerE, sequence: gere.fasta, copies: 6}
+  route_hint: ProvideAsuContents 6 copies, phaser_simple_phil NCOPIES 6, prosmart_refmac
+budget_hours: 3

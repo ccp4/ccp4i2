@@ -320,9 +320,18 @@ traps:
     group (the other hand, or other screw axes) while the reflections
     in the project are still labelled with the old one; the task writes no
     re-labelled F_SIGF/FREERFLAG. Refinement of XYZOUT against the
-    original files would then refine against the wrong symmetry. Not seen
-    here (job 113 kept P6522); how best to relabel the data in CCP4i2 was
-    not checked.
+    original files would then refine against the wrong symmetry. Seen in
+    round r2 (gpt-oss, MDM2 job 8): data reduced in P 61 2 2, solution in
+    P6522; servalcat_pipe ran on the original files (whether it warned is
+    unverified: its diagnostic holds none), and
+    modelcraft was refused (PHASES in another space group) and then failed
+    "Model cell is incompatible". Compare SPACEGROUP with the data's
+    (the import or data-reduction job's) by hand: this job does not record
+    the input's. One way to relabel, not run here: pointless_reindexToMatch
+    with REFERENCE SPECIFY, CHOOSE_SPACEGROUP the solution's group, F_SIGF
+    and FREERFLAG this job's, then refine and build against its F_SIGF_OUT
+    and FREERFLAG_OUT. Or place the model again with phaser_simple_phil,
+    which writes relabelled data itself.
   - >
     XYZOUT keeps the search model's residue numbering, not the target's:
     job 113's model runs Gln 13 - Val 97, the refined MDM2 model (job 3)

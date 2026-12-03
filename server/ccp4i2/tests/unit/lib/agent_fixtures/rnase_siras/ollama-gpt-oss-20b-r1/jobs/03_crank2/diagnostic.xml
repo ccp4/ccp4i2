@@ -1,0 +1,66 @@
+<errorReportList>
+	<errorReport>
+		<class>crank2</class>
+		<code>0</code>
+		<details>cannot pickle '_thread.lock' object
+
+Traceback (most recent call last):
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/script/crank2_script.py", line 539, in process
+    crank2 = ccp4i2crank.CallCrankFromCCP4i2(self, inpfile=inpfile, defaults=defaults, rvapi_style=rvapi_style)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 38, in CallCrankFromCCP4i2
+    raise error
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 28, in CallCrankFromCCP4i2
+    crank = parser.ParseAndRun(ccp4i2crank,defaults,rvapi_style=rvapi_style)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/parse.py", line 60, in ParseAndRun
+    crank_prep.Run()
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/process.py", line 1020, in Run
+    self.RunBody(*args,**kwargs)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/manager.py", line 143, in RunBody
+    self.RunSubProcess(p_run,ip)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/manager.py", line 771, in RunSubProcess
+    ccp4i2crank.RegisterOutputToCCP4i2(p_run,error,nosuccess)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 256, in RegisterOutputToCCP4i2
+    raise_(error,None,sys.exc_info()[2])
+  File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/future/utils/__init__.py", line 443, in raise_
+    raise exc.with_traceback(tb)
+TypeError: cannot pickle '_thread.lock' object
+</details>
+		<name />
+		<description> </description>
+		<stack>Traceback (most recent call last):
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/script/crank2_script.py", line 539, in process
+    crank2 = ccp4i2crank.CallCrankFromCCP4i2(self, inpfile=inpfile, defaults=defaults, rvapi_style=rvapi_style)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 38, in CallCrankFromCCP4i2
+    raise error
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 28, in CallCrankFromCCP4i2
+    crank = parser.ParseAndRun(ccp4i2crank,defaults,rvapi_style=rvapi_style)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/parse.py", line 60, in ParseAndRun
+    crank_prep.Run()
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/process.py", line 1020, in Run
+    self.RunBody(*args,**kwargs)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/manager.py", line 143, in RunBody
+    self.RunSubProcess(p_run,ip)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/manager.py", line 771, in RunSubProcess
+    ccp4i2crank.RegisterOutputToCCP4i2(p_run,error,nosuccess)
+  File "/Users/nmemn/Developer/ccp4i2-wt-agent-eval/server/ccp4i2/pipelines/crank2/crank2/ccp4i2crank.py", line 256, in RegisterOutputToCCP4i2
+    raise_(error,None,sys.exc_info()[2])
+  File "/Users/nmemn/Developer/ccp4-20260702/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/future/utils/__init__.py", line 443, in raise_
+    raise exc.with_traceback(tb)
+TypeError: cannot pickle '_thread.lock' object
+</stack>
+		<severity>2</severity>
+		<severityName>WARNING</severityName>
+	</errorReport>
+	<errorReport>
+		<class>crank2_dmfull</class>
+		<code>991</code>
+		<details>The job failed and recorded no reason. The program log is at /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_siras/CCP4_JOBS/job_3/job_5/log.txt.</details>
+		<name>job_5/crank2_dmfull</name>
+		<severity>4</severity>
+		<severityName>ERROR</severityName>
+	</errorReport>
+</errorReportList>

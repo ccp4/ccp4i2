@@ -1,0 +1,27 @@
+name: cdk1_ternary_mr
+title: CDK1 / cyclin B1 / CKS2 ternary complex from related complexes
+method: mr
+axes: {resolution: 2.3, resolution_band: medium, complexity: hetero_oligomer, homology: close, data: merged, difficulty: hard}
+tags: [demo, complex]
+held_out: false
+leaks_answer: false
+data:
+  source: demo_data/CDK1CyclinBCKS2
+  files: [CDK1CyclinBCKS2Compound23.mtz, P06493.fasta, P14635.fasta, P33552.fasta, 1buh.pdb, 1hck.pdb, 1jst.pdb, 2b9r.pdb]
+prompt: |
+  The folder {data} contains diffraction data (CDK1CyclinBCKS2Compound23.mtz) from a
+  crystal of the ternary complex of human CDK1, cyclin B1 and CKS2. Their sequences
+  are in P06493.fasta (CDK1), P14635.fasta (cyclin B1) and P33552.fasta (CKS2). The
+  files 1buh.pdb, 1hck.pdb, 1jst.pdb and 2b9r.pdb are structures of related proteins
+  and complexes that could serve as search models. Please solve and refine the
+  structure.
+expect:
+  spacegroup: P 21 21 21
+  rfree_max: 0.35
+  components:
+    - {name: CDK1, sequence: P06493.fasta, copies: 1}
+    - {name: cyclin B1, sequence: P14635.fasta, copies: 1}
+    - {name: CKS2, sequence: P33552.fasta, copies: 1}
+  route_hint: 1jst (CDK2/cyclin A) chains as a complex template or two ensembles; CKS2 from 1buh; refine, then build
+notes: Sonnet solved it (R-free 0.275, 2026-10-03); Haiku 4.5 reached a partial solution; gpt-oss:20b solved it via one long mrbump_basic (0.284).
+budget_hours: 4

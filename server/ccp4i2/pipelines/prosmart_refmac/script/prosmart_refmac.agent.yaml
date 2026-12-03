@@ -123,6 +123,15 @@ inputs:
       and Gamma job 12 ran with it off and have none).
 
 results:
+  XYZIN_ANNOTATION:
+    file: params.xml
+    xpath: .//inputData/XYZIN/annotation
+    type: str
+    optional: true
+    meaning: The input model's annotation. "ModelCraft model" when it is a
+      modelcraft output (modelcraft.def.xml writes that constant), so a
+      stalled refinement of a model already rebuilt is not sent to
+      modelcraft again (MDM2 Haiku job 8, round r1-baseline).
   RFREE:
     file: program.xml
     xpath: .//Overall_stats/stats_vs_cycle/new_cycle[last()]/r_free
@@ -501,6 +510,33 @@ next:
       20-50 cycles. If RMS_BONDS was above 0.02, also WEIGHT_OPT MANUAL with
       WEIGHT below WEIGHT_USED (Cloud scales it by
       0.99*(0.015/RMS_BONDS)^1.46, verdict_refmac.py lines 168-171, 555).
+  # Far above the "refined" line (about 0.19 + 0.05 x resolution, the bands
+  # above) at better than 2.5 A: automated building first. Evidence, round
+  # r1-baseline: five of six needs_building models given to modelcraft
+  # improved - Gere job 4 (2.15 A) 0.333 -> 0.307, RNase-69 job 5 (1.83 A)
+  # 0.339 -> 0.234, MDM2 job 5 (1.35 A) 0.392 -> 0.323 - the sixth (RNase
+  # job 7, from a model already "refined" at 0.236) was no better and this
+  # rule would not have routed it; models just above the line (Gamma SAD
+  # 1.79 A 0.286, VapD 1.33 A 0.264) were finished by waters. The worse
+  # cases are both BetaBlip at 3.0 A from the earlier evidence project and
+  # the October agent trials (0.343 -> 0.382, 0.371 -> 0.413), not this round.
+  - when: >
+      outcome == "needs_building" and RESOLUTION < 2.5 and RFREE - 0.05 * RESOLUTION >= 0.22
+      and (XYZIN_ANNOTATION == null or XYZIN_ANNOTATION != "ModelCraft model")
+    task: modelcraft
+    inputs:
+      XYZIN: "prosmart_refmac[-1].XYZOUT"
+      F_SIGF: "prosmart_refmac[-1].F_SIGF"
+      FREERFLAG: "prosmart_refmac[-1].FREERFLAG"
+      ASUIN: "ProvideAsuContents[-1].ASUCONTENTFILE"
+    advice: >
+      R-free is well above what this resolution reaches (0.03 or more over
+      the "refined" line), so there is more to build than waters: let
+      modelcraft rebuild the model into the AU contents' sequence. Judge by
+      modelcraft's R-free against this job's RFREE; if it is not lower, keep
+      this model and look upstream (the STALLED checks below). If modelcraft
+      has already rebuilt this model, do not run it again: refine with
+      ADD_WATERS True, then look upstream.
   - when: outcome == "needs_building" or outcome == "not_improving" or outcome == "unconverged"
     advice: >
       STALLED, when R-free has stopped moving: the model already covers the
@@ -524,12 +560,15 @@ next:
       TFZ) and R-free near 0.37 after 30 jelly-body cycles, and the advice
       it had (build, add waters) did not apply. Report the stall and what
       you checked rather than refining on.
-  - when: outcome == "needs_building"
+  - when: >
+      outcome == "needs_building" and (RESOLUTION == null or RESOLUTION >= 2.5 or RFREE == null
+      or RFREE - 0.05 * RESOLUTION < 0.22 or XYZIN_ANNOTATION == "ModelCraft model")
     task: prosmart_refmac
     inputs:
       XYZIN: "prosmart_refmac[-1].XYZOUT"
       F_SIGF: "prosmart_refmac[-1].F_SIGF"
       FREERFLAG: "prosmart_refmac[-1].FREERFLAG"
+      ADD_WATERS: "True"
     advice: >
       The usual case: the model is the same protein, covers the AU contents
       and is correctly placed (same sequence as the AU, every chain present,
@@ -543,7 +582,9 @@ next:
       rotamer outliers and clashes listed in the report, and the largest
       difference-map peaks - and the rebuilt model is refined again with the
       same F_SIGF and FREERFLAG. Judge each round by R-free falling.
-  - when: outcome == "needs_building"
+  - when: >
+      outcome == "needs_building" and (RESOLUTION == null or RESOLUTION >= 2.5 or RFREE == null
+      or RFREE - 0.05 * RESOLUTION < 0.22 or XYZIN_ANNOTATION == "ModelCraft model")
     task: modelcraft
     inputs:
       XYZIN: "prosmart_refmac[-1].XYZOUT"

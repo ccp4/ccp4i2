@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>00:42 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>molrep_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>gerre_MR_project</projectName>
+    <projectId>7a1d74d1-c8dc-4045-98cd-0ccd77dc9896</projectId>
+    <jobNumber>4</jobNumber>
+    <jobId>9b8db6ba-4879-46ce-9e9b-9d58afe3fcd6</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>7a1d74d1c8dc404598cd0ccd77dc9896</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>66287267b5094dbca51a4e3037f12da6</dbFileId>
+        <annotation>Anomalous Is from gere_nat.mtz; Crystal: Gere; Dataset: nat</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <ASUIN>
+        <project>7a1d74d1c8dc404598cd0ccd77dc9896</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>435e3a6a7288421c831d5c9eacf9e745</dbFileId>
+        <annotation>Gere (protein, 96 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUIN>
+      <XYZIN>
+        <project>7a1d74d1c8dc404598cd0ccd77dc9896</project>
+        <baseName>gere_mola.pdb</baseName>
+        <relPath>CCP4_IMPORTED_FILES</relPath>
+        <dbFileId>a8450384631e4e3696c511c2b6aef7bc</dbFileId>
+        <annotation>Imported from gere_molA.pdb</annotation>
+        <subType>2</subType>
+        <contentFlag>1</contentFlag>
+      </XYZIN>
+      <FREERFLAG>
+        <project>7a1d74d1c8dc404598cd0ccd77dc9896</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>8dc58ebf381b44f49db2039c536d49e3</dbFileId>
+        <annotation>FreeR - Spg:C 1 2 1;Resln:2.15A;Cell:a=108.74 b=61.68 c=71.65 α=90.00 β=97.15 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+    <outputData>
+      <XYZOUT>
+        <project>7a1d74d1-c8dc-4045-98cd-0ccd77dc9896</project>
+        <baseName>XYZOUT.pdb</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>d598dc31-4536-4547-8431-ac589131d63e</dbFileId>
+        <annotation>Atomic model after restrained refinement</annotation>
+      </XYZOUT>
+      <XMLOUT>
+        <project>7a1d74d1-c8dc-4045-98cd-0ccd77dc9896</project>
+        <baseName>XMLOUT.xml</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </XMLOUT>
+      <F_SIGF>
+        <project>7a1d74d1-c8dc-4045-98cd-0ccd77dc9896</project>
+        <baseName>F_SIGF.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>7a1d74d1-c8dc-4045-98cd-0ccd77dc9896</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+      </FREERFLAG>
+      <XYZOUT_SHEETBEND>
+        <project>7a1d74d1-c8dc-4045-98cd-0ccd77dc9896</project>
+        <baseName>XYZOUT_SHEETBEND.pdb</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>1f6d5e5f-8d7d-4ed0-b118-ccffee96db05</dbFileId>
+        <annotation>Atomic model after shift field refinement</annotation>
+      </XYZOUT_SHEETBEND>
+      <XYZOUT_MOLREP>
+        <project>7a1d74d1-c8dc-4045-98cd-0ccd77dc9896</project>
+        <baseName>XYZOUT_MOLREP.pdb</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>df46a984-4191-4182-940f-d41992b3fe90</dbFileId>
+        <annotation>Atomic model from molecular replacement</annotation>
+      </XYZOUT_MOLREP>
+      <DIFFPHIOUT>
+        <project>7a1d74d1-c8dc-4045-98cd-0ccd77dc9896</project>
+        <baseName>DIFFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>bf0dadf1-3fee-458f-8613-ebfed32fb1fb</dbFileId>
+        <annotation>Weighted difference map from restrained refinement</annotation>
+      </DIFFPHIOUT>
+      <FPHIOUT>
+        <project>7a1d74d1-c8dc-4045-98cd-0ccd77dc9896</project>
+        <baseName>FPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>defca464-62f6-41b1-96c8-d56c72f795bb</dbFileId>
+        <annotation>Weighted map from restrained refinement</annotation>
+      </FPHIOUT>
+      <PERFORMANCE>
+        <RFactor>0.349</RFactor>
+        <RFree>0.379</RFree>
+      </PERFORMANCE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

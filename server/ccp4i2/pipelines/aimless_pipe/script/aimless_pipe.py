@@ -108,6 +108,48 @@ class aimless_pipe(CPluginScript):
                 CCP4ErrorHandling.SEVERITY_ERROR
             )
 
+        # The same file twice is the same data merged with themselves: the
+        # list starts with an empty row, agents added a second row beside it
+        # and then filled the empty one with the same file to clear its
+        # error. VapD (F 4 3 2) came out in P 1, CDK4 in the wrong Laue
+        # group (gpt-oss, round r1-baseline: four of fifteen runs).
+        seen = {}
+        for i, entry in enumerate(unmerged_list):
+            if not (hasattr(entry, 'file') and entry.file.isSet()):
+                continue
+            path = str(entry.file.fullPath) if entry.file.fullPath else ''
+            try:
+                size = os.path.getsize(path)
+            except OSError:
+                size = None
+            keys = [('path', os.path.realpath(path)) if path else None,
+                    ('name', os.path.basename(path), size) if path and size is not None else None]
+            if hasattr(entry.file, 'dbFileId') and entry.file.dbFileId.isSet():
+                keys.append(('id', str(entry.file.dbFileId)))
+            first = next((seen[k] for k in keys if k is not None and k in seen), None)
+            if first is not None:
+                # The same file in two rows with different batch selections
+                # is a legitimate way to split a sweep: advice, not a stop
+                def selection(e):
+                    sel = getattr(e, 'excludeSelection', None)
+                    return str(sel) if sel is not None and sel.isSet() else ''
+                same_selection = selection(entry) == selection(unmerged_list[first])
+                filtered.append(
+                    self.TASKNAME,
+                    204,
+                    f'Entries {first + 1} and {i + 1} of UNMERGEDFILES are the same file '
+                    f'({os.path.basename(path)}, same name and size)'
+                    + (': the data would be merged with themselves. Give each file once; '
+                       'remove the extra entry.' if same_selection else
+                       ' with different batch selections: meant as one sweep split in two?'),
+                    'aimless_pipe.container.inputData.UNMERGEDFILES',
+                    CCP4ErrorHandling.SEVERITY_ERROR if same_selection else CCP4ErrorHandling.SEVERITY_WARNING
+                )
+                break
+            for k in keys:
+                if k is not None:
+                    seen[k] = i
+
         # The resolution cutoff is estimated by phaser_analysis, so asking
         # for one with the analysis turned off cannot be honoured. The
         # pipeline silently drops AUTOCUTOFF in that case (process(), "can't

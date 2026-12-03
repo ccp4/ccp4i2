@@ -1,0 +1,1924 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PhaserPipeline>
+  <PhaserMrResults>
+    <Modules>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="1.2"/>
+      <Module name="CELL CONTENT ANALYSIS" t="1.2"/>
+      <Module name="ANISOTROPY CORRECTION" t="1.3"/>
+      <Module name="TRANSLATIONAL NON-CRYSTALLOGRAPHIC SYMMETRY" t="1.6"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="1.7"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="1.7"/>
+      <Module name="CELL CONTENT ANALYSIS" t="1.7"/>
+      <Module name="EXPERIMENTAL ERROR CORRECTION PREPARATION" t="1.7"/>
+      <Module name="EXPECTED LLG OF ENSEMBLES" t="1.8"/>
+      <Module name="CELL CONTENT ANALYSIS" t="1.8"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="1.9"/>
+      <Module name="MOLECULAR REPLACEMENT ROTATION FUNCTION" t="1.9"/>
+      <Module name="CELL CONTENT ANALYSIS" t="1.9"/>
+      <Module name="MOLECULAR REPLACEMENT TRANSLATION FUNCTION" t="2.7"/>
+      <Module name="CELL CONTENT ANALYSIS" t="2.8"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="2.9"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="3.0"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="3.6"/>
+      <Module name="MOLECULAR REPLACEMENT REFINEMENT AND PHASING" t="3.7"/>
+      <Module name="CELL CONTENT ANALYSIS" t="3.7"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.0"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.0"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="4.0"/>
+      <Module name="EXPECTED LLG OF ENSEMBLES" t="4.0"/>
+      <Module name="CELL CONTENT ANALYSIS" t="4.1"/>
+      <Module name="MOLECULAR REPLACEMENT ROTATION FUNCTION" t="4.1"/>
+      <Module name="CELL CONTENT ANALYSIS" t="4.2"/>
+      <Module name="MOLECULAR REPLACEMENT TRANSLATION FUNCTION" t="4.9"/>
+      <Module name="CELL CONTENT ANALYSIS" t="4.9"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="5.2"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="5.3"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="5.3"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="5.3"/>
+      <Module name="MOLECULAR REPLACEMENT REFINEMENT AND PHASING" t="5.3"/>
+      <Module name="CELL CONTENT ANALYSIS" t="5.3"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="5.8"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="5.8"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="5.8"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="5.8"/>
+      <Module name="MOLECULAR REPLACEMENT REFINEMENT AND PHASING" t="5.8"/>
+      <Module name="CELL CONTENT ANALYSIS" t="5.8"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="8.9"/>
+      <Module name="MOLECULAR REPLACEMENT PACKING ANALYSIS" t="8.9"/>
+      <Module name="MOLECULAR REPLACEMENT REFINEMENT AND PHASING" t="9.0"/>
+      <Module name="CELL CONTENT ANALYSIS" t="9.0"/>
+      <Module name="AUTOMATED MOLECULAR REPLACEMENT" t="10.3"/>
+    </Modules>
+    <Attempts>
+      <Attempt component="1" number="1" outcome="placed"/>
+      <Attempt component="2" number="1" outcome="placed"/>
+    </Attempts>
+    <CurrentModule>AUTOMATED MOLECULAR REPLACEMENT</CurrentModule>
+    <Run start="1.2" end="10.3"/>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Intensity distribution for Data">
+        <data>0.0 0.0 0.0 0.0 0.0 0.0
+0.04 0.0392106 0.0030343 0.0389364 0.158519 0.141201
+0.08 0.0768837 0.0115132 0.0792294 0.222703 0.214188
+0.12 0.11308 0.0245815 0.114096 0.270966 0.257844
+0.16 0.147856 0.0414833 0.148012 0.310843 0.304911
+0.2 0.181269 0.0615519 0.177317 0.345279 0.3397
+0.24 0.213372 0.0842006 0.210691 0.375794 0.365621
+0.28 0.244216 0.108914 0.2442 0.403299 0.400409
+0.32 0.273851 0.13524 0.271876 0.428392 0.420191
+0.36 0.302324 0.162786 0.298467 0.451494 0.447476
+0.4 0.32968 0.191208 0.326279 0.472911 0.469986
+0.44 0.355964 0.220208 0.353005 0.492878 0.489768
+0.48 0.381217 0.24953 0.378239 0.511578 0.510232
+0.52 0.405479 0.278952 0.403066 0.529158 0.530014
+0.56 0.428791 0.308287 0.42735 0.54574 0.547067
+0.6 0.451188 0.337373 0.449871 0.561422 0.566166
+0.64 0.472708 0.366075 0.471578 0.576289 0.582538
+0.68 0.493383 0.394281 0.491928 0.590413 0.593452
+0.72 0.513248 0.421896 0.514042 0.603856 0.60573
+0.76 0.532334 0.448846 0.532628 0.616672 0.620055
+0.8 0.550671 0.475069 0.549586 0.628907 0.633015
+0.84 0.56829 0.500518 0.569665 0.640603 0.648704
+0.88 0.585217 0.525156 0.583774 0.651798 0.659618
+0.92 0.601481 0.548959 0.601682 0.662525 0.671214
+0.96 0.617107 0.571908 0.615927 0.672813 0.680082
+1.0 0.632121 0.593994 0.630579 0.682689 0.690314
+1.04 0.646545 0.615215 0.644417 0.692179 0.699864
+1.08 0.660404 0.635573 0.657713 0.701302 0.710095
+1.12 0.67372 0.655074 0.669516 0.710082 0.716917
+1.16 0.686514 0.673732 0.682947 0.718534 0.72442
+1.2 0.698806 0.691559 0.693257 0.726678 0.731241
+1.24 0.710616 0.708574 0.70506 0.734529 0.738745
+1.28 0.721963 0.724795 0.716728 0.742101 0.74352
+1.32 0.732865 0.740245 0.727445 0.749408 0.755798
+1.36 0.743339 0.754946 0.738163 0.756463 0.765348
+1.4 0.753403 0.768922 0.749016 0.763276 0.772169
+1.44 0.763072 0.782197 0.760819 0.769861 0.781719
+1.48 0.772362 0.794797 0.770587 0.776226 0.787176
+1.52 0.781288 0.806747 0.78022 0.782381 0.792633
+1.56 0.789864 0.818072 0.78836 0.788335 0.799454
+1.6 0.798103 0.828799 0.7965 0.794097 0.802183
+1.64 0.80602 0.838951 0.804097 0.799674 0.810368
+1.68 0.813626 0.848554 0.811152 0.805076 0.815825
+1.72 0.820934 0.857633 0.818206 0.810307 0.822647
+1.76 0.827955 0.866211 0.824583 0.815376 0.827422
+1.8 0.834701 0.874311 0.830416 0.820287 0.834925
+1.84 0.841183 0.881957 0.837743 0.825049 0.841746
+1.88 0.84741 0.889169 0.844933 0.829666 0.846521
+1.92 0.853393 0.895971 0.851445 0.834143 0.850614
+1.96 0.859142 0.902382 0.856736 0.838487 0.856071
+2.0 0.864665 0.908422 0.863112 0.842701 0.860846
+</data>
+        <headers separator=" ">Z ACent_theor ACent_twin ACent_obser Cent_theor Cent_obser
+</headers>
+        <plot>
+          <title>Cumulative intensity distribution (acentric and centric)</title>
+          <plotline xcol="1" ycol="2"/>
+          <plotline xcol="1" ycol="3"/>
+          <plotline xcol="1" ycol="4"/>
+          <plotline xcol="1" ycol="5"/>
+          <plotline xcol="1" ycol="6"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Weighted second moments for Data">
+        <data>0.0048 2.00095 1.50095 1.64028
+0.0135 2.0025 1.5025 2.62285
+0.0223 2.00163 1.50163 2.15309
+0.031 2.0018 1.5018 2.31158
+0.0397 2.00219 1.50219 1.98138
+0.0485 2.00222 1.50222 1.98242
+0.0572 2.00168 1.50168 1.82337
+0.066 2.00195 1.50195 2.03931
+0.0747 2.00195 1.50195 1.97547
+0.0834 2.00146 1.50146 1.84706
+0.0922 2.00155 1.50155 2.004
+0.1009 2.00118 1.50118 1.78908
+0.1097 2.00143 1.50143 1.98195
+0.1184 2.00136 1.50136 2.02925
+0.1271 2.00149 1.50149 2.04688
+0.1359 2.00148 1.50148 1.95029
+0.1446 2.0015 1.5015 2.07272
+0.1534 2.00185 1.50185 1.94043
+0.1621 2.00493 1.50493 2.18707
+0.1708 2.00855 1.50855 1.94951
+0.1796 2.00874 1.50874 1.87236
+0.1883 2.00908 1.50908 1.88099
+0.1971 2.00971 1.50971 1.98015
+0.2058 2.01028 1.51028 1.96924
+0.2145 2.01166 1.51166 2.10832
+0.2233 2.01198 1.51198 2.04841
+0.232 2.01506 1.51506 2.09443
+0.2408 2.01439 1.51439 1.92506
+0.2495 2.01799 1.51799 2.17397
+0.2582 2.0198 1.5198 1.99105
+0.267 2.02792 1.52792 2.12546
+0.2757 2.03523 1.53523 2.17327
+0.2845 2.0471 1.5471 1.97132
+0.2932 2.15793 1.65793 2.65383
+</data>
+        <headers separator=" ">1/d^2 ACent_theor ACent_twin ACent_obser
+</headers>
+        <plot>
+          <title>Weighted second moments vs resolution (acentric only)</title>
+          <plotline xcol="1" ycol="2"/>
+          <plotline xcol="1" ycol="3"/>
+          <plotline xcol="1" ycol="4"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Intensity distribution after Anisotropy Correction">
+        <data>0.0 0.0 0.0 0.0 0.0 0.0
+0.04 0.0392106 0.0030343 0.038665 0.158519 0.138472
+0.08 0.0768837 0.0115132 0.0789581 0.222703 0.209413
+0.12 0.11308 0.0245815 0.112603 0.270966 0.255798
+0.16 0.147856 0.0414833 0.145706 0.310843 0.303547
+0.2 0.181269 0.0615519 0.17501 0.345279 0.336289
+0.24 0.213372 0.0842006 0.20852 0.375794 0.363574
+0.28 0.244216 0.108914 0.240673 0.403299 0.399045
+0.32 0.273851 0.13524 0.269434 0.428392 0.422237
+0.36 0.302324 0.162786 0.29711 0.451494 0.44884
+0.4 0.32968 0.191208 0.320716 0.472911 0.469304
+0.44 0.355964 0.220208 0.348121 0.492878 0.488404
+0.48 0.381217 0.24953 0.375797 0.511578 0.514325
+0.52 0.405479 0.278952 0.40076 0.529158 0.53206
+0.56 0.428791 0.308287 0.42328 0.54574 0.544338
+0.6 0.451188 0.337373 0.445801 0.561422 0.562074
+0.64 0.472708 0.366075 0.467508 0.576289 0.576398
+0.68 0.493383 0.394281 0.487722 0.590413 0.589359
+0.72 0.513248 0.421896 0.506309 0.603856 0.605048
+0.76 0.532334 0.448846 0.525438 0.616672 0.622783
+0.8 0.550671 0.475069 0.548501 0.628907 0.636426
+0.84 0.56829 0.500518 0.566545 0.640603 0.646658
+0.88 0.585217 0.525156 0.581332 0.651798 0.656889
+0.92 0.601481 0.548959 0.596527 0.662525 0.666439
+0.96 0.617107 0.571908 0.611315 0.672813 0.674625
+1.0 0.632121 0.593994 0.625831 0.682689 0.686221
+1.04 0.646545 0.615215 0.64089 0.692179 0.696453
+1.08 0.660404 0.635573 0.656356 0.701302 0.705321
+1.12 0.67372 0.655074 0.668023 0.710082 0.712824
+1.16 0.686514 0.673732 0.680098 0.718534 0.718963
+1.2 0.698806 0.691559 0.691494 0.726678 0.725784
+1.24 0.710616 0.708574 0.703839 0.734529 0.732606
+1.28 0.721963 0.724795 0.715914 0.742101 0.742838
+1.32 0.732865 0.740245 0.726903 0.749408 0.750341
+1.36 0.743339 0.754946 0.73762 0.756463 0.757844
+1.4 0.753403 0.768922 0.748067 0.763276 0.766712
+1.44 0.763072 0.782197 0.756614 0.769861 0.780355
+1.48 0.772362 0.794797 0.765839 0.776226 0.787858
+1.52 0.781288 0.806747 0.775607 0.782381 0.794679
+1.56 0.789864 0.818072 0.785104 0.788335 0.802183
+1.6 0.798103 0.828799 0.793515 0.794097 0.809004
+1.64 0.80602 0.838951 0.800977 0.799674 0.815143
+1.68 0.813626 0.848554 0.808981 0.805076 0.821282
+1.72 0.820934 0.857633 0.815493 0.810307 0.825375
+1.76 0.827955 0.866211 0.822005 0.815376 0.828104
+1.8 0.834701 0.874311 0.830009 0.820287 0.834243
+1.84 0.841183 0.881957 0.840049 0.825049 0.839018
+1.88 0.84741 0.889169 0.846018 0.829666 0.841064
+1.92 0.853393 0.895971 0.853751 0.834143 0.848568
+1.96 0.859142 0.902382 0.859856 0.838487 0.85266
+2.0 0.864665 0.908422 0.866368 0.842701 0.858117
+</data>
+        <headers separator=" ">Z ACent_theor ACent_twin ACent_obser Cent_theor Cent_obser
+</headers>
+        <plot>
+          <title>Cumulative intensity distribution (acentric and centric)</title>
+          <plotline xcol="1" ycol="2"/>
+          <plotline xcol="1" ycol="3"/>
+          <plotline xcol="1" ycol="4"/>
+          <plotline xcol="1" ycol="5"/>
+          <plotline xcol="1" ycol="6"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Weighted second moments after Anisotropy Correction">
+        <data>0.0048 2.00094 1.50094 1.62217
+0.0135 2.00248 1.50248 2.59954
+0.0223 2.00162 1.50162 2.13591
+0.031 2.00183 1.50183 2.35386
+0.0397 2.00221 1.50221 2.00547
+0.0485 2.00222 1.50222 1.96689
+0.0572 2.00163 1.50163 1.77304
+0.066 2.00194 1.50194 2.01459
+0.0747 2.00198 1.50198 1.96823
+0.0834 2.00146 1.50146 1.83866
+0.0922 2.00159 1.50159 2.03046
+0.1009 2.00119 1.50119 1.79651
+0.1097 2.00134 1.50134 1.8904
+0.1184 2.00137 1.50137 2.0322
+0.1271 2.00148 1.50148 2.03562
+0.1359 2.00143 1.50143 1.91615
+0.1446 2.00147 1.50147 2.05186
+0.1534 2.00171 1.50171 1.93113
+0.1621 2.00489 1.50489 2.21544
+0.1708 2.0084 1.5084 1.9629
+0.1796 2.00865 1.50865 1.88753
+0.1883 2.00873 1.50873 1.86521
+0.1971 2.00935 1.50935 1.98391
+0.2058 2.00998 1.50998 1.97188
+0.2145 2.01124 1.51124 2.07036
+0.2233 2.01164 1.51164 2.05942
+0.232 2.01449 1.51449 2.04796
+0.2408 2.01424 1.51424 1.91948
+0.2495 2.01763 1.51763 2.07311
+0.2582 2.01988 1.51988 1.97872
+0.267 2.02837 1.52837 2.13449
+0.2757 2.03607 1.53607 2.15143
+0.2845 2.04902 1.54902 2.03157
+0.2932 2.16317 1.66317 2.54121
+</data>
+        <headers separator=" ">1/d^2 ACent_theor ACent_twin ACent_obser
+</headers>
+        <plot>
+          <title>Weighted second moments vs resolution (acentric only)</title>
+          <plotline xcol="1" ycol="2"/>
+          <plotline xcol="1" ycol="3"/>
+          <plotline xcol="1" ycol="4"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <PhaserWarnings>
+      <Warning>Total search request exceeds scattering specified in composition. Composition increased to resolve the discrepancy.</Warning>
+      <Warning>eLLG indicates that best placement of ensemble "SearchModel" will definitely be correct in the context of already correctly placed components</Warning>
+    </PhaserWarnings>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CurrentActivity>
+      <label>Generating Statistics</label>
+      <max>125</max>
+      <value>125</value>
+    </CurrentActivity>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Rotation Function Component #1 (SearchModel)">
+        <data>1.0 35.71 7.54
+2.0 11.94 5.52
+3.0 10.86 5.43
+</data>
+        <headers separator=" ">Number LLG Z-Score
+</headers>
+        <plot>
+          <title>RF Number vs LL-gain</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+        <plot>
+          <title>RF Number vs Z-Score</title>
+          <plotline xcol="1" ycol="3"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Translation Function Component #1 (SearchModel)">
+        <data>1.0 58.99 9.34
+</data>
+        <headers separator=" ">Number LLG Z-Score
+</headers>
+        <plot>
+          <title>TF Number vs LL-gain</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+        <plot>
+          <title>TF Number vs Z-Score</title>
+          <plotline xcol="1" ycol="3"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Refinement After Placing Component #1 (SearchModel  3.16A)">
+        <data>1.0 118.52 58.99 51.61 53.36
+</data>
+        <headers separator=" ">Number final-LLG initial-LLG final-R initial-R
+</headers>
+        <plot>
+          <title>Solution Number vs LL-gain</title>
+          <plotline xcol="1" ycol="2"/>
+          <plotline xcol="1" ycol="3"/>
+        </plot>
+        <plot>
+          <title>Solution Number vs R-value</title>
+          <plotline xcol="1" ycol="4"/>
+          <plotline xcol="1" ycol="5"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Rotation Function Component #2 (SearchModel)">
+        <data>1.0 124.41 5.94
+</data>
+        <headers separator=" ">Number LLG Z-Score
+</headers>
+        <plot>
+          <title>RF Number vs LL-gain</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+        <plot>
+          <title>RF Number vs Z-Score</title>
+          <plotline xcol="1" ycol="3"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Translation Function Component #2 (SearchModel)">
+        <data>1.0 132.27 18.07
+</data>
+        <headers separator=" ">Number LLG Z-Score
+</headers>
+        <plot>
+          <title>TF Number vs LL-gain</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+        <plot>
+          <title>TF Number vs Z-Score</title>
+          <plotline xcol="1" ycol="3"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Refinement After Placing Component #2 (SearchModel  3.16A)">
+        <data>1.0 339.89 132.27 46.11 46.56
+</data>
+        <headers separator=" ">Number final-LLG initial-LLG final-R initial-R
+</headers>
+        <plot>
+          <title>Solution Number vs LL-gain</title>
+          <plotline xcol="1" ycol="2"/>
+          <plotline xcol="1" ycol="3"/>
+        </plot>
+        <plot>
+          <title>Solution Number vs R-value</title>
+          <plotline xcol="1" ycol="4"/>
+          <plotline xcol="1" ycol="5"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <PhaserCurrentBestSolution>SOLU SET  RFZ=7.5 TFZ=9.3 PAK=0 LLG=119 TFZ==11.8 RFZ=5.9 TFZ=18.1 PAK=2 LLG=340 TFZ==17.1
+SOLU SPAC P 21 21 21
+SOLU 6DIM ENSE SearchModel EULER   81.3   42.2   80.9 FRAC  0.56 -0.04 -0.46 BFAC  6.20 #TFZ==11.8
+SOLU 6DIM ENSE SearchModel EULER   97.5  152.8   71.5 FRAC  0.62  0.31  0.27 BFAC 21.22 #TFZ==17.1</PhaserCurrentBestSolution>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Refinement After Placing Component #2 (SearchModel  1.83A)">
+        <data>1.0 678.75 596.54 48.22 48.88
+</data>
+        <headers separator=" ">Number final-LLG initial-LLG final-R initial-R
+</headers>
+        <plot>
+          <title>Solution Number vs LL-gain</title>
+          <plotline xcol="1" ycol="2"/>
+          <plotline xcol="1" ycol="3"/>
+        </plot>
+        <plot>
+          <title>Solution Number vs R-value</title>
+          <plotline xcol="1" ycol="4"/>
+          <plotline xcol="1" ycol="5"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Cell Content Analysis">
+        <data>1.0 0.953895
+</data>
+        <headers separator=" ">N*Composition Probability
+</headers>
+        <plot>
+          <title>N*Composition vs Probability</title>
+          <plotline xcol="1" ycol="2"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <CCP4ApplicationOutput>
+      <CCP4Table title="Refinement After Placing Component #2 (SearchModel  1.83A)">
+        <data>1.0 678.84 678.75 48.22 48.22
+</data>
+        <headers separator=" ">Number final-LLG initial-LLG final-R initial-R
+</headers>
+        <plot>
+          <title>Solution Number vs LL-gain</title>
+          <plotline xcol="1" ycol="2"/>
+          <plotline xcol="1" ycol="3"/>
+        </plot>
+        <plot>
+          <title>Solution Number vs R-value</title>
+          <plotline xcol="1" ycol="4"/>
+          <plotline xcol="1" ycol="5"/>
+        </plot>
+      </CCP4Table>
+    </CCP4ApplicationOutput>
+    <Verdict>Single Solution</Verdict>
+    <SpaceGroupCheck given="P 21 21 21" solved="P 21 21 21" change="none" given_number="19" solved_number="19"/>
+    <Solutions>
+      <Solution>
+        <Number>1</Number>
+        <Annotation>RFZ=7.5 TFZ=9.3 PAK=0 LLG=119 TFZ==11.8 RFZ=5.9 TFZ=18.1 PAK=2 LLG=340 TFZ==17.1 LLG=679 TFZ==25.0 PAK=2 LLG=679 TFZ==25.0</Annotation>
+        <LLG>678.84</LLG>
+        <TFZ>25.00</TFZ>
+        <TFZeq>25.00</TFZeq>
+        <R>48.22</R>
+        <PAK>2.00</PAK>
+        <NUM>1</NUM>
+        <ORIG_LLG>678.75</ORIG_LLG>
+        <ORIG_R>48.22</ORIG_R>
+        <spaceGroup>P 21 21 21</spaceGroup>
+        <History>RF/TF(1/1:1) RNP(1:1) RF/TF(1/1:1) RNP(1:1) RNP(1:1) RNP(1:1)</History>
+        <Components>
+          <Component>
+            <Name>SearchModel</Name>
+            <Euler>81.710 41.488 81.445</Euler>
+            <Frac>0.5636 -0.0313 -0.4710</Frac>
+            <Bfac>-0.561</Bfac>
+            <Mult>1</Mult>
+          </Component>
+          <Component>
+            <Name>SearchModel</Name>
+            <Euler>96.292 152.753 70.310</Euler>
+            <Frac>0.6144 0.3040 0.2789</Frac>
+            <Bfac>0.722</Bfac>
+            <Mult>1</Mult>
+          </Component>
+        </Components>
+        <Placements>
+          <Placement>
+            <RFZ>7.5</RFZ>
+            <TFZ>9.3</TFZ>
+            <TFZeq>11.8</TFZeq>
+            <PAK>0.0</PAK>
+            <LLG>119.0</LLG>
+          </Placement>
+          <Placement>
+            <RFZ>5.9</RFZ>
+            <TFZ>18.1</TFZ>
+            <TFZeq>25.0</TFZeq>
+            <PAK>2.0</PAK>
+            <LLG>679.0</LLG>
+          </Placement>
+        </Placements>
+      </Solution>
+    </Solutions>
+    <Summaries>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** Steps:
+**    Cell Content Analysis
+**    Anisotropy correction
+**    Translational NCS correction
+**    Rotation Function
+**    Translation Function
+**    Packing
+**    Refinement
+**    Final Refinement (if data higher resolution than search resolution)
+** Number of search ensembles = 2
+** Search Method: FAST
+** Input Search Order:
+**    #1   SearchModel  
+**    #2   SearchModel  
+** Automatic (best predicted) search order WILL be used
+
+CPU Time: 0 days 0 hrs 0 mins 0.06 secs (      0.06 secs)
+Finished: Wed Dec  2 02:33:22 2026
+
+******************************************************************************************</Summary>
+      <Summary module="CELL CONTENT ANALYSIS">******************************************************************************************
+
+   Space-Group Name (Hall Symbol): P 21 21 21 ( P 2ac 2ab)
+   Space-Group Number: 19
+   Unit Cell:   64.90   78.32   38.79   90.00   90.00   90.00
+
+   Composition is of type: PROTEIN
+   MW to which Matthews applies: 21001
+   Resolution for Matthews calculation:  1.83
+
+   Z       MW         VM    % solvent  rel. freq.
+   1       21001      2.35  47.60      1.000       &lt;== most probable
+
+   Z is the number of multiples of the total composition
+   In most cases the most probable Z value should be 1
+   If it is not 1, you may need to consider other compositions
+
+
+   Most probable VM for resolution = 2.18349
+   Most probable MW of protein in asu for resolution = 22575.9
+
+CPU Time: 0 days 0 hrs 0 mins 0.25 secs (      0.25 secs)
+Finished: Wed Dec  2 02:33:22 2026
+
+******************************************************************************************</Summary>
+      <Summary module="ANISOTROPY CORRECTION">******************************************************************************************
+
+   Refined Anisotropy Parameters
+   -----------------------------
+   Principal components of anisotropic part of B affecting observed amplitudes:
+     eigenB (A^2)     direction cosines (orthogonal coordinates)
+         3.008              0.0000   1.0000  -0.0000
+         0.703              0.0000   0.0000   1.0000
+        -3.711              1.0000  -0.0000  -0.0000
+   Anisotropic deltaB (i.e. range of principal components):   6.719
+
+   Resolution of All Data (Number):        1.83  49.97 (17455)
+   Resolution of Selected Data (Number):   1.83  49.97 (17211)
+
+------------
+OUTPUT FILES
+------------
+
+   No files output
+
+CPU Time: 0 days 0 hrs 0 mins 1.58 secs (      1.58 secs)
+Finished: Wed Dec  2 02:33:23 2026
+
+******************************************************************************************</Summary>
+      <Summary module="TRANSLATIONAL NON-CRYSTALLOGRAPHIC SYMMETRY">******************************************************************************************
+
+   Resolution of All Data (Number):        1.83  49.97 (17455)
+   Resolution of Selected Data (Number):   1.83  49.97 (17211)
+
+--------
+TWINNING
+--------
+
+   tNCS/Twin Detection Table
+   -------------------------
+                                 -Second Moments-             --P-values--
+                                 Centric Acentric       untwinned  twin frac &lt; 5%
+   Theoretical for untwinned      3.00    2.00    
+     including measurement error  3.01    2.00    
+   Theoretical for perfect twin   2.00    1.50    
+   Initial (data as input)        2.69    1.99+/-0.052  0.457      1         
+   After Anisotropy Correction    2.65    1.99+/-0.052  0.403      1         
+   After Anisotropy and tNCS         ---n/a---
+
+   P-value &lt; 0.01 for &lt; 5% twinned is considered worth investigating
+   Resolution for Twin Analysis (85% I/SIGI &gt; 3):  2.33A (HiRes= 1.83A)
+
+   Resolution of All Data (Number):        1.83  49.97 (17455)
+   Resolution of Selected Data (Number):   1.83  49.97 (17211)
+
+CPU Time: 0 days 0 hrs 0 mins 1.97 secs (      1.97 secs)
+Finished: Wed Dec  2 02:33:23 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** Z-score test for definite solution is ON
+** Z-score test for stopping search is OFF
+** Deep search is ON
+
+CPU Time: 0 days 0 hrs 0 mins 1.97 secs (      1.97 secs)
+Finished: Wed Dec  2 02:33:23 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+   Composition Table
+   -----------------
+   Total Scattering = 67774
+   Search occupancy factor = 1 (default)
+   Ensemble                       Frac.Scat. (Search Frac.Scat.) 
+   SearchModel                        51.05%              51.05%
+
+&lt;B&gt;&lt;FONT COLOR="#FF8800"&gt;
+------------------------------------------------------------------------------------------
+Warning: Total search request exceeds scattering specified in composition. Composition
+increased to resolve the discrepancy.
+------------------------------------------------------------------------------------------
+&lt;/FONT&gt;&lt;/B&gt;
+
+** Composition increased
+       from 67774
+         to 69901
+
+   Composition Table
+   -----------------
+   Total Scattering = 69901
+   Search occupancy factor = 1 (default)
+   Ensemble                       Frac.Scat. (Search Frac.Scat.) 
+   SearchModel                        49.50%              49.50%
+
+CPU Time: 0 days 0 hrs 0 mins 1.98 secs (      1.98 secs)
+Finished: Wed Dec  2 02:33:23 2026
+
+******************************************************************************************</Summary>
+      <Summary module="CELL CONTENT ANALYSIS">******************************************************************************************
+
+   Space-Group Name (Hall Symbol): P 21 21 21 ( P 2ac 2ab)
+   Space-Group Number: 19
+   Unit Cell:   64.90   78.32   38.79   90.00   90.00   90.00
+
+   Composition is of type: PROTEIN
+   MW to which Matthews applies: 21660
+   Resolution for Matthews calculation:  1.83
+
+   Z       MW         VM    % solvent  rel. freq.
+   1       21660      2.28  45.95      1.000       &lt;== most probable
+
+   Z is the number of multiples of the total composition
+   In most cases the most probable Z value should be 1
+   If it is not 1, you may need to consider other compositions
+
+
+   Most probable VM for resolution = 2.18349
+   Most probable MW of protein in asu for resolution = 22575.9
+
+CPU Time: 0 days 0 hrs 0 mins 2.07 secs (      2.07 secs)
+Finished: Wed Dec  2 02:33:23 2026
+
+******************************************************************************************</Summary>
+      <Summary module="EXPERIMENTAL ERROR CORRECTION PREPARATION">******************************************************************************************
+
+   Data have been provided as raw amplitudes
+
+CPU Time: 0 days 0 hrs 0 mins 2.30 secs (      2.30 secs)
+Finished: Wed Dec  2 02:33:23 2026
+
+******************************************************************************************</Summary>
+      <Summary module="EXPECTED LLG OF ENSEMBLES">******************************************************************************************
+
+   Resolution of Data (Selected):    1.833 (1.83441)
+   Number of Reflections (Selected): 17455 (17211)
+   eLLG Target: 225
+
+-----------------
+POLY-ALANINE ELLG
+-----------------
+
+   Resolution = 1.83321
+   Default RMSD = 0.1 0.2 0.4 0.8 1.6 3.2
+   Minimum solvent = 20%
+      Maximum number of polyalanine residues = 247 (-full-)
+   Alanine residues for eLLG target = 52
+
+   Table of Alanine Residues for eLLG Target
+   -----------------------------------------
+                  ---RMSD--- 
+   eLLG-target |  0.10  0.20  0.40  0.80  1.60  3.20 
+           225 |    52    55    71   150 -full--full-
+           196 |    48    52    66   140 -full--full-
+           169 |    45    48    62   130 -full--full-
+           144 |    41    44    57   120 -full--full-
+           121 |    38    40    52   110 -full--full-
+           100 |    34    37    47   100 -full--full-
+            81 |    31    33    43    90 -full--full-
+            64 |    27    29    38    80 -full--full-
+            49 |    24    26    33    70   243 -full-
+            36 |    20    22    28    60   208 -full-
+            25 |    17    18    23    50   173 -full-
+            16 |    13    14    19    40   138 -full-
+             9 |    10    11    14    30   104 -full-
+             4 |     6     7     9    20    69 -full-
+             1 |     3     3     4    10    34   221 
+
+--------------
+MONOMERIC ELLG
+--------------
+
+   Expected LLG (eLLG)
+   -------------------
+   eLLG: eLLG of ensemble alone
+       eLLG   RMSD frac-scat  Ensemble
+      486.8  0.609   0.49500  SearchModel
+
+   Resolution for eLLG target
+   --------------------------
+   eLLG-reso: Resolution to achieve target eLLG (225)
+     eLLG-reso  Ensemble
+         3.163  SearchModel
+
+   Resolution for eLLG target: data collection
+   -------------------------------------------
+   eLLG-reso: Resolution to achieve target eLLG (225) with perfect data
+     eLLG-reso  Ensemble
+         3.180  SearchModel
+
+   eLLG indicates that placement of a single copy of ensemble "SearchModel" should be easy
+
+   Expected LLG (eLLG): Chains
+   ---------------------------
+   eLLG: eLLG of chain alone
+       eLLG   RMSD frac-scat chain  Ensemble
+      486.8  0.609   0.49500  " A"  SearchModel
+
+   Resolution for eLLG target: Chains
+   ----------------------------------
+   eLLG-reso: Resolution to achieve target eLLG (225)
+     eLLG-reso chain  Ensemble
+         3.163  " A"  SearchModel
+
+--------------------
+HOMO-OLIGOMERIC ELLG
+--------------------
+
+   Number of copies for eLLG target
+   --------------------------------
+   eLLG-target   RMSD frac-scat-known frac-scat   num-copies  Ensemble
+           225  0.609         0.00000   0.49500            1  SearchModel
+
+CPU Time: 0 days 0 hrs 0 mins 2.66 secs (      2.66 secs)
+Finished: Wed Dec  2 02:33:23 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** Search Order (next search *) (placed +):
+**    #1   SearchModel *
+**    #2   SearchModel  
+
+CPU Time: 0 days 0 hrs 0 mins 2.66 secs (      2.66 secs)
+Finished: Wed Dec  2 02:33:23 2026
+
+******************************************************************************************</Summary>
+      <Summary module="MOLECULAR REPLACEMENT ROTATION FUNCTION">******************************************************************************************
+
+   High resolution limit unaltered by RMS of ensemble
+   High resolution limit lowered by expected LLG =  3.16
+
+   Rotation Function Table: SearchModel
+   ------------------------------------
+   (Z-scores from Fast Rotation Function)
+   #SET        Top    (Z)      Second    (Z)       Third    (Z)
+   1         35.71   7.54       11.94   5.52       10.86   5.43
+
+   Select by Percentage of Top value: 75%
+   Top RF = 35.706
+   Purge RF mean = -53.136
+   Number of sets stored before final selection = 1
+   Number of solutions stored before final selection = 3
+   Number of sets stored (deleted) after final selection = 1 (0)
+   Number of solutions stored (deleted) after final selection = 3 (0)
+   Percent used for purge = 60.000%
+      Includes deep search down percent = 15%
+      Number of solutions stored above (below) deep threshold = 1 (2)
+
+   Rotation Function Final Selection Table
+   ---------------------------------------
+   Rotation list length by SET
+   SET#  Start Final Deleted Set (*)   Deep: Start Final Deleted Set (*)
+      1  1     1           -                 3     3           -
+   ALL   1     1                             3     3    
+
+------------
+OUTPUT FILES
+------------
+
+   No files output
+
+CPU Time: 0 days 0 hrs 0 mins 5.97 secs (      5.97 secs)
+Finished: Wed Dec  2 02:33:24 2026
+
+******************************************************************************************</Summary>
+      <Summary module="MOLECULAR REPLACEMENT TRANSLATION FUNCTION">******************************************************************************************
+
+   Resolution of All Data (Number):        1.83  49.97 (17455)
+   Resolution of Selected Data (Number):   3.16  49.97 (3632)
+
+------------------------
+ALTERNATIVE SPACE GROUPS
+------------------------
+
+   Space Group(s) to be tested:
+     P 21 21 21
+     P 21 21 2
+     P 2 2 21
+     P 2 21 21
+     P 21 2 21
+     P 2 21 2
+     P 21 2 2
+     P 2 2 2
+
+----------------------------
+TRANSLATION FUNCTION #1 OF 8
+----------------------------
+
+   Space Group: P 21 21 21
+   This TF set has 3 trial orientations
+
+      1 trial orientations in initial search
+      2 trial orientations in deep search
+
+   New Top Packing Fast Translation Function FSS = 206.24 (TFZ=9.3) at Trial #1
+   New Top (ML) Translation Function LLG = 58.99 (TFZ=9.3) at Trial #1
+----------------------------
+TRANSLATION FUNCTION #2 OF 8
+----------------------------
+
+   Space Group: P 21 21 2
+   This TF set has 3 trial orientations
+
+      1 trial orientations in initial search
+      2 trial orientations in deep search
+
+
+----------------------------
+TRANSLATION FUNCTION #3 OF 8
+----------------------------
+
+   Space Group: P 2 2 21
+   This TF set has 3 trial orientations
+
+      1 trial orientations in initial search
+      2 trial orientations in deep search
+
+
+----------------------------
+TRANSLATION FUNCTION #4 OF 8
+----------------------------
+
+   Space Group: P 2 21 21
+   This TF set has 3 trial orientations
+
+      1 trial orientations in initial search
+      2 trial orientations in deep search
+
+
+----------------------------
+TRANSLATION FUNCTION #5 OF 8
+----------------------------
+
+   Space Group: P 21 2 21
+   This TF set has 3 trial orientations
+
+      1 trial orientations in initial search
+      2 trial orientations in deep search
+
+
+----------------------------
+TRANSLATION FUNCTION #6 OF 8
+----------------------------
+
+   Space Group: P 2 21 2
+   This TF set has 3 trial orientations
+
+      1 trial orientations in initial search
+      2 trial orientations in deep search
+
+----------------------------
+TRANSLATION FUNCTION #7 OF 8
+----------------------------
+
+   Space Group: P 21 2 2
+   This TF set has 3 trial orientations
+
+      1 trial orientations in initial search
+      2 trial orientations in deep search
+
+
+----------------------------
+TRANSLATION FUNCTION #8 OF 8
+----------------------------
+
+   Space Group: P 2 2 2
+   This TF set has 3 trial orientations
+
+      1 trial orientations in initial search
+      2 trial orientations in deep search
+
+
+-------------------------
+DEEP TRANSLATION FUNCTION
+-------------------------
+
+   Best TFZ is over Z-score cutoff for definite solution (8.00)
+   Do NOT search deep in trial orientation list
+
+   Translation Function Table
+   --------------------------
+   SET ROT*deep   Top   (Z)     Second   (Z)      Third   (Z) SpaceGroup  Ensemble
+     1   1       59.0  9.34          -     -          -     - P 21 21 21 SearchMo   
+   --- ---
+     2   1          -     -          -     -          -     - P 21 21 2 SearchMo   
+   --- ---
+     3   1          -     -          -     -          -     - P 2 2 21 SearchMo   
+   --- ---
+     4   1          -     -          -     -          -     - P 2 21 21 SearchMo   
+   --- ---
+     5   1          -     -          -     -          -     - P 21 2 21 SearchMo   
+   --- ---
+     6   1       -5.3  6.46          -     -          -     - P 2 21 2 SearchMo   
+   --- ---
+     7   1          -     -          -     -          -     - P 21 2 2 SearchMo   
+   --- ---
+     8   1          -     -          -     -          -     - P 2 2 2  SearchMo   
+   --- ---
+
+---------------
+FINAL SELECTION
+---------------
+
+   LLG will be used for purge, not FSS
+   Top TF  = 58.99
+   Top TFZ = 9.34
+   Mean TF = -131.38
+   Percent used for purge = 75%
+   Cutoff for acceptance = 11.4
+      TFZ used for final selection = 8
+         Number of solutions over TF final cutoff  = 1
+         Number of solutions over TFZ final cutoff = 1
+         Number of solutions over TF &amp; TFZ cutoff  = 1
+   Number of solutions stored before final selection = 2
+   Number of solutions stored (deleted) after final selection = 1 (1)
+
+------------
+OUTPUT FILES
+------------
+
+   No files output
+
+CPU Time: 0 days 0 hrs 0 mins 9.54 secs (      9.54 secs)
+Finished: Wed Dec  2 02:33:25 2026
+
+******************************************************************************************</Summary>
+      <Summary module="MOLECULAR REPLACEMENT PACKING ANALYSIS">******************************************************************************************
+
+   Packing Table
+   -------------
+   Solutions accepted if pairwise clashes less than 10 % of trace atoms
+   #in  #out Clash-% Symm TF-SET  ROT TFpk#        TF    TFZ    SpaceGroup 
+   1    Top1  0.256  --       1     1    1         58.99  9.34  P 21 21 21 
+
+   1 accepted of 1 solutions
+      1 packs of 1 accepted solution
+
+------------
+OUTPUT FILES
+------------
+
+   No files output
+
+CPU Time: 0 days 0 hrs 0 mins 9.61 secs (      9.61 secs)
+Finished: Wed Dec  2 02:33:25 2026
+
+******************************************************************************************</Summary>
+      <Summary module="MOLECULAR REPLACEMENT REFINEMENT AND PHASING">******************************************************************************************
+
+   Resolution of All Data (Number):        1.83  49.97 (17455)
+   Resolution of Selected Data (Number):   3.16  49.97 (3632)
+
+---------------
+PURGE SELECTION
+---------------
+
+   Purge solutions according to highest LLG from Refinement
+   --------------------------------------------------------
+   Top LLG (all) = 118.518
+   Top LLG (packs) = 118.518
+   Mean LLG = -53.8852
+   Percent used for purge = 75%
+      Cutoff for acceptance = 75.4
+   Number used for purge  = 50
+      Cutoff for acceptance = 118.5
+   All Z-scores over 8 retained
+      Number high TFZ retained = 0
+   Overall cutoff for acceptance (excluding high TFZ) = 118.5
+   Number of solutions stored before purge = 1
+   Number of solutions stored (deleted) after purge = 1 (0)
+
+-------
+RESULTS
+-------
+
+   Refinement Table (Sorted)
+   -------------------------
+   #out =#out #in =T (Start LLG Rval TFZ) (Refined LLG Rval TFZ==) SpaceGroup  Cntrst
+   Top1 ---   1            59.0 53.4  9.3        118.5 51.6 11.8   P 21 21 21    n/a 
+
+   Refinement Table (Variance Ranges)
+   ----------------------------------
+   Range of delta-VRMS and VRMS given over current solution list (1 solution(s))
+   Ensemble        Model#   RMS   Delta-VRMS min/max  (VRMS min/max)
+   SearchModel          1   0.609   +0.000/+0.000    ( 0.609/ 0.609 )
+
+CPU Time: 0 days 0 hrs 0 mins 11.11 secs (     11.11 secs)
+Finished: Wed Dec  2 02:33:25 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** Current is Best Solution (first search)
+** Current solution has 1 component
+** New Best LLG = 118.5 (resolution = 3.16)
+** Best Component so far = SearchModel 
+
+CPU Time: 0 days 0 hrs 0 mins 11.11 secs (     11.11 secs)
+Finished: Wed Dec  2 02:33:25 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** Solution stored for possible reversion if next search fails
+** Number of solutions = 1
+** Solution TOP LLG = 118.5
+** Solution TOP TFZ = 11.8
+
+CPU Time: 0 days 0 hrs 0 mins 11.12 secs (     11.12 secs)
+Finished: Wed Dec  2 02:33:25 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** Search: Next component
+** Search Order (next search *) (placed +):
+**    #1   SearchModel +
+**    #2   SearchModel *
+
+CPU Time: 0 days 0 hrs 0 mins 11.12 secs (     11.12 secs)
+Finished: Wed Dec  2 02:33:25 2026
+
+******************************************************************************************</Summary>
+      <Summary module="MOLECULAR REPLACEMENT ROTATION FUNCTION">******************************************************************************************
+
+   High resolution limit unaltered by RMS of ensemble
+   High resolution limit lowered by expected LLG =  3.16
+
+   Rotation Function Table: SearchModel
+   ------------------------------------
+   (Z-scores from Fast Rotation Function)
+   #SET        Top    (Z)      Second    (Z)       Third    (Z)
+   1        124.41   5.94         ---    ---         ---    ---
+
+   Select by Percentage of Top value: 75%
+   Top RF = 124.405
+   Purge RF mean = 30.060
+   Number of sets stored before final selection = 1
+   Number of solutions stored before final selection = 1
+   Number of sets stored (deleted) after final selection = 1 (0)
+   Number of solutions stored (deleted) after final selection = 1 (0)
+   Percent used for purge = 60.000%
+      Includes deep search down percent = 15%
+      Number of solutions stored above (below) deep threshold = 1 (0)
+
+   Rotation Function Final Selection Table
+   ---------------------------------------
+   Rotation list length by SET
+   SET#  Start Final Deleted Set (*)   Deep: Start Final Deleted Set (*)
+      1  1     1           -                 1     1           -
+   ALL   1     1                             1     1    
+
+------------
+OUTPUT FILES
+------------
+
+   No files output
+
+CPU Time: 0 days 0 hrs 0 mins 14.33 secs (     14.33 secs)
+Finished: Wed Dec  2 02:33:26 2026
+
+******************************************************************************************</Summary>
+      <Summary module="MOLECULAR REPLACEMENT TRANSLATION FUNCTION">******************************************************************************************
+
+   Resolution of All Data (Number):        1.83  49.97 (17455)
+   Resolution of Selected Data (Number):   3.16  49.97 (3632)
+
+----------------------------
+TRANSLATION FUNCTION #1 OF 1
+----------------------------
+
+   This set has one trial orientation
+
+   New Top Packing Fast Translation Function FSS = 877.62 (TFZ=18.1) at Trial #1
+   New Top (ML) Translation Function LLG = 132.27 (TFZ=18.1) at Trial #1
+   Translation Function Table
+   --------------------------
+   SET ROT*deep   Top   (Z)     Second   (Z)      Third   (Z) SpaceGroup  Ensemble
+     1   1      132.3 18.07          -     -          -     - P 21 21 21 SearchMo   
+   --- ---
+
+---------------
+FINAL SELECTION
+---------------
+
+   LLG will be used for purge, not FSS
+   Top TF  = 132.27
+   Top TFZ = 18.07
+   Mean TF = -875.84
+   Percent used for purge = 75%
+   Cutoff for acceptance = -119.8
+      TFZ used for final selection = 9.03731
+         Number of solutions over TF final cutoff  = 1
+         Number of solutions over TFZ final cutoff = 1
+         Number of solutions over TF &amp; TFZ cutoff  = 1
+   Number of solutions stored before final selection = 1
+   Number of solutions stored (deleted) after final selection = 1 (0)
+
+------------
+OUTPUT FILES
+------------
+
+   No files output
+
+CPU Time: 0 days 0 hrs 0 mins 16.16 secs (     16.16 secs)
+Finished: Wed Dec  2 02:33:26 2026
+
+******************************************************************************************</Summary>
+      <Summary module="MOLECULAR REPLACEMENT PACKING ANALYSIS">******************************************************************************************
+
+   Packing Table
+   -------------
+   Solutions accepted if pairwise clashes less than 10 % of trace atoms
+   #in  #out Clash-% Symm TF-SET  ROT TFpk#        TF    TFZ    SpaceGroup 
+   1    Top1  2.046  --       1     1    1        132.27 18.07  P 21 21 21 
+
+   1 accepted of 1 solutions
+      1 packs of 1 accepted solution
+
+------------
+OUTPUT FILES
+------------
+
+   No files output
+
+CPU Time: 0 days 0 hrs 0 mins 16.28 secs (     16.28 secs)
+Finished: Wed Dec  2 02:33:26 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** Search: Only parameters of last component will be refined
+
+CPU Time: 0 days 0 hrs 0 mins 16.28 secs (     16.28 secs)
+Finished: Wed Dec  2 02:33:26 2026
+
+******************************************************************************************</Summary>
+      <Summary module="MOLECULAR REPLACEMENT REFINEMENT AND PHASING">******************************************************************************************
+
+   Resolution of All Data (Number):        1.83  49.97 (17455)
+   Resolution of Selected Data (Number):   3.16  49.97 (3632)
+
+---------------
+PURGE SELECTION
+---------------
+
+   Purge solutions according to highest LLG from Refinement
+   --------------------------------------------------------
+   Top LLG (all) = 339.892
+   Top LLG (packs) = 339.892
+   Mean LLG = -208.196
+   Percent used for purge = 75%
+      Cutoff for acceptance = 202.9
+   Number used for purge  = 50
+      Cutoff for acceptance = 339.9
+   Overall cutoff for acceptance (excluding high TFZ) = 339.9
+   Number of solutions stored before purge = 1
+   Number of solutions stored (deleted) after purge = 1 (0)
+
+-------
+RESULTS
+-------
+
+   Refinement Table (Sorted)
+   -------------------------
+   #out =#out #in =T (Start LLG Rval TFZ) (Refined LLG Rval TFZ==) SpaceGroup  Cntrst
+   Top1 ---   1           132.3 46.6 18.1        339.9 46.1 17.1   P 21 21 21    n/a 
+
+   Refinement Table (Variance Ranges)
+   ----------------------------------
+   Range of delta-VRMS and VRMS given over current solution list (1 solution(s))
+   Ensemble        Model#   RMS   Delta-VRMS min/max  (VRMS min/max)
+   SearchModel          1   0.609   +0.000/+0.000    ( 0.609/ 0.609 )
+
+CPU Time: 0 days 0 hrs 0 mins 18.01 secs (     18.01 secs)
+Finished: Wed Dec  2 02:33:27 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** Current is best for this component
+** New best solution has 2 components
+** New best solution LLG = 339.9 (resolution = 3.16)
+** New best solution component = SearchModel
+
+CPU Time: 0 days 0 hrs 0 mins 18.02 secs (     18.02 secs)
+Finished: Wed Dec  2 02:33:27 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** There was only 1 possible ensemble for this component
+** End of possible ensembles for this component
+
+CPU Time: 0 days 0 hrs 0 mins 18.02 secs (     18.02 secs)
+Finished: Wed Dec  2 02:33:27 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** Definite solutions found
+** New best solution has 2 components
+** New best solution overall
+** New best solution LLG = 339.9
+** New best solution TFZ = 17.1
+
+CPU Time: 0 days 0 hrs 0 mins 18.02 secs (     18.02 secs)
+Finished: Wed Dec  2 02:33:27 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** Solutions will be refined to highest resolution
+**    Resolution for refinement: 1.83321
+** Protocol for MR refinement is DEFAULT
+** VRMS (variances) of ensemble(s) WILL be refined
+
+CPU Time: 0 days 0 hrs 0 mins 18.11 secs (     18.11 secs)
+Finished: Wed Dec  2 02:33:27 2026
+
+******************************************************************************************</Summary>
+      <Summary module="MOLECULAR REPLACEMENT REFINEMENT AND PHASING">******************************************************************************************
+
+   Resolution of All Data (Number):        1.83  49.97 (17455)
+   Resolution of Selected Data (Number):   1.83  49.97 (17211)
+
+---------------
+PURGE SELECTION
+---------------
+
+   Purge solutions according to highest LLG from Refinement
+   --------------------------------------------------------
+   Top LLG (all) = 678.747
+   Top LLG (packs) = 678.747
+   Mean LLG = -507.679
+   Percent used for purge = 75%
+      Cutoff for acceptance = 382.1
+   Number used for purge  = 50
+      Cutoff for acceptance = 678.7
+   Overall cutoff for acceptance (excluding high TFZ) = 678.7
+   Number of solutions stored before purge = 1
+   Number of solutions stored (deleted) after purge = 1 (0)
+
+-------
+RESULTS
+-------
+
+   Refinement Table (Sorted)
+   -------------------------
+   #out =#out #in =T (Start LLG Rval TFZ) (Refined LLG Rval TFZ==) SpaceGroup  Cntrst
+   Top1 ---   1           596.5 48.9 17.1        678.7 48.2 25.0   P 21 21 21    n/a 
+
+   Refinement Table (Variance Ranges)
+   ----------------------------------
+   Range of delta-VRMS and VRMS given over current solution list (1 solution(s))
+   Ensemble        Model#   RMS   Delta-VRMS min/max  (VRMS min/max)
+   SearchModel          1   0.609   +0.291/+0.291    ( 0.813/ 0.813 )
+
+CPU Time: 0 days 0 hrs 0 mins 25.60 secs (     25.60 secs)
+Finished: Wed Dec  2 02:33:30 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+** Refinement may have introduced clashes
+** Packing will be checked
+
+CPU Time: 0 days 0 hrs 0 mins 25.61 secs (     25.61 secs)
+Finished: Wed Dec  2 02:33:30 2026
+
+******************************************************************************************</Summary>
+      <Summary module="MOLECULAR REPLACEMENT PACKING ANALYSIS">******************************************************************************************
+
+   Packing Table
+   -------------
+   Solutions accepted if pairwise clashes less than 10 % of trace atoms
+   #in  #out Clash-% Symm  SpaceGroup  Annotation                                                   
+   1    Top1  2.174  --    P 21 21 21  ... TFZ=18.1 PAK=2 LLG=340 TFZ==17.1 LLG=679 TFZ==25.0 PAK=2 
+
+   1 accepted of 1 solutions
+      1 packs of 1 accepted solution
+
+------------
+OUTPUT FILES
+------------
+
+   No files output
+
+CPU Time: 0 days 0 hrs 0 mins 25.78 secs (     25.78 secs)
+Finished: Wed Dec  2 02:33:30 2026
+
+******************************************************************************************</Summary>
+      <Summary module="MOLECULAR REPLACEMENT REFINEMENT AND PHASING">******************************************************************************************
+
+   Resolution of All Data (Number):        1.83  49.97 (17455)
+   Resolution of Selected Data (Number):   1.83  49.97 (17211)
+
+---------------
+PURGE SELECTION
+---------------
+
+   Purge solutions according to highest LLG from Refinement
+   --------------------------------------------------------
+   Top LLG (all) = 678.836
+   Top LLG (packs) = 678.836
+   Mean LLG = -506.841
+   Percent used for purge = 75%
+      Cutoff for acceptance = 382.4
+   Number used for purge  = 50
+      Cutoff for acceptance = 678.8
+   Overall cutoff for acceptance (excluding high TFZ) = 678.8
+   Number of solutions stored before purge = 1
+   Number of solutions stored (deleted) after purge = 1 (0)
+
+-------
+RESULTS
+-------
+
+   Refinement Table (Sorted)
+   -------------------------
+   #out =#out #in =T (Start LLG Rval TFZ) (Refined LLG Rval TFZ==) SpaceGroup  Cntrst
+   Top1 ---   1           678.7 48.2 n/a         678.8 48.2 25.0   P 21 21 21    n/a 
+
+   Refinement Table (Variance Ranges)
+   ----------------------------------
+   Range of delta-VRMS and VRMS given over current solution list (1 solution(s))
+   Ensemble        Model#   RMS   Delta-VRMS min/max  (VRMS min/max)
+   SearchModel          1   0.609   +0.291/+0.291    ( 0.813/ 0.813 )
+
+CPU Time: 0 days 0 hrs 0 mins 29.10 secs (     29.10 secs)
+Finished: Wed Dec  2 02:33:31 2026
+
+******************************************************************************************</Summary>
+      <Summary module="AUTOMATED MOLECULAR REPLACEMENT">******************************************************************************************
+
+   $TEXT:MR Result: $$ Baubles Markup $$
+
+** SINGLE solution
+
+** Solution written to PDB file: 
+   /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr_r1_haiku/CCP4_JOBS/job_3/job_1/PHASER.1.pdb
+** Solution written to MTZ file: 
+   /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr_r1_haiku/CCP4_JOBS/job_3/job_1/PHASER.1.mtz
+   Solution annotation (history):
+   SOLU SET  RFZ=7.5 TFZ=9.3 PAK=0 LLG=119 TFZ==11.8 RFZ=5.9 TFZ=18.1 PAK=2 LLG=340 TFZ==17.1 LLG=679 TFZ==25.0 PAK=2
+    LLG=679 TFZ==25.0
+   SOLU SPAC P 21 21 21
+   SOLU 6DIM ENSE SearchModel EULER   81.7   41.5   81.4 FRAC  0.56 -0.03 -0.47 BFAC -0.56 #TFZ==11.8
+   SOLU 6DIM ENSE SearchModel EULER   96.3  152.8   70.3 FRAC  0.61  0.30  0.28 BFAC  0.72 #TFZ==25.0
+   SOLU ENSEMBLE SearchModel VRMS DELTA +0.2905 #RMSD  0.61 #VRMS  0.81
+
+   $$
+CPU Time: 0 days 0 hrs 0 mins 29.15 secs (     29.15 secs)
+Finished: Wed Dec  2 02:33:31 2026
+
+&lt;B&gt;&lt;FONT COLOR="#FF8800"&gt;
+--------
+WARNINGS
+--------
+
+$TEXT:Warning: $$ Baubles Markup $$
+------------------------------------------------------------------------------------------
+Warning: Total search request exceeds scattering specified in composition. Composition
+increased to resolve the discrepancy.
+------------------------------------------------------------------------------------------
+$$
+
+
+CPU Time: 0 days 0 hrs 0 mins 29.15 secs (     29.15 secs)
+Finished: Wed Dec  2 02:33:31 2026
+</Summary>
+    </Summaries>
+    <ExpectedLLG>
+      <Target>225.0</Target>
+      <FractionScatteringOfEnsembles>0.49500</FractionScatteringOfEnsembles>
+      <Ensemble>
+        <Name>SearchModel</Name>
+        <eLLG>486.8</eLLG>
+        <RMSD>0.609</RMSD>
+        <FractionScattering>0.495</FractionScattering>
+        <ResolutionForTarget>3.163</ResolutionForTarget>
+        <Call>easy</Call>
+      </Ensemble>
+    </ExpectedLLG>
+    <Strategy unparsed="0">
+      <Attempt component="SearchModel" resolution="3.16" outcome="placed" llg="118.5"/>
+      <Attempt component="SearchModel" resolution="3.16" outcome="placed" llg="339.9"/>
+    </Strategy>
+  </PhaserMrResults>
+  <SheetbendResult>
+ <Title/>
+ <Cycles>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>1</Number>
+   <Resolution>6.000000</Resolution>
+   <Radius>24.000000</Radius>
+   <Rwork>0.463997</Rwork>
+   <Rfree>0.493961</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>585</NumberOfReflectionsP1>
+  </Cycle>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>2</Number>
+   <Resolution>5.727273</Resolution>
+   <Radius>22.909090</Radius>
+   <Rwork>0.460269</Rwork>
+   <Rfree>0.465293</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>672</NumberOfReflectionsP1>
+  </Cycle>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>3</Number>
+   <Resolution>5.454545</Resolution>
+   <Radius>21.818182</Radius>
+   <Rwork>0.439610</Rwork>
+   <Rfree>0.588328</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>764</NumberOfReflectionsP1>
+  </Cycle>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>4</Number>
+   <Resolution>5.181818</Resolution>
+   <Radius>20.727272</Radius>
+   <Rwork>0.441154</Rwork>
+   <Rfree>0.405562</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>888</NumberOfReflectionsP1>
+  </Cycle>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>5</Number>
+   <Resolution>4.909091</Resolution>
+   <Radius>19.636364</Radius>
+   <Rwork>0.435282</Rwork>
+   <Rfree>0.409174</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>1034</NumberOfReflectionsP1>
+  </Cycle>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>6</Number>
+   <Resolution>4.636364</Resolution>
+   <Radius>18.545454</Radius>
+   <Rwork>0.426717</Rwork>
+   <Rfree>0.488106</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>1223</NumberOfReflectionsP1>
+  </Cycle>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>7</Number>
+   <Resolution>4.363636</Resolution>
+   <Radius>17.454546</Radius>
+   <Rwork>0.430569</Rwork>
+   <Rfree>0.421678</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>1443</NumberOfReflectionsP1>
+  </Cycle>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>8</Number>
+   <Resolution>4.090909</Resolution>
+   <Radius>16.363636</Radius>
+   <Rwork>0.430063</Rwork>
+   <Rfree>0.509510</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>1750</NumberOfReflectionsP1>
+  </Cycle>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>9</Number>
+   <Resolution>3.818182</Resolution>
+   <Radius>15.272727</Radius>
+   <Rwork>0.429508</Rwork>
+   <Rfree>0.430372</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>2129</NumberOfReflectionsP1>
+  </Cycle>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>10</Number>
+   <Resolution>3.545455</Resolution>
+   <Radius>14.181818</Radius>
+   <Rwork>0.429540</Rwork>
+   <Rfree>0.420072</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>2633</NumberOfReflectionsP1>
+  </Cycle>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>11</Number>
+   <Resolution>3.272727</Resolution>
+   <Radius>13.090909</Radius>
+   <Rwork>0.429463</Rwork>
+   <Rfree>0.410371</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>3312</NumberOfReflectionsP1>
+  </Cycle>
+  <Cycle>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>12</Number>
+   <Resolution>3.000000</Resolution>
+   <Radius>12.000000</Radius>
+   <Rwork>0.428592</Rwork>
+   <Rfree>0.439703</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>4265</NumberOfReflectionsP1>
+  </Cycle>
+ </Cycles>
+ <Final>
+   <RegularizeNumber>1</RegularizeNumber>
+   <Number>12</Number>
+   <Resolution>3.000000</Resolution>
+   <Radius>12.000000</Radius>
+   <Rwork>0.428592</Rwork>
+   <Rfree>0.439703</Rfree>
+   <NumberOfReflections>17996</NumberOfReflections>
+   <NumberOfReflectionsP1>4265</NumberOfReflectionsP1>
+ </Final>
+</SheetbendResult>
+  <REFMAC>
+Error <err_level>          0 </err_level> <br/>
+Message <err_message> normal termination </err_message> <br/>
+Job <job> refmac </job> <br/>
+ <Overall_stats>
+ <n_cycle>     11 </n_cycle> <br/>
+ <ml_esu>     0.1592 </ml_esu> <br/>
+ <n_reflections_all>        17211 </n_reflections_all> <br/>
+ <n_reflections_free>          882 </n_reflections_free> <br/>
+ <data_completeness>     95.665 </data_completeness> <br/>
+ <resolution_low>     49.972 </resolution_low> <br/>
+ <resolution_high>      1.833 </resolution_high> <br/>
+ <r2_weighted_factor_work>      0.438 </r2_weighted_factor_work> <br/>
+ <r2_weighted_factor_free>      0.542 </r2_weighted_factor_free> <br/>
+ <stats_vs_cycle>
+ <new_cycle>
+  <cycle>       0 </cycle>  <r_factor>      0.433 </r_factor>  <r_free>      0.453 </r_free>  <fscAver>     0.8550 </fscAver>  <fscAverFree>     0.8416 </fscAverFree>  <rmsBOND>     0.0563 </rmsBOND>  <rmsANGLE>      3.352 </rmsANGLE>  <rmsCHIRAL>      0.195 </rmsCHIRAL> <br/>
+</new_cycle>
+ <new_cycle>
+  <cycle>       1 </cycle>  <r_factor>      0.406 </r_factor>  <r_free>      0.429 </r_free>  <fscAver>     0.8777 </fscAver>  <fscAverFree>     0.8628 </fscAverFree>  <rmsBOND>     0.0175 </rmsBOND>  <rmsANGLE>      2.740 </rmsANGLE>  <rmsCHIRAL>      0.087 </rmsCHIRAL> <br/>
+</new_cycle>
+ <new_cycle>
+  <cycle>       2 </cycle>  <r_factor>      0.387 </r_factor>  <r_free>      0.412 </r_free>  <fscAver>     0.8918 </fscAver>  <fscAverFree>     0.8767 </fscAverFree>  <rmsBOND>     0.0111 </rmsBOND>  <rmsANGLE>      2.346 </rmsANGLE>  <rmsCHIRAL>      0.083 </rmsCHIRAL> <br/>
+</new_cycle>
+ <new_cycle>
+  <cycle>       3 </cycle>  <r_factor>      0.372 </r_factor>  <r_free>      0.400 </r_free>  <fscAver>     0.9020 </fscAver>  <fscAverFree>     0.8858 </fscAverFree>  <rmsBOND>     0.0091 </rmsBOND>  <rmsANGLE>      2.140 </rmsANGLE>  <rmsCHIRAL>      0.082 </rmsCHIRAL> <br/>
+</new_cycle>
+ <new_cycle>
+  <cycle>       4 </cycle>  <r_factor>      0.359 </r_factor>  <r_free>      0.388 </r_free>  <fscAver>     0.9099 </fscAver>  <fscAverFree>     0.8926 </fscAverFree>  <rmsBOND>     0.0083 </rmsBOND>  <rmsANGLE>      2.022 </rmsANGLE>  <rmsCHIRAL>      0.082 </rmsCHIRAL> <br/>
+</new_cycle>
+ <new_cycle>
+  <cycle>       5 </cycle>  <r_factor>      0.348 </r_factor>  <r_free>      0.380 </r_free>  <fscAver>     0.9165 </fscAver>  <fscAverFree>     0.8982 </fscAverFree>  <rmsBOND>     0.0080 </rmsBOND>  <rmsANGLE>      1.953 </rmsANGLE>  <rmsCHIRAL>      0.082 </rmsCHIRAL> <br/>
+</new_cycle>
+ <new_cycle>
+  <cycle>       6 </cycle>  <r_factor>      0.342 </r_factor>  <r_free>      0.376 </r_free>  <fscAver>     0.9202 </fscAver>  <fscAverFree>     0.9010 </fscAverFree>  <rmsBOND>     0.0079 </rmsBOND>  <rmsANGLE>      1.933 </rmsANGLE>  <rmsCHIRAL>      0.083 </rmsCHIRAL> <br/>
+</new_cycle>
+ <new_cycle>
+  <cycle>       7 </cycle>  <r_factor>      0.336 </r_factor>  <r_free>      0.373 </r_free>  <fscAver>     0.9234 </fscAver>  <fscAverFree>     0.9035 </fscAverFree>  <rmsBOND>     0.0079 </rmsBOND>  <rmsANGLE>      1.922 </rmsANGLE>  <rmsCHIRAL>      0.084 </rmsCHIRAL> <br/>
+</new_cycle>
+ <new_cycle>
+  <cycle>       8 </cycle>  <r_factor>      0.331 </r_factor>  <r_free>      0.370 </r_free>  <fscAver>     0.9263 </fscAver>  <fscAverFree>     0.9061 </fscAverFree>  <rmsBOND>     0.0078 </rmsBOND>  <rmsANGLE>      1.912 </rmsANGLE>  <rmsCHIRAL>      0.085 </rmsCHIRAL> <br/>
+</new_cycle>
+ <new_cycle>
+  <cycle>       9 </cycle>  <r_factor>      0.327 </r_factor>  <r_free>      0.366 </r_free>  <fscAver>     0.9289 </fscAver>  <fscAverFree>     0.9087 </fscAverFree>  <rmsBOND>     0.0078 </rmsBOND>  <rmsANGLE>      1.904 </rmsANGLE>  <rmsCHIRAL>      0.085 </rmsCHIRAL> <br/>
+</new_cycle>
+ <new_cycle>
+  <cycle>      10 </cycle>  <r_factor>      0.322 </r_factor>  <r_free>      0.362 </r_free>  <fscAver>     0.9314 </fscAver>  <fscAverFree>     0.9113 </fscAverFree>  <rmsBOND>     0.0077 </rmsBOND>  <rmsANGLE>      1.899 </rmsANGLE>  <rmsCHIRAL>      0.086 </rmsCHIRAL> <br/>
+</new_cycle>
+</stats_vs_cycle>
+ <bvalue_stats>
+ <overall>
+ <all>
+  <number>       2964 </number>  <average>    27.5429 </average>  <sigma>    29.8900 </sigma> <br/>
+</all>
+ <main_chain>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</main_chain>
+ <side_chain>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</side_chain>
+</overall>
+ <chain_by_chain>
+ <new_chain>
+ <chain_name> A </chain_name> <br/>
+ <all>
+  <number>       1482 </number>  <average>    26.7778 </average>  <sigma>    23.9906 </sigma> <br/>
+</all>
+ <main_chain>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</main_chain>
+ <side_chain>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</side_chain>
+</new_chain>
+ <new_chain>
+ <chain_name> A </chain_name> <br/>
+ <all>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</all>
+ <main_chain>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</main_chain>
+ <side_chain>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</side_chain>
+</new_chain>
+ <new_chain>
+ <chain_name> B </chain_name> <br/>
+ <all>
+  <number>       1482 </number>  <average>    28.3081 </average>  <sigma>    34.7866 </sigma> <br/>
+</all>
+ <main_chain>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</main_chain>
+ <side_chain>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</side_chain>
+</new_chain>
+ <new_chain>
+ <chain_name> B </chain_name> <br/>
+ <all>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</all>
+ <main_chain>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</main_chain>
+ <side_chain>
+  <number>          0 </number>  <average>     0.0000 </average>  <sigma>     0.0000 </sigma> <br/>
+</side_chain>
+</new_chain>
+</chain_by_chain>
+</bvalue_stats>
+</Overall_stats>
+ <solvent_info>
+ <params_rfree>
+  <vdw_probe_radius>     1.2000 </vdw_probe_radius>  <ion_probe_radius>     0.8000 </ion_probe_radius>  <shrinkage_radius>     0.8000 </shrinkage_radius> <br/>
+</params_rfree>
+ <params_rfactor>
+  <vdw_probe_radius>     1.2000 </vdw_probe_radius>  <ion_probe_radius>     0.8000 </ion_probe_radius>  <shrinkage_radius>     0.8000 </shrinkage_radius> <br/>
+</params_rfactor>
+</solvent_info>
+ <twin_info>
+ <ntwin_domain>     1 </ntwin_domain> <br/>
+</twin_info>
+ <input_pdb_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr_r1_haiku/CCP4_JOBS/job_3/job_3/XYZOUT.pdb </input_pdb_file> <br/>
+ <solution_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr_r1_haiku/CCP4_JOBS/job_3/job_3/XYZOUT.pdb </solution_file> <br/>
+ <input_mtz_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr_r1_haiku/CCP4_JOBS/job_3/job_3/hklin.mtz </input_mtz_file> <br/>
+ <input_labin> LABIN FP=F SIGFP=SIGF FREE=FREER </input_labin> <br/>
+ <mtz_file> /Users/nmemn/ccp4i2-agent-eval/home/projects/rnase_sa_native_mr_r1_haiku/CCP4_JOBS/job_3/job_3/hklout.mtz </mtz_file> <br/>
+<Cycle><number>0</number><WeightUsed>1.41374115E-02</WeightUsed><rmsBonds>0.056</rmsBonds><rmsBondsx10>0.56</rmsBondsx10><r_factor>0.4330</r_factor><r_free>0.4531</r_free></Cycle><OutliersByCriteria><VDW><Criteria>VDW deviations from the ideal &gt;10.000Sigma or dist &lt;  1.000 will be monitored</Criteria><Outlier chainId1="A" resId1="   4" at1=" HG3" ins1="." chainId2="A" resId2="  63" at2=" HD3" ins2="." mod=" 0.992" ideal=" 2.400" sigma=" 0.20" operator="  3  0  0  0" type="t"/><Outlier chainId1="A" resId1="   4" at1=" HE3" ins1="." chainId2="A" resId2="  71" at2=" NH1" ins2="." mod=" 0.865" ideal=" 2.750" sigma=" 0.20" operator="  3  0  0  0" type="t"/><Outlier chainId1="A" resId1="   4" at1=" HE3" ins1="." chainId2="A" resId2="  71" at2=" HH1" ins2="." mod=" 0.710" ideal=" 2.400" sigma=" 0.20" operator="  3  0  0  0" type="t"/><Outlier chainId1="A" resId1="  16" at1=" CB " ins1="." chainId2="B" resId2="   1" at2=" H  " ins2="." mod=" 0.918" ideal=" 2.900" sigma=" 0.20" operator="  3 -1  0  0" type="t"/><Outlier chainId1="A" resId1="  16" at1=" HB2" ins1="." chainId2="B" resId2="   1" at2=" H  " ins2="." mod=" 0.595" ideal=" 2.400" sigma=" 0.20" operator="  3 -1  0  0" type="t"/><Outlier chainId1="A" resId1="  20" at1=" CB " ins1="." chainId2="B" resId2="   2" at2=" HB3" ins2="." mod=" 0.556" ideal=" 2.900" sigma=" 0.20" operator="  3 -1  0  0" type="t"/><Outlier chainId1="A" resId1="  20" at1=" CG " ins1="." chainId2="B" resId2="   2" at2=" N  " ins2="." mod=" 0.811" ideal=" 3.300" sigma=" 0.20" operator="  3 -1  0  0" type="t"/><Outlier chainId1="A" resId1="  20" at1=" CG " ins1="." chainId2="B" resId2="   2" at2=" CA " ins2="." mod=" 1.337" ideal=" 3.450" sigma=" 0.20" operator="  3 -1  0  0" type="t"/><Outlier chainId1="A" resId1="  20" at1=" CG " ins1="." chainId2="B" resId2="   2" at2=" H  " ins2="." mod=" 0.968" ideal=" 2.950" sigma=" 0.20" operator="  3 -1  0  0" type="t"/><Outlier chainId1="A" resId1="  20" at1=" OD2" ins1="." chainId2="B" resId2="   2" at2=" N  " ins2="." mod=" 0.579" ideal=" 2.770" sigma=" 0.20" operator="  3 -1  0  0" type="t"/><Outlier chainId1="A" resId1="  20" at1=" OD2" ins1="." chainId2="B" resId2="   2" at2=" H  " ins2="." mod=" 0.894" ideal=" 1.620" sigma=" 0.20" operator="  3 -1  0  0" type="t"/><Outlier chainId1="A" resId1="  20" at1=" HB3" ins1="." chainId2="B" resId2="   2" at2=" CB " ins2="." mod=" 0.713" ideal=" 2.900" sigma=" 0.20" operator="  3 -1  0  0" type="t"/><Outlier chainId1="A" resId1="  20" at1=" HB3" ins1="." chainId2="B" resId2="   2" at2=" HB3" ins2="." mod=" 0.431" ideal=" 2.400" sigma=" 0.20" operator="  3 -1  0  0" type="t"/><Outlier chainId1="A" resId1="  65" at1=" O  " ins1="." chainId2="B" resId2="  79" at2=" CZ3" ins2="." mod=" 0.970" ideal=" 3.220" sigma=" 0.20" operator="  4  0 -1 -1" type="t"/><Outlier chainId1="A" resId1="  65" at1=" O  " ins1="." chainId2="B" resId2="  79" at2=" HZ3" ins2="." mod=" 0.927" ideal=" 2.720" sigma=" 0.20" operator="  4  0 -1 -1" type="t"/><Outlier chainId1="A" resId1="  66" at1=" HA " ins1="." chainId2="B" resId2="  79" at2=" HE3" ins2="." mod=" 0.681" ideal=" 2.400" sigma=" 0.20" operator="  4  0 -1 -1" type="t"/><Outlier chainId1="A" resId1="  88" at1=" ND1" ins1="." chainId2="B" resId2="  27" at2=" OE1" ins2="." mod=" 0.927" ideal=" 2.820" sigma=" 0.20" operator="  4  0 -1 -1" type="t"/><Outlier chainId1="A" resId1="  88" at1=" HB3" ins1="." chainId2="B" resId2="  27" at2=" OE2" ins2="." mod=" 0.959" ideal=" 2.720" sigma=" 0.20" operator="  4  0 -1 -1" type="t"/><Outlier chainId1="B" resId1="  41" at1=" HE2" ins1="." chainId2="B" resId2="  78" at2=" CG " ins2="." mod=" 0.691" ideal=" 2.900" sigma=" 0.20" operator="  2  0  1  0" type="t"/><Outlier chainId1="B" resId1="  41" at1=" HE2" ins1="." chainId2="B" resId2="  78" at2=" HG3" ins2="." mod=" 0.510" ideal=" 2.400" sigma=" 0.20" operator="  2  0  1  0" type="t"/><Outlier chainId1="B" resId1="  52" at1=" CB " ins1="." chainId2="B" resId2="  94" at2=" NH2" ins2="." mod=" 1.187" ideal=" 3.250" sigma=" 0.20" operator="  2  0  1  0" type="t"/><Outlier chainId1="B" resId1="  52" at1=" CB " ins1="." chainId2="B" resId2="  94" at2=" HH2" ins2="." mod=" 0.530" ideal=" 2.900" sigma=" 0.20" operator="  2  0  1  0" type="t"/><Outlier chainId1="B" resId1="  52" at1=" HB " ins1="." chainId2="B" resId2="  94" at2=" NH2" ins2="." mod=" 0.791" ideal=" 2.750" sigma=" 0.20" operator="  2  0  1  0" type="t"/></VDW></OutliersByCriteria><Cycle><number>1</number><WeightUsed>1.89681035E-02</WeightUsed><rmsBonds>0.018</rmsBonds><rmsBondsx10>0.18</rmsBondsx10><r_factor>0.4060</r_factor><r_free>0.4290</r_free></Cycle><Cycle><number>2</number><WeightUsed>2.43546255E-02</WeightUsed><rmsBonds>0.011</rmsBonds><rmsBondsx10>0.10999999999999999</rmsBondsx10><r_factor>0.3869</r_factor><r_free>0.4123</r_free></Cycle><Cycle><number>3</number><WeightUsed>2.86844429E-02</WeightUsed><rmsBonds>0.009</rmsBonds><rmsBondsx10>0.09</rmsBondsx10><r_factor>0.3719</r_factor><r_free>0.3998</r_free></Cycle><Cycle><number>4</number><WeightUsed>3.39130796E-02</WeightUsed><rmsBonds>0.008</rmsBonds><rmsBondsx10>0.08</rmsBondsx10><r_factor>0.3594</r_factor><r_free>0.3884</r_free></Cycle><Cycle><number>5</number><WeightUsed>3.77100557E-02</WeightUsed><rmsBonds>0.008</rmsBonds><rmsBondsx10>0.08</rmsBondsx10><r_factor>0.3482</r_factor><r_free>0.3799</r_free></Cycle><Cycle><number>6</number><WeightUsed>3.98962237E-02</WeightUsed><rmsBonds>0.008</rmsBonds><rmsBondsx10>0.08</rmsBondsx10><r_factor>0.3417</r_factor><r_free>0.3762</r_free></Cycle><Cycle><number>7</number><WeightUsed>4.26262282E-02</WeightUsed><rmsBonds>0.008</rmsBonds><rmsBondsx10>0.08</rmsBondsx10><r_factor>0.3362</r_factor><r_free>0.3732</r_free></Cycle><Cycle><number>8</number><WeightUsed>4.51773442E-02</WeightUsed><rmsBonds>0.008</rmsBonds><rmsBondsx10>0.08</rmsBondsx10><r_factor>0.3311</r_factor><r_free>0.3697</r_free></Cycle><Cycle><number>9</number><WeightUsed>4.72587086E-02</WeightUsed><rmsBonds>0.008</rmsBonds><rmsBondsx10>0.08</rmsBondsx10><r_factor>0.3265</r_factor><r_free>0.3660</r_free></Cycle><Cycle><number>10</number><rmsBonds>0.008</rmsBonds><rmsBondsx10>0.08</rmsBondsx10><r_factor>0.3224</r_factor><r_free>0.3618</r_free></Cycle><ModelComposition><Chain id="A"/><Chain id="B"/></ModelComposition><SmartieGraphs><CCP4ApplicationOutput><CCP4Table title="Cycle    1. Rfactor analysis, F distribution v resln"><data>0.008 243.0 100.0 394.0 353.6 0.39 0.44 10.0 367.9 395.4 0.27 0.25
+0.023 384.0 100.0 308.3 319.3 0.41 0.5 21.0 300.3 314.1 0.46 0.67
+0.038 477.0 100.0 344.5 335.0 0.39 0.48 28.0 337.3 408.1 0.43 0.62
+0.052 545.0 96.62 379.5 345.1 0.36 0.43 27.0 447.7 382.5 0.4 0.62
+0.067 611.0 98.32 347.5 299.7 0.39 0.44 33.0 333.8 325.1 0.4 0.44
+0.082 676.0 99.58 331.5 257.5 0.42 0.45 41.0 316.9 281.5 0.46 0.52
+0.097 737.0 99.87 280.9 219.8 0.43 0.44 38.0 303.8 222.3 0.46 0.47
+0.112 773.0 99.64 230.5 189.0 0.45 0.45 53.0 234.4 185.7 0.5 0.46
+0.127 831.0 99.77 199.2 171.2 0.44 0.44 44.0 228.6 161.7 0.45 0.43
+0.142 868.0 99.78 180.4 151.7 0.44 0.43 47.0 163.4 148.4 0.45 0.45
+0.156 938.0 99.6 168.5 137.7 0.46 0.45 51.0 149.1 147.2 0.53 0.5
+0.171 935.0 99.2 147.4 132.2 0.45 0.43 60.0 140.5 139.0 0.52 0.5
+0.186 995.0 99.15 139.1 121.6 0.48 0.45 55.0 135.6 105.3 0.45 0.43
+0.201 1029.0 99.0 131.2 110.4 0.46 0.43 58.0 133.7 115.9 0.44 0.4
+0.216 1045.0 98.3 125.7 105.0 0.45 0.43 55.0 105.1 104.1 0.48 0.45
+0.231 1083.0 97.76 111.0 98.1 0.47 0.44 53.0 109.7 98.2 0.47 0.41
+0.246 1131.0 97.54 105.9 90.1 0.45 0.41 60.0 112.8 95.9 0.44 0.43
+0.26 1129.0 96.73 94.0 76.8 0.46 0.43 53.0 91.6 81.4 0.45 0.42
+0.275 1144.0 93.63 80.8 70.2 0.47 0.43 62.0 78.2 69.2 0.47 0.45
+0.29 755.0 61.13 64.7 64.4 0.52 0.45 33.0 60.0 64.2 0.51 0.41
+</data><headers separator=" ">M(4SSQ/LL) NR_used %_obs M(Fo_used) M(Fc_used) Rf_used WR_used NR_free M(Fo_free) M(Fc_free) Rf_free WR_free
+</headers><plot><title>Cycle    1. &lt;Rfactor&gt; v. resln</title><plotline xcol="1" ycol="6"/><plotline xcol="1" ycol="7"/><plotline xcol="1" ycol="11"/><plotline xcol="1" ycol="12"/></plot><plot><title>Cycle    1. &lt;Fobs&gt; and &lt;Fc&gt; v. resln</title><plotline xcol="1" ycol="4"/><plotline xcol="1" ycol="5"/><plotline xcol="1" ycol="9"/><plotline xcol="1" ycol="10"/></plot><plot><title>Cycle    1. % observed v. resln</title><plotline xcol="1" ycol="3"/></plot></CCP4Table></CCP4ApplicationOutput><CCP4ApplicationOutput><CCP4Table title="Cycle    1. FSC and  Fom(&lt;cos(DelPhi)&gt;-acentric, centric, overall v resln"><data>0.0078 131.0 0.754 112.0 0.642 243.0 0.703 0.823 0.96 0.8993 0.8605 0.6626
+0.0227 270.0 0.618 114.0 0.542 384.0 0.596 0.821 0.848 0.8786 0.5492 0.6396
+0.0375 359.0 0.631 118.0 0.533 477.0 0.607 0.83 0.8963 0.8916 0.6242 0.6578
+0.0524 439.0 0.664 106.0 0.544 545.0 0.641 0.859 0.8875 0.9015 0.4003 0.6357
+0.0673 499.0 0.655 112.0 0.468 611.0 0.621 0.893 0.899 0.8864 0.6012 0.5767
+0.0821 565.0 0.635 111.0 0.483 676.0 0.61 0.906 0.8431 0.8737 0.3548 0.5398
+0.097 623.0 0.557 114.0 0.435 737.0 0.538 0.849 0.843 0.8579 0.3653 0.4744
+0.1118 658.0 0.504 115.0 0.413 773.0 0.491 0.815 0.7885 0.8397 0.3135 0.4113
+0.1267 718.0 0.516 113.0 0.479 831.0 0.511 0.814 0.8446 0.8511 0.3073 0.4392
+0.1416 758.0 0.607 110.0 0.512 868.0 0.595 0.873 0.8578 0.8584 0.3798 0.4801
+0.1564 822.0 0.644 116.0 0.527 938.0 0.629 0.866 0.8323 0.8541 0.3513 0.451
+0.1713 826.0 0.585 109.0 0.506 935.0 0.576 0.803 0.8189 0.8514 0.1575 0.397
+0.1861 882.0 0.563 113.0 0.479 995.0 0.554 0.781 0.8337 0.8325 0.4349 0.3344
+0.201 919.0 0.578 110.0 0.561 1029.0 0.577 0.806 0.8539 0.8568 0.3223 0.432
+0.2159 938.0 0.643 107.0 0.583 1045.0 0.637 0.862 0.8539 0.8608 0.4468 0.4493
+0.2307 982.0 0.588 101.0 0.51 1083.0 0.581 0.808 0.8245 0.8456 0.4184 0.3813
+0.2456 1020.0 0.56 111.0 0.503 1131.0 0.554 0.775 0.8371 0.8478 0.2928 0.3861
+0.2604 1033.0 0.578 96.0 0.506 1129.0 0.572 0.803 0.8343 0.8444 0.4273 0.3959
+0.2753 1046.0 0.537 98.0 0.453 1144.0 0.53 0.714 0.8226 0.8388 0.1739 0.3775
+0.2902 716.0 0.432 39.0 0.4 755.0 0.43 0.605 0.8251 0.8326 0.3443 0.3678
+</data><headers separator=" ">&lt;4SSQ/LL&gt; NREFa FOMa NREFc FOMc NREFall FOMall SigmaA_Fc1 FSCfree FSCwork CorrFoFcFree CorrFoFcWork
+</headers><plot><title>Cycle    1. M(Fom) v. resln</title><plotline xcol="1" ycol="3"/><plotline xcol="1" ycol="5"/><plotline xcol="1" ycol="7"/><plotline xcol="1" ycol="8"/><plotline xcol="1" ycol="9"/><plotline xcol="1" ycol="10"/><plotline xcol="1" ycol="11"/><plotline xcol="1" ycol="12"/></plot></CCP4Table></CCP4ApplicationOutput><CCP4ApplicationOutput><CCP4Table title="Cycle   11. Rfactor analysis, F distribution v resln"><data>0.008 243.0 100.0 363.0 341.8 0.29 0.35 10.0 338.9 320.6 0.2 0.2
+0.023 384.0 100.0 284.0 307.5 0.35 0.42 21.0 276.6 296.5 0.33 0.49
+0.038 477.0 100.0 317.4 325.3 0.33 0.41 28.0 310.7 371.7 0.39 0.56
+0.052 545.0 96.62 349.6 335.4 0.3 0.37 27.0 412.4 366.8 0.39 0.63
+0.067 611.0 98.32 320.2 283.5 0.32 0.36 33.0 307.5 304.0 0.35 0.42
+0.082 676.0 99.58 305.4 250.3 0.34 0.37 41.0 291.9 259.2 0.36 0.42
+0.097 737.0 99.87 258.8 214.8 0.34 0.35 38.0 279.9 210.4 0.35 0.39
+0.112 773.0 99.64 212.3 183.4 0.37 0.37 53.0 216.0 185.2 0.42 0.42
+0.127 831.0 99.77 183.5 166.8 0.33 0.34 44.0 210.6 181.5 0.32 0.33
+0.142 868.0 99.78 166.2 150.1 0.33 0.33 47.0 150.6 133.8 0.41 0.41
+0.156 938.0 99.6 155.2 138.4 0.32 0.32 51.0 137.4 123.7 0.39 0.37
+0.171 935.0 99.2 135.8 126.7 0.32 0.31 60.0 129.5 127.5 0.36 0.35
+0.186 995.0 99.15 128.1 119.7 0.34 0.33 55.0 124.9 102.1 0.41 0.41
+0.201 1029.0 99.0 120.8 109.4 0.31 0.3 58.0 123.2 109.2 0.3 0.29
+0.216 1045.0 98.3 115.8 105.6 0.29 0.28 55.0 96.8 99.2 0.36 0.35
+0.231 1083.0 97.76 102.2 96.0 0.3 0.28 53.0 101.0 91.3 0.35 0.3
+0.246 1131.0 97.54 97.5 90.9 0.28 0.26 60.0 103.9 105.4 0.25 0.24
+0.26 1129.0 96.73 86.6 82.8 0.27 0.25 53.0 84.4 79.2 0.34 0.3
+0.275 1144.0 93.63 74.4 73.6 0.31 0.28 62.0 72.1 75.8 0.43 0.38
+0.29 755.0 61.13 59.6 69.1 0.43 0.36 33.0 55.3 69.8 0.56 0.4
+</data><headers separator=" ">M(4SSQ/LL) NR_used %_obs M(Fo_used) M(Fc_used) Rf_used WR_used NR_free M(Fo_free) M(Fc_free) Rf_free WR_free
+</headers><plot><title>Cycle   11. &lt;Rfactor&gt; v. resln</title><plotline xcol="1" ycol="6"/><plotline xcol="1" ycol="7"/><plotline xcol="1" ycol="11"/><plotline xcol="1" ycol="12"/></plot><plot><title>Cycle   11. &lt;Fobs&gt; and &lt;Fc&gt; v. resln</title><plotline xcol="1" ycol="4"/><plotline xcol="1" ycol="5"/><plotline xcol="1" ycol="9"/><plotline xcol="1" ycol="10"/></plot><plot><title>Cycle   11. % observed v. resln</title><plotline xcol="1" ycol="3"/></plot></CCP4Table></CCP4ApplicationOutput><CCP4ApplicationOutput><CCP4Table title="Cycle   11. FSC and  Fom(&lt;cos(DelPhi)&gt;-acentric, centric, overall v resln"><data>0.0078 131.0 0.809 112.0 0.73 243.0 0.773 0.868 0.9754 0.9434 0.9014 0.8245
+0.0227 270.0 0.724 114.0 0.654 384.0 0.703 0.873 0.929 0.9225 0.7576 0.7506
+0.0375 359.0 0.739 118.0 0.618 477.0 0.709 0.878 0.9212 0.9305 0.6982 0.7672
+0.0524 439.0 0.744 106.0 0.614 545.0 0.719 0.886 0.9083 0.9376 0.5009 0.7578
+0.0673 499.0 0.735 112.0 0.611 611.0 0.712 0.939 0.9338 0.9241 0.7231 0.7121
+0.0821 565.0 0.763 111.0 0.586 676.0 0.734 0.984 0.9115 0.9255 0.6458 0.7239
+0.097 623.0 0.692 114.0 0.597 737.0 0.677 0.957 0.9217 0.923 0.6567 0.7108
+0.1118 658.0 0.661 115.0 0.57 773.0 0.648 0.926 0.8702 0.9031 0.5438 0.6342
+0.1267 718.0 0.686 113.0 0.626 831.0 0.678 0.905 0.916 0.9193 0.6671 0.6914
+0.1416 758.0 0.705 110.0 0.595 868.0 0.691 0.926 0.8789 0.9248 0.4003 0.7238
+0.1564 822.0 0.729 116.0 0.629 938.0 0.717 0.931 0.8955 0.93 0.6137 0.7375
+0.1713 826.0 0.736 109.0 0.635 935.0 0.724 0.916 0.9036 0.93 0.5741 0.711
+0.1861 882.0 0.717 113.0 0.644 995.0 0.709 0.9 0.8887 0.9229 0.6153 0.6759
+0.201 919.0 0.719 110.0 0.666 1029.0 0.713 0.916 0.9363 0.9348 0.7306 0.744
+0.2159 938.0 0.792 107.0 0.739 1045.0 0.787 0.963 0.9212 0.9443 0.6712 0.7699
+0.2307 982.0 0.784 101.0 0.687 1083.0 0.775 0.948 0.923 0.9396 0.7175 0.7446
+0.2456 1020.0 0.789 111.0 0.752 1131.0 0.785 0.93 0.9462 0.9476 0.7067 0.7775
+0.2604 1033.0 0.783 96.0 0.744 1129.0 0.78 0.92 0.9309 0.9528 0.7514 0.8014
+0.2753 1046.0 0.704 98.0 0.613 1144.0 0.696 0.808 0.8974 0.9384 0.4593 0.7616
+0.2902 716.0 0.565 39.0 0.553 755.0 0.564 0.682 0.8723 0.9106 0.4417 0.6491
+</data><headers separator=" ">&lt;4SSQ/LL&gt; NREFa FOMa NREFc FOMc NREFall FOMall SigmaA_Fc1 FSCfree FSCwork CorrFoFcFree CorrFoFcWork
+</headers><plot><title>Cycle   11. M(Fom) v. resln</title><plotline xcol="1" ycol="3"/><plotline xcol="1" ycol="5"/><plotline xcol="1" ycol="7"/><plotline xcol="1" ycol="8"/><plotline xcol="1" ycol="9"/><plotline xcol="1" ycol="10"/><plotline xcol="1" ycol="11"/><plotline xcol="1" ycol="12"/></plot></CCP4Table></CCP4ApplicationOutput><CCP4ApplicationOutput><CCP4Table title="Rfactor analysis, stats vs cycle"><data>0.0 0.433 0.4531 0.571 93041.0 5020.5 0.0563 5.048 3.352 1.981 0.195
+1.0 0.406 0.429 0.605 91885.0 4970.8 0.0175 1.532 2.74 1.528 0.087
+2.0 0.3869 0.4123 0.633 90838.0 4924.7 0.0111 0.949 2.346 1.252 0.083
+3.0 0.3719 0.3998 0.653 90019.0 4888.1 0.0091 0.746 2.14 1.113 0.082
+4.0 0.3594 0.3884 0.672 89380.0 4863.0 0.0083 0.656 2.022 1.036 0.082
+5.0 0.3482 0.3799 0.685 88821.0 4839.1 0.008 0.614 1.953 0.99 0.082
+6.0 0.3417 0.3762 0.693 88503.0 4827.3 0.0079 0.602 1.933 0.975 0.083
+7.0 0.3362 0.3732 0.7 88253.0 4819.8 0.0079 0.593 1.922 0.964 0.084
+8.0 0.3311 0.3697 0.706 88003.0 4811.5 0.0078 0.585 1.912 0.955 0.085
+9.0 0.3265 0.366 0.712 87790.0 4803.4 0.0078 0.58 1.904 0.947 0.085
+10.0 0.3224 0.3618 0.718 87562.0 4794.9 0.0077 0.573 1.899 0.941 0.086
+</data><headers separator=" ">Ncyc Rfact Rfree FOM -LL -LLfree rmsBOND zBOND rmsANGL zANGL rmsCHIRAL
+</headers><plot><title>&lt;Rfactor&gt; vs cycle</title><plotline xcol="1" ycol="2"/><plotline xcol="1" ycol="3"/></plot><plot><title>FOM vs cycle</title><plotline xcol="1" ycol="4"/></plot><plot><title>-LL vs cycle</title><plotline xcol="1" ycol="5"/></plot><plot><title>-LLfree vs cycle</title><plotline xcol="1" ycol="6"/></plot><plot><title>Geometry vs cycle</title><plotline xcol="1" ycol="7"/><plotline xcol="1" ycol="8"/><plotline xcol="1" ycol="9"/><plotline xcol="1" ycol="10"/><plotline xcol="1" ycol="11"/></plot></CCP4Table></CCP4ApplicationOutput></SmartieGraphs></REFMAC>
+</PhaserPipeline>

@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>00:00 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>crank2</pluginName>
+    <OS>Darwin</OS>
+    <projectName>gamma_Xe_SAD</projectName>
+    <projectId>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</projectId>
+    <jobNumber>3</jobNumber>
+    <jobId>fa5bb230-5a5c-4213-b8b4-04ad1553d9b5</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGFanom>
+        <project>bb2208390a1e49cd8acfaf2fc0d7cf15</project>
+        <baseName>HKLOUT_0-observed_data.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>d31b033804ef4a178d1dd71247b78369</dbFileId>
+        <annotation>/gamma/Xe</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGFanom>
+      <ATOM_TYPE>Xe</ATOM_TYPE>
+      <SEQIN>
+        <project>bb2208390a1e49cd8acfaf2fc0d7cf15</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>cc96c76daf0d43cc9b4d9814f40dee96</dbFileId>
+        <annotation>Chain_gamma (protein, 134 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </SEQIN>
+      <FREE>existing</FREE>
+      <FREERFLAG>
+        <project>bb2208390a1e49cd8acfaf2fc0d7cf15</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>bb5b645ed63b497abce8200bafbc8671</dbFileId>
+        <annotation>New Freer; Spg:P 21 21 21;Resln:1.79A;Cell:a=34.15 b=54.81 c=68.00 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+    </inputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

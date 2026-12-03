@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>02:20 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>modelcraft</pluginName>
+    <OS>Darwin</OS>
+    <projectName>rnase_sa_native_MR</projectName>
+    <projectId>ad87e3f9-1948-46b0-a4df-a13d46cf7838</projectId>
+    <jobNumber>7</jobNumber>
+    <jobId>d5542487-aaf4-44e1-bf55-0735417ed94b</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>ad87e3f9194846b0a4dfa13d46cf7838</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>920819b9502149b78038156bdda8e680</dbFileId>
+        <annotation>Mean SFs from rnase18_nat_complexes.mtz; Crystal: RNASE; Dataset: NATIVE</annotation>
+        <contentFlag>4</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>ad87e3f9194846b0a4dfa13d46cf7838</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>6b0af05177c147aa8d95a70fef58de13</dbFileId>
+        <annotation>FreeR - Spg:P 21 21 21;Resln:1.83A;Cell:a=64.90 b=78.32 c=38.79 α=90.00 β=90.00 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+      <ASUIN>
+        <project>ad87e3f9194846b0a4dfa13d46cf7838</project>
+        <baseName>3_rnase_sa_native_mr_asucontentfile_provideasucontents.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_3</relPath>
+        <dbFileId>44260cac5d47446b8f1f34abdb4f9a4f</dbFileId>
+        <annotation>2x Chain_rnase_A (protein, 96 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUIN>
+      <XYZIN>
+        <project>ad87e3f9194846b0a4dfa13d46cf7838</project>
+        <baseName>6_rnase_sa_native_mr_ciffile_prosmart_refmac.cif</baseName>
+        <relPath>CCP4_JOBS/job_6</relPath>
+        <dbFileId>5014e0bc1cff4980a7ce16431b08301a</dbFileId>
+        <annotation>Model from refinement (mmCIF format)</annotation>
+        <subType>1</subType>
+        <contentFlag>2</contentFlag>
+      </XYZIN>
+    </inputData>
+    <outputData>
+      <XYZOUT>
+        <project>ad87e3f9-1948-46b0-a4df-a13d46cf7838</project>
+        <baseName>XYZOUT.cif</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>4fa3cb96-d9eb-4fd3-b835-eafcdd0adba7</dbFileId>
+      </XYZOUT>
+      <FPHIOUT>
+        <project>ad87e3f9-1948-46b0-a4df-a13d46cf7838</project>
+        <baseName>FPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>a0c12d16-f4ef-4ce9-8628-84a9b3eea14d</dbFileId>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>ad87e3f9-1948-46b0-a4df-a13d46cf7838</project>
+        <baseName>DIFFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>348858ff-c5e3-4587-808f-8ab943d290ea</dbFileId>
+      </DIFFPHIOUT>
+      <ABCDOUT>
+        <project>ad87e3f9-1948-46b0-a4df-a13d46cf7838</project>
+        <baseName>ABCDOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_7</relPath>
+        <dbFileId>8cec9c6c-27a3-4b26-a3ac-24ca1aa0091d</dbFileId>
+      </ABCDOUT>
+      <PERFORMANCE>
+        <RFactor>0.189</RFactor>
+        <RFree>0.235</RFree>
+      </PERFORMANCE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

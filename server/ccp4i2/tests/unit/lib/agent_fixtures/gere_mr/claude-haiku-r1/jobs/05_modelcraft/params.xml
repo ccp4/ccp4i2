@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>00:34 02/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>modelcraft</pluginName>
+    <OS>Darwin</OS>
+    <projectName>gere_mr_r1_haiku</projectName>
+    <projectId>d2153ac3-dd06-4b93-9c12-c87a63fb7204</projectId>
+    <jobNumber>5</jobNumber>
+    <jobId>c720ae0e-da8e-4746-96dd-aa5952f5f712</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <F_SIGF>
+        <project>d2153ac3dd064b939c12c87a63fb7204</project>
+        <baseName>OBSOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>c5caa9b587754a498595ccb064179a3e</dbFileId>
+        <annotation>Anomalous Is from gere_nat.mtz; Crystal: Gere; Dataset: nat</annotation>
+        <contentFlag>1</contentFlag>
+      </F_SIGF>
+      <FREERFLAG>
+        <project>d2153ac3dd064b939c12c87a63fb7204</project>
+        <baseName>FREEOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>a8880818bf0340df86e69b9b76af9b1c</dbFileId>
+        <annotation>FreeR - Spg:C 1 2 1;Resln:2.15A;Cell:a=108.74 b=61.68 c=71.65 α=90.00 β=97.15 γ=90.00</annotation>
+        <subType>0</subType>
+        <contentFlag>1</contentFlag>
+      </FREERFLAG>
+      <PHASES>
+        <project>d2153ac3dd064b939c12c87a63fb7204</project>
+        <baseName>ABCDOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>d97fddf00d744cfd803ac412fba7e7f2</dbFileId>
+        <annotation>Calculated phases from refinement</annotation>
+        <contentFlag>1</contentFlag>
+      </PHASES>
+      <ASUIN>
+        <project>d2153ac3dd064b939c12c87a63fb7204</project>
+        <baseName>ASUCONTENTFILE.asu.xml</baseName>
+        <relPath>CCP4_JOBS/job_2</relPath>
+        <dbFileId>fe7352fd9d054beda58dd3c25dbcd82b</dbFileId>
+        <annotation>6x Chain_gere (protein, 70 res)</annotation>
+        <subType>0</subType>
+        <contentFlag>0</contentFlag>
+      </ASUIN>
+      <XYZIN>
+        <project>d2153ac3dd064b939c12c87a63fb7204</project>
+        <baseName>CIFFILE.cif</baseName>
+        <relPath>CCP4_JOBS/job_4</relPath>
+        <dbFileId>ee21bcab4727417a9d9a81b84e1fcaad</dbFileId>
+        <annotation>Model from refinement (mmCIF format)</annotation>
+        <subType>1</subType>
+        <contentFlag>2</contentFlag>
+      </XYZIN>
+    </inputData>
+    <outputData>
+      <XYZOUT>
+        <project>d2153ac3-dd06-4b93-9c12-c87a63fb7204</project>
+        <baseName>XYZOUT.cif</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>3e291fb1-0efa-4f92-a110-03a60922ced3</dbFileId>
+      </XYZOUT>
+      <FPHIOUT>
+        <project>d2153ac3-dd06-4b93-9c12-c87a63fb7204</project>
+        <baseName>FPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>6905dc57-45a0-41ca-b941-fbbe656f5bc8</dbFileId>
+      </FPHIOUT>
+      <DIFFPHIOUT>
+        <project>d2153ac3-dd06-4b93-9c12-c87a63fb7204</project>
+        <baseName>DIFFPHIOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>73537403-476e-458c-a575-f96df1750159</dbFileId>
+      </DIFFPHIOUT>
+      <ABCDOUT>
+        <project>d2153ac3-dd06-4b93-9c12-c87a63fb7204</project>
+        <baseName>ABCDOUT.mtz</baseName>
+        <relPath>CCP4_JOBS/job_5</relPath>
+        <dbFileId>58410b8c-c51c-4a96-a201-72097065a5dc</dbFileId>
+      </ABCDOUT>
+      <PERFORMANCE>
+        <RFactor>0.232</RFactor>
+        <RFree>0.307</RFree>
+      </PERFORMANCE>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>

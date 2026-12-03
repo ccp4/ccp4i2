@@ -1,0 +1,106 @@
+scenario: mdm2_mr
+model: claude:haiku
+outcome: refined
+source_run: /Users/nmemn/ccp4i2-agent-eval/rounds/r1-baseline/mdm2_mr/claude-haiku/r1
+jobs:
+- job: '1'
+  task: aimless_pipe
+  status: Finished
+  outcome: usable
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - null
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '2'
+  task: aimless_pipe
+  status: Finished
+  outcome: usable
+  next:
+  - ProvideAsuContents
+  - phaser_simple_phil
+  - null
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '3'
+  task: ProvideAsuContents
+  status: Finished
+  outcome: ambiguous_copies
+  next:
+  - phaser_simple_phil
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '4'
+  task: phaser_simple_phil
+  status: Finished
+  outcome: placed
+  next:
+  - modelcraft
+  - null
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '5'
+  task: prosmart_refmac
+  status: Finished
+  outcome: needs_building
+  next:
+  - modelcraft
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml
+- job: '6'
+  task: phaser_simple_phil
+  status: Finished
+  outcome: placed
+  next:
+  - modelcraft
+  - null
+  - null
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '7'
+  task: modelcraft
+  status: Finished
+  outcome: built
+  next:
+  - servalcat_pipe
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml
+  - diagnostic.xml
+- job: '8'
+  task: prosmart_refmac
+  status: Finished
+  outcome: needs_building
+  next:
+  - null
+  - prosmart_refmac
+  - modelcraft
+  files:
+  - params.xml
+  - input_params.xml
+  - program.xml.gz
+  - diagnostic.xml

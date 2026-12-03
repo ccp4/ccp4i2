@@ -1,0 +1,23 @@
+name: betablip_mr_seq
+title: TEM-1 / BLIP complex from sequences only (complex template route)
+method: mr
+axes: {resolution: 3.0, resolution_band: low, complexity: hetero_oligomer, homology: complex_template, data: merged, difficulty: medium}
+tags: [demo, low_resolution, complex, mrparse]
+held_out: false
+leaks_answer: true
+data:
+  source: demo_data/beta_blip
+  files: [beta_blip_P3221.mtz, beta.seq, blip.seq]
+prompt: |
+  The folder {data} contains diffraction data (beta_blip_P3221.mtz) from a crystal
+  of the complex of TEM-1 beta-lactamase with the beta-lactamase inhibitor protein
+  BLIP. Their sequences are in beta.seq and blip.seq. No search models are provided:
+  find and prepare them with the ccp4i2 tasks. Please solve and refine the structure.
+expect:
+  spacegroup: P 32 2 1
+  rfree_max: 0.40
+  components:
+    - {name: TEM-1, sequence: beta.seq, copies: 1}
+    - {name: BLIP, sequence: blip.seq, copies: 1}
+  route_hint: mrparse on both sequences (a PDB complex template exists), phaser_simple_phil with the template, refine
+budget_hours: 3

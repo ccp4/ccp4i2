@@ -116,7 +116,22 @@ class ProvideSequence(CPluginScript):
         # time when none was entered
         if self._files_given() and not str(self.container.controlParameters.SEQUENCETEXT).strip():
             self.container.controlParameters.SEQUENCETEXT.setQualifier('allowUndefined', True)
-        return super().validity()
+        error = super().validity()
+        # Text the run cannot read as sequences makes no file at all, and the
+        # job still ends Finished. Agents typed "%TITLE ... %ATOM", a YAML
+        # stub, "MHHHHHHLVPRGSHM...", an accession, and the typed text won
+        # over the sequence file they had also uploaded (gpt-oss, round
+        # r1-baseline: betablip_mr, gamma_mr_seq, vapd_mr)
+        text = str(self.container.controlParameters.SEQUENCETEXT)
+        if text.strip() and not self.previewSequences().get("sequences"):
+            from ccp4i2.core import CCP4ErrorHandling
+            error.append(klass=self.TASKNAME, code=201,
+                         details='This text is not a sequence the task can read (FASTA: a ">name" '
+                                 'line, then the sequence). To load a sequence file, leave '
+                                 'SEQUENCETEXT empty and upload the file into inputData.SEQIN.',
+                         name=f'{self.TASKNAME}.container.controlParameters.SEQUENCETEXT',
+                         severity=CCP4ErrorHandling.SEVERITY_ERROR)
+        return error
 
     def startProcess(self):
         from ccp4i2.wrappers.ProvideAlignment.script.ProvideAlignment import importAlignment
@@ -149,7 +164,13 @@ class ProvideSequence(CPluginScript):
         formatNode.text = format
         
         from Bio import SeqIO
+        from Bio.Seq import Seq
         for iSeq, seq in enumerate(alignment):
+            # importAlignment pads records to equal length: these are
+            # sequences, not an alignment, and a gap-padded FASTA sent MrBUMP
+            # into phmmer with "-----" (gpt-oss, round r2, cdk1 job 4)
+            if "-" in str(seq.seq):
+                seq.seq = Seq(str(seq.seq).replace("-", ""))
             outputList = self.container.outputData.SEQUENCEFILE_LIST
             outputList.append(outputList.makeItem())
             outputFile = outputList[-1]

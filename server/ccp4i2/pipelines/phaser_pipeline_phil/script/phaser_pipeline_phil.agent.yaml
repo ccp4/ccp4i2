@@ -165,6 +165,7 @@ results:
     xpath: .//Strategy/Attempt[1]
     attribute: llg
     type: float
+    optional: true   # a single-search run writes no Strategy/Attempt
     meaning: >
       LLG when the first component was placed, at that search's resolution
       (BetaBlip 4 190.1 at 4.96 A). Cumulative, not per component.
@@ -275,6 +276,45 @@ results:
     xpath: .//REFMAC/Overall_stats/resolution_high
     type: float
     meaning: High-resolution limit refined against (A). BetaBlip 4 3.004.
+  MODEL_IDENTITY_MIN:
+    file: program.xml
+    xpath: .//ModelSequence/MinIdentity
+    type: float
+    optional: true
+    meaning: >
+      Lowest sequence identity (percent) of the refined model's chains to the
+      AU contents they align to, written after the quick refinement (since
+      2026-12-02). Below about 98 the model still carries the search model's
+      sequence and must be rebuilt into the target's before it is refined
+      as the answer: RNase Sa placed from 3a5e kept K41, T72, K74 at R-free
+      0.232 (round r2, Haiku); BetaBlip's TEM-1 kept a variant's residues
+      at 3.0 A (rounds r1, r2). Absent for jobs before the record, for runs
+      without ASUFILE or refinement, and for a model with no alignable chain.
+  COMP_BY:
+    file: params.xml
+    xpath: .//inputData/COMP_BY
+    type: str
+    optional: true     # absent when left at DEFAULT
+    meaning: Where Phaser's composition came from (ASU, SEQUENCES, or a guess
+      by MW or SOLVENT; DEFAULT is omitted). FRAC_SCATTERING_MODELS is only
+      as right as it. CDK1 gpt-oss job 5 (round r3) ASU.
+  FIRST_ENSEMBLE_COPIES:
+    file: params.xml
+    xpath: .//inputData/ENSEMBLES/CEnsemble[1]/number
+    type: int
+    optional: true     # absent when left at its default, 1
+    meaning: Copies asked of the first ENSEMBLES entry. Absent at the
+      default of one (CDK1 gpt-oss job 5 and BetaBlip Haiku job 5, round
+      r3, both have no number element).
+  SECOND_ENSEMBLE_LABEL:
+    file: params.xml
+    xpath: .//inputData/ENSEMBLES/CEnsemble[2]/label
+    type: str
+    optional: true     # absent when one ensemble was searched for
+    meaning: Label of the second ENSEMBLES entry; absent for a one-ensemble
+      job (CDK1 gpt-oss job 5, round r3) and "BLIP" in BetaBlip Haiku job 5.
+      With one ensemble FRAC_SCATTERING_MODELS x its copies is the fraction
+      of the AU the search covers, as for phaser_simple_phil.
   # NOTE: copies short of the request ARE seen: Phaser narrates the failed
   #   copy as an attempt under the same label, so the last attempt is not
   #   "placed" (summary_gamma_2copy.txt, two copies asked of a one-copy
@@ -348,6 +388,24 @@ verdict:
     basis: >
       Search TFZ below Phaser's definite cutoff but refinement confirms the
       placement; same bases as phaser_simple_phil. No evidence job here.
+  - when: >
+      TFZ_LAST >= 8 and SEARCH_OUTCOME == "placed" and SECOND_ENSEMBLE_LABEL == null
+      and (COMP_BY == "ASU" or COMP_BY == "SEQUENCES")
+      and ((FIRST_ENSEMBLE_COPIES == null and FRAC_SCATTERING_MODELS < 0.7)
+           or (FIRST_ENSEMBLE_COPIES != null and FRAC_SCATTERING_MODELS * FIRST_ENSEMBLE_COPIES < 0.7))
+    outcome: partial
+    basis: >
+      The rule phaser_simple_phil has had since round r2, for a job with one
+      ensemble: every copy asked for was placed, but they account for under
+      0.7 of the AU scattering, so a component is missing and building from
+      here stays partial. The 0.7 and its evidence are phaser_simple_phil's
+      (BetaBlip beta alone 0.61, incomplete; MDM2's trimmed whole-AU model
+      0.755, complete). Here: CDK1/cyclin B1/CKS2, round r3 gpt-oss job 5,
+      one ensemble (1buh, CDK2 + CKS1) at FRAC 0.435, TFZ 8.1, R-free 0.51,
+      cyclin B1 never searched for; it was judged "placed" and the agent
+      stopped. A job of several ensembles is not judged by this rule (each
+      ensemble's copies would be needed): CDK1 Haiku job 16, two
+      ensembles, FRAC 0.767, and job 13, three, 0.705, both complete.
   - when: TFZ_FIRST >= 8 and TFZ_LAST >= 8
     outcome: placed
     basis: >
@@ -459,7 +517,28 @@ next:
       checked here, and neither option has been run in this workspace. No
       CCP4i2 task recovers a lost original free set. The 0.35 is ours, from
       the four starts above; an expert should set it.
-  - when: outcome == "solved"
+  - when: >
+      outcome == "solved" and MODEL_IDENTITY_MIN != null and MODEL_IDENTITY_MIN < 98
+      and RESOLUTION != null and RESOLUTION < 2.8
+    task: modelcraft
+    inputs:
+      XYZIN: "phaser_pipeline_phil[-1].XYZOUT_REFMAC"
+      F_SIGF: "phaser_pipeline_phil[-1].F_SIGF"
+      FREERFLAG: "phaser_pipeline_phil[-1].FREERFLAG"
+      ASUIN: "phaser_pipeline_phil[-1].ASUFILE"
+    advice: >
+      Placed, but the model still has the search model's sequence
+      (MODEL_IDENTITY_MIN percent identity to the AU contents): rebuild it
+      into the target's sequence with modelcraft BEFORE the final
+      refinement, then refine modelcraft's XYZOUT. Refining the homologue
+      as it is gives a plausible R-free and the wrong residues (RNase Sa
+      from 3a5e, 0.232 with K41, T72, K74 kept; round r2). At 2.8 A or
+      worse modelcraft made the BetaBlip model worse: refine first and
+      rebuild by hand. Basis: round r1-baseline, five of six modelcraft runs
+      at 1.35-2.3 A improved R-free; the 98 is unverified beyond the two cases.
+  - when: >
+      outcome == "solved" and (MODEL_IDENTITY_MIN == null or MODEL_IDENTITY_MIN >= 98
+      or RESOLUTION == null or RESOLUTION >= 2.8)
     task: prosmart_refmac
     inputs:
       XYZIN: "phaser_pipeline_phil[-1].XYZOUT_REFMAC"
@@ -475,7 +554,24 @@ next:
       the change. Keep the task
       name in the reference: a bare [-1].F_SIGF_OUT skips back to an older
       job when this one has none.
-  - when: outcome == "partial"
+  - when: outcome == "partial" and SEARCH_OUTCOME == "placed"
+    task: phaser_pipeline_phil
+    inputs:
+      SOLIN: "phaser_pipeline_phil[-1].SOLOUT"
+      F_SIGF: "phaser_pipeline_phil[-1].F_SIGF"
+      FREERFLAG: "phaser_pipeline_phil[-1].FREERFLAG"
+    advice: >
+      Every copy asked for was placed, but the one ensemble covers under 0.7
+      of the AU (FRAC_SCATTERING_MODELS x its copies): place the rest BEFORE
+      building. The run_job warning 222 names the kind of chain no model
+      covers. In this new job keep the placed ensemble with the SAME label
+      and Copies 0 (SOLIN carries its placement), and add one ENSEMBLES
+      entry per missing component, with its model (one of the files you
+      were given, or mrparse on that component's sequence) and its identity
+      as a fraction. If 222 named nothing and the copies already equal the
+      contents', the shortfall is the model's own (a trimmed model of the
+      whole AU): build from this placement with modelcraft instead.
+  - when: outcome == "partial" and SEARCH_OUTCOME != "placed"
     task: phaser_pipeline_phil
     inputs:
       SOLIN: "phaser_pipeline_phil[-1].SOLOUT"
@@ -559,4 +655,5 @@ sources:
   - "run: BetaBlip job 4 (phaser_pipeline_phil; beta + BLIP, identity 0.9 each, AU file; complete)"
   - "run: BetaBlip job 3 (phaser_simple_phil; beta only; correct, partial)"
   - "run: MDM2 job 25 (phaser_simple_phil; xpath check only)"
+  - "run: round r3 gpt-oss cdk1_ternary_mr job 5 (one ensemble, FRAC 0.435: partial); Haiku cdk1 jobs 13, 16 and betablip_mr_seq job 5 (several ensembles)"
   - "Phaser log text: 'Best TFZ is over Z-score cutoff for definite solution (8.00)'"

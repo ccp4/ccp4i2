@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ccp4i2 xmlns:ns0="http://www.ccp4.ac.uk/ccp4ns" xmlns:ccp4="http://www.ccp4.ac.uk/ccp4ns">
+  <ccp4i2_header>
+    <function>PARAMS</function>
+    <userId>nmemn</userId>
+    <hostName>ddu-mac-mini.ncl.ac.uk</hostName>
+    <creationTime>23:59 01/Dec/26</creationTime>
+    <ccp4iVersion>3.1.0a111</ccp4iVersion>
+    <pluginName>aimless_pipe</pluginName>
+    <OS>Darwin</OS>
+    <projectName>gamma_Xe_SAD</projectName>
+    <projectId>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</projectId>
+    <jobNumber>1</jobNumber>
+    <jobId>b5b517ff-c6f1-4236-92f2-3b08184a0cd9</jobId>
+  </ccp4i2_header>
+  <ccp4i2_body>
+    <inputData>
+      <UNMERGEDFILES>
+        <CImportUnmerged>
+          <file>
+            <project>bb2208390a1e49cd8acfaf2fc0d7cf15</project>
+            <baseName>gamma_xe_mosflm.mtz</baseName>
+            <relPath>CCP4_IMPORTED_FILES</relPath>
+            <dbFileId>c874a73a154d4aa78fc462f33ed8db10</dbFileId>
+            <annotation>Imported from gamma_Xe_mosflm.mtz</annotation>
+            <subType>1</subType>
+            <contentFlag>0</contentFlag>
+          </file>
+          <crystalName>gamma</crystalName>
+          <dataset>Xe</dataset>
+        </CImportUnmerged>
+      </UNMERGEDFILES>
+    </inputData>
+    <outputData>
+      <HKLOUT>
+        <CObsDataFile>
+          <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+          <baseName>HKLOUT_0-observed_data.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>d31b0338-04ef-4a17-8d1d-d71247b78369</dbFileId>
+          <annotation>/gamma/Xe</annotation>
+          <contentFlag>1</contentFlag>
+        </CObsDataFile>
+      </HKLOUT>
+      <IMEANOUT>
+        <CObsDataFile>
+          <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+          <baseName>HKLOUT_0-observed_data_asIMEAN.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>b792ae6d-165e-4460-b762-a4c2ebea00fc</dbFileId>
+          <annotation>Mean intensities for twin refinement</annotation>
+          <contentFlag>3</contentFlag>
+        </CObsDataFile>
+      </IMEANOUT>
+      <FREEROUT>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>FREERFLAG.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>bb5b645e-d63b-497a-bce8-200bafbc8671</dbFileId>
+        <annotation>New Freer; Spg:P 21 21 21;Resln:1.79A;Cell:a=34.15 b=54.81 c=68.00 α=90.00 β=90.00 γ=90.00</annotation>
+        <contentFlag>1</contentFlag>
+      </FREEROUT>
+      <COMPLETE_MTZ>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>COMPLETE_MTZ.mtz</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>205dc4ab-ecc3-4008-ade3-35cd6bb73ef3</dbFileId>
+        <annotation>Complete reflection file (observed data + FreeR)</annotation>
+      </COMPLETE_MTZ>
+      <XMLOUT>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>XMLOUT.xml</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>7fa2560b-dafe-42cd-b5fd-cab91d6e8346</dbFileId>
+        <annotation>Pipeline XML</annotation>
+      </XMLOUT>
+      <PERFORMANCE>
+        <spaceGroup>P 21 21 21</spaceGroup>
+        <highResLimit>1.78</highResLimit>
+        <rMeas>0.06</rMeas>
+      </PERFORMANCE>
+      <UNMERGEDOUT>
+        <CUnmergedDataFile>
+          <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+          <baseName>HKLOUT_unmerged.mtz</baseName>
+          <relPath>CCP4_JOBS/job_1</relPath>
+          <dbFileId>d0c61110-483e-43b9-90a2-9fa4b675be74</dbFileId>
+          <annotation>Scaled unmerged data: Xe</annotation>
+        </CUnmergedDataFile>
+      </UNMERGEDOUT>
+      <CIFSTATSOUT>
+        <project>bb220839-0a1e-49cd-8acf-af2fc0d7cf15</project>
+        <baseName>DataStatistics.cif</baseName>
+        <relPath>CCP4_JOBS/job_1</relPath>
+        <dbFileId>cfc3dd6b-e08b-4181-aa8b-e66fc5186782</dbFileId>
+        <annotation>Statistics in mmcif format</annotation>
+      </CIFSTATSOUT>
+    </outputData>
+  </ccp4i2_body>
+</ns0:ccp4i2>
