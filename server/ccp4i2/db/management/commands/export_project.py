@@ -4,6 +4,7 @@ import subprocess
 import platform
 from pathlib import Path
 from typing import Set
+from django.conf import settings
 from django.core.management.base import BaseCommand
 from ccp4i2.db.models import Project, ProjectExport, Job
 from ccp4i2.db.export_project import export_project_to_zip
@@ -167,7 +168,9 @@ class Command(BaseCommand):
         # Build command arguments for detached process
         cmd_args = [
             ccp4_python_program,
-            "manage.py",
+            # Not "manage.py": that only resolves from the source tree's
+            # server/ directory, and a pip-installed ccp4i2 has none.
+            "-m", "django",
             "export_project",
             "-pu",
             str(project.uuid),
@@ -188,6 +191,11 @@ class Command(BaseCommand):
                     stdout=log_file,
                     stderr=subprocess.STDOUT,
                     cwd=os.getcwd(),
+                    # "-m django" has no default settings module of its own.
+                    env={
+                        **os.environ,
+                        "DJANGO_SETTINGS_MODULE": settings.SETTINGS_MODULE,
+                    },
                 )
                 if platform.system() == "Windows":
                     popen_kwargs["creationflags"] = (
