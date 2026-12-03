@@ -466,6 +466,14 @@ What the rounds changed, by layer (the commit messages carry the evidence):
   H 3 2; MDM2's hand left open; distant HypF's bound 0.40 on Hg-derivative
   data.
 
+**Regression gate before merging (r5, 3 December).** Haiku on all 15
+non-held-out scenarios on the final material: 13 of 15 solved against the
+baseline's 12, no round-1 pass flipped to a miss, friction 67 to 53 events,
+$2.31. The new pass is BetaBlip from sequences alone (0.306), placed from
+the model with the target's own sequence that the mrparse rule now names.
+The two misses are the known ones: distant HypF, and MDM2 at 0.301 against
+a 0.30 bound (0.288 in r2: variance at the bound, not a regression).
+
 Left as findings for a person (wrapper code the supervisors proposed but
 did not change): Sculptor renames MET to MSE while keeping SD (refinement
 refuses it); gesamt's PAIR mode has no validity check and its minusOF
