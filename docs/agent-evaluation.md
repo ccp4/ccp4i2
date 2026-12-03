@@ -411,3 +411,72 @@ less.
   about $3.76 in October). Ollama runs cost electricity.
 - Scratch projects accumulate in the workspace. `prune` deletes a round's
   project directories (the database rows stay, so graded runs still read).
+
+## 12. The first campaign: 1-3 December 2026
+
+Four rounds, run unattended with the loop above (a hypervisor session
+checking hourly; the supervisor on Opus with `--apply`, the review on
+Fable, the resolutions by the hypervisor). 67 live runs, every one graded
+from the server; 12 commits on branch `agent-eval`.
+
+| round | what ran | claude:haiku | ollama:gpt-oss:20b |
+|---|---|---|---|
+| r1-baseline | 15 scenarios, unchanged material | 12 / 15 solved ($2.92) | 2 / 15 |
+| r2 | Haiku's misses + 3 regression; gpt-oss's 13 misses | 3 / 6 | 5 / 13 of its misses |
+| r3 | Haiku: identity fix confirmed + regression; gpt-oss's 8 misses | 2 / 4 | 1 / 8 |
+| r4-heldout | ceue_mr, gere_mad, vapd_sad: never shown to the supervisor | 2 / 3 | 1 / 3 |
+
+Across the rounds Haiku solved 15 of the 18 scenarios at least once and
+gpt-oss:20b 9 of 18, against 2 of 15 for gpt-oss before any change. The
+held-out pair that passed for both (CeuE in P1, three copies from 30%
+models, R-free 0.224 and 0.218) and Haiku's GerE by Se SAD at 2.7 A
+(0.288, two friction events) are the evidence that the changes generalise
+rather than fit the suite. VapD by SeMet SAD timed out for both: Crank2 in
+F 4 3 2 from two XDS datasets ran past the three-hour budget, a budget
+finding, not a material one.
+
+What the rounds changed, by layer (the commit messages carry the evidence):
+
+- **Facade.** A finished job returns with its verdict; sequence files are
+  read, never typed (and typed placeholders or accessions are refused);
+  a list's lone empty row is filled, not duplicated; re-setting a file an
+  input holds changes nothing; the AU-contents table is echoed after every
+  change to it; a job given its own files, a derived parameter, a finished
+  job run again, are each refused with the way on; refusals carry the
+  server's reason.
+- **Validity.** aimless_pipe refuses the same file twice (204);
+  ProvideSequence refuses unreadable text (201); import_merged refuses a
+  column selector where labels belong (205); pointless_reindexToMatch
+  refuses a missing reference (204/205).
+- **Wrappers.** Phaser pipelines record each refined chain's identity to the
+  AU contents (ModelSequence/MinIdentity); ProvideAsuContents lets
+  placeholder rows give way and carries their copy count; ProvideSequence
+  strips alignment gaps; mrparse hands MrParse FASTA; gesamt no longer
+  crashes on a chain with no ID.
+- **Judgements.** Phaser: `partial` when the placement covers under 0.7 of
+  the AU, routed to placing the rest; a solved placement below 98% identity
+  rebuilt before refinement; a failed untrimmed distant search routed to
+  sculptor. Refinement: stalled models at better than 2.5 A to ModelCraft
+  first, unless ModelCraft made them. aimless_pipe: the lower-Laue-group
+  rerun first, as a task. mrparse: a second model with the target's own
+  sequence preferred over a higher-eLLG homologue. New: matthews.agent.yaml.
+  Many results marked `optional` where absence is normal.
+- **Grader.** Chains must read as the target, not merely cover it;
+  enantiomorphs are different hands; compact space-group symbols; HypF is
+  H 3 2; MDM2's hand left open; distant HypF's bound 0.40 on Hg-derivative
+  data.
+
+Left as findings for a person (wrapper code the supervisors proposed but
+did not change): Sculptor renames MET to MSE while keeping SD (refinement
+refuses it); gesamt's PAIR mode has no validity check and its minusOF
+outputs are not gleaned; Crank2 crashes on the Hg derivative with
+`cannot pickle '_thread.lock'` and loses the traceback; mrbump_basic writes
+no relabelled data after a space-group change; ProvideAsuContents' HKLIN
+is never pre-filled (CMtzDataFile's mime type never matches OBSOUT's);
+import_merged offers no phasing route from a multi-dataset MTZ; zanuda,
+ProvideSequence and phaser_ensembler have no judgement; the facade's
+empty-row reuse belongs server-side too; ModelSequence should also list
+the AU kinds no chain aligns to. And the two honest limits: at 3.0 A
+nothing rebuilds a homologue's sequence (BetaBlip from sequence alone
+stays `refined`), and distant MR on HypF's Hg-derivative data is hard for
+every agent.
