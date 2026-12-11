@@ -59,6 +59,11 @@ export interface MoorhenCcp4i2TabbedPanelProps {
    *  endpoint. Optional — passed only when the deployment reports the
    *  capability; when omitted the panel offers copy-paste authoring only. */
   onGenerateScene?: (request: string) => Promise<string>;
+  /** Save the Scenes tab's YAML into the project (see MoorhenScenesPanel). */
+  onSaveSceneToProject?: (
+    yamlText: string,
+    sceneName: string,
+  ) => Promise<{ jobId: number; jobNumber: string; url: string }>;
   cootInitialized: boolean;
   /** Present when this window is a recorded Moorhen session for one job:
    *  adds a Session tab (save to this job, finish) and opens on it. */
@@ -71,6 +76,7 @@ export const MoorhenCcp4i2TabbedPanel: React.FC<MoorhenCcp4i2TabbedPanelProps> =
   onPromoteSceneToPortable,
   onBuildAuthoringPrompt,
   onGenerateScene,
+  onSaveSceneToProject,
   cootInitialized,
   session,
   ...controlsProps
@@ -108,10 +114,11 @@ export const MoorhenCcp4i2TabbedPanel: React.FC<MoorhenCcp4i2TabbedPanelProps> =
         onPromoteSceneToPortable={onPromoteSceneToPortable}
         onBuildAuthoringPrompt={onBuildAuthoringPrompt}
         onGenerateScene={onGenerateScene}
+        onSaveSceneToProject={onSaveSceneToProject}
         enabled={cootInitialized}
       />
     ),
-    [onApplyScene, onCaptureScene, onPromoteSceneToPortable, onBuildAuthoringPrompt, onGenerateScene, cootInitialized],
+    [onApplyScene, onCaptureScene, onPromoteSceneToPortable, onBuildAuthoringPrompt, onGenerateScene, onSaveSceneToProject, cootInitialized],
   );
 
   const sessionContent = useMemo(

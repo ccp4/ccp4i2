@@ -201,6 +201,42 @@ const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, job
     [jobId]
   );
 
+  // Save a scene into the project: a scene_capture job whose input is the
+  // YAML and whose output is the scene, so the scene has a job, a number and
+  // a place in the job list like every other file (wrappers/scene_capture).
+  const handleSaveSceneToProject = useCallback(
+    async (yamlText: string, sceneName: string) => {
+      if (projectPk == null) {
+        throw new Error("Open the viewer from a project or a job to save a scene into it");
+      }
+      const title = sceneName.trim() || "Moorhen scene";
+      const created: any = await apiPost(`projects/${projectPk}/create_task/`, {
+        task_name: "scene_capture",
+        title,
+      });
+      const newJob = created?.data?.new_job;
+      if (!created?.success || !newJob?.id) {
+        throw new Error(created?.error || "the scene job could not be created");
+      }
+      const safe = title.replace(/[^A-Za-z0-9._-]+/g, "_").slice(0, 80) || "scene";
+      const file = new File(
+        [new Blob([yamlText], { type: "application/moorhen-scene" })],
+        `${safe}.scene.yaml`,
+      );
+      const form = new FormData();
+      form.append("file", file);
+      form.append("object_path", "scene_capture.inputData.SCENEIN");
+      await apiUpload(`jobs/${newJob.id}/upload_file_param/`, form);
+      await apiPost(`jobs/${newJob.id}/run/`, {});
+      return {
+        jobId: newJob.id as number,
+        jobNumber: String(newJob.number ?? newJob.id),
+        url: `/ccp4i2/project/${projectPk}/job/${newJob.id}`,
+      };
+    },
+    [projectPk],
+  );
+
   // Assemble the per-call grounding for scene authoring: project identity +
   // referenceable-file manifest + loaded-structure (and named-PDB) contents.
   // Shared by both the copy-paste prompt and the integrated Generate path so
@@ -313,12 +349,13 @@ const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, job
           onPromoteSceneToPortable={handlePromoteSceneToPortable}
           onBuildAuthoringPrompt={handleBuildAuthoringPrompt}
           onGenerateScene={sceneNl.available ? handleGenerateScene : undefined}
+          onSaveSceneToProject={projectPk != null ? handleSaveSceneToProject : undefined}
           cootInitialized={cootInitialized}
           session={session}
         />
       ),
     },
-  }), [fetchFile, fetchJobFiles, projectPk, getViewUrl, molecules, maps, handleMapContourLevelChange, jobId, handleRunServalcat, servalcatStatus, handleApplyScene, handleCaptureScene, handlePromoteSceneToPortable, handleBuildAuthoringPrompt, sceneNl.available, handleGenerateScene, cootInitialized, session]);
+  }), [fetchFile, fetchJobFiles, projectPk, getViewUrl, molecules, maps, handleMapContourLevelChange, jobId, handleRunServalcat, servalcatStatus, handleApplyScene, handleCaptureScene, handlePromoteSceneToPortable, handleBuildAuthoringPrompt, sceneNl.available, handleGenerateScene, handleSaveSceneToProject, cootInitialized, session]);
 
   useEffect(() => {
     if (!fileIds || fileIds.length === 0 || !cootInitialized) return;

@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='ASCII'?>
+<ccp4i2>
+    <ccp4i2_header>
+        <function>DEF</function>
+        <pluginName>scene_capture</pluginName>
+    </ccp4i2_header>
+    <ccp4i2_body id="scene_capture">
+        <container id="inputData">
+            <content id="SCENEIN">
+                <className>CMoorhenSceneDataFile</className>
+                <qualifiers>
+                    <allowUndefined>False</allowUndefined>
+                    <mustExist>True</mustExist>
+                    <guiLabel>Scene file</guiLabel>
+                    <toolTip>A Moorhen scene (.scene.yaml): captured from the viewer's Scenes tab, or written by hand</toolTip>
+                </qualifiers>
+            </content>
+        </container>
+        <container id="controlParameters">
+            <content id="TITLE">
+                <className>CString</className>
+                <qualifiers>
+                    <allowUndefined>True</allowUndefined>
+                    <guiLabel>Title</guiLabel>
+                    <toolTip>How the scene is listed in the project. Left blank, the scene's own name is used</toolTip>
+                </qualifiers>
+            </content>
+        </container>
+        <container id="outputData">
+            <content id="SCENEOUT">
+                <className>CMoorhenSceneDataFile</className>
+                <qualifiers>
+                    <guiLabel>Scene</guiLabel>
+                </qualifiers>
+            </content>
+        </container>
+    </ccp4i2_body>
+</ccp4i2>

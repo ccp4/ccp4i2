@@ -75,6 +75,9 @@ describe("published JSON Schema contracts", () => {
         "committed contract missing; run with UPDATE_SCHEMA=1",
       ).toBe(true);
       expect(serialised).toBe(readFileSync(CONTRACTS[key], "utf8"));
+      // The ccp4i2 dialect is what the scene_capture task validates against on
+      // the server (wrappers/scene_capture), so it is mirrored too.
+      if (key === "ccp4i2") assertServerMirror("moorhen-scene.ccp4i2.v1.json", serialised);
     });
   }
 

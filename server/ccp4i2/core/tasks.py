@@ -454,6 +454,16 @@ TASKS = {
         reportPath="ccp4i2.wrappers.coordinate_selector.script.coordinate_selector_report:coordinate_selector_report",
         ccp4_free=True,  # pure gemmi/file ops
     ),
+    "scene_capture": Task(
+        title="Save a Moorhen scene",
+        description="Bring a Moorhen scene into the project as a job: captured from the viewer's Scenes tab, or a .scene.yaml from elsewhere",
+        shortTitle="Save scene",
+        searchTerms=("figure", "picture", "snapshot", "graphics"),
+        pluginPath="ccp4i2.wrappers.scene_capture.script.scene_capture:scene_capture",
+        defXmlPath="wrappers/scene_capture/script/scene_capture.def.xml",
+        reportPath="ccp4i2.wrappers.scene_capture.script.scene_capture_report:scene_capture_report",
+        ccp4_free=True,  # YAML in, YAML out; runs no program
+    ),
     "add_substructure": Task(
         title="Add the anomalous substructure to a model",
         description="Put heavy-atom or anomalous sites back into a built model, once each (S/Se on residues are not doubled; Se on Met makes MSE), finding their origin and hand if needed",
