@@ -61,7 +61,7 @@ def test_scene_is_copied_and_named_after_itself(tmp_path):
     plugin, work = _plugin(tmp_path, SCENE)
     assert plugin.startProcess() == plugin.SUCCEEDED
     out = work / "SCENEOUT.scene.yaml"
-    assert str(plugin.container.outputData.SCENEOUT.fullPath) == str(out)
+    assert plugin.output_path() == str(out)
     assert out.read_text(encoding="utf-8") == SCENE  # bytes untouched, comment kept
     assert plugin.postProcessCheck()[0] == plugin.SUCCEEDED
     assert plugin.processOutputFiles() == plugin.SUCCEEDED

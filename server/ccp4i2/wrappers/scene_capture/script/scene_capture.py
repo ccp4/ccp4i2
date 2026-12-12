@@ -131,22 +131,27 @@ class scene_capture(CPluginScript):
             self.appendErrorReport(202, "; ".join(problems[:5]), severity=SEVERITY_ERROR)
             return CPluginScript.FAILED
 
-        # Always the job directory: that is where the framework points every
-        # output, and a path inherited from elsewhere (CI left one set) would
-        # put the scene where the gleaner never looks.
-        out = self.container.outputData.SCENEOUT
-        out.setFullPath(os.path.join(self.getWorkDirectory(), "SCENEOUT.scene.yaml"))
+        # The file goes in the job directory, by a path this task computes.
+        # The container is told afterwards: in database-aware mode a CDataFile
+        # splits an absolute path into project, relPath and baseName and
+        # cannot give it back without a project, so its fullPath is no place
+        # to read a location from while the job runs.
+        target = self.output_path()
+        self.container.outputData.SCENEOUT.setFullPath(target)
         try:
             # The bytes the author saved, untouched: comments and order survive.
-            shutil.copyfile(source, str(out.fullPath))
+            shutil.copyfile(source, target)
         except OSError as exc:
             self.appendErrorReport(203, str(exc), severity=SEVERITY_ERROR)
             return CPluginScript.FAILED
         self._scene = scene
         return CPluginScript.SUCCEEDED
 
+    def output_path(self):
+        return os.path.join(self.getWorkDirectory(), "SCENEOUT.scene.yaml")
+
     def postProcessCheck(self, processId=None):
-        ok = os.path.isfile(str(self.container.outputData.SCENEOUT.fullPath))
+        ok = os.path.isfile(self.output_path())
         status = CPluginScript.SUCCEEDED if ok else CPluginScript.FAILED
         return status, (0 if ok else 1), 0
 
@@ -155,7 +160,7 @@ class scene_capture(CPluginScript):
 
         scene = getattr(self, "_scene", None)
         if scene is None:
-            with open(str(self.container.outputData.SCENEOUT.fullPath), encoding="utf-8") as fh:
+            with open(self.output_path(), encoding="utf-8") as fh:
                 scene = load_scene_text(fh.read())
 
         title = self.title_for(scene)
@@ -193,7 +198,7 @@ class scene_capture(CPluginScript):
     def capturedScene(self, **kwargs):
         """The saved scene, as a dict, for the report's Open-in-Moorhen button
         (a ``...Scene`` method, called through object_method)."""
-        path = str(self.container.outputData.SCENEOUT.fullPath)
+        path = self.output_path()
         try:
             with open(path, encoding="utf-8") as fh:
                 scene = load_scene_text(fh.read())
