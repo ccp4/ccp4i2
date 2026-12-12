@@ -131,9 +131,11 @@ class scene_capture(CPluginScript):
             self.appendErrorReport(202, "; ".join(problems[:5]), severity=SEVERITY_ERROR)
             return CPluginScript.FAILED
 
+        # Always the job directory: that is where the framework points every
+        # output, and a path inherited from elsewhere (CI left one set) would
+        # put the scene where the gleaner never looks.
         out = self.container.outputData.SCENEOUT
-        if not out.isSet():
-            out.setFullPath(os.path.join(self.getWorkDirectory(), "SCENEOUT.scene.yaml"))
+        out.setFullPath(os.path.join(self.getWorkDirectory(), "SCENEOUT.scene.yaml"))
         try:
             # The bytes the author saved, untouched: comments and order survive.
             shutil.copyfile(source, str(out.fullPath))
