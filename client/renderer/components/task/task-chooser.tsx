@@ -160,6 +160,7 @@ const TASK_CATEGORIES: TaskCategory[] = [
       "ccp4mg_general",
       "coot1",
       "moorhen",
+      "scene_capture",
       "nucleofind",
       "geometry_polish",
     ],

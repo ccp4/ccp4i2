@@ -30,6 +30,7 @@ NON_CITABLE = frozenset({
     "x2mtz", "scalepack2mtz", "mtzutils", "mtzheader", "hklin2cif",
     "add_fractional_coords", "editbfac", "pdbview_edit", "chltofom",
     "cmapcoeff", "coot_script_lines",
+    "scene_capture",  # copies a Moorhen scene into the project; runs no program
     # i2 wrapper/glue tasks with no distinct publication
     "MakeLink", "MakeMonster",
     "SubtractNative", "pdb_extract_wrapper", "PrepareDeposit", "Lidia",

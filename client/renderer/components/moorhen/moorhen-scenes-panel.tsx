@@ -48,9 +48,11 @@ import {
   ArrowDropDown as DropDownIcon,
   AutoAwesome as PromptIcon,
   AutoFixHigh as GenerateIcon,
+  CloudUpload as SaveToProjectIcon,
 } from "@mui/icons-material";
 import { Editor } from "@monaco-editor/react";
 import JSZip from "jszip";
+import Link from "next/link";
 
 import { parseScene, SceneParseError, normaliseGeneratedScene } from "../../lib/scene";
 import { SceneGenerateError } from "./use-scene-nl-capability";
@@ -138,6 +140,15 @@ interface MoorhenScenesPanelProps {
    *  offers an in-app "Generate" (result lands in the editor for review, not
    *  auto-applied); copy-paste stays as a secondary action. */
   onGenerateScene?: (request: string) => Promise<string>;
+  /** Save the editor's YAML into the project, as a scene_capture job whose
+   *  output is the scene: it then sits in the job list under the scene's
+   *  name, with its provenance, like any other file. Optional — hidden when
+   *  there is no project to save into (the campaign viewer). Resolves with
+   *  the job to link to. */
+  onSaveSceneToProject?: (
+    yamlText: string,
+    sceneName: string,
+  ) => Promise<{ jobId: number; jobNumber: string; url: string }>;
   /** True once Moorhen / Coot is ready. Disables apply until then. */
   enabled: boolean;
   /** Optional initial YAML to seed the editor with (e.g. the campaign
@@ -165,6 +176,7 @@ export const MoorhenScenesPanel: React.FC<MoorhenScenesPanelProps> = ({
   onPromoteSceneToPortable,
   onBuildAuthoringPrompt,
   onGenerateScene,
+  onSaveSceneToProject,
   enabled,
   initialYaml,
   autoApplyInitial,
@@ -207,6 +219,8 @@ export const MoorhenScenesPanel: React.FC<MoorhenScenesPanelProps> = ({
   // Live apply). This lets the user inspect/edit a YAML before committing.
   const [liveApply, setLiveApply] = useState<boolean>(false);
   const [message, setMessage] = useState<PanelMessage | null>(null);
+  const [savedJob, setSavedJob] = useState<{ jobNumber: string; url: string } | null>(null);
+  const [savingToProject, setSavingToProject] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   // Bundle assets keyed by their path inside the .scene.zip. Populated
   // by Open when the user picks a .zip; consumed by Apply to satisfy
@@ -456,6 +470,68 @@ export const MoorhenScenesPanel: React.FC<MoorhenScenesPanelProps> = ({
     document.body.removeChild(a);
   }, []);
 
+  // Save to project: the scene becomes a job's output (wrappers/scene_capture),
+  // which is how every file gets into a project. The job validates the YAML
+  // too, so parse here only to refuse an obviously broken editor buffer and
+  // to name the job after the scene.
+  // The lifter names a scene after the clock ("scene-2026-12-11-13-53-11"),
+  // which is no name for a job list. Ask for one first; the answer replaces
+  // the YAML's own `scene:` line, so the saved file carries it too.
+  const [nameDialogOpen, setNameDialogOpen] = useState(false);
+  const [proposedName, setProposedName] = useState("");
+
+  const handleSaveToProject = useCallback(() => {
+    if (!onSaveSceneToProject) return;
+    if (!yamlText.trim()) {
+      setMessage({ severity: "warning", text: "Nothing to save" });
+      return;
+    }
+    let sceneName = "";
+    try {
+      sceneName = parseScene(yamlText).scene || "";
+    } catch (e) {
+      setMessage({
+        severity: "error",
+        text: `Fix the scene before saving it to the project: ${e instanceof Error ? e.message : String(e)}`,
+      });
+      return;
+    }
+    setProposedName(sceneName);
+    setNameDialogOpen(true);
+  }, [onSaveSceneToProject, yamlText]);
+
+  const handleConfirmSaveToProject = useCallback(async () => {
+    if (!onSaveSceneToProject) return;
+    setNameDialogOpen(false);
+    const sceneName = proposedName.trim();
+    // Rename in place: the first top-level `scene:` line. YAML needs the
+    // quotes only when the name holds a character that would read as syntax.
+    const quoted = /[:#"'{}\[\],&*!|>%@`]/.test(sceneName) || sceneName !== sceneName.trim()
+      ? JSON.stringify(sceneName)
+      : sceneName;
+    const renamed = sceneName
+      ? yamlText.replace(/^scene:[^\n]*$/m, `scene: ${quoted}`)
+      : yamlText;
+    if (renamed !== yamlText) setYamlText(renamed);
+    setSavingToProject(true);
+    setSavedJob(null);
+    try {
+      const job = await onSaveSceneToProject(renamed, sceneName);
+      setSavedJob({ jobNumber: job.jobNumber, url: job.url });
+      setMessage({
+        severity: "success",
+        text: `Saved as job ${job.jobNumber}, listed in the project as "${sceneName || "Moorhen scene"}"`,
+      });
+    } catch (e) {
+      setMessage({
+        severity: "error",
+        text: `Could not save to the project: ${e instanceof Error ? e.message : String(e)}`,
+      });
+    } finally {
+      setSavingToProject(false);
+    }
+  }, [onSaveSceneToProject, proposedName, yamlText]);
+
   const handleSaveLight = useCallback(async () => {
     if (!yamlText.trim()) {
       setMessage({ severity: "warning", text: "Nothing to save" });
@@ -668,6 +744,59 @@ export const MoorhenScenesPanel: React.FC<MoorhenScenesPanelProps> = ({
             </Tooltip>
           )}
         </ButtonGroup>
+        {onSaveSceneToProject && (
+          <Tooltip title="Save the editor's YAML into the project, as a job whose output is this scene">
+            <span>
+              <Button
+                size="small"
+                variant="outlined"
+                startIcon={<SaveToProjectIcon />}
+                onClick={handleSaveToProject}
+                disabled={!enabled || savingToProject}
+                sx={{ fontSize: "0.75rem", textTransform: "none" }}
+              >
+                {savingToProject ? "Saving…" : "Save to project"}
+              </Button>
+            </span>
+          </Tooltip>
+        )}
+        {savedJob && (
+          <Typography variant="caption">
+            <Link href={savedJob.url}>Open job {savedJob.jobNumber}</Link>
+          </Typography>
+        )}
+        <Dialog open={nameDialogOpen} onClose={() => setNameDialogOpen(false)} maxWidth="xs" fullWidth>
+          <DialogTitle>Save this scene to the project</DialogTitle>
+          <DialogContent>
+            <DialogContentText sx={{ mb: 1.5 }}>
+              The scene becomes a job in the project's job list, under this name, and can be opened in Moorhen from there.
+            </DialogContentText>
+            <TextField
+              autoFocus
+              fullWidth
+              size="small"
+              label="Scene name"
+              value={proposedName}
+              onChange={(e) => setProposedName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && proposedName.trim()) void handleConfirmSaveToProject();
+              }}
+            />
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setNameDialogOpen(false)} sx={{ textTransform: "none" }}>
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              disabled={!proposedName.trim()}
+              onClick={() => void handleConfirmSaveToProject()}
+              sx={{ textTransform: "none" }}
+            >
+              Save to project
+            </Button>
+          </DialogActions>
+        </Dialog>
         {onPromoteSceneToPortable && (
           <Menu
             anchorEl={saveMenuAnchor}
