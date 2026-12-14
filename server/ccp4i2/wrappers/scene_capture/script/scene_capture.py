@@ -104,6 +104,7 @@ def describe_ref(ref):
 class scene_capture(CPluginScript):
     TASKNAME = "scene_capture"
     TASKTITLE = "Save a Moorhen scene"
+    WHATNEXT = ["scene_render"]
     MAINTAINER = "martin.noble@newcastle.ac.uk"
     ERROR_CODES = {
         201: {"severity": SEVERITY_ERROR, "description": "The scene file could not be read"},
@@ -145,7 +146,21 @@ class scene_capture(CPluginScript):
             self.appendErrorReport(203, str(exc), severity=SEVERITY_ERROR)
             return CPluginScript.FAILED
         self._scene = scene
+        # The picture of the view, when one came with the scene (the viewer
+        # takes one at Save to project). Optional: a scene without it is whole.
+        thumb = self.container.inputData.THUMBIN
+        self._thumbnail = None
+        if thumb.isSet() and os.path.isfile(str(thumb.fullPath)):
+            try:
+                shutil.copyfile(str(thumb.fullPath), self.thumbnail_path())
+                self.container.outputData.THUMBOUT.setFullPath(self.thumbnail_path())
+                self._thumbnail = os.path.basename(self.thumbnail_path())
+            except OSError as exc:
+                logger.warning("scene thumbnail not copied: %s", exc)
         return CPluginScript.SUCCEEDED
+
+    def thumbnail_path(self):
+        return os.path.join(self.getWorkDirectory(), "THUMBOUT.png")
 
     def output_path(self):
         return os.path.join(self.getWorkDirectory(), "SCENEOUT.scene.yaml")
@@ -165,11 +180,18 @@ class scene_capture(CPluginScript):
 
         title = self.title_for(scene)
         self.container.outputData.SCENEOUT.annotation.set(title)
+        thumbnail = getattr(self, "_thumbnail", None)
+        if thumbnail is None and os.path.isfile(self.thumbnail_path()):
+            thumbnail = os.path.basename(self.thumbnail_path())
+        if thumbnail:
+            self.container.outputData.THUMBOUT.annotation.set(f"{title} (picture)")
 
         root = etree.Element("SceneCapture")
         etree.SubElement(root, "Name").text = scene["scene"]
         etree.SubElement(root, "Title").text = title
         etree.SubElement(root, "Version").text = str(scene.get("version"))
+        if thumbnail:
+            etree.SubElement(root, "Thumbnail").text = thumbnail
         files = etree.SubElement(root, "Files")
         for ref in scene.get("files") or []:
             if not isinstance(ref, dict):

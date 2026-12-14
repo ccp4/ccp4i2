@@ -89,6 +89,7 @@ FILETYPES_TEXT = [
     "application/dnatco-naval-json",
     "application/moorhen-scene",
     "application/pandda-manifest",
+    "image/png",
 ]
 FILETYPES_CLASS = [
     "DataFile",
@@ -134,6 +135,7 @@ FILETYPES_CLASS = [
     "DnatcoNavalJsonFile",
     "MoorhenSceneDataFile",
     "PanddaManifestDataFile",
+    "PictureDataFile",
 ]
 MINIMTZFILETYPES = [10, 11, 12, 13]
 FILE_ROLE_OUT = 0
@@ -195,6 +197,7 @@ FILETYPELIST = [
     (40, "application/dnatco-naval-json", "DNATCO NAVAL nucleic acid geometry validation"),
     (41, "application/moorhen-scene", "Moorhen scene"),
     (42, "application/pandda-manifest", "PanDDA run manifest"),
+    (43, "image/png", "Picture"),
 ]
 
 KEYTYPELIST = [

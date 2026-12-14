@@ -15,6 +15,14 @@
                     <toolTip>A Moorhen scene (.scene.yaml): captured from the viewer's Scenes tab, or written by hand</toolTip>
                 </qualifiers>
             </content>
+            <content id="THUMBIN">
+                <className>CPictureDataFile</className>
+                <qualifiers>
+                    <allowUndefined>True</allowUndefined>
+                    <guiLabel>Picture of the view</guiLabel>
+                    <toolTip>Optional: a PNG of the view the scene describes. The viewer's Save to project takes one for you</toolTip>
+                </qualifiers>
+            </content>
         </container>
         <container id="controlParameters">
             <content id="TITLE">
@@ -31,6 +39,12 @@
                 <className>CMoorhenSceneDataFile</className>
                 <qualifiers>
                     <guiLabel>Scene</guiLabel>
+                </qualifiers>
+            </content>
+            <content id="THUMBOUT">
+                <className>CPictureDataFile</className>
+                <qualifiers>
+                    <guiLabel>Picture</guiLabel>
                 </qualifiers>
             </content>
         </container>

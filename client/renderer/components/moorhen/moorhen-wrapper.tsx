@@ -48,6 +48,7 @@ import {
 import { useSceneNlCapability, generateScene } from "./use-scene-nl-capability";
 import { MoorhenViewerFrame, useMoorhenViewerCore } from "./use-moorhen-viewer-core";
 import { useMoorhenLoaders } from "./use-moorhen-loaders";
+import { captureViewPng, dataUrlToBlob } from "../../lib/moorhen-thumbnail";
 
 export interface MoorhenWrapperProps {
   fileIds?: number[];
@@ -65,11 +66,22 @@ export interface MoorhenWrapperProps {
   /** A scene the job builds on request (a report link): called once Coot is
    *  ready, and what it returns applied. */
   sceneSource?: SceneSource | null;
+  /** For the render page (app/.../moorhen-page/render): called once Coot is
+   *  ready, with a handle to apply a scene and photograph the view. */
+  onViewerReady?: (viewer: RenderViewerApi) => void;
 }
 
-const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, jobId, projectId, sessionJobId, filePaths, sceneSource }) => {
+/** What a page that drives the viewer from outside gets to do with it. */
+export interface RenderViewerApi {
+  applyScene: (yamlText: string) => Promise<unknown>;
+  /** A PNG data URL of the view, at most `maxWidth` across; null if there is no canvas. */
+  capture: (maxWidth?: number) => string | null;
+}
+
+const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, jobId, projectId, sessionJobId, filePaths, sceneSource, onViewerReady }) => {
   const core = useMoorhenViewerCore({ sidePanelKey: "ccp4i2Controls" });
   const { setMessage, dispatch, cootInitialized, molecules, maps } = core;
+  const glRef = core.glRef;
   const session = useMoorhenSession(sessionJobId, !!sessionJobId);
 
   // View state hook for URL parameter support
@@ -210,6 +222,9 @@ const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, job
         throw new Error("Open the viewer from a project or a job to save a scene into it");
       }
       const title = sceneName.trim() || "Moorhen scene";
+      // A picture of the view as it is now, before anything else happens to
+      // it: it travels with the scene as the job's second output.
+      const thumbnail = captureViewPng(glRef.current, 1200);
       const created: any = await apiPost(`projects/${projectPk}/create_task/`, {
         task_name: "scene_capture",
         title,
@@ -227,6 +242,15 @@ const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, job
       form.append("file", file);
       form.append("object_path", "scene_capture.inputData.SCENEIN");
       await apiUpload(`jobs/${newJob.id}/upload_file_param/`, form);
+      if (thumbnail) {
+        const pictureForm = new FormData();
+        pictureForm.append("file", new File([dataUrlToBlob(thumbnail)], `${safe}.png`, { type: "image/png" }));
+        pictureForm.append("object_path", "scene_capture.inputData.THUMBIN");
+        await apiUpload(`jobs/${newJob.id}/upload_file_param/`, pictureForm).catch((e: unknown) => {
+          // The scene is whole without its picture; say so and carry on.
+          console.warn("scene thumbnail not uploaded:", e);
+        });
+      }
       await apiPost(`jobs/${newJob.id}/run/`, {});
       return {
         jobId: newJob.id as number,
@@ -234,8 +258,18 @@ const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, job
         url: `/ccp4i2/project/${projectPk}/job/${newJob.id}`,
       };
     },
-    [projectPk],
+    [projectPk, glRef],
   );
+
+  // A page driving the viewer from outside (the render page) gets its handle
+  // once Coot can draw.
+  useEffect(() => {
+    if (!onViewerReady || !cootInitialized) return;
+    onViewerReady({
+      applyScene: (yamlText: string) => handleApplyScene(yamlText),
+      capture: (maxWidth?: number) => captureViewPng(glRef.current, maxWidth),
+    });
+  }, [onViewerReady, cootInitialized, handleApplyScene, glRef]);
 
   // Assemble the per-call grounding for scene authoring: project identity +
   // referenceable-file manifest + loaded-structure (and named-PDB) contents.
