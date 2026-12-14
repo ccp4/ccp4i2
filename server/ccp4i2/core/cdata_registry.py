@@ -48,6 +48,7 @@ CORE_MODULES = (
     "ccp4i2.core.CCP4XtalData",
     "ccp4i2.core.CDmDomain",
     "ccp4i2.core.CMoorhenSceneDataFile",
+    "ccp4i2.core.CPictureDataFile",
 )
 
 

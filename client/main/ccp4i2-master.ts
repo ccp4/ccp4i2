@@ -18,6 +18,8 @@ import { installWillDownloadHandler } from "./ccp4i2-session";
 import { StoreSchema } from "../types/store";
 import { ccp4i2Home } from "./ccp4i2-preferences";
 import { createWindow } from "./ccp4i2-create-window";
+import { installSceneRenderer, SceneRendererHandle } from "./ccp4i2-scene-renderer";
+import { LOCAL_SESSION_TOKEN } from "./ccp4i2-local-session";
 import { installApplicationMenu } from "./ccp4i2-zoom";
 import { assessPython, listCcp4Dirs } from "./ccp4i2-python-suitability";
 import { registerExitHandlers, terminateProcessTree } from "./ccp4i2-process-tree";
@@ -180,6 +182,7 @@ process.env.CCP4I2_DESKTOP_LAUNCH = JSON.stringify(
 
 let mainWindow: BrowserWindow | null = null;
 let nextServerPort: number | null = null;
+let sceneRenderer: SceneRendererHandle | null = null;
 let nextServer: Server | null = null;
 let djangoServerPort: number | null = null;
 let djangoServer: any | null = null;
@@ -198,6 +201,7 @@ const setDjangoServer = (server) => {
 // covers that from its side.)
 const shutdownServers = () => {
   try {
+    sceneRenderer?.close();
     nextServer?.close();
   } catch {
     /* already closed */
@@ -252,6 +256,17 @@ app
   .then(async () => {
     nextServerPort = await detectPort(3000);
     djangoServerPort = await detectPort(nextServerPort + 1);
+    // The desktop's scene renderer (hidden-window Moorhen): registered in the
+    // environment now, before the Django server is spawned, so the
+    // scene_render task can see it.
+    sceneRenderer = await installSceneRenderer({
+      nextUrl: () => `http://localhost:${nextServerPort}`,
+      token: LOCAL_SESSION_TOKEN,
+      preload: path.join(__dirname, "preload.js"),
+    }).catch((e: unknown) => {
+      console.warn("Scene renderer not started:", e);
+      return null;
+    });
     installIpcHandlers(
       ipcMain,
       getMainWindow,

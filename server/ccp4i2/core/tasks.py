@@ -464,6 +464,16 @@ TASKS = {
         reportPath="ccp4i2.wrappers.scene_capture.script.scene_capture_report:scene_capture_report",
         ccp4_free=True,  # YAML in, YAML out; runs no program
     ),
+    "scene_render": Task(
+        title="Render a Moorhen scene to a picture",
+        description="A picture of a saved Moorhen scene, rendered without a viewer open, by the renderer this deployment registers (the desktop app provides one)",
+        shortTitle="Render scene",
+        searchTerms=("image", "png", "figure", "snapshot"),
+        pluginPath="ccp4i2.wrappers.scene_render.script.scene_render:scene_render",
+        defXmlPath="wrappers/scene_render/script/scene_render.def.xml",
+        reportPath="ccp4i2.wrappers.scene_render.script.scene_render_report:scene_render_report",
+        ccp4_free=True,  # talks to the deployment's renderer; runs no program
+    ),
     "add_substructure": Task(
         title="Add the anomalous substructure to a model",
         description="Put heavy-atom or anomalous sites back into a built model, once each (S/Se on residues are not doubled; Se on Met makes MSE), finding their origin and hand if needed",

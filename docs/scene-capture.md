@@ -43,6 +43,45 @@ for the report's Moorhen link.
 It does **not** yet resolve the references: a scene that names a file this
 project does not have is accepted and fails only when applied. See below.
 
+A scene may come with a **picture of the view** (`THUMBIN`, a PNG), which the
+task copies out as `THUMBOUT` (file type 43, `image/png`,
+`CPictureDataFile`) and the report shows. The viewer's *Save to project*
+takes one at the moment of saving, by drawing the scene and copying the
+canvas in the same task (`lib/moorhen-thumbnail.ts`): a WebGL drawing
+buffer is cleared once composited, so draw-then-copy must be one step.
+
+## Pictures without a viewer: `scene_render`
+
+A scene is also a thing to *render*: a figure for a report, a thumbnail for a
+scene nobody has opened, a picture an agent can look at. Moorhen draws with
+WebGL and WebAssembly, so that needs a browser engine, which the server does
+not carry. The rule from run targets applies: **CCP4i2 builds the generic
+capability with a hook; the deployment registers what it has.**
+
+- **The contract.** A *scene renderer* is a local HTTP service:
+  `POST <url>/render` with `Authorization: Bearer <local session token>` and
+  `{"yaml", "project", "width", "height"}`, answering `200 image/png` or a
+  JSON `{"error"}` with another status. A deployment registers one by setting
+  `CCP4I2_SCENE_RENDERER_URL` in the server's environment.
+- **The task.** `scene_render` (`wrappers/scene_render/`, CCP4-free) takes a
+  scene and a size, asks the registered renderer, and writes the PNG as
+  `IMAGEOUT`. With no renderer registered its `validity()` says so, so the
+  Run dialog explains rather than the job failing. It is the *What next* of
+  `scene_capture`.
+- **The desktop app's renderer** (`client/main/ccp4i2-scene-renderer.ts`):
+  the app is a browser engine, so it registers a loopback service before it
+  spawns the Django server. A request opens a hidden window on the app's own
+  render page (`/ccp4i2/moorhen-page/render?project=<uuid>`, a Moorhen with
+  the project's context and nothing loaded), which publishes
+  `window.__ccp4i2Render`; the main process hands it the YAML, the page
+  applies it with the loaders every viewer uses, waits for the maps to
+  land, photographs the canvas, and the PNG goes back. One render at a time:
+  the hidden window is a whole Moorhen. The window has background
+  throttling off, or its animation frames would never fire.
+- **A server deployment** would provide the same contract from headless
+  Chrome, the way the help's screenshots are already captured; nothing in
+  CCP4i2 needs to change for that.
+
 ## Two front doors, one task
 
 - **From the viewer.** The Scenes tab has *Save to project* beside *Save*.
@@ -63,7 +102,8 @@ project does not have is accepted and fails only when applied. See below.
 2. **Reference checking.** Resolve `fileId` / `job`+`param` refs against the
    database at run time and fail the job, with the missing reference named,
    rather than let the viewer discover it.
-3. **A thumbnail.** Capture a PNG from the viewer at save time and glean it
-   as a second output, so a project scenes view can show pictures.
-4. **A project scenes view**: the files of type 41 as cards, each opening
-   Moorhen on its job.
+3. **A server-side renderer**: headless Chrome behind the same contract, for
+   deployments without the desktop app, so reports and agents get pictures
+   there too.
+4. **A project scenes view**: the files of type 41 as cards with their
+   pictures (type 43), each opening Moorhen on its job.

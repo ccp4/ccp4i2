@@ -161,6 +161,7 @@ const TASK_CATEGORIES: TaskCategory[] = [
       "coot1",
       "moorhen",
       "scene_capture",
+      "scene_render",
       "nucleofind",
       "geometry_polish",
     ],

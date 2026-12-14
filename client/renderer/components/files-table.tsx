@@ -39,6 +39,7 @@ export const fileTypeMapping: any = {
   "application/refmac-external-restraints": "RefmacRestraintsDataFile",
   "application/CCP4-scene": "SceneDataFile",
   "application/moorhen-scene": "scene_capture",
+  "image/png": "PictureDataFile",
   "application/CCP4-shelx-FA": "ShelxFADataFile",
   "application/phaser-sol": "PhaserSolDataFile",
   "chemical/x-mdl-molfile": "MDLMolDataFile",

@@ -74,6 +74,26 @@ def test_scene_is_copied_and_named_after_itself(tmp_path):
     assert '<Maps count="1"/>' in program_xml
 
 
+def test_thumbnail_travels_with_the_scene(tmp_path):
+    png = tmp_path / "view.png"
+    png.write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x00" * 16)
+    plugin, work = _plugin(tmp_path, SCENE)
+    plugin.container.inputData.THUMBIN.setFullPath(str(png))
+    assert plugin.startProcess() == plugin.SUCCEEDED
+    assert (work / "THUMBOUT.png").read_bytes() == png.read_bytes()
+    plugin.processOutputFiles()
+    assert str(plugin.container.outputData.THUMBOUT.annotation) == "MDM2 with nutlin (picture)"
+    assert "<Thumbnail>THUMBOUT.png</Thumbnail>" in (work / "program.xml").read_text(encoding="utf-8")
+
+
+def test_a_scene_without_a_thumbnail_is_whole(tmp_path):
+    plugin, work = _plugin(tmp_path, SCENE)
+    assert plugin.startProcess() == plugin.SUCCEEDED
+    plugin.processOutputFiles()
+    assert not (work / "THUMBOUT.png").exists()
+    assert "<Thumbnail>" not in (work / "program.xml").read_text(encoding="utf-8")
+
+
 def test_title_overrides_the_scene_name(tmp_path):
     plugin, _ = _plugin(tmp_path, SCENE, title="Figure 2: the pocket")
     assert plugin.startProcess() == plugin.SUCCEEDED

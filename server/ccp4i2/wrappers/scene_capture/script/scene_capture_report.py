@@ -20,6 +20,9 @@ class scene_capture_report(Report):
         title = node.findtext("Title") or name
         fold = self.addFold(label=title, brief="Scene", initiallyOpen=True)
         fold.addMoorhenLink(label="Open this scene in Moorhen", method="capturedScene")
+        thumbnail = node.findtext("Thumbnail")
+        if thumbnail:
+            fold.addFileLink(label=title, relativePath=thumbnail, fileType="image")
 
         counts = {
             key: int(node.find(key.capitalize()).get("count", "0"))

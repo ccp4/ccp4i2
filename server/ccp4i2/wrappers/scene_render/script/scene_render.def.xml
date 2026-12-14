@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='ASCII'?>
+<ccp4i2>
+    <ccp4i2_header>
+        <function>DEF</function>
+        <pluginName>scene_render</pluginName>
+    </ccp4i2_header>
+    <ccp4i2_body id="scene_render">
+        <container id="inputData">
+            <content id="SCENEIN">
+                <className>CMoorhenSceneDataFile</className>
+                <qualifiers>
+                    <allowUndefined>False</allowUndefined>
+                    <mustExist>True</mustExist>
+                    <guiLabel>Scene</guiLabel>
+                    <toolTip>The Moorhen scene to render: a saved scene job's output, or a .scene.yaml</toolTip>
+                </qualifiers>
+            </content>
+        </container>
+        <container id="controlParameters">
+            <content id="WIDTH">
+                <className>CInt</className>
+                <qualifiers>
+                    <default>1600</default>
+                    <min>200</min>
+                    <max>4096</max>
+                    <guiLabel>Width (pixels)</guiLabel>
+                </qualifiers>
+            </content>
+            <content id="HEIGHT">
+                <className>CInt</className>
+                <qualifiers>
+                    <default>1000</default>
+                    <min>200</min>
+                    <max>4096</max>
+                    <guiLabel>Height (pixels)</guiLabel>
+                </qualifiers>
+            </content>
+        </container>
+        <container id="outputData">
+            <content id="IMAGEOUT">
+                <className>CPictureDataFile</className>
+                <qualifiers>
+                    <guiLabel>Picture</guiLabel>
+                </qualifiers>
+            </content>
+        </container>
+    </ccp4i2_body>
+</ccp4i2>
