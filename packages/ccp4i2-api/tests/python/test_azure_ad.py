@@ -400,3 +400,143 @@ def test_user_email_falls_back_to_placeholder_when_no_source_available(
         mw(request)
 
     assert captured["user"].email == "user_user-sub@azuread.local"
+
+
+# ---------------------------------------------------------------------------
+# Service identities admitted by app role (ALLOWED_AZURE_AD_APP_ROLES)
+# ---------------------------------------------------------------------------
+
+
+def _service_claims(**overrides):
+    """An app-only token as Azure AD issues one to a managed identity:
+    idtyp=app, roles, and no groups or user claims at all."""
+    base = {
+        "sub": "svc00000111122223333444455556666",
+        "oid": "svc00000111122223333444455556666",
+        "idtyp": "app",
+        "roles": ["Scene.Render"],
+    }
+    base.update(overrides)
+    return base
+
+
+def _service_env(monkeypatch, roles="Scene.Render", groups="allowed-group-id-1"):
+    monkeypatch.setenv("CCP4I2_REQUIRE_AUTH", "true")
+    monkeypatch.setenv("AZURE_AD_TENANT_ID", "tenant-id")
+    monkeypatch.setenv("AZURE_AD_CLIENT_ID", "client-id")
+    if roles is None:
+        monkeypatch.delenv("ALLOWED_AZURE_AD_APP_ROLES", raising=False)
+    else:
+        monkeypatch.setenv("ALLOWED_AZURE_AD_APP_ROLES", roles)
+    if groups is None:
+        monkeypatch.delenv("ALLOWED_AZURE_AD_GROUPS", raising=False)
+    else:
+        monkeypatch.setenv("ALLOWED_AZURE_AD_GROUPS", groups)
+
+
+def _run(mw_handler, claims, method="get", path="/api/things", **extra):
+    with patch.object(azure_ad_module, "get_validator") as mock_get_v:
+        mock_v = MagicMock()
+        mock_v.validate_token.return_value = (True, claims, None)
+        mock_get_v.return_value = mock_v
+        mw = AzureADAuthMiddleware(mw_handler)
+        request = getattr(RequestFactory(), method)(
+            path, HTTP_AUTHORIZATION="Bearer token", **extra
+        )
+        return mw(request)
+
+
+@pytest.mark.django_db
+def test_service_identity_with_allowed_app_role_reads_without_group(
+    monkeypatch, captured_request
+):
+    """A managed identity's token has roles and no groups. With its role
+    admitted it passes the group gate it could never satisfy."""
+    _service_env(monkeypatch)
+    handler, captured = captured_request
+
+    response = _run(handler, _service_claims())
+
+    assert response.status_code == 200
+    assert captured["flag"] is True
+    assert captured["request"].azure_ad_app_roles == ["Scene.Render"]
+    user = captured["user"]
+    assert user.username.startswith("aad_svc00000")
+    assert user.email == "service_svc00000@azuread.local"
+
+
+@pytest.mark.django_db
+def test_service_identity_head_and_options_are_reads(monkeypatch, captured_request):
+    _service_env(monkeypatch)
+    handler, _ = captured_request
+    assert _run(handler, _service_claims(), method="head").status_code == 200
+    assert _run(handler, _service_claims(), method="options").status_code == 200
+
+
+def test_service_identity_cannot_write(monkeypatch):
+    """Admission by app role is read-only: a POST from the same token is a
+    403, not a 401 (the identity is known) and not a pass."""
+    _service_env(monkeypatch)
+    for method in ("post", "put", "patch", "delete"):
+        response = _run(lambda r: HttpResponse("ok"), _service_claims(), method=method)
+        assert response.status_code == 403, method
+        assert b"read" in response.content
+
+
+def test_service_identity_with_other_role_is_refused(monkeypatch):
+    """A role the deployment does not name gets a service-specific refusal,
+    not the group message written for people."""
+    _service_env(monkeypatch)
+    response = _run(lambda r: HttpResponse("ok"), _service_claims(roles=["Other.Role"]))
+    assert response.status_code == 403
+    assert b"application roles" in response.content
+    assert b"group" not in response.content.lower()
+
+
+def test_service_identity_without_roles_setting_faces_group_gate(monkeypatch):
+    """ALLOWED_AZURE_AD_APP_ROLES unset: an app token is treated like any
+    other and fails a group rule, as it did before this setting existed."""
+    _service_env(monkeypatch, roles=None)
+    response = _run(lambda r: HttpResponse("ok"), _service_claims())
+    assert response.status_code == 403
+
+
+@pytest.mark.django_db
+def test_service_identity_without_roles_or_groups_settings_is_admitted(
+    monkeypatch, captured_request
+):
+    """Neither setting: every valid token is admitted, app tokens included,
+    for any method. Unchanged behaviour for deployments with no rules."""
+    _service_env(monkeypatch, roles=None, groups=None)
+    handler, _ = captured_request
+    assert _run(handler, _service_claims(), method="post").status_code == 200
+
+
+def test_user_token_with_roles_still_needs_group(monkeypatch):
+    """A user token that happens to carry the admitted role is not a service
+    identity (no idtyp=app) and is still held to the group rule."""
+    _service_env(monkeypatch)
+    response = _run(
+        lambda r: HttpResponse("ok"),
+        _claims(roles=["Scene.Render"], groups=["unrelated-group-id"]),
+    )
+    assert response.status_code == 403
+
+
+@pytest.mark.django_db
+def test_user_token_in_group_is_unaffected_by_roles_setting(monkeypatch, captured_request):
+    _service_env(monkeypatch)
+    handler, captured = captured_request
+    response = _run(handler, _claims(groups=["allowed-group-id-1"]), method="post")
+    assert response.status_code == 200
+    assert captured["request"].azure_ad_app_roles is None
+    assert captured["user"].email == "alice@example.com"
+
+
+@pytest.mark.django_db
+def test_service_identity_ignores_x_user_email_header(monkeypatch, captured_request):
+    """A program must not be able to label itself as a person."""
+    _service_env(monkeypatch)
+    handler, captured = captured_request
+    _run(handler, _service_claims(), HTTP_X_USER_EMAIL="alice@example.com")
+    assert captured["user"].email == "service_svc00000@azuread.local"

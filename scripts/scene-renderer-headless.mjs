@@ -34,7 +34,10 @@
 //   --page-header-command "<cmd>" run before every render; its stdout is header lines
 // The last two exist because a deployment's tokens expire: a managed identity
 // or a token refresher writes the file (or answers the command) and a
-// five-hour gallery pass keeps working. The dev server needs none of this.
+// five-hour gallery pass keeps working. If the file cannot be read or the
+// command fails, that render fails at once with the error (the command's
+// stderr), rather than waiting out the page timeout without a credential.
+// The dev server needs none of this.
 //
 // Timing: a render answers within ~220 s at worst (120 s for the page to come
 // up, 100 s for the scene), which stays under the 240 s request limit some
@@ -85,16 +88,25 @@ function parseHeaderLines(lines) {
   return out;
 }
 
-/** The headers the render page's requests carry, gathered afresh for a render. */
+/**
+ * The headers the render page's requests carry, gathered afresh for a render.
+ * A header source that fails ends the render at once with that failure. The
+ * alternative, going on without the credential, costs the full page timeout
+ * for a page that will never load and reports a timeout instead of the cause.
+ */
 function pageHeaders() {
   const lines = [...PAGE_HEADERS];
   if (PAGE_HEADER_FILE) {
     try { lines.push(...fs.readFileSync(PAGE_HEADER_FILE, "utf-8").split("\n")); }
-    catch (e) { console.error(`page-header-file ${PAGE_HEADER_FILE}: ${e.message}`); }
+    catch (e) { throw new Error(`page-header-file ${PAGE_HEADER_FILE}: ${e.message}`); }
   }
   if (PAGE_HEADER_COMMAND) {
-    try { lines.push(...execSync(PAGE_HEADER_COMMAND, { encoding: "utf-8", timeout: 30_000 }).split("\n")); }
-    catch (e) { console.error(`page-header-command failed: ${e.message}`); }
+    try {
+      lines.push(...execSync(PAGE_HEADER_COMMAND, { encoding: "utf-8", timeout: 30_000, stdio: ["ignore", "pipe", "pipe"] }).split("\n"));
+    } catch (e) {
+      const stderr = String(e.stderr || "").trim();
+      throw new Error(`page-header-command failed: ${stderr || e.message}`);
+    }
   }
   return parseHeaderLines(lines);
 }
@@ -144,6 +156,7 @@ async function connect(wsUrl) {
 const browser = await connect((await (await fetch(`http://127.0.0.1:${devtoolsPort}/json/version`)).json()).webSocketDebuggerUrl);
 
 async function renderInTab({ yaml, project, width, height }) {
+  const headers = pageHeaders(); // before a tab exists: no credential, no render
   const { targetId } = (await browser.send("Target.createTarget", { url: "about:blank" })).result;
   const target = (await (await fetch(`http://127.0.0.1:${devtoolsPort}/json/list`)).json())
     .find((t) => t.id === targetId);
@@ -152,7 +165,6 @@ async function renderInTab({ yaml, project, width, height }) {
     await page.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
     await page.send("Page.enable");
     await page.send("Runtime.enable");
-    const headers = pageHeaders();
     if (Object.keys(headers).length) {
       await page.send("Network.enable");
       await page.send("Network.setExtraHTTPHeaders", { headers });

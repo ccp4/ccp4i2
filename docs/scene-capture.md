@@ -93,7 +93,15 @@ capability with a hook; the deployment registers what it has.**
   credential as `--page-header "Name: value"` (repeatable), `--page-header-file`
   or `--page-header-command`, the last two re-read before every render so a
   token that expires hourly, a managed identity's for instance, keeps a
-  five-hour gallery pass alive.
+  five-hour gallery pass alive. A header file that cannot be read or a
+  command that fails ends that render at once with the error, rather than
+  waiting out the page timeout without a credential.
+- **A managed identity gets in by app role, not group.** Its token is
+  app-only (`idtyp: app`) with `roles` and no `groups`, and a Microsoft 365
+  group cannot contain a service principal, so the group rule can never admit
+  it. `ccp4i2-api` 0.8.0 adds `ALLOWED_AZURE_AD_APP_ROLES`: an app token
+  carrying one of those roles is admitted without the group check, for GET,
+  HEAD and OPTIONS only. The render page only reads, so that is enough.
 - **The render page lives outside the login gate** (`app/ccp4i2/render`, with
   its own provider layout and no `RequireAuth`), because a headless browser
   cannot complete an interactive login; the Next middleware admits it with a

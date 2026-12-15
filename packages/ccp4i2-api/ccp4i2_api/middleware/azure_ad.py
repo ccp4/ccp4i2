@@ -11,6 +11,14 @@ Configuration environment variables:
 - CCP4I2_REQUIRE_AUTH: Set to "true" to enable authentication (default: false)
 - AZURE_AD_TENANT_ID: Your Azure AD tenant ID
 - AZURE_AD_CLIENT_ID: Your Azure AD app registration client ID
+- ALLOWED_AZURE_AD_GROUPS: comma-separated group ids; a user token must carry
+  one of them in its "groups" claim (unset: any valid token is admitted)
+- ALLOWED_AZURE_AD_APP_ROLES: comma-separated app role values; an app-only
+  token ("idtyp": "app", a managed identity or service principal) carrying
+  one of them in "roles" is admitted without the group check, for safe
+  methods only (GET, HEAD, OPTIONS). Unset: app tokens face the group check
+  like any other, which they fail whenever groups are required, because a
+  service principal cannot belong to a Microsoft 365 group.
 
 The middleware validates:
 - Token signature (using Azure AD's public keys)
@@ -144,6 +152,23 @@ class AzureADTokenValidator:
         except Exception as e:
             logger.exception("Unexpected error validating token")
             return False, None, f"Token validation error: {e}"
+
+
+# The request methods a service identity admitted by app role may use. Such an
+# identity reads on behalf of a program (the scene renderer fetching a scene's
+# files); nothing it does should write.
+SAFE_METHODS = ("GET", "HEAD", "OPTIONS")
+
+
+def _csv_env(name: str) -> list:
+    return [v.strip() for v in os.environ.get(name, "").split(",") if v.strip()]
+
+
+def is_app_token(claims: dict) -> bool:
+    """True for an app-only token: issued to a service principal or managed
+    identity with no user signed in. Azure AD marks these ``"idtyp": "app"``
+    (an optional claim the app registration must emit)."""
+    return claims.get("idtyp") == "app"
 
 
 # Singleton validator instance
@@ -280,13 +305,74 @@ class AzureADAuthMiddleware(BaseAuthMiddleware):
         azure_ad_sub = claims.get("sub")
         request.azure_ad_user_id = azure_ad_sub
 
-        # Groups / Teams membership authorization.
-        self._enforce_group_membership(claims, azure_ad_sub)
-
-        email = self._extract_email(claims, request, azure_ad_sub)
+        # Authorization. A service identity admitted by app role skips the
+        # group check (it cannot pass one); everything else is a user and
+        # faces the groups rule as before.
+        app_roles = self._admitted_app_roles(claims, azure_ad_sub, request)
+        request.azure_ad_app_roles = app_roles
+        if app_roles is None:
+            self._enforce_group_membership(claims, azure_ad_sub)
+            email = self._extract_email(claims, request, azure_ad_sub)
+        else:
+            email = self._service_email(claims, azure_ad_sub)
         request.azure_ad_email = email
 
         return self._get_or_create_user(claims, azure_ad_sub, email)
+
+    @staticmethod
+    def _admitted_app_roles(claims: dict, azure_ad_sub: str, request: HttpRequest):
+        """Admit a service identity by app role, or say this is not one.
+
+        Returns the app roles the token shares with
+        ``ALLOWED_AZURE_AD_APP_ROLES`` when the token is app-only
+        (``"idtyp": "app"``) and that setting names at least one of its
+        roles; the caller then skips the group check. Returns None when the
+        token is a user's, or when no app roles are configured, so the
+        token takes the ordinary path. Raises ``AuthorizationFailed`` for an
+        app token whose roles the deployment does not admit, and for an
+        admitted one using a method that is not a read.
+
+        A managed identity's token carries ``roles`` and no ``groups``, and
+        a Microsoft 365 group cannot contain a service principal, so a
+        group rule can never admit it: the app role is the only gate it
+        can pass. User tokens never reach this path, even when they carry
+        roles of their own.
+        """
+        if not is_app_token(claims):
+            return None
+        allowed = _csv_env("ALLOWED_AZURE_AD_APP_ROLES")
+        if not allowed:
+            logger.debug("App role authorization not configured (ALLOWED_AZURE_AD_APP_ROLES not set)")
+            return None
+        roles = claims.get("roles") or []
+        admitted = [r for r in roles if r in allowed]
+        if not admitted:
+            logger.warning(
+                f"Access denied for service identity {azure_ad_sub[:8]}... - "
+                f"app roles {roles} include none of {allowed}"
+            )
+            raise AuthorizationFailed(
+                "This service identity carries none of the application roles "
+                "this deployment admits."
+            )
+        if request.method not in SAFE_METHODS:
+            logger.warning(
+                f"Service identity {azure_ad_sub[:8]}... refused {request.method} "
+                f"{request.path}: app-role access is read-only"
+            )
+            raise AuthorizationFailed(
+                "A service identity admitted by application role may only read "
+                f"({', '.join(SAFE_METHODS)})."
+            )
+        logger.info(f"Service identity {azure_ad_sub[:8]}... authorized via app role(s) {admitted}")
+        return admitted
+
+    @staticmethod
+    def _service_email(claims: dict, azure_ad_sub: str) -> str:
+        """A display address for a service identity. The X-User-Email header
+        is not consulted: a program must not be able to label itself as a
+        person. The placeholder says what it is."""
+        return claims.get("email") or f"service_{azure_ad_sub[:8]}@azuread.local"
 
     # --- helper extractions kept private ------------------------------------
 
