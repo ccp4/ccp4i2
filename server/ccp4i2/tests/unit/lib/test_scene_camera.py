@@ -7,10 +7,12 @@ import pytest
 
 from ccp4i2.lib.utils.scene_camera import (
     GALLERY_ZOOM,
+    ZOOM_RANGE,
     camera_rows,
     ligand_view,
     principal_axes,
     rotation_to_quaternion,
+    zoom_for_extent,
 )
 
 
@@ -51,7 +53,7 @@ def test_view_looks_at_the_ligand_from_the_open_side():
     protein_above = [[x, y, 5.0 + z] for x, y, z in ring(n=30, radius=4.0)]   # all on +z
     view = ligand_view(lig, protein_above)
     assert view["origin"] == pytest.approx([0, 0, 0], abs=1e-9)   # the negative of the centroid
-    assert view["zoom"] == GALLERY_ZOOM
+    assert view["zoom"] == pytest.approx(zoom_for_extent(4.0))   # a ring 4 A across
     # Camera on the -z side looking along +z: the world's +z goes to the
     # camera's -z, i.e. the rotation maps (0,0,1) to (0,0,-1).
     q = np.array(view["quat"])
@@ -80,6 +82,14 @@ def test_the_longest_axis_option_looks_end_on():
     x, y, z, w = view["quat"]
     rot_x = np.array([1 - 2 * (y * y + z * z), 2 * (x * y + z * w), 2 * (x * z - y * w)])
     assert abs(abs(rot_x[2]) - 1.0) < 1e-4                     # world x goes along the camera's z
+
+
+def test_zoom_follows_the_ligand_size():
+    assert zoom_for_extent(12.0) == pytest.approx(GALLERY_ZOOM)
+    assert zoom_for_extent(6.0) == pytest.approx(GALLERY_ZOOM / 2)
+    assert zoom_for_extent(0.0) == ZOOM_RANGE[0]          # a lone atom: the floor
+    assert zoom_for_extent(100.0) == ZOOM_RANGE[1]        # a peptide: the ceiling
+    assert ligand_view(ring(), zoom=0.3)["zoom"] == 0.3   # an explicit zoom is kept
 
 
 def test_a_single_atom_still_gives_a_view():

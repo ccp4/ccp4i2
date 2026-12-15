@@ -23,6 +23,8 @@ import { useRouter } from "next/navigation";
 export const PICTURE_COLUMN_WIDTH = 136;
 const PICTURE_WIDTH = 128;
 const PICTURE_HEIGHT = 96;
+/** The hover preview: the rendered picture near its own size. */
+const PREVIEW_WIDTH = 480;
 
 const urlCache = new Map<number, Promise<string>>();
 
@@ -85,10 +87,20 @@ export function SitePictureCell({ project, site, campaignId }: SitePictureCellPr
           No picture yet: run the campaign gallery.
         </Typography>
       )}
+      {url && (
+        // The picture at a size the eye can judge, on hover; the click still
+        // opens Moorhen. Triage by eye should not need a click per tile.
+        <Box component="img" src={url} alt="" sx={{ display: "block", mt: 1, width: PREVIEW_WIDTH, borderRadius: 1 }} />
+      )}
     </Box>
   );
   return (
-    <Tooltip title={title}>
+    <Tooltip
+      title={title}
+      placement="left"
+      enterDelay={300}
+      slotProps={{ tooltip: { sx: { maxWidth: PREVIEW_WIDTH + 24 } } }}
+    >
       <Box
         role={href ? "link" : undefined}
         aria-label={lines.join(". ")}
@@ -111,8 +123,14 @@ export function SitePictureCell({ project, site, campaignId }: SitePictureCellPr
         {url ? (
           <img src={url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         ) : (
-          <Typography variant="caption" color="text.secondary">
-            {kind === "filled" ? (fileId ? "…" : "no picture") : kind === "mismatch" ? "–" : ""}
+          <Typography variant="caption" color="text.secondary" sx={{ textAlign: "center", px: 0.5 }}>
+            {kind === "filled"
+              ? fileId
+                ? "…"
+                : "no picture yet"
+              : kind === "mismatch"
+                ? "other frame"
+                : "no event"}
           </Typography>
         )}
         {verdict && (
