@@ -10,9 +10,11 @@ import pytest
 
 from ccp4i2.core.tasks import get_plugin_class
 from ccp4i2.wrappers.scene_render.script.scene_render import (
+    DESKTOP_TOKEN_ENV,
     RENDERER_URL_ENV,
     TOKEN_ENV,
     render_scene,
+    renderer_token,
     renderer_url,
 )
 
@@ -91,6 +93,16 @@ def test_renders_through_the_registered_renderer(tmp_path, monkeypatch, renderer
     assert request["auth"] == "Bearer s3cret"
     assert request["body"]["yaml"] == SCENE
     assert request["body"]["width"] == 800 and request["body"]["height"] == 1000
+
+
+def test_the_token_is_its_own_variable_with_the_desktop_as_fallback(monkeypatch):
+    monkeypatch.delenv(TOKEN_ENV, raising=False)
+    monkeypatch.delenv(DESKTOP_TOKEN_ENV, raising=False)
+    assert renderer_token() is None
+    monkeypatch.setenv(DESKTOP_TOKEN_ENV, "desktop")       # the desktop app sets both; this is the fallback
+    assert renderer_token() == "desktop"
+    monkeypatch.setenv(TOKEN_ENV, "server-secret")         # a server deployment sets only this one
+    assert renderer_token() == "server-secret"
 
 
 def test_no_renderer_blocks_at_validation_and_fails_at_run(tmp_path, monkeypatch):

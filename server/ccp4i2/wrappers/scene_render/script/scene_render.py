@@ -6,9 +6,15 @@ registers it as the **scene renderer**, a local HTTP service that takes a
 scene and returns a PNG:
 
     POST <CCP4I2_SCENE_RENDERER_URL>/render
-    Authorization: Bearer <CCP4I2_LOCAL_SESSION_TOKEN>   (when the deployment has one)
+    Authorization: Bearer <CCP4I2_SCENE_RENDERER_TOKEN>   (when the deployment sets one)
     {"yaml": "<the scene>", "project": "<project uuid>", "width": 1600, "height": 1000}
     -> 200 image/png, or a JSON body {"error": "..."} with a non-200 status
+
+The token is its own variable. The desktop's CCP4I2_LOCAL_SESSION_TOKEN is
+also the desktop *marker* (settings, preferences, the parent watchdog all
+switch on it), so a server deployment must never set it; the desktop app
+sets both to the same value, and the task falls back to the local token
+only when no renderer token is given.
 
 The desktop app provides one (client/main/ccp4i2-scene-renderer.ts: a hidden
 window on the app's own viewer page). A server deployment would provide the
@@ -33,7 +39,8 @@ from ccp4i2.core.CCP4PluginScript import CPluginScript
 logger = logging.getLogger(f"ccp4i2:{__name__}")
 
 RENDERER_URL_ENV = "CCP4I2_SCENE_RENDERER_URL"
-TOKEN_ENV = "CCP4I2_LOCAL_SESSION_TOKEN"
+TOKEN_ENV = "CCP4I2_SCENE_RENDERER_TOKEN"
+DESKTOP_TOKEN_ENV = "CCP4I2_LOCAL_SESSION_TOKEN"
 RENDER_TIMEOUT_S = 300
 
 NO_RENDERER = (
@@ -46,6 +53,12 @@ NO_RENDERER = (
 def renderer_url():
     """Where the deployment's scene renderer listens, or '' when none is registered."""
     return os.environ.get(RENDERER_URL_ENV, "").strip().rstrip("/")
+
+
+def renderer_token():
+    """The bearer token the renderer expects: the dedicated variable, else
+    the desktop's per-launch token (the desktop app sets both), else None."""
+    return os.environ.get(TOKEN_ENV) or os.environ.get(DESKTOP_TOKEN_ENV) or None
 
 
 def render_scene(url, yaml_text, *, project="", width=1600, height=1000, token=None, timeout=RENDER_TIMEOUT_S):
@@ -117,7 +130,7 @@ class scene_render(CPluginScript):
         project = str(getattr(self, "_dbProjectId", "") or "")
         try:
             png = render_scene(url, yaml_text, project=project, width=width, height=height,
-                               token=os.environ.get(TOKEN_ENV))
+                               token=renderer_token())
         except RuntimeError as exc:
             self.appendErrorReport(203, str(exc), severity=SEVERITY_ERROR)
             return CPluginScript.FAILED
