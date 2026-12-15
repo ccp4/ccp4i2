@@ -32,6 +32,16 @@
                     <guiLabel>At most this many events (0 for all)</guiLabel>
                 </qualifiers>
             </content>
+            <content id="CONCURRENCY">
+                <className>CInt</className>
+                <qualifiers>
+                    <default>0</default>
+                    <min>0</min>
+                    <max>32</max>
+                    <guiLabel>Renders in flight at once (0: the deployment's setting, else one)</guiLabel>
+                    <toolTip>One per renderer replica. The deployment's default is CCP4I2_SCENE_RENDERER_CONCURRENCY.</toolTip>
+                </qualifiers>
+            </content>
             <content id="WIDTH">
                 <className>CInt</className>
                 <qualifiers>

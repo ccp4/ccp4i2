@@ -78,3 +78,70 @@ def test_gallery_scene_shape():
     assert scene["maps"] == [{"name": "Event 3 map", "file": "event3_map", "radius": pandda_scene.GALLERY_MAP_RADIUS,
                               "colour": pandda_scene.EVENT_MAP_COLOUR, "visible": True, "contourLevel": 0.5}]
     assert scene["view"]["zoom"] == 0.25 and scene["activeMap"] == "Event 3 map"
+
+
+# ---- the pass itself: several renders in flight, each outcome finished in turn ----
+
+from ccp4i2.wrappers.scene_gallery.script.scene_gallery import MAX_CONCURRENCY, concurrency_for, run_pipelined
+
+
+def test_concurrency_prefers_the_job_then_the_deployment_then_one():
+    assert concurrency_for(4, {}) == 4
+    assert concurrency_for(0, {"CCP4I2_SCENE_RENDERER_CONCURRENCY": "3"}) == 3
+    assert concurrency_for(0, {}) == 1
+    assert concurrency_for(0, {"CCP4I2_SCENE_RENDERER_CONCURRENCY": "many"}) == 1
+    assert concurrency_for(999, {}) == MAX_CONCURRENCY
+
+
+def test_pipelined_pass_renders_concurrently_and_finishes_every_item():
+    import threading
+    import time
+
+    items = list(range(12))
+    peak = {"now": 0, "max": 0}
+    lock = threading.Lock()
+    finished = []
+
+    def prepare(i):
+        if i == 5:
+            raise RuntimeError("no receipt")
+        return {"i": i}
+
+    def render(payload):
+        with lock:
+            peak["now"] += 1
+            peak["max"] = max(peak["max"], peak["now"])
+        time.sleep(0.02)
+        with lock:
+            peak["now"] -= 1
+        if payload["i"] == 7:
+            raise RuntimeError("renderer said no")
+        return b"png%d" % payload["i"]
+
+    def finish(item, result, error):
+        finished.append((item, result, str(error) if error else None))
+
+    run_pipelined(items, prepare, render, finish, workers=4)
+
+    assert sorted(f[0] for f in finished) == items                 # every item finished exactly once
+    by_item = {f[0]: f for f in finished}
+    assert by_item[5] == (5, None, "no receipt")                   # a prepare failure reaches finish
+    assert by_item[7] == (7, None, "renderer said no")             # so does a render failure
+    assert by_item[3][1] == b"png3"
+    assert peak["max"] > 1                                         # renders did overlap
+
+
+def test_pipelined_pass_with_one_worker_keeps_order():
+    finished = []
+    run_pipelined([3, 1, 2], lambda i: i, lambda i: i * 10, lambda i, r, e: finished.append((i, r)), workers=1)
+    assert finished == [(3, 30), (1, 10), (2, 20)]
+
+
+def test_pipelined_pass_finishes_on_the_calling_thread():
+    import threading
+
+    main = threading.get_ident()
+    seen = []
+    run_pipelined([1, 2, 3], lambda i: i, lambda i: threading.get_ident(), lambda i, r, e: seen.append((threading.get_ident(), r)), workers=3)
+    assert all(fin == main for fin, _ in seen)                     # finish: here, where the ORM lives
+    assert any(rendered != main for _, rendered in seen)           # render: elsewhere

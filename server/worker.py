@@ -178,7 +178,9 @@ def process_job(job_data, receiver=None, msg=None):
                 # Successfully completed jobs are already marked as FINISHED by the run_job command
                 return True
             elif result.get("status") == "failed":
-                update_job_status(job_uuid, "FAILED")
+                # The reason goes into the job's own diagnostics: a job the
+                # worker killed never got to write any.
+                update_job_status(job_uuid, "FAILED", message=result.get("error"))
                 return False
             else:
                 logger.warning("Unknown result status: %s", result.get("status"))
@@ -228,6 +230,37 @@ def process_job(job_data, receiver=None, msg=None):
             lock_thread.join()
 
 
+# How long a job may run before the worker stops it. The limit used to be a
+# literal hour, which a gallery pass over a few hundred events exceeds, and
+# the job was killed with nothing in its own record to say so. The deployment
+# sets CCP4I2_JOB_TIMEOUT_S; 0 or a negative number means no limit.
+DEFAULT_JOB_TIMEOUT_S = 3600
+
+
+def job_timeout_seconds(env=None):
+    """The job limit in seconds from CCP4I2_JOB_TIMEOUT_S, or None for no
+    limit. Unset: the default. Unreadable: the default, with a log line."""
+    env = os.environ if env is None else env
+    raw = (env.get("CCP4I2_JOB_TIMEOUT_S") or "").strip()
+    if not raw:
+        return DEFAULT_JOB_TIMEOUT_S
+    try:
+        value = float(raw)
+    except ValueError:
+        logger.error("CCP4I2_JOB_TIMEOUT_S=%r is not a number; using %s s", raw, DEFAULT_JOB_TIMEOUT_S)
+        return DEFAULT_JOB_TIMEOUT_S
+    return None if value <= 0 else value
+
+
+def timeout_message(limit_seconds):
+    """What the job's diagnostics say when the worker stopped it."""
+    return (
+        "The worker stopped this job after %d s, its limit (CCP4I2_JOB_TIMEOUT_S). "
+        "Outputs it had registered before then are kept; give the worker a longer "
+        "limit, or run a smaller pass." % int(limit_seconds)
+    )
+
+
 def run_ccp4_analysis(parameters):
     """Run CCP4 analysis using the configured Python executable"""
     import subprocess
@@ -257,13 +290,15 @@ def run_ccp4_analysis(parameters):
     env = get_subprocess_env()
     logger.info("PYTHONPATH passed to subprocess: %s", env.get("PYTHONPATH", ""))
 
+    limit = job_timeout_seconds()
+    logger.info("Job time limit: %s", "none" if limit is None else "%d s" % limit)
     try:
         # Run the command with environment including container packages
         result = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
-            timeout=3600,  # 1 hour timeout
+            timeout=limit,
             cwd="/usr/src/app",
             check=False,  # We handle return codes manually
             env=env,
@@ -302,7 +337,7 @@ def run_ccp4_analysis(parameters):
             }
 
     except subprocess.TimeoutExpired:
-        error_msg = "CCP4 analysis timed out after 1 hour"
+        error_msg = timeout_message(limit)
         logger.error(error_msg)
         return {"status": "failed", "error": error_msg}
 
@@ -697,8 +732,10 @@ def update_staged_upload_status(upload_id, status, error_message=None):
         return False
 
 
-def update_job_status(job_uuid, status, result=None):
-    """Update job status using the set_job_status management command"""
+def update_job_status(job_uuid, status, result=None, message=None):
+    """Update job status using the set_job_status management command.
+    ``message``, when given, is recorded in the job's diagnostic.xml so the
+    job panel can say why the worker failed it."""
 
     import subprocess
 
@@ -720,6 +757,8 @@ def update_job_status(job_uuid, status, result=None):
         "-s",
         status.upper(),  # Status should be uppercase for the command
     ]
+    if message:
+        cmd += ["--message", str(message)]
 
     logger.info("Executing status update command: %s", " ".join(cmd))
 

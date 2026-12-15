@@ -447,3 +447,33 @@ def write_diagnostic_xml(report: "CErrorReport", directory) -> Optional[str]:
     except Exception as err:
         logging.getLogger(__name__).warning(f"Failed to write diagnostic.xml: {err}")
         return None
+
+
+def append_diagnostic_xml(report: "CErrorReport", directory) -> Optional[str]:
+    """Add *report*'s entries to the ``diagnostic.xml`` in *directory*,
+    writing a new one when there is none.
+
+    For a cause that arrives after the job has written its own file, or
+    instead of it: the worker stopping a job at its time limit, say. The
+    existing entries are kept, so a subjob's reasons are not lost under the
+    worker's. Never raises.
+
+    Returns:
+        The path written, or None if it could not be written.
+    """
+    import logging
+
+    path = os.path.join(str(directory), "diagnostic.xml")
+    if not os.path.isfile(path):
+        return write_diagnostic_xml(report, directory)
+    try:
+        root = ET.parse(path).getroot()
+        for entry in report.getEtree():
+            root.append(entry)
+        ET.indent(root, space="\t", level=0)
+        with open(path, "wb") as f:
+            f.write(ET.tostring(root, encoding="utf-8"))
+        return path
+    except Exception as err:
+        logging.getLogger(__name__).warning(f"Failed to append to diagnostic.xml: {err}")
+        return write_diagnostic_xml(report, directory)
