@@ -11,7 +11,7 @@
  *     {"yaml": "...", "project": "<project uuid>", "width": 1600, "height": 1000}
  *
  * by opening a hidden window on the app's own render page
- * (``/ccp4i2/moorhen-page/render``), applying the scene there with the same
+ * (``/ccp4i2/render``), applying the scene there with the same
  * loaders every viewer uses, and reading the picture back. One render at a
  * time: the page is a whole Moorhen, and two of them would fight for the GPU.
  *
@@ -27,6 +27,10 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export const SCENE_RENDERER_URL_ENV = "CCP4I2_SCENE_RENDERER_URL";
+/** The token the task sends; the desktop uses its per-launch session token.
+ *  A separate variable because the session token is also the desktop
+ *  marker, which a server deployment must never set. */
+export const SCENE_RENDERER_TOKEN_ENV = "CCP4I2_SCENE_RENDERER_TOKEN";
 
 /** How long a page gets to come up and to apply a scene. Moorhen's
  *  WebAssembly takes tens of seconds on a cold start. */
@@ -84,7 +88,7 @@ export async function renderSceneInWindow(
   });
   try {
     const project = request.project ? `?project=${encodeURIComponent(request.project)}` : "";
-    await win.loadURL(`${options.nextUrl()}/ccp4i2/moorhen-page/render${project}`);
+    await win.loadURL(`${options.nextUrl()}/ccp4i2/render${project}`);
     const started = Date.now();
     for (;;) {
       const ready = await win.webContents
@@ -164,11 +168,13 @@ export async function installSceneRenderer(options: SceneRendererOptions): Promi
   const port = typeof address === "object" && address ? address.port : 0;
   const url = `http://127.0.0.1:${port}`;
   process.env[SCENE_RENDERER_URL_ENV] = url;
+  process.env[SCENE_RENDERER_TOKEN_ENV] = options.token;
   console.log(`Scene renderer listening on ${url}`);
   return {
     url,
     close: () => {
       delete process.env[SCENE_RENDERER_URL_ENV];
+      delete process.env[SCENE_RENDERER_TOKEN_ENV];
       server.close();
     },
   };

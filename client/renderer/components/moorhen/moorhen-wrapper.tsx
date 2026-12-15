@@ -66,7 +66,7 @@ export interface MoorhenWrapperProps {
   /** A scene the job builds on request (a report link): called once Coot is
    *  ready, and what it returns applied. */
   sceneSource?: SceneSource | null;
-  /** For the render page (app/.../moorhen-page/render): called once Coot is
+  /** For the render page (app/ccp4i2/render): called once Coot is
    *  ready, with a handle to apply a scene and photograph the view. */
   onViewerReady?: (viewer: RenderViewerApi) => void;
   /** Keep the CCP4i2 side panel closed on mount (the render page). */

@@ -53,6 +53,8 @@ const AUTH_EXEMPT_PATHS = [
 // Listing the no-slash prefix matches both `/runs` and `/runs/2` (or any
 // deeper sub-path), which is what we want.
 const BEARER_AUTH_PATHS = [
+  "/ccp4i2/render", // The scene render page, driven by a headless renderer that
+                    // injects a bearer for a service identity (no login flow).
   "/api/proxy/ccp4i2", // CCP4i2 API proxy - validates Bearer token in route handler
   "/api/proxy/compounds", // Compounds API proxy - validates Bearer token in route handler
   "/api/proxy/pandda/runs", // PanDDA run-lifecycle proxy (POST trigger, GET poll, cancel).
@@ -119,7 +121,7 @@ export function middleware(request: NextRequest) {
   }
 
   // Full cross-origin isolation for Moorhen pages (SharedArrayBuffer support)
-  if (pathname.startsWith("/ccp4i2/moorhen-page")) {
+  if (pathname.startsWith("/ccp4i2/moorhen-page") || pathname.startsWith("/ccp4i2/render")) {
     const response = NextResponse.next();
     response.headers.set("Cross-Origin-Opener-Policy", "same-origin");
     response.headers.set("Cross-Origin-Embedder-Policy", "require-corp");

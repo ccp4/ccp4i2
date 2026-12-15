@@ -30,8 +30,8 @@ from ccp4i2.lib.utils.scene_camera import GALLERY_ZOOM, ligand_view
 from ccp4i2.wrappers.pandda_events.script import pandda_scene
 from ccp4i2.wrappers.scene_render.script.scene_render import (
     NO_RENDERER,
-    TOKEN_ENV,
     render_scene,
+    renderer_token,
     renderer_url,
 )
 
@@ -151,7 +151,7 @@ class scene_gallery(CPluginScript):
         out = self.container.outputData.PICTURES
         self._pictures: List[Dict] = []
         self._failures: List[str] = []
-        token = os.environ.get(TOKEN_ENV)
+        token = renderer_token()
         for row in todo:
             ev = row["event"]
             dataset = ev.project.name if not ev.dtag or ev.dtag == ev.project.name else f"{ev.project.name} {ev.dtag}"

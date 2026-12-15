@@ -2,15 +2,19 @@
 // A scene renderer for deployments without the desktop app: a scene in, a
 // PNG out, from headless Chrome on the app's own render page.
 //
-//   node scripts/scene-renderer-headless.mjs --base http://localhost:3420 [--port 3422]
-//        [--token <secret>] [--page-header "Authorization: Bearer <...>"] [--chrome <path>]
+//   node scripts/scene-renderer-headless.mjs --base http://localhost:3420
+//        [--host 127.0.0.1] [--port 3422] [--token <secret>]
+//        [--page-header "Name: value"]...  [--page-header-file <path>]
+//        [--page-header-command "<command printing header lines>"]
+//        [--chrome <path>]
 //
 // Implements the scene-renderer contract the scene_render task speaks
 // (docs/scene-capture.md): POST /render with {"yaml", "project", "width",
 // "height"}, answered with image/png, or a JSON {"error"} with another
-// status. Register it with the server by setting CCP4I2_SCENE_RENDERER_URL to
-// this service's URL before the server starts; with --token, the task's
-// CCP4I2_LOCAL_SESSION_TOKEN must match.
+// status; GET /health. Register it with the server by setting
+// CCP4I2_SCENE_RENDERER_URL to this service's URL before the server starts.
+// With a token (--token, or CCP4I2_SCENE_RENDERER_TOKEN in the environment)
+// callers must send it as a bearer; the task reads the same variable.
 //
 // The desktop app has its own implementation of the same contract
 // (client/main/ccp4i2-scene-renderer.ts: a hidden Electron window). This one
@@ -18,12 +22,26 @@
 // server deployment, CI. It is Moorhen in a browser with no display, so a
 // render takes tens of seconds on a software GPU and renders are serialised.
 //
-// Authentication to the APP (as opposed to this service) is the deployment's
-// business: pass --page-header to add a header to every request the render
-// page makes, for a deployment whose API needs one. The dev server needs none.
+// Listening: --host 127.0.0.1 by default. A service in its own container
+// listens on 0.0.0.0 and relies on the network (and the token) to decide who
+// may ask.
+//
+// Authentication to the APP, as opposed to this service, is the deployment's
+// business. The render page lives outside the app's login gate
+// (/ccp4i2/render) and its API calls carry whatever headers you give here:
+//   --page-header "Authorization: Bearer <token>"   fixed for the service's life
+//   --page-header-file <path>     one "Name: value" per line, re-read before every render
+//   --page-header-command "<cmd>" run before every render; its stdout is header lines
+// The last two exist because a deployment's tokens expire: a managed identity
+// or a token refresher writes the file (or answers the command) and a
+// five-hour gallery pass keeps working. The dev server needs none of this.
+//
+// Timing: a render answers within ~220 s at worst (120 s for the page to come
+// up, 100 s for the scene), which stays under the 240 s request limit some
+// ingresses impose. The scene_render task waits 300 s.
 //
 // Needs Node 22+ (global fetch and WebSocket) and Google Chrome.
-import { spawn } from "node:child_process";
+import { execSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
@@ -34,15 +52,20 @@ const opt = (name, fallback) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : fallback;
 };
+const opts = (name) => args.flatMap((a, i) => (a === name && args[i + 1] != null ? [args[i + 1]] : []));
 const BASE = opt("--base", "http://localhost:3420").replace(/\/$/, "");
+const HOST = opt("--host", "127.0.0.1");
 const PORT = Number(opt("--port", "3422"));
-const TOKEN = opt("--token", process.env.CCP4I2_LOCAL_SESSION_TOKEN || "");
-const PAGE_HEADER = opt("--page-header", "");
+const TOKEN = opt("--token", process.env.CCP4I2_SCENE_RENDERER_TOKEN || "");
+const PAGE_HEADERS = opts("--page-header");
+const PAGE_HEADER_FILE = opt("--page-header-file", "");
+const PAGE_HEADER_COMMAND = opt("--page-header-command", "");
 const CHROME =
   opt("--chrome", process.env.CHROME) ||
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const READY_TIMEOUT_MS = 180_000;
-const RENDER_TIMEOUT_MS = 240_000;
+const READY_TIMEOUT_MS = 120_000;
+const RENDER_TIMEOUT_MS = 100_000;
+const RENDER_PATH = "/ccp4i2/render";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const clamp = (v, fallback, min = 200, max = 4096) => {
@@ -50,12 +73,38 @@ const clamp = (v, fallback, min = 200, max = 4096) => {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : fallback;
 };
 
+/** "Name: value" lines -> an object; blank lines and malformed ones skipped. */
+function parseHeaderLines(lines) {
+  const out = {};
+  for (const raw of lines) {
+    const line = String(raw).trim();
+    const i = line.indexOf(":");
+    if (i <= 0) continue;
+    out[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  return out;
+}
+
+/** The headers the render page's requests carry, gathered afresh for a render. */
+function pageHeaders() {
+  const lines = [...PAGE_HEADERS];
+  if (PAGE_HEADER_FILE) {
+    try { lines.push(...fs.readFileSync(PAGE_HEADER_FILE, "utf-8").split("\n")); }
+    catch (e) { console.error(`page-header-file ${PAGE_HEADER_FILE}: ${e.message}`); }
+  }
+  if (PAGE_HEADER_COMMAND) {
+    try { lines.push(...execSync(PAGE_HEADER_COMMAND, { encoding: "utf-8", timeout: 30_000 }).split("\n")); }
+    catch (e) { console.error(`page-header-command failed: ${e.message}`); }
+  }
+  return parseHeaderLines(lines);
+}
+
 // ---- one Chrome, a fresh tab per render ---------------------------------------
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "scene-renderer-chrome-"));
 const chrome = spawn(CHROME, [
   "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
   "--hide-scrollbars", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
-  "--ignore-gpu-blocklist", "about:blank",
+  "--ignore-gpu-blocklist", "--no-sandbox", "about:blank",
 ], { stdio: "ignore" });
 let devtoolsPort;
 for (let i = 0; i < 100 && !devtoolsPort; i++) {
@@ -103,13 +152,13 @@ async function renderInTab({ yaml, project, width, height }) {
     await page.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
     await page.send("Page.enable");
     await page.send("Runtime.enable");
-    if (PAGE_HEADER) {
-      const [name, ...rest] = PAGE_HEADER.split(":");
+    const headers = pageHeaders();
+    if (Object.keys(headers).length) {
       await page.send("Network.enable");
-      await page.send("Network.setExtraHTTPHeaders", { headers: { [name.trim()]: rest.join(":").trim() } });
+      await page.send("Network.setExtraHTTPHeaders", { headers });
     }
     const query = project ? `?project=${encodeURIComponent(project)}` : "";
-    await page.send("Page.navigate", { url: `${BASE}/ccp4i2/moorhen-page/render${query}` });
+    await page.send("Page.navigate", { url: `${BASE}${RENDER_PATH}${query}` });
     const started = Date.now();
     for (;;) {
       const ready = await page.evaluate("Boolean(window.__ccp4i2Render && window.__ccp4i2Render.ready)").catch(() => false);
@@ -141,7 +190,9 @@ const server = http.createServer((req, res) => {
     res.end(body);
   };
   const fail = (status, error) => reply(status, JSON.stringify({ error }), "application/json");
-  if (req.method === "GET" && req.url === "/health") return reply(200, JSON.stringify({ ok: true, base: BASE }), "application/json");
+  if (req.method === "GET" && req.url === "/health") {
+    return reply(200, JSON.stringify({ ok: true, base: BASE, renderPath: RENDER_PATH, tokenRequired: Boolean(TOKEN) }), "application/json");
+  }
   if (req.method !== "POST" || req.url !== "/render") return fail(404, "not found");
   if (TOKEN && req.headers.authorization !== `Bearer ${TOKEN}`) return fail(401, "unauthorised");
   const chunks = [];
@@ -161,9 +212,9 @@ const server = http.createServer((req, res) => {
     );
   });
 });
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Scene renderer listening on http://127.0.0.1:${PORT} for ${BASE}`);
-  console.log(`Register it: export CCP4I2_SCENE_RENDERER_URL=http://127.0.0.1:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`Scene renderer listening on http://${HOST}:${PORT} for ${BASE}${RENDER_PATH}`);
+  console.log(`Register it: export CCP4I2_SCENE_RENDERER_URL=http://${HOST === "0.0.0.0" ? "<this host>" : HOST}:${PORT}`);
 });
 const shutdown = () => { try { chrome.kill(); } catch {} fs.rmSync(profile, { recursive: true, force: true }); process.exit(0); };
 process.on("SIGINT", shutdown);

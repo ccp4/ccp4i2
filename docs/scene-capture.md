@@ -58,11 +58,19 @@ WebGL and WebAssembly, so that needs a browser engine, which the server does
 not carry. The rule from run targets applies: **CCP4i2 builds the generic
 capability with a hook; the deployment registers what it has.**
 
-- **The contract.** A *scene renderer* is a local HTTP service:
-  `POST <url>/render` with `Authorization: Bearer <local session token>` and
-  `{"yaml", "project", "width", "height"}`, answering `200 image/png` or a
-  JSON `{"error"}` with another status. A deployment registers one by setting
-  `CCP4I2_SCENE_RENDERER_URL` in the server's environment.
+- **The contract.** A *scene renderer* is an HTTP service:
+  `POST <url>/render` with `{"yaml", "project", "width", "height"}`, answering
+  `200 image/png` or a JSON `{"error"}` with another status; `GET /health`.
+  A deployment registers one by setting `CCP4I2_SCENE_RENDERER_URL` in the
+  environment of the API process (validation reads it) and of whatever runs
+  jobs (the task reads it). If the renderer wants a bearer, set
+  `CCP4I2_SCENE_RENDERER_TOKEN` in both places too: its own variable, because
+  the desktop's `CCP4I2_LOCAL_SESSION_TOKEN` is also the desktop *marker*
+  (settings, preferences, the parent watchdog switch on it) and a server must
+  never set it. The task falls back to the desktop token only when no renderer
+  token is given; the desktop app sets both. A renderer should answer within
+  about 220 s, under the 240 s request limit some ingresses impose; the task
+  waits 300 s.
 - **The task.** `scene_render` (`wrappers/scene_render/`, CCP4-free) takes a
   scene and a size, asks the registered renderer, and writes the PNG as
   `IMAGEOUT`. With no renderer registered its `validity()` says so, so the
@@ -71,16 +79,26 @@ capability with a hook; the deployment registers what it has.**
 - **The desktop app's renderer** (`client/main/ccp4i2-scene-renderer.ts`):
   the app is a browser engine, so it registers a loopback service before it
   spawns the Django server. A request opens a hidden window on the app's own
-  render page (`/ccp4i2/moorhen-page/render?project=<uuid>`, a Moorhen with
+  render page (`/ccp4i2/render?project=<uuid>`, a Moorhen with
   the project's context and nothing loaded), which publishes
   `window.__ccp4i2Render`; the main process hands it the YAML, the page
   applies it with the loaders every viewer uses, waits for the maps to
   land, photographs the canvas, and the PNG goes back. One render at a time:
   the hidden window is a whole Moorhen. The window has background
   throttling off, or its animation frames would never fire.
-- **A server deployment** would provide the same contract from headless
-  Chrome, the way the help's screenshots are already captured; nothing in
-  CCP4i2 needs to change for that.
+- **The reference renderer** (`scripts/scene-renderer-headless.mjs`) provides
+  the same contract from headless Chrome, for a dev server, a container in a
+  server deployment, or CI: `--host 0.0.0.0` to serve a network, `--token`
+  (or the environment variable) to require the bearer, and the page's own
+  credential as `--page-header "Name: value"` (repeatable), `--page-header-file`
+  or `--page-header-command`, the last two re-read before every render so a
+  token that expires hourly, a managed identity's for instance, keeps a
+  five-hour gallery pass alive.
+- **The render page lives outside the login gate** (`app/ccp4i2/render`, with
+  its own provider layout and no `RequireAuth`), because a headless browser
+  cannot complete an interactive login; the Next middleware admits it with a
+  bearer, and its API calls carry whatever the renderer injects. On the
+  desktop, where `RequireAuth` is off, nothing changes.
 
 ## Two front doors, one task
 
