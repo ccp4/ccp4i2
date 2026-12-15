@@ -73,9 +73,9 @@ def atoms_of(path: str, *, residue: Optional[str] = None, skip=SKIP_RESIDUES) ->
 
 
 def camera_for(pose_path: Optional[str], apo_path: Optional[str], centroid, *, zoom: float = GALLERY_ZOOM) -> Dict:
-    """The tile's view: on the pose's axes when there is a pose, else a plain
-    look at the event centroid (the default orientation, which at least
-    centres the right place)."""
+    """The tile's view: on the pose's axes when there is a pose, framed to
+    the pose's own size; else a plain look at the event centroid (the
+    default orientation and zoom, which at least centres the right place)."""
     if pose_path and os.path.isfile(pose_path):
         try:
             ligand = atoms_of(pose_path, skip=set())
@@ -86,7 +86,7 @@ def camera_for(pose_path: Optional[str], apo_path: Optional[str], centroid, *, z
                     if len(protein):
                         d = np.linalg.norm(protein - ligand.mean(axis=0), axis=1)
                         environment = protein[d < ENVIRONMENT_RADIUS]
-                return ligand_view(ligand, environment, zoom=zoom)
+                return ligand_view(ligand, environment)
         except Exception as exc:  # noqa: BLE001 -- a bad pose file costs a camera, not the gallery
             logger.warning("gallery camera from %s failed: %s", pose_path, exc)
     if centroid is not None:

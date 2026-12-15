@@ -134,7 +134,9 @@ def overview_scene(dtag: str, job_number: str, project_id: str, events: List[Dic
     return scene
 
 
-GALLERY_MAP_RADIUS = 6.0
+GALLERY_MAP_RADIUS = 5.0
+#: Ball-and-stick for the pose: thin sticks lose to the mesh at tile size.
+GALLERY_POSE_STYLE = "ligands"
 
 
 def gallery_scene(dtag: str, job_number: str, project_id: str, event: Dict, view: Dict, *,
@@ -151,6 +153,8 @@ def gallery_scene(dtag: str, job_number: str, project_id: str, event: Dict, view
     if apo:
         scene["elements"][0]["representations"] = [{"style": "CRs"}]
     _add_event(scene, event, ref, dictionary=dictionary, visible=True)
+    for element in scene["elements"][1:]:
+        element["representations"] = [{"style": GALLERY_POSE_STYLE}]
     for entry in scene["maps"]:
         entry["radius"] = GALLERY_MAP_RADIUS
     scene["view"] = dict(view)
