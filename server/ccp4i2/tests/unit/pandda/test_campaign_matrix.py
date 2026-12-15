@@ -48,7 +48,8 @@ def test_the_nearest_event_within_the_radius_wins():
         [site("a", (0, 0, 0))],
     )
     assert cells["a"] == {"event_idx": 2, "hit_probability": 0.1,
-                          "distance": 2.0, "has_pose": True}
+                          "distance": 2.0, "has_pose": True,
+                         "picture_file_id": None}
 
 
 def test_the_radius_boundary_is_inclusive_and_just_beyond_is_out():

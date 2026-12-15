@@ -134,6 +134,31 @@ def overview_scene(dtag: str, job_number: str, project_id: str, events: List[Dic
     return scene
 
 
+GALLERY_MAP_RADIUS = 6.0
+
+
+def gallery_scene(dtag: str, job_number: str, project_id: str, event: Dict, view: Dict, *,
+                  apo: bool, dictionary: bool, ref: Optional[RefMaker] = None) -> Dict:
+    """One event as a gallery tile: the apo model as ribbon, the pose as
+    sticks, the event map close around it, and a camera the caller computed
+    (lib.utils.scene_camera.ligand_view: along the ligand's shortest axis,
+    from the open side). No Z-map: a tile is for comparing poses across
+    datasets, and the Z-map is clutter at that size."""
+    ref = ref or job_param_refs(job_number, project_id)
+    ligand = f" ({event['ligand_id']})" if event.get("ligand_id") else ""
+    scene = _base(f"{dtag} event {event['idx']}{ligand}: gallery", ref, dtag,
+                  apo=apo, zmap=False, dictionary=dictionary)
+    if apo:
+        scene["elements"][0]["representations"] = [{"style": "CRs"}]
+    _add_event(scene, event, ref, dictionary=dictionary, visible=True)
+    for entry in scene["maps"]:
+        entry["radius"] = GALLERY_MAP_RADIUS
+    scene["view"] = dict(view)
+    if event.get("has_map"):
+        scene["activeMap"] = f"Event {event['idx']} map"
+    return scene
+
+
 def dump(scene: Dict) -> str:
     import yaml
     return yaml.safe_dump(scene, sort_keys=False, allow_unicode=False)

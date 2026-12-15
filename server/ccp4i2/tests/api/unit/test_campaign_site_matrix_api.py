@@ -172,7 +172,9 @@ def test_member_projects_carries_a_cell_for_every_site(
         "event": {"event_idx": 1, "hit_probability": 0.5, "distance": 0.0,
                   "has_pose": True,
                   # Which receipt: a click opens that receipt's evidence.
-                  "receipt_job_id": _receipt_job("frag_drg").id},
+                  "receipt_job_id": _receipt_job("frag_drg").id,
+                  # No gallery rendered yet (scene_gallery).
+                  "picture_file_id": None},
         "verdict": "hit",
         # Recorded with no reviewer, so it is the one verdict the cell has.
         "state": "agreed",
@@ -229,7 +231,7 @@ def test_a_newer_run_supersedes_the_older_one(
     cells = _member_rows(group)["frag_drg"]["site_cells"]
     assert cells[str(s1.uuid)]["event"] == {
         "event_idx": 7, "hit_probability": 0.95, "distance": 0.5, "has_pose": True,
-        "receipt_job_id": newer.id}
+        "receipt_job_id": newer.id, "picture_file_id": None}
     assert cells[str(s2.uuid)]["event"] is None    # the old run's event 2
 
 

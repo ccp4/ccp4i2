@@ -474,6 +474,16 @@ TASKS = {
         reportPath="ccp4i2.wrappers.scene_render.script.scene_render_report:scene_render_report",
         ccp4_free=True,  # talks to the deployment's renderer; runs no program
     ),
+    "scene_gallery": Task(
+        title="Picture every event of a fragment campaign",
+        description="A gallery for triage: each PanDDA event of a campaign rendered the same way (along the pose's shortest axis, from the open side), by the renderer this deployment registers",
+        shortTitle="Campaign gallery",
+        searchTerms=("contact sheet", "thumbnails", "montage"),
+        pluginPath="ccp4i2.wrappers.scene_gallery.script.scene_gallery:scene_gallery",
+        defXmlPath="wrappers/scene_gallery/script/scene_gallery.def.xml",
+        reportPath="ccp4i2.wrappers.scene_gallery.script.scene_gallery_report:scene_gallery_report",
+        ccp4_free=True,  # asks the renderer; runs no program
+    ),
     "add_substructure": Task(
         title="Add the anomalous substructure to a model",
         description="Put heavy-atom or anomalous sites back into a built model, once each (S/Se on residues are not doubled; Se on Met makes MSE), finding their origin and hand if needed",

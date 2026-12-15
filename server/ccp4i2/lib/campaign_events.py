@@ -351,6 +351,20 @@ def _cell(event, verdict: Optional[dict]) -> dict:
     return {"event": event, **verdict}
 
 
+def picture_files(events) -> Dict[tuple, int]:
+    """``(picture_job_id, picture_param)`` -> File id, for the events that
+    have a gallery picture (scene_gallery) whose file row still exists. One
+    query for the page."""
+    keys = {(e.picture_job_id, e.picture_param) for e in events
+            if e.picture_job_id and e.picture_param}
+    if not keys:
+        return {}
+    rows = models.File.objects.filter(
+        job_id__in={k[0] for k in keys}, job_param_name__in={k[1] for k in keys},
+    ).values_list("job_id", "job_param_name", "id")
+    return {(job_id, param): file_id for job_id, param, file_id in rows if (job_id, param) in keys}
+
+
 def site_matrix(group, sites: List[models.CampaignSite],
                 jobs_by_project: Dict[int, list],
                 verdicts: Dict[tuple, dict]) -> Dict[int, dict]:
@@ -378,6 +392,7 @@ def site_matrix(group, sites: List[models.CampaignSite],
                 events_by_receipt.setdefault(event.receipt_id, []).append(event)
 
     reference_cell = parent_cell(group) if events_by_receipt else None
+    pictures = picture_files(e for events in events_by_receipt.values() for e in events)
 
     # position, not origin: origin is Moorhen's (negated) view origin.
     site_dicts = [{"uuid": str(s.uuid), "position": s.position, "radius": s.radius}
@@ -390,7 +405,8 @@ def site_matrix(group, sites: List[models.CampaignSite],
         mismatch = frame_mismatch(cell, reference_cell, reach) if events else None
         matched = match_events_to_sites(
             ({"event_idx": e.event_idx, "centroid": e.centroid,
-              "hit_probability": e.hit_probability, "has_pose": e.has_pose}
+              "hit_probability": e.hit_probability, "has_pose": e.has_pose,
+              "picture_file_id": pictures.get((e.picture_job_id, e.picture_param))}
              for e in events),
             site_dicts,
             mismatch=mismatch,

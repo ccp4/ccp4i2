@@ -67,7 +67,7 @@ function RenderPageContent() {
   if (projectPk === undefined) return <div>Resolving project…</div>;
   return (
     <ClientStoreProvider>
-      <MoorhenLoader fileIds={[]} projectId={projectPk} onViewerReady={handleViewerReady} />
+      <MoorhenLoader fileIds={[]} projectId={projectPk} onViewerReady={handleViewerReady} sidePanelClosed />
     </ClientStoreProvider>
   );
 }

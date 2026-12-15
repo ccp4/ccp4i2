@@ -32,6 +32,7 @@ NON_CITABLE = frozenset({
     "cmapcoeff", "coot_script_lines",
     "scene_capture",  # copies a Moorhen scene into the project; runs no program
     "scene_render",  # asks the deployment's renderer for a picture; runs no program
+    "scene_gallery",  # pictures of a campaign's events, through the renderer
     # i2 wrapper/glue tasks with no distinct publication
     "MakeLink", "MakeMonster",
     "SubtractNative", "pdb_extract_wrapper", "PrepareDeposit", "Lidia",

@@ -219,6 +219,8 @@ def match_events_to_sites(events: Iterable[dict], sites: Iterable[dict],
                 "hit_probability": best.get("hit_probability"),
                 "distance": round(best_key[0], 2),
                 "has_pose": bool(best.get("has_pose")),
+                # The event's gallery picture (scene_gallery), when one exists.
+                "picture_file_id": best.get("picture_file_id"),
             }
     return cells
 

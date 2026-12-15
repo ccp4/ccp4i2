@@ -45,11 +45,15 @@ export interface MoorhenViewerCoreOptions {
    *  (Moorhen's extension API shows only one tab however many are given;
    *  sub-tabs live inside the panel's own content.) */
   sidePanelKey: string;
+  /** Open that panel on mount (the default). The render page, whose window
+   *  is sized for the picture alone, keeps it closed: open, the drawer takes
+   *  450 px of the canvas. */
+  openSidePanel?: boolean;
 }
 
 export type MoorhenViewerCore = ReturnType<typeof useMoorhenViewerCore>;
 
-export function useMoorhenViewerCore({ sidePanelKey }: MoorhenViewerCoreOptions) {
+export function useMoorhenViewerCore({ sidePanelKey, openSidePanel = true }: MoorhenViewerCoreOptions) {
   const capabilities = useMoorhenCapabilities();
   const [isSafari] = useState(() => isSafariBrowser());
   const { setMessage } = usePopcorn();
@@ -108,8 +112,8 @@ export function useMoorhenViewerCore({ sidePanelKey }: MoorhenViewerCoreOptions)
   }, [theme.mode, dispatch]);
 
   useEffect(() => {
-    dispatch(setShownSidePanel(sidePanelKey));
-  }, [dispatch, sidePanelKey]);
+    if (openSidePanel) dispatch(setShownSidePanel(sidePanelKey));
+  }, [dispatch, sidePanelKey, openSidePanel]);
 
   // URL prefix for Moorhen to load its resources (CSS, pixmaps, monomers, etc.)
   // In web browsers, use API route for CORP headers (COEP compatibility), with
