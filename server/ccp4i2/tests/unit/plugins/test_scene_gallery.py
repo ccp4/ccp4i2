@@ -3,7 +3,7 @@ camera from a pose and its surroundings. The database and renderer glue is
 exercised against a running app."""
 import pytest
 
-from ccp4i2.lib.utils.scene_camera import GALLERY_ZOOM
+from ccp4i2.lib.utils.scene_camera import GALLERY_ZOOM, ZOOM_RANGE
 from ccp4i2.wrappers.pandda_events.script import pandda_scene
 from ccp4i2.wrappers.scene_gallery.script.scene_gallery import atoms_of, camera_for, plan
 
@@ -57,7 +57,7 @@ def test_camera_from_a_pose_looks_from_the_open_side(tmp_path):
     pose.write_text(PDB)
     apo.write_text(PROTEIN)                                    # protein at +z of the flat ring
     view = camera_for(str(pose), str(apo), centroid=[9, 9, 9])
-    assert "quat" in view and view["zoom"] == GALLERY_ZOOM
+    assert "quat" in view and ZOOM_RANGE[0] <= view["zoom"] < GALLERY_ZOOM   # a small ring: closer than a 14 A ligand
     assert view["origin"] == pytest.approx([-0.7, -1.2, 0.0], abs=0.01)   # centred on the pose, not the centroid
 
 
@@ -74,6 +74,7 @@ def test_gallery_scene_shape():
     assert scene["scene"].endswith(": gallery")
     assert [f["name"] for f in scene["files"]] == ["apo", "dict", "event3_map", "event3_pose"]
     assert scene["elements"][0]["representations"] == [{"style": "CRs"}]   # ribbon only for the protein
+    assert scene["elements"][1]["representations"] == [{"style": pandda_scene.GALLERY_POSE_STYLE}]   # ball-and-stick pose
     assert scene["maps"] == [{"name": "Event 3 map", "file": "event3_map", "radius": pandda_scene.GALLERY_MAP_RADIUS,
                               "colour": pandda_scene.EVENT_MAP_COLOUR, "visible": True, "contourLevel": 0.5}]
     assert scene["view"]["zoom"] == 0.25 and scene["activeMap"] == "Event 3 map"
