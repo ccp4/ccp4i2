@@ -60,7 +60,7 @@ import { useCampaignsApi, useSmilesLookup } from "@/lib/campaigns-api";
 import { DeleteProjectFilesOption } from "@/components/delete-project-files-option";
 import { doDownload } from "@/api";
 import { apiDelete } from "@/api-fetch";
-import { PhotoCamera as CameraIcon } from "@mui/icons-material";
+import { PhotoCamera as CameraIcon, GridView as GridViewIcon } from "@mui/icons-material";
 import {
   MemberProjectWithSummary,
   parseDatasetFilename,
@@ -558,7 +558,19 @@ export default function CampaignDetailPage({ params }: CampaignDetailPageProps) 
                     </Button>
                   </span>
                 </Tooltip>
-                <Tooltip title="Picture every PanDDA event of this campaign the same way, for triage: a job in the parent project that uses the app's scene renderer. Then turn on Pictures above the site matrix.">
+                <Tooltip title="Triage by eye: one site at a time, every dataset's event as a picture, with the verdict buttons on each tile">
+                  <span>
+                    <Button
+                      variant="outlined"
+                      startIcon={<GridViewIcon />}
+                      disabled={!memberProjects?.length}
+                      onClick={() => router.push(`/ccp4i2/campaigns/${campaignId}/sheet`)}
+                    >
+                      Contact sheet
+                    </Button>
+                  </span>
+                </Tooltip>
+                <Tooltip title="Picture every PanDDA event of this campaign the same way, for triage: a job in the parent project that uses the app's scene renderer. Then turn on Pictures above the site matrix, or open the contact sheet.">
                   <span>
                     <Button
                       variant="outlined"

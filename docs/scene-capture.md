@@ -117,6 +117,20 @@ verdict in the corner, each opening the event in Moorhen. A still is a
 filter, not a verdict: the tile sorts the obvious, the viewer decides the
 rest.
 
+### The contact sheet
+
+Twenty sites at a tile's width is three metres of table, so the pictures
+have their own page: `/ccp4i2/campaigns/<id>/sheet`, one site at a time, a
+grid of every dataset's event there at a size the eye can judge, my
+undecided first, then the disputed, then by hit probability. Each tile
+carries the verdict buttons (the control the campaign viewer's site drawer
+uses, now shared), the other reviewers' badges, and opens the event in
+Moorhen on click or Enter; `h`, `u`, `e` record a verdict from the keyboard
+and the arrows move. The site tabs show how many tiles still wait for my
+verdict, and the sheet can start the gallery job for missing pictures. The
+matrix on the campaign page stays the map; the sheet is where triage
+happens.
+
 ## Follow-ups, in order
 
 1. **Imported scenes with bundled assets.** A `.scene.zip` carries the files
