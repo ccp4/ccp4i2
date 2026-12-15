@@ -66,7 +66,11 @@ concurrency:
 jobs:
   test:
     name: Test (py${{ matrix.python }} / django${{ matrix.django }})
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: that label moved to Ubuntu 26.04 in December
+    # 2026, and setup-python has no 3.9 build for it, so the py3.9 cell failed
+    # on every run and took the publish jobs (needs: test) with it. 24.04 has
+    # every interpreter in the matrix. Move the pin when 3.9 leaves the matrix.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
