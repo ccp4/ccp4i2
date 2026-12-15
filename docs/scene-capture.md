@@ -93,6 +93,30 @@ capability with a hook; the deployment registers what it has.**
 - **From the task chooser** (Model building and Graphics), for a
   `.scene.yaml` from elsewhere: the ordinary file picker.
 
+## A gallery for a fragment campaign: `scene_gallery`
+
+Triage wants a contact sheet. `scene_gallery` (`wrappers/scene_gallery/`)
+pictures every PanDDA event of a campaign the same way: the receipt's apo
+model as ribbon, the autobuilt pose as sticks, the event map close around
+it, and a **standard camera** from the pose itself
+(`lib/utils/scene_camera.py`): fit an ellipsoid to the ligand's atoms and
+look along its shortest principal axis, so its largest face is presented;
+hold the longest axis across the picture, so roll is fixed; put the camera on
+the side with fewer protein atoms, so it looks into the pocket's mouth. The
+ligand supplies the frame, so no reference structure is needed and datasets
+of one site read the same way. The convention was checked by rendering: the
+longest-axis view shows the ligand end-on, as it should.
+
+One job per render pass, created from the campaign page's *Render gallery*
+button in the parent project, incremental: each `CampaignEvent` records the
+job and output parameter its picture is under (`picture_job`,
+`picture_param`), and the next pass pictures only events without one. The
+overview resolves the picture's file id per cell (`picture_file_id`), and the
+member table's **Pictures** switch turns the site matrix into tiles with the
+verdict in the corner, each opening the event in Moorhen. A still is a
+filter, not a verdict: the tile sorts the obvious, the viewer decides the
+rest.
+
 ## Follow-ups, in order
 
 1. **Imported scenes with bundled assets.** A `.scene.zip` carries the files
@@ -107,3 +131,6 @@ capability with a hook; the deployment registers what it has.**
    there too.
 4. **A project scenes view**: the files of type 41 as cards with their
    pictures (type 43), each opening Moorhen on its job.
+5. **Gallery scale**: hundreds of events at tens of seconds each is hours on
+   the desktop renderer; a server renderer, and rendering visible rows first,
+   are the answers. Two fixed angles per event may read better than one.

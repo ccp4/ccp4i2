@@ -60,12 +60,13 @@ import { useCampaignsApi, useSmilesLookup } from "@/lib/campaigns-api";
 import { DeleteProjectFilesOption } from "@/components/delete-project-files-option";
 import { doDownload } from "@/api";
 import { apiDelete } from "@/api-fetch";
+import { PhotoCamera as CameraIcon } from "@mui/icons-material";
 import {
   MemberProjectWithSummary,
   parseDatasetFilename,
 } from "@/types/campaigns";
 import { File as CCP4File, ProjectTag } from "@/types/models";
-import { apiPatch } from "@/api-fetch";
+import { apiPatch, apiPost } from "@/api-fetch";
 
 /**
  * Get a display label for a file.
@@ -554,6 +555,32 @@ export default function CampaignDetailPage({ params }: CampaignDetailPageProps) 
                       disabled={!memberProjects?.length}
                     >
                       Export for PanDDA
+                    </Button>
+                  </span>
+                </Tooltip>
+                <Tooltip title="Picture every PanDDA event of this campaign the same way, for triage: a job in the parent project that uses the app's scene renderer. Then turn on Pictures above the site matrix.">
+                  <span>
+                    <Button
+                      variant="outlined"
+                      startIcon={<CameraIcon />}
+                      disabled={!parentProject || !memberProjects?.length}
+                      onClick={async () => {
+                        if (!parentProject) return;
+                        const created: any = await apiPost(`projects/${parentProject.id}/create_task`, {
+                          task_name: "scene_gallery",
+                          title: `Gallery: ${campaign?.name ?? "campaign"}`,
+                        });
+                        const job = created?.data?.new_job;
+                        if (!job?.id) return;
+                        await apiPost(`jobs/${job.id}/set_parameter`, {
+                          object_path: "scene_gallery.container.controlParameters.CAMPAIGN",
+                          value: String(campaignId),
+                        });
+                        await apiPost(`jobs/${job.id}/run`, {});
+                        router.push(`/ccp4i2/project/${parentProject.id}/job/${job.id}`);
+                      }}
+                    >
+                      Render gallery
                     </Button>
                   </span>
                 </Tooltip>

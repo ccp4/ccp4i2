@@ -1,0 +1,79 @@
+"""scene_gallery's pure parts: which events a pass renders, and the tile's
+camera from a pose and its surroundings. The database and renderer glue is
+exercised against a running app."""
+import pytest
+
+from ccp4i2.lib.utils.scene_camera import GALLERY_ZOOM
+from ccp4i2.wrappers.pandda_events.script import pandda_scene
+from ccp4i2.wrappers.scene_gallery.script.scene_gallery import atoms_of, camera_for, plan
+
+ROWS = [
+    {"project_name": "x0002", "dtag": "x0002", "event_idx": 2, "has_picture": False},
+    {"project_name": "x0001", "dtag": "x0001", "event_idx": 1, "has_picture": True},
+    {"project_name": "x0002", "dtag": "x0002", "event_idx": 1, "has_picture": False},
+    {"project_name": "x0001", "dtag": "x0001", "event_idx": 2, "has_picture": False},
+]
+
+
+def test_plan_orders_by_dataset_then_event_and_skips_pictured_ones():
+    planned = plan(ROWS, only_missing=True)
+    assert [(r["dtag"], r["event_idx"]) for r in planned] == [("x0001", 2), ("x0002", 1), ("x0002", 2)]
+
+
+def test_plan_can_redo_everything_and_cap_the_count():
+    assert len(plan(ROWS, only_missing=False)) == 4
+    assert [(r["dtag"], r["event_idx"]) for r in plan(ROWS, only_missing=False, max_events=2)] == [("x0001", 1), ("x0001", 2)]
+
+
+PDB = """\
+HETATM    1  C1  LIG A 201       0.000   0.000   0.000  1.00 20.00           C
+HETATM    2  C2  LIG A 201       1.400   0.000   0.000  1.00 20.00           C
+HETATM    3  C3  LIG A 201       2.100   1.200   0.000  1.00 20.00           C
+HETATM    4  C4  LIG A 201       1.400   2.400   0.000  1.00 20.00           C
+HETATM    5  C5  LIG A 201       0.000   2.400   0.000  1.00 20.00           C
+HETATM    6  C6  LIG A 201      -0.700   1.200   0.000  1.00 20.00           C
+HETATM    7  H1  LIG A 201      -0.500  -0.900   0.000  1.00 20.00           H
+END
+"""
+PROTEIN = "".join(
+    f"ATOM  {i+1:5d}  CA  ALA A {i+1:3d}    {x:8.3f}{y:8.3f}{z:8.3f}  1.00 20.00           C\n"
+    for i, (x, y, z) in enumerate([(0.0, 1.0, 5.0), (1.0, 1.0, 6.0), (2.0, 2.0, 5.5), (0.5, 2.0, 7.0)])
+) + "HETATM   99  O   HOH A 301       0.000   0.000  -9.000  1.00 20.00           O\nEND\n"
+
+
+def test_atoms_of_reads_heavy_atoms_and_skips_water(tmp_path):
+    pytest.importorskip("gemmi")
+    pose = tmp_path / "pose.pdb"
+    pose.write_text(PDB)
+    assert len(atoms_of(str(pose), skip=set())) == 6          # the hydrogen is dropped
+    apo = tmp_path / "apo.pdb"
+    apo.write_text(PROTEIN)
+    assert len(atoms_of(str(apo))) == 4                        # water skipped
+
+
+def test_camera_from_a_pose_looks_from_the_open_side(tmp_path):
+    pytest.importorskip("gemmi")
+    pose, apo = tmp_path / "pose.pdb", tmp_path / "apo.pdb"
+    pose.write_text(PDB)
+    apo.write_text(PROTEIN)                                    # protein at +z of the flat ring
+    view = camera_for(str(pose), str(apo), centroid=[9, 9, 9])
+    assert "quat" in view and view["zoom"] == GALLERY_ZOOM
+    assert view["origin"] == pytest.approx([-0.7, -1.2, 0.0], abs=0.01)   # centred on the pose, not the centroid
+
+
+def test_camera_without_a_pose_centres_the_event(tmp_path):
+    view = camera_for(None, None, centroid=[1.0, 2.0, 3.0])
+    assert view == {"origin": [-1.0, -2.0, -3.0], "zoom": GALLERY_ZOOM}
+
+
+def test_gallery_scene_shape():
+    event = {"idx": 3, "position": 0, "centroid": [1, 2, 3], "display_contour": 0.5,
+             "ligand_id": "Z1", "has_map": True, "has_pose": True}
+    scene = pandda_scene.gallery_scene("x0001", "4", "uuid-1", event, {"origin": [-1, -2, -3], "zoom": 0.25},
+                                       apo=True, dictionary=True)
+    assert scene["scene"].endswith(": gallery")
+    assert [f["name"] for f in scene["files"]] == ["apo", "dict", "event3_map", "event3_pose"]
+    assert scene["elements"][0]["representations"] == [{"style": "CRs"}]   # ribbon only for the protein
+    assert scene["maps"] == [{"name": "Event 3 map", "file": "event3_map", "radius": pandda_scene.GALLERY_MAP_RADIUS,
+                              "colour": pandda_scene.EVENT_MAP_COLOUR, "visible": True, "contourLevel": 0.5}]
+    assert scene["view"]["zoom"] == 0.25 and scene["activeMap"] == "Event 3 map"

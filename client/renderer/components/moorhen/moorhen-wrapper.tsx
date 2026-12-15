@@ -69,6 +69,8 @@ export interface MoorhenWrapperProps {
   /** For the render page (app/.../moorhen-page/render): called once Coot is
    *  ready, with a handle to apply a scene and photograph the view. */
   onViewerReady?: (viewer: RenderViewerApi) => void;
+  /** Keep the CCP4i2 side panel closed on mount (the render page). */
+  sidePanelClosed?: boolean;
 }
 
 /** What a page that drives the viewer from outside gets to do with it. */
@@ -78,8 +80,8 @@ export interface RenderViewerApi {
   capture: (maxWidth?: number) => string | null;
 }
 
-const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, jobId, projectId, sessionJobId, filePaths, sceneSource, onViewerReady }) => {
-  const core = useMoorhenViewerCore({ sidePanelKey: "ccp4i2Controls" });
+const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, jobId, projectId, sessionJobId, filePaths, sceneSource, onViewerReady, sidePanelClosed }) => {
+  const core = useMoorhenViewerCore({ sidePanelKey: "ccp4i2Controls", openSidePanel: !sidePanelClosed });
   const { setMessage, dispatch, cootInitialized, molecules, maps } = core;
   const glRef = core.glRef;
   const session = useMoorhenSession(sessionJobId, !!sessionJobId);

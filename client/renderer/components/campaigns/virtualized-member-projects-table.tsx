@@ -26,6 +26,8 @@ import {
   Theme,
   Tooltip,
   Typography,
+  FormControlLabel,
+  Switch,
 } from "@mui/material";
 import {
   MoreHoriz as MoreIcon,
@@ -58,6 +60,7 @@ import {
   SiteMatrixCellContent,
   SiteMatrixLegend,
 } from "./site-matrix";
+import { PICTURE_COLUMN_WIDTH, SitePictureCell } from "./site-picture-cell";
 import {
   canShowMatrix,
   evaluatedCount,
@@ -192,6 +195,10 @@ export function VirtualizedMemberProjectsTable({
 }: VirtualizedMemberProjectsTableProps) {
   const parentRef = useRef<HTMLDivElement>(null);
   const [showHint, setShowHint] = useState(false);
+  // The site matrix as pictures: each cell the event's gallery tile
+  // (scene_gallery) instead of a box, for triage by eye.
+  const [pictures, setPictures] = useState(false);
+  const siteColumnWidth = pictures ? PICTURE_COLUMN_WIDTH : SITE_COLUMN_WIDTH;
 
   // Check localStorage on mount to see if hint was dismissed
   useEffect(() => {
@@ -326,7 +333,16 @@ export function VirtualizedMemberProjectsTable({
           </Typography>
         </Alert>
       </Collapse>
-      {siteColumns && <SiteMatrixLegend />}
+      {siteColumns && (
+        <Stack direction="row" alignItems="center" spacing={2} flexWrap="wrap" useFlexGap>
+          <SiteMatrixLegend />
+          <FormControlLabel
+            control={<Switch size="small" checked={pictures} onChange={(e) => setPictures(e.target.checked)} />}
+            label={<Typography variant="caption">Pictures</Typography>}
+            sx={{ ml: "auto", mr: 0 }}
+          />
+        </Stack>
+      )}
       <TableContainer
       ref={parentRef}
       sx={{
@@ -344,7 +360,7 @@ export function VirtualizedMemberProjectsTable({
           minWidth: siteColumns
             ? BASE_MIN_WIDTH +
               EVALUATED_COLUMN_WIDTH +
-              siteColumns.length * SITE_COLUMN_WIDTH
+              siteColumns.length * siteColumnWidth
             : undefined,
         }}
       >
@@ -406,7 +422,7 @@ export function VirtualizedMemberProjectsTable({
                     <TableCell
                       key={site.id}
                       align="center"
-                      width={SITE_COLUMN_WIDTH}
+                      width={siteColumnWidth}
                       sortDirection={direction ?? false}
                       onClick={() => sortBy(column)}
                       sx={{ verticalAlign: "bottom", px: 0, py: 0.5, cursor: "pointer" }}
@@ -479,6 +495,7 @@ export function VirtualizedMemberProjectsTable({
                 measureElement={rowVirtualizer.measureElement}
                 siteColumns={siteColumns}
                 jobsCollapsed={jobsCollapsed}
+                pictures={pictures}
               />
             );
           })}
@@ -546,6 +563,8 @@ interface MemberProjectRowProps {
   siteColumns: CampaignSite[] | null;
   /** Show the job count instead of the job icons. */
   jobsCollapsed: boolean;
+  /** Site cells as gallery pictures rather than boxes. */
+  pictures?: boolean;
 }
 
 function MemberProjectRow({
@@ -561,6 +580,7 @@ function MemberProjectRow({
   measureElement,
   siteColumns,
   jobsCollapsed,
+  pictures = false,
 }: MemberProjectRowProps) {
   const router = useRouter();
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
@@ -838,11 +858,15 @@ function MemberProjectRow({
               sx={{ px: 0 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <SiteMatrixCellContent
-                project={project}
-                site={site}
-                campaignId={campaignId}
-              />
+              {pictures ? (
+                <SitePictureCell project={project} site={site} campaignId={campaignId} />
+              ) : (
+                <SiteMatrixCellContent
+                  project={project}
+                  site={site}
+                  campaignId={campaignId}
+                />
+              )}
             </TableCell>
           ))}
         </>

@@ -305,6 +305,12 @@ class CampaignEvent(Model):
     hit_probability = FloatField(null=True, blank=True)
     has_pose = BooleanField(default=False)
     has_map = BooleanField(default=False)
+    # The event's gallery picture: the scene_gallery job that rendered it and
+    # the output parameter it is under ("PICTURES[3]"); the File row is found
+    # by (job, job_param_name) at read time, as a receipt's files are. Null
+    # until a gallery has been rendered.
+    picture_job = ForeignKey("Job", SET_NULL, null=True, blank=True, related_name="+")
+    picture_param = CharField(max_length=64, blank=True, default="")
     cell_a = FloatField(null=True, blank=True)
     cell_b = FloatField(null=True, blank=True)
     cell_c = FloatField(null=True, blank=True)

@@ -1,0 +1,34 @@
+from ccp4i2.report import Report
+
+
+class scene_gallery_report(Report):
+    TASKNAME = "scene_gallery"
+    RUNNING = False
+
+    def __init__(self, xmlnode=None, jobInfo={}, jobStatus=None, **kw):
+        Report.__init__(self, xmlnode=xmlnode, jobInfo=jobInfo, jobStatus=jobStatus, **kw)
+        node = None
+        if xmlnode is not None:
+            node = xmlnode if xmlnode.tag == "SceneGallery" else xmlnode.find(".//SceneGallery")
+        if node is None:
+            self.addText(text="No pictures were rendered.")
+            return
+        total, planned = node.get("total", "0"), node.get("planned", "0")
+        rendered, failed = node.get("rendered", "0"), node.get("failed", "0")
+        summary = f"{rendered} of {planned} events pictured"
+        if total != planned:
+            summary += f" ({total} in the campaign; the rest already had pictures)"
+        if failed != "0":
+            summary += f"; {failed} failed"
+        self.addText(text=summary + ". The campaign overview shows them beside the verdicts.")
+
+        pictures = node.findall("Picture")
+        if pictures:
+            fold = self.addFold(label="Pictures", brief="Pictures", initiallyOpen=True)
+            for pic in pictures:
+                fold.addFileLink(label=pic.get("label", ""), relativePath=pic.get("file", ""), fileType="image")
+        failures = [f.text for f in node.findall("Failure") if f.text]
+        if failures:
+            fold = self.addFold(label="Not pictured", brief="Failures", initiallyOpen=False)
+            for failure in failures:
+                fold.addText(text=failure)

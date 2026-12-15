@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='ASCII'?>
+<ccp4i2>
+    <ccp4i2_header>
+        <function>DEF</function>
+        <pluginName>scene_gallery</pluginName>
+    </ccp4i2_header>
+    <ccp4i2_body id="scene_gallery">
+        <container id="inputData">
+        </container>
+        <container id="controlParameters">
+            <content id="CAMPAIGN">
+                <className>CString</className>
+                <qualifiers>
+                    <allowUndefined>False</allowUndefined>
+                    <guiLabel>Campaign</guiLabel>
+                    <toolTip>The fragment campaign (its uuid) whose events are pictured</toolTip>
+                </qualifiers>
+            </content>
+            <content id="ONLY_MISSING">
+                <className>CBoolean</className>
+                <qualifiers>
+                    <default>True</default>
+                    <guiLabel>Only events without a picture</guiLabel>
+                    <toolTip>Off: render every event again, replacing the pictures it has</toolTip>
+                </qualifiers>
+            </content>
+            <content id="MAX_EVENTS">
+                <className>CInt</className>
+                <qualifiers>
+                    <default>0</default>
+                    <min>0</min>
+                    <guiLabel>At most this many events (0 for all)</guiLabel>
+                </qualifiers>
+            </content>
+            <content id="WIDTH">
+                <className>CInt</className>
+                <qualifiers>
+                    <default>640</default>
+                    <min>200</min>
+                    <max>2048</max>
+                    <guiLabel>Picture width (pixels)</guiLabel>
+                </qualifiers>
+            </content>
+            <content id="HEIGHT">
+                <className>CInt</className>
+                <qualifiers>
+                    <default>480</default>
+                    <min>200</min>
+                    <max>2048</max>
+                    <guiLabel>Picture height (pixels)</guiLabel>
+                </qualifiers>
+            </content>
+        </container>
+        <container id="outputData">
+            <content id="PICTURES">
+                <className>CList</className>
+                <qualifiers>
+                    <listMinLength>0</listMinLength>
+                </qualifiers>
+                <subItem>
+                    <className>CPictureDataFile</className>
+                </subItem>
+            </content>
+        </container>
+    </ccp4i2_body>
+</ccp4i2>

@@ -205,6 +205,12 @@ export interface SiteCellEvent {
    * `eventEvidence` gives its event map and pose. Absent from an older server.
    */
   receipt_job_id?: number | null;
+  /**
+   * The event's gallery picture (a scene_gallery job's output), as a file id
+   * to download, or null until a gallery has been rendered. Absent from an
+   * older server.
+   */
+  picture_file_id?: number | null;
 }
 
 /** What one dataset holds at one campaign site. */
