@@ -7,9 +7,8 @@
  */
 import { forwardRef } from "react";
 import { Box, Chip, Stack, Tooltip, Typography } from "@mui/material";
-import { useRouter } from "next/navigation";
 import type { SiteVerdict } from "../../types/campaigns";
-import type { SheetTile as SheetTileData } from "../../lib/contact-sheet";
+import { openTileUrl, type SheetTile as SheetTileData } from "../../lib/contact-sheet";
 import { reviewerName, verdictColourKey, verdictGlyph, verdictWords } from "../../lib/site-matrix";
 import { usePictureUrl } from "./site-picture-cell";
 import { SiteVerdictControl } from "./site-verdict-control";
@@ -32,11 +31,10 @@ export const SheetTile = forwardRef<HTMLDivElement, SheetTileProps>(function She
   { tile, focused, onFocus, onSetVerdict, onClearVerdict, verdictDisabledReason },
   ref,
 ) {
-  const router = useRouter();
   const url = usePictureUrl(tile.pictureFileId);
   const others = (tile.cell.verdicts ?? []).filter((v) => v.verdict !== tile.mine || tile.disputed);
   const colourKey = verdictColourKey(tile.verdict);
-  const open = () => tile.url && router.push(tile.url);
+  const open = () => tile.url && openTileUrl(tile.url);
   return (
     <Box
       ref={ref}
