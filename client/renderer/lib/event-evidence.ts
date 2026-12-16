@@ -17,6 +17,7 @@
  */
 
 import { apiPost } from "../api-fetch";
+import type { MoorhenScene } from "../types/moorhen-scene";
 
 /** One of the receipt's `File` rows, as the method returns it. */
 export interface EvidenceFile {
@@ -161,4 +162,51 @@ export async function fetchEventEvidence(ref: EventRef): Promise<EventEvidence |
     console.warn("[event evidence] request failed:", err);
     return null;
   }
+}
+
+/**
+ * The tile view: a contact-sheet tile opens its event as the scene its
+ * picture was made from, not as the dataset's current model with the event
+ * laid over it. Triage starts from the event's own evidence (the event map
+ * around the autobuilt pose); the current model and its maps are the next
+ * step, and the viewer offers them from there.
+ *
+ * `tile=1` beside `event=` asks for it. A URL with no event cannot be a tile
+ * view, so the parameter is added only where there is one.
+ */
+export const TILE_PARAM = "tile";
+
+export function tileViewUrl(url: string | null): string | null {
+  if (!url || !/[?&]event=/.test(url)) return url;
+  return `${url}&${TILE_PARAM}=1`;
+}
+
+/** The scene `pandda_events.galleryScene` builds for one event: the same
+ *  composition the gallery renders its tile from. Null when the receipt
+ *  cannot build it (or the server is older than the method); the caller
+ *  then opens the dataset view instead. */
+export async function fetchEventTileScene(ref: EventRef): Promise<MoorhenScene | null> {
+  try {
+    const response: any = await apiPost(`jobs/${ref.receiptJobId}/object_method/`, {
+      object_path: "pandda_events",
+      method_name: "galleryScene",
+      args: [ref.eventIdx],
+      kwargs: {},
+    });
+    const result = response?.data?.result;
+    if (!result?.success || !result.scene) {
+      console.warn("[event tile scene]", result?.error ?? "no scene");
+      return null;
+    }
+    return result.scene as MoorhenScene;
+  } catch (err) {
+    console.warn("[event tile scene] request failed:", err);
+    return null;
+  }
+}
+
+/** Moorhen's view origin for a real-space point: its negative (the origin is
+ *  the translation that brings the point to screen centre). */
+export function viewOriginFor(point: [number, number, number]): [number, number, number] {
+  return [-point[0], -point[1], -point[2]];
 }

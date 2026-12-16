@@ -22,6 +22,7 @@ import {
   setRequestDrawScene,
 } from "moorhen/react-lib";
 import {
+  Alert,
   Box,
   Typography,
   Button,
@@ -170,6 +171,12 @@ interface CampaignControlPanelProps {
    */
   siteSummary?: boolean;
   /**
+   * Set while the viewer shows one event as its contact-sheet tile's scene
+   * (the event map around the pose, nothing else loaded): the way on to the
+   * dataset's current model and its maps, with the event over them.
+   */
+  onLeaveTileView?: () => void;
+  /**
    * Where a loaded molecule can be opened in full — its own dataset, with its
    * maps, at this site if the scene is a site's. Returns a URL, or the reason
    * there is none, so the row can disable the control and say why rather than
@@ -211,6 +218,7 @@ export const CampaignControlPanel: React.FC<CampaignControlPanelProps> = ({
   onJobLoad,
   onRunServalcat,
   siteSummary,
+  onLeaveTileView,
   datasetLink,
 }) => {
   const dispatch = useDispatch();
@@ -640,6 +648,20 @@ export const CampaignControlPanel: React.FC<CampaignControlPanelProps> = ({
       )}
 
       <Divider sx={{ my: 1 }} />
+
+      {onLeaveTileView && (
+        <Alert
+          severity="info"
+          sx={{ mb: 1.5, alignItems: "center" }}
+          action={
+            <Button size="small" onClick={onLeaveTileView} sx={{ textTransform: "none", whiteSpace: "nowrap" }}>
+              Load current model
+            </Button>
+          }
+        >
+          This is the event as its contact-sheet tile: the event map around the autobuilt pose.
+        </Alert>
+      )}
 
       {/* Member Project Selector */}
       <FormControl fullWidth size="small" sx={{ mb: 1 }}>

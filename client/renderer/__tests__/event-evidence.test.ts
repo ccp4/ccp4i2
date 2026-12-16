@@ -11,6 +11,8 @@ import {
   evidenceLoadPlan,
   hexToRgb01,
   parseEventParam,
+  tileViewUrl,
+  viewOriginFor,
 } from "../lib/event-evidence";
 
 const file = (id: number, name: string) => ({
@@ -92,5 +94,23 @@ describe("evidenceLoadPlan", () => {
 
   it("loads a pose without a dictionary when the receipt has none", () => {
     expect(evidenceLoadPlan(evidence({ dictionary: null })).pose?.dictionaryFileId).toBeNull();
+  });
+});
+
+describe("the tile view", () => {
+  it("is asked for beside an event, and only there", () => {
+    expect(tileViewUrl("/ccp4i2/moorhen-page/campaign/42?job=1&event=9:2")).toBe(
+      "/ccp4i2/moorhen-page/campaign/42?job=1&event=9:2&tile=1",
+    );
+    expect(tileViewUrl("/ccp4i2/moorhen-page/campaign/42?job=1&site=3&event=9:2")).toContain("&tile=1");
+    // No event, nothing to make a tile of: the dataset view as it was.
+    expect(tileViewUrl("/ccp4i2/moorhen-page/campaign/42?job=1&site=3")).toBe(
+      "/ccp4i2/moorhen-page/campaign/42?job=1&site=3",
+    );
+    expect(tileViewUrl(null)).toBeNull();
+  });
+
+  it("turns a point into Moorhen's view origin, its negative", () => {
+    expect(viewOriginFor([1, -2, 3.5])).toEqual([-1, 2, -3.5]);
   });
 });

@@ -124,7 +124,8 @@ describe("the Unassigned and All tabs", async () => {
     expect(tiles.map((t) => t.cell.event?.event_idx)).toEqual([2]);
     expect(tiles[0].pictureFileId).toBe(55);
     expect(tiles[0].mine).toBeNull();
-    expect(tiles[0].url).toBe("/ccp4i2/moorhen-page/campaign/42?job=1&event=9:2");
+    // The tile view: the event as the scene its picture was made from.
+    expect(tiles[0].url).toBe("/ccp4i2/moorhen-page/campaign/42?job=1&event=9:2&tile=1");
   });
 
   it("All holds every event once, as its site's cell where it has one", () => {

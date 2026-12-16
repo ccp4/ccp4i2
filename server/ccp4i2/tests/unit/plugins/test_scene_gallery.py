@@ -207,3 +207,78 @@ def test_pipelined_pass_finishes_on_the_calling_thread():
     run_pipelined([1, 2, 3], lambda i: i, lambda i: threading.get_ident(), lambda i, r, e: seen.append((threading.get_ident(), r)), workers=3)
     assert all(fin == main for fin, _ in seen)                     # finish: here, where the ORM lives
     assert any(rendered != main for _, rendered in seen)           # render: elsewhere
+
+
+# ---- one composition for the picture and for the view a tile opens -----------------------
+
+from types import SimpleNamespace
+
+from ccp4i2.wrappers.scene_gallery.script.scene_gallery import compose_gallery_scene, output_file_path
+
+
+class _Files:
+    """models.File.objects, as far as output_file_path asks of it."""
+
+    def __init__(self, paths):
+        self.paths, self._path = paths, None
+
+    def filter(self, job=None, job_param_name=None):
+        self._path = self.paths.get(job_param_name)
+        return self
+
+    def select_related(self, *_):
+        return self
+
+    def order_by(self, *_):
+        return self
+
+    def first(self):
+        return SimpleNamespace(path=self._path) if self._path else None
+
+
+def _models(paths):
+    return SimpleNamespace(File=SimpleNamespace(objects=_Files(paths)))
+
+
+RECEIPT = {"dtag": "xtal-0007", "events": [
+    {"position": 0, "event_idx": 3, "centroid": [9.0, 9.0, 9.0], "display_contour": 1.4,
+     "ligand_id": "LIG", "has_map": True, "has_pose": True},
+]}
+
+
+def test_output_file_path_needs_the_row_and_the_file(tmp_path):
+    pose = tmp_path / "pose.pdb"
+    pose.write_text(PDB)
+    models = _models({"EVENTS[0].POSE": str(pose), "DICT": str(tmp_path / "gone.cif")})
+    assert output_file_path(models, object(), "EVENTS[0].POSE") == str(pose)
+    assert output_file_path(models, object(), "DICT") is None          # a row whose file is gone
+    assert output_file_path(models, object(), "XYZIN_APO") is None     # no row
+
+
+def test_composed_scene_is_the_tile_scene_for_that_event(tmp_path):
+    pytest.importorskip("gemmi")
+    pose, apo = tmp_path / "pose.pdb", tmp_path / "apo.pdb"
+    pose.write_text(PDB)
+    apo.write_text(PROTEIN)
+    models = _models({"EVENTS[0].POSE": str(pose), "XYZIN_APO": str(apo), "EVENTS[0].EVENT_MAP": str(pose)})
+    job = SimpleNamespace(number="4")
+    composed = compose_gallery_scene(models, job, RECEIPT, 3, dtag="xtal-0007", project_uuid="p-uuid")
+    scene = composed["scene"]
+    assert composed["has_pose"] is True
+    assert scene["scene"] == "xtal-0007 event 3 (LIG): gallery"
+    # The receipt's own outputs, by job number and parameter, in its project.
+    refs = {f["name"]: (f["job"], f["param"], f["projectId"]) for f in scene["files"]}
+    assert refs["apo"] == (4, "XYZIN_APO", "p-uuid")
+    assert refs["event3_pose"] == (4, "EVENTS[0].POSE", "p-uuid")
+    assert refs["event3_map"] == (4, "EVENTS[0].EVENT_MAP", "p-uuid")
+    # The camera is on the pose, and the event map is carved around it.
+    assert scene["view"]["origin"] == pytest.approx([-0.7, -1.2, 0.0], abs=0.01)
+    assert scene["view"]["slab"]["file"] == "event3_pose"
+    assert scene["activeMap"] == "Event 3 density"
+    assert scene["maskMaps"][0]["model"] == "event3_pose"
+
+
+def test_composing_an_event_the_receipt_lacks_is_a_lookup_error():
+    with pytest.raises(LookupError):
+        compose_gallery_scene(_models({}), SimpleNamespace(number="4"), RECEIPT, 99,
+                              dtag="xtal-0007", project_uuid="p-uuid")
