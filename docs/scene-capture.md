@@ -218,6 +218,18 @@ verdict, and the sheet can start the gallery job for missing pictures. The
 matrix on the campaign page stays the map; the sheet is where triage
 happens.
 
+**A tile opens as itself.** The click goes to the campaign viewer with
+`tile=1` beside the event: the viewer loads nothing of the dataset and
+applies the scene the picture was made from (`pandda_events.galleryScene`,
+which calls the same `scene_gallery.compose_gallery_scene` the gallery
+renders), so the first thing seen in three dimensions is the tile: the event
+map around the autobuilt pose. That is the evidence a first pass judges; the
+dataset's current model and its own maps answer a later question, and the
+Campaign panel's *Load current model* moves on to them with the event laid
+over, as a box in the site matrix opens. An event in no annotated site has no
+site to move the camera, so that view centres on the event's centroid. A
+receipt that cannot build the scene falls back to the dataset view.
+
 ## Follow-ups, in order
 
 1. **Imported scenes with bundled assets.** A `.scene.zip` carries the files

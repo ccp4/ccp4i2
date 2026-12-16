@@ -12,7 +12,7 @@ import {
   SiteCell,
   SiteVerdict,
 } from "../types/campaigns";
-import { eventParam } from "./event-evidence";
+import { eventParam, tileViewUrl } from "./event-evidence";
 import { cellFor, siteCellUrl } from "./site-matrix";
 
 /**
@@ -77,7 +77,7 @@ export function tilesForSite(
       disputed: cell.state === "to_reconcile",
       pictureFileId: cell.event.picture_file_id ?? null,
       hitProbability: cell.event.hit_probability ?? null,
-      url: siteCellUrl(campaignId, project.current_model_job, site, cell),
+      url: tileViewUrl(siteCellUrl(campaignId, project.current_model_job, site, cell)),
       modelJob: project.current_model_job,
     });
   }
@@ -90,7 +90,7 @@ function eventTile(project: MemberProjectWithSummary, ev: CampaignEventSummary, 
   const jobId = project.current_model_job?.id;
   const param = eventParam(ev.receipt_job_id, ev.event_idx);
   const url = campaignId && jobId && param
-    ? `/ccp4i2/moorhen-page/campaign/${campaignId}?job=${jobId}&event=${param}`
+    ? tileViewUrl(`/ccp4i2/moorhen-page/campaign/${campaignId}?job=${jobId}&event=${param}`)
     : null;
   return {
     project,

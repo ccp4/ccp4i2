@@ -46,6 +46,7 @@ import {
   evidenceLoadPlan,
   fetchEventEvidence,
   fileDownloadUrl,
+  viewOriginFor,
   type EventRef,
 } from "../../lib/event-evidence";
 import type { MoorhenScene } from "../../types/moorhen-scene";
@@ -68,6 +69,14 @@ export interface CampaignMoorhenWrapperProps {
    *  the Scenes panel and auto-applied through that panel's own parse/apply
    *  path — the single rendering pathway shared with hand-edited scenes. */
   summaryScene?: MoorhenScene | null;
+  /** One event's gallery scene (pandda_events.galleryScene): what its
+   *  contact-sheet tile was pictured from. Seeded and auto-applied like the
+   *  summary scene, over nothing -- but it is one dataset's evidence, with
+   *  density, so none of the summary scene's restrictions apply. */
+  tileScene?: MoorhenScene | null;
+  /** Leave the tile view for the dataset view (its current model and maps,
+   *  the event's evidence over them). Set only while the tile view is up. */
+  onLeaveTileView?: () => void;
   viewParam?: string | null;
   /** A site to move to once the scene is up — the `site` URL parameter, which
    *  is how a verdict chip in the campaign overview opens its site. */
@@ -103,6 +112,8 @@ const CampaignMoorhenWrapper: React.FC<CampaignMoorhenWrapperProps> = ({
   campaign,
   fileSource,
   summaryScene,
+  tileScene,
+  onLeaveTileView,
   viewParam,
   initialSiteId,
   initialEvent,
@@ -416,6 +427,12 @@ const CampaignMoorhenWrapper: React.FC<CampaignMoorhenWrapperProps> = ({
           dictionaries,
           centre: false,
         });
+      }
+      // An event in no annotated site has no site in its URL to have moved
+      // the camera: go to the event itself, or the evidence loads out of
+      // sight behind the whole model.
+      if (initialSiteId == null && evidence.centroid && stillCurrent()) {
+        dispatch(setOrigin(viewOriginFor(evidence.centroid)));
       }
       dispatch(setRequestDrawScene(true));
     })().catch((err) => console.warn("[event evidence] could not load:", err));
@@ -766,15 +783,17 @@ const CampaignMoorhenWrapper: React.FC<CampaignMoorhenWrapperProps> = ({
   // When viewing the campaign summary, serialise the scene to YAML so the
   // Scenes panel can show it in the editor and auto-apply it through its own
   // parse/apply path (one shared rendering pathway).
+  // An event's tile scene goes the same way.
+  const initialScene = summaryScene ?? tileScene ?? null;
   const summarySceneYaml = useMemo(() => {
-    if (!summaryScene) return undefined;
+    if (!initialScene) return undefined;
     try {
-      return serialiseScene(summaryScene);
+      return serialiseScene(initialScene);
     } catch (err) {
-      console.warn("[scene] failed to serialise summary scene for editor:", err);
+      console.warn("[scene] failed to serialise the initial scene for editor:", err);
       return undefined;
     }
-  }, [summaryScene]);
+  }, [initialScene]);
 
   // The drawer: campaign Controls + Scenes editor under one Moorhen
   // side-panel registration (matching the job/file viewers' tabbed panel).
@@ -819,6 +838,7 @@ const CampaignMoorhenWrapper: React.FC<CampaignMoorhenWrapperProps> = ({
             // site's or the whole campaign's.
             siteSummary: !!summaryScene,
             datasetLink: summaryScene ? datasetLink : undefined,
+            onLeaveTileView,
           }}
           onApplyScene={handleApplyScene}
           onCaptureScene={handleCaptureScene}

@@ -7,7 +7,7 @@ import { useMoorhenBreadcrumbs } from "@/providers/moorhen-breadcrumb-context";
 import { usePopcorn } from "@/providers/popcorn-provider";
 import CampaignMoorhenWrapper from "@/components/moorhen/campaign-moorhen-wrapper";
 import type { MoorhenScene } from "@/types/moorhen-scene";
-import { parseEventParam } from "@/lib/event-evidence";
+import { TILE_PARAM, fetchEventTileScene, parseEventParam } from "@/lib/event-evidence";
 import { sceneSourceFromParams } from "@/lib/scene-source";
 import { parseSiteParam } from "@/lib/site-view-link";
 import { listenAsViewer } from "@/lib/viewer-channel";
@@ -29,6 +29,10 @@ function CampaignPageContent() {
   // Optional: a PanDDA event whose evidence to load (a filled matrix box)
   const eventParam = searchParams?.get("event");
   const initialEvent = useMemo(() => parseEventParam(eventParam), [eventParam]);
+  // Optional, with an event: open it as its contact-sheet tile's scene (the
+  // event map around the autobuilt pose) with nothing else loaded, not as
+  // the dataset's current model with the event laid over it.
+  const tileRequested = searchParams?.get(TILE_PARAM) === "1" && initialEvent != null;
   // Optional: a scene a job builds on request (a PanDDA report's "open in
   // Moorhen" button), applied over the member's model once it is in view.
   const sceneKey = ["sceneJob", "sceneMethod", "sceneArgs"].map((k) => searchParams?.get(k) ?? "").join("\n");
@@ -77,8 +81,15 @@ function CampaignPageContent() {
     setInitialized(true);
   }, [memberProjects, initialJobId, initialized]);
 
+  // The tile view lasts until the user asks for a dataset (this one's
+  // current model, or another's), or the receipt cannot build its scene.
+  const [tileLeft, setTileLeft] = useState(false);
+  const tileMode = tileRequested && !tileLeft;
+  const handleLeaveTileView = useCallback(() => setTileLeft(true), []);
+
   // When user selects a different project, reset to latest job
   const handleSelectMemberProject = useCallback((projectId: number | null) => {
+    setTileLeft(true);
     setSelectedMemberProjectId(projectId);
     setSelectedJobId(null); // Reset to auto-select latest job
   }, []);
@@ -134,11 +145,35 @@ function CampaignPageContent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [summaryMode, campaignId, summarySiteKey]);
 
+  // Tile view: fetch the event's gallery scene from its receipt. Like the
+  // summary scene above it is applied by the Scenes panel, over nothing. A
+  // receipt that cannot build one (or an older server) falls back to the
+  // dataset view, which loads the same evidence over the current model.
+  const [tileScene, setTileScene] = useState<MoorhenScene | null>(null);
+  useEffect(() => {
+    if (!tileMode || !initialEvent) return;
+    let cancelled = false;
+    fetchEventTileScene(initialEvent).then((scene) => {
+      if (cancelled) return;
+      if (scene) {
+        setTileScene(scene);
+      } else {
+        setMessage("Could not build this event's tile view; opening the dataset's current model instead", "warning");
+        setTileLeft(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tileMode, eventParam]);
+
   // Determine which files to load based on selection
   const fileIds = useMemo(() => {
     // Summary overview: the scene is applied by the Scenes panel (via the
-    // summaryScene prop), not the file loader — so load nothing here.
-    if (summaryMode) {
+    // summaryScene prop), not the file loader — so load nothing here. The
+    // tile view is the same: its scene names everything it draws.
+    if (summaryMode || tileMode) {
       return { type: "none" as const };
     }
 
@@ -185,7 +220,7 @@ function CampaignPageContent() {
     }
     // Note: maps would need to be added here when parent has map files
     return { type: "files" as const, fileIds: ids };
-  }, [parentFiles, selectedMemberProjectId, selectedJobId, memberProjects, summaryMode]);
+  }, [parentFiles, selectedMemberProjectId, selectedJobId, memberProjects, summaryMode, tileMode]);
 
   // Build breadcrumbs for the layout AppBar
   const { setBreadcrumbs } = useMoorhenBreadcrumbs();
@@ -355,8 +390,13 @@ function CampaignPageContent() {
         viewParam={viewParam}
         // Going to one named site; several are framed by their scene, whose
         // camera looks at their centroid, and going to the first would undo it.
-        initialSiteId={summarySiteIds.length === 1 ? summarySiteIds[0] : null}
-        initialEvent={initialEvent}
+        // The tile scene has its own camera, on the pose; the site and the
+        // evidence overlay belong to the dataset view, and take effect if
+        // the user moves on to it.
+        initialSiteId={!tileMode && summarySiteIds.length === 1 ? summarySiteIds[0] : null}
+        initialEvent={tileMode ? null : initialEvent}
+        tileScene={tileMode ? tileScene : null}
+        onLeaveTileView={tileMode ? handleLeaveTileView : undefined}
         sceneSource={sceneSource}
         sites={sites || []}
         onAddSite={handleAddSite}

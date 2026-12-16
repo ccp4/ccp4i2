@@ -252,6 +252,59 @@ def camera_for(pose_path: Optional[str], apo_path: Optional[str], centroid) -> D
     return {"zoom": zoom}
 
 
+
+def output_file_path(models, job, param_name: str) -> Optional[str]:
+    """Where one of a job's outputs is on disk, by its parameter name, or
+    None when the job has no such File row or the file is gone."""
+    row = (models.File.objects.filter(job=job, job_param_name=param_name)
+           .select_related("job", "job__project").order_by("-id").first())
+    if row is None:
+        return None
+    path = str(row.path)
+    return path if os.path.isfile(path) else None
+
+
+def compose_gallery_scene(models, receipt_job, receipt: Dict, event_idx: int, *,
+                          dtag: str, project_uuid: str) -> Dict:
+    """One event of a receipt as its gallery scene, and what it was made of.
+
+    The tile's picture and the view a click on the tile opens are the same
+    scene, so both come through here: scene_gallery renders it, and the
+    receipt's own ``galleryScene`` method hands it to a viewer. ``receipt``
+    is ``read_receipt(receipt_job)``, passed in because a pass reads each
+    receipt once for all its events. Reads the pose and the apo model for the
+    camera and the contacting residues.
+
+    Returns ``{"scene": ..., "has_pose": bool}``; raises ``LookupError`` when
+    the receipt has no such event.
+    """
+    event = next((e for e in receipt["events"] if e.get("event_idx") == event_idx), None)
+    if event is None:
+        raise LookupError("its receipt has no such event")
+    prefix = f"EVENTS[{event['position']}]"
+    pose = output_file_path(models, receipt_job, f"{prefix}.POSE")
+    apo = output_file_path(models, receipt_job, "XYZIN_APO")
+    view = camera_for(pose, apo, event.get("centroid"))
+    contacts = None
+    if pose and apo:
+        try:
+            contacts = contact_residue_cids(apo, atoms_of(pose, skip=set()))
+        except Exception as exc:  # noqa: BLE001 -- no contacts costs the sticks, not the tile
+            logger.warning("gallery contacts for %s failed: %s", pose, exc)
+    scene_event = {
+        "idx": event_idx, "position": event["position"], "centroid": event.get("centroid"),
+        "display_contour": event.get("display_contour") or event.get("optimal_contour"),
+        "ligand_id": event.get("ligand_id"),
+        "has_map": event.get("has_map", False)
+        or bool(output_file_path(models, receipt_job, f"{prefix}.EVENT_MAP")),
+        "has_pose": bool(pose),
+    }
+    scene = pandda_scene.gallery_scene(
+        dtag, receipt_job.number, project_uuid, scene_event, view,
+        apo=bool(apo), dictionary=bool(output_file_path(models, receipt_job, "DICT")), contacts=contacts)
+    return {"scene": scene, "has_pose": bool(pose)}
+
+
 # ---- the task ---------------------------------------------------------------------------
 
 class scene_gallery(CPluginScript):
@@ -336,30 +389,14 @@ class scene_gallery(CPluginScript):
             receipt = receipts.setdefault(ev.receipt_id, read_receipt(ev.receipt))
             if receipt is None:
                 raise RuntimeError("its receipt cannot be read")
-            event = next((e for e in receipt["events"] if e.get("event_idx") == ev.event_idx), None)
-            if event is None:
-                raise RuntimeError("its receipt has no such event")
-            prefix = f"EVENTS[{event['position']}]"
-            pose = self._file_path(models, ev.receipt, f"{prefix}.POSE")
-            apo = self._file_path(models, ev.receipt, "XYZIN_APO")
-            view = camera_for(pose, apo, event.get("centroid"))
-            contacts = None
-            if pose and apo:
-                try:
-                    contacts = contact_residue_cids(apo, atoms_of(pose, skip=set()))
-                except Exception as exc:  # noqa: BLE001 -- no contacts costs the sticks, not the tile
-                    logger.warning("gallery contacts for %s failed: %s", pose, exc)
-            scene_event = {
-                "idx": ev.event_idx, "position": event["position"], "centroid": event.get("centroid"),
-                "display_contour": event.get("display_contour") or event.get("optimal_contour"),
-                "ligand_id": event.get("ligand_id"),
-                "has_map": event.get("has_map", False) or bool(self._file_path(models, ev.receipt, f"{prefix}.EVENT_MAP")),
-                "has_pose": bool(pose),
-            }
-            scene = pandda_scene.gallery_scene(
-                ev.dtag or ev.project.name, ev.receipt.number, str(ev.project.uuid), scene_event, view,
-                apo=bool(apo), dictionary=bool(self._file_path(models, ev.receipt, "DICT")), contacts=contacts)
-            row["has_pose"] = bool(pose)
+            try:
+                composed = compose_gallery_scene(
+                    models, ev.receipt, receipt, ev.event_idx,
+                    dtag=ev.dtag or ev.project.name, project_uuid=str(ev.project.uuid))
+            except LookupError as exc:
+                raise RuntimeError(str(exc)) from exc
+            scene = composed["scene"]
+            row["has_pose"] = composed["has_pose"]
             # No project on the request: every ref in a gallery scene names
             # its own project, so the renderer can keep one page warm across
             # the whole pass instead of one per dataset (Materia saw no gain
@@ -459,9 +496,4 @@ class scene_gallery(CPluginScript):
 
     @staticmethod
     def _file_path(models, job, param_name: str) -> Optional[str]:
-        row = (models.File.objects.filter(job=job, job_param_name=param_name)
-               .select_related("job", "job__project").order_by("-id").first())
-        if row is None:
-            return None
-        path = str(row.path)
-        return path if os.path.isfile(path) else None
+        return output_file_path(models, job, param_name)

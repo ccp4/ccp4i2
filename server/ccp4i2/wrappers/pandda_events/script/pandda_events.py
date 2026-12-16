@@ -225,6 +225,37 @@ class pandda_events(CPluginScript):
         evidence["radius"] = pandda_scene.MAP_RADIUS
         return {"success": True, "data": evidence}
 
+    def galleryScene(self, event_idx):
+        """One of this receipt's events as its gallery scene: the scene its
+        contact-sheet tile was pictured from (the apo model as a faint ribbon
+        with the residues that touch the pose, the pose, the event map carved
+        around it, the camera on the pose), so that a click on the tile opens
+        the picture in three dimensions. Built on request, by the same code
+        the gallery renders from (scene_gallery.compose_gallery_scene), so
+        the two cannot drift. ``event_idx`` is PanDDA's event number.
+
+        Returns ``{"success": True, "scene": {...}}``, or ``{"success": False,
+        "error": ...}`` when the job, its receipt or the event cannot be read.
+        """
+        from ccp4i2.db import models
+        from ccp4i2.lib.utils.jobs.pandda_site_index import read_receipt
+        from ccp4i2.wrappers.scene_gallery.script.scene_gallery import compose_gallery_scene
+        job_id = self.get_db_job_id() if hasattr(self, 'get_db_job_id') else None
+        job = (models.Job.objects.filter(uuid=job_id).select_related("project").first()
+               if job_id else None)
+        if job is None:
+            return {"success": False, "error": "this job is not in the database"}
+        receipt = read_receipt(job)
+        if receipt is None:
+            return {"success": False, "error": "this receipt cannot be read"}
+        try:
+            composed = compose_gallery_scene(
+                models, job, receipt, int(event_idx),
+                dtag=receipt.get("dtag") or job.project.name, project_uuid=str(job.project.uuid))
+        except (LookupError, TypeError, ValueError):
+            return {"success": False, "error": f"this receipt has no event {event_idx}"}
+        return {"success": True, "scene": composed["scene"]}
+
     # -- helpers ------------------------------------------------------------
 
     def _write_scenes(self, dataset, scene_events, out):
