@@ -32,6 +32,15 @@
                     <toolTip>A picture records the composition it was made with; when the look of a tile changes, the next pass renders those pictures again</toolTip>
                 </qualifiers>
             </content>
+            <content id="MAX_RESOLUTION">
+                <className>CFloat</className>
+                <qualifiers>
+                    <default>0.0</default>
+                    <min>0.0</min>
+                    <guiLabel>Skip datasets worse than this resolution (Angstrom; 0 for no limit)</guiLabel>
+                    <toolTip>A dataset's resolution is that of its latest refined reflections, as the PanDDA staging reports it. A dataset whose resolution is unknown is kept.</toolTip>
+                </qualifiers>
+            </content>
             <content id="MAX_EVENTS">
                 <className>CInt</className>
                 <qualifiers>
