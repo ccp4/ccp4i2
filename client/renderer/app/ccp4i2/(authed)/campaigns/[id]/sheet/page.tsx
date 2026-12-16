@@ -25,14 +25,19 @@ import { useTopBar } from "@/providers/top-bar-context";
 import { useCampaignsApi } from "@/lib/campaigns-api";
 import { apiPost } from "@/api-fetch";
 import {
+  ALL_TAB,
   SHEET_FILTERS,
   SheetFilter,
+  UNASSIGNED_TAB,
   VERDICT_KEYS,
   filterTiles,
+  initialTab,
+  isSyntheticTab,
   moveFocus,
   orderTiles,
   siteWorkload,
-  tilesForSite,
+  tilesForTab,
+  tilesForUnassigned,
 } from "@/lib/contact-sheet";
 import { sortSites } from "@/lib/site-matrix";
 import { SheetTile, TILE_WIDTH } from "@/components/campaigns/sheet-tile";
@@ -53,22 +58,29 @@ export default function ContactSheetPage({ params }: { params: Promise<{ id: str
 
   const orderedSites = useMemo(() => sortSites(sites ?? []), [sites]);
   const workload = useMemo(() => siteWorkload(memberProjects, orderedSites, campaignId), [memberProjects, orderedSites, campaignId]);
+  const unassignedCount = useMemo(() => tilesForUnassigned(memberProjects, campaignId).length, [memberProjects, campaignId]);
   const [siteId, setSiteId] = useState<number | null>(null);
   useEffect(() => {
-    if (siteId == null && orderedSites.length) {
-      // Start where the work is: the first site with something of mine to decide.
-      const first = orderedSites.find((s) => (workload.get(s.id)?.undecided ?? 0) > 0) ?? orderedSites[0];
-      setSiteId(first.id);
+    // Start where the work is: the first site with something of mine to
+    // decide; a campaign with no sites yet opens on Unassigned, which is
+    // every event it has.
+    if (siteId == null && (sites !== undefined) && (memberProjects !== undefined)) {
+      setSiteId(initialTab(orderedSites, workload, unassignedCount));
     }
-  }, [orderedSites, workload, siteId]);
+  }, [orderedSites, workload, siteId, sites, memberProjects, unassignedCount]);
   const site = orderedSites.find((s) => s.id === siteId);
+  const synthetic = isSyntheticTab(siteId);
+  const tabName = siteId === UNASSIGNED_TAB ? "Unassigned" : siteId === ALL_TAB ? "All" : site?.name ?? "";
 
   const [filter, setFilter] = useState<SheetFilter>("undecided");
+  const allTiles = useMemo(() => tilesForTab(memberProjects, orderedSites, siteId, campaignId), [memberProjects, orderedSites, siteId, campaignId]);
+  // On the synthetic tabs "mine to decide" is not a filter that applies to
+  // tiles with no site, so they show everything.
   const tiles = useMemo(
-    () => filterTiles(orderTiles(tilesForSite(memberProjects, site, campaignId)), filter),
-    [memberProjects, site, campaignId, filter],
+    () => (synthetic ? orderTiles(allTiles) : filterTiles(orderTiles(allTiles), filter)),
+    [allTiles, filter, synthetic],
   );
-  const allAtSite = useMemo(() => tilesForSite(memberProjects, site, campaignId).length, [memberProjects, site, campaignId]);
+  const allAtSite = allTiles.length;
 
   // Keyboard: arrows move, h/u/e vote, Enter opens Moorhen.
   const [focus, setFocus] = useState(0);
@@ -107,7 +119,7 @@ export default function ContactSheetPage({ params }: { params: Promise<{ id: str
       return;
     }
     const verdict = VERDICT_KEYS[e.key.toLowerCase()];
-    if (verdict && tiles[focus]) {
+    if (verdict && tiles[focus] && !synthetic) {
       e.preventDefault();
       void setVerdict(focus, verdict);
     } else if (e.key === "Enter" && tiles[focus]?.url) {
@@ -153,7 +165,8 @@ export default function ContactSheetPage({ params }: { params: Promise<{ id: str
         <ToggleButtonGroup
           size="small"
           exclusive
-          value={filter}
+          value={synthetic ? "all" : filter}
+          disabled={synthetic}
           onChange={(_e, v) => v && setFilter(v)}
           aria-label="Which tiles to show"
         >
@@ -180,9 +193,10 @@ export default function ContactSheetPage({ params }: { params: Promise<{ id: str
       </Stack>
       {rendering && <Alert severity="info" onClose={() => setRendering(null)}>{rendering}</Alert>}
 
-      {orderedSites.length === 0 ? (
-        <Alert severity="info">This campaign has no sites yet. Adopt a site from the PanDDA run first; the sheet is one site at a time.</Alert>
-      ) : (
+      {orderedSites.length === 0 && (
+        <Alert severity="info">This campaign has no annotated sites yet, so every event is unassigned. Verdicts are given per site: adopt sites from the PanDDA run to record them.</Alert>
+      )}
+      {
         <Tabs
           value={siteId ?? false}
           onChange={(_e, v) => { setSiteId(v); setFocus(0); }}
@@ -190,6 +204,17 @@ export default function ContactSheetPage({ params }: { params: Promise<{ id: str
           scrollButtons="auto"
           aria-label="Site"
         >
+          <Tab
+            value={UNASSIGNED_TAB}
+            sx={{ textTransform: "none" }}
+            label={
+              <Stack direction="row" spacing={0.75} alignItems="center">
+                <span>Unassigned</span>
+                {unassignedCount > 0 && <Chip size="small" variant="outlined" label={unassignedCount} title="events in no annotated site" />}
+              </Stack>
+            }
+          />
+          <Tab value={ALL_TAB} sx={{ textTransform: "none" }} label="All" />
           {orderedSites.map((s) => {
             const w = workload.get(s.id);
             return (
@@ -209,11 +234,14 @@ export default function ContactSheetPage({ params }: { params: Promise<{ id: str
             );
           })}
         </Tabs>
-      )}
+      }
 
       <Typography variant="caption" color="text.secondary">
         {site ? `${tiles.length} of ${allAtSite} datasets with an event at ${site.name}` : ""}
-        {tiles.length ? " · arrows move, h / u / e record hit, unclear, empty, Enter opens Moorhen, double-click too" : ""}
+        {siteId === UNASSIGNED_TAB ? `${tiles.length} events in no annotated site; a verdict needs a site, so these tiles have none to give` : ""}
+        {siteId === ALL_TAB ? `${tiles.length} events across every dataset` : ""}
+        {tiles.length ? " · arrows move, Enter opens Moorhen, double-click too" : ""}
+        {tiles.length && !synthetic ? "; h / u / e record hit, unclear, empty" : ""}
       </Typography>
 
       <Box
@@ -230,11 +258,14 @@ export default function ContactSheetPage({ params }: { params: Promise<{ id: str
             onFocus={() => setFocus(index)}
             onSetVerdict={(v) => setVerdict(index, v)}
             onClearVerdict={() => clearVerdict(index)}
+            verdictDisabledReason={synthetic ? `${tabName}: a verdict is given at a site; open the event in Moorhen and adopt its site first` : undefined}
           />
         ))}
-        {site && tiles.length === 0 && (
+        {siteId != null && tiles.length === 0 && (
           <Typography variant="body2" color="text.secondary">
-            {allAtSite === 0 ? "No dataset has a PanDDA event at this site." : "Nothing left in this filter."}
+            {siteId === UNASSIGNED_TAB ? "Every event falls in an annotated site."
+              : siteId === ALL_TAB ? "No dataset has a PanDDA event yet."
+              : allAtSite === 0 ? "No dataset has a PanDDA event at this site." : "Nothing left in this filter."}
           </Typography>
         )}
       </Box>

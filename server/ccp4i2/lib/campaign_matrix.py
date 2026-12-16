@@ -171,6 +171,22 @@ def _distance(a: Sequence[float], b: Sequence[float]) -> float:
     return math.sqrt(sum((float(a[i]) - float(b[i])) ** 2 for i in range(3)))
 
 
+def sites_of_event(event: dict, sites: Iterable[dict], mismatch: Optional[str] = None) -> List[str]:
+    """The uuids of the sites whose radius holds this event's centroid, in
+    the sites' order. Empty for an event in no annotated site (the
+    contact sheet's "Unassigned"), for one without a centroid, and whenever
+    the frames do not agree (``mismatch``)."""
+    if mismatch or event.get("centroid") is None:
+        return []
+    out: List[str] = []
+    for site in sites:
+        radius = site.get("radius")
+        radius = DEFAULT_SITE_RADIUS if radius is None else float(radius)
+        if _distance(event["centroid"], site["position"]) <= radius:
+            out.append(str(site["uuid"]))
+    return out
+
+
 def match_events_to_sites(events: Iterable[dict], sites: Iterable[dict],
                           mismatch: Optional[str] = None) -> Dict[str, Optional[dict]]:
     """Each site's cell: the nearest event within the site's radius, or None.

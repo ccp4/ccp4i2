@@ -117,6 +117,40 @@ capability with a hook; the deployment registers what it has.**
   scenes (`RenderViewerApi.clear`), and replaced after `--renders-per-page`
   renders, on a change of project or size, or when a render fails. Events are
   planned dataset by dataset, so consecutive renders usually share a page.
+- **The tile, composition 2** (Materia's first full passes, 2026-12-16): the
+  pocket framed, not the ligand (the pose's extent plus 4.5 A each side,
+  never less than 15 A across: `scene_camera.POCKET_MARGIN`, `MIN_FRAME`);
+  the ribbon at half opacity with the residues within 4.5 A of the pose as
+  ball-and-stick in pocket grey (`scene_gallery.contact_residue_cids`); the
+  pose as `CBs` with a heavy-atom selection, because the `ligands` style
+  draws every atom whatever the selection says and the hydrogens were most
+  of the clutter; the event map carved to 2 A around the pose with
+  `maskMaps`, its source hidden; and the depth window on the pose
+  (`view.slab`), which sets clip and fog together. Each picture records the
+  composition it was made with (`CampaignEvent.picture_composition`,
+  `pandda_scene.GALLERY_COMPOSITION`); bump the number when the look
+  changes and the next "only missing" pass renders the old ones again
+  (`REDO_STALE`, on by default; `ONLY_MISSING` off still redoes everything).
+  Three viewer defects surfaced on the way and are fixed in the resolver:
+  Moorhen's map colour store holds 0 to 255 and we dispatched 0 to 1, so
+  every scene map was near black; a map just added is initialised by
+  Moorhen's managers in an effect, which overwrote state dispatched before
+  it ran (the masked map stayed at Coot's own level); and nothing redrew a
+  map after its state changed before a headless capture. The resolver now
+  waits for the map, applies the state, and contours it again.
+- **The gallery request names no project.** Every ref in a gallery scene
+  carries its own project id, so the renderer keeps one page warm for the
+  whole pass instead of one per dataset; Materia saw no gain from the warm
+  page because consecutive events were in different projects.
+- **The contact sheet has an Unassigned tab and an All tab** beside the
+  sites (`member_projects` now lists every event of a dataset with the
+  sites it falls in, `events[]`). A fresh campaign with no annotated sites
+  opens on Unassigned, which is every event it has; those tiles show the
+  picture and open Moorhen but take no verdict, because a verdict is given
+  at a site, and the buttons say so.
+- **The gallery job's report is a grid** (`addPictureGrid`,
+  `CCP4i2ReportPictureGrid`): thumbnails that reflow with the page, each
+  fetched only as it scrolls into view, a click opening the full picture.
 - **A managed identity gets in by app role, not group.** Its token is
   app-only (`idtyp: app`) with `roles` and no `groups`, and a Microsoft 365
   group cannot contain a service principal, so the group rule can never admit

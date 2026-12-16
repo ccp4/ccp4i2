@@ -413,6 +413,24 @@ class Container(ReportClass):
         self.children.append(obj)
         return obj
 
+    def addPictureGrid(self, pictures: list, thumbWidth: int = 240, **kw: Any) -> Any:
+        """Add many pictures as a reflowing grid of lazily loaded thumbnails.
+
+        Args:
+            pictures: ``[{"label": ..., "relativePath": ...}, ...]``, paths
+                relative to the job directory
+            thumbWidth: tile width in pixels; a click opens the full picture
+        """
+        from ccp4i2.report.actions import PictureGrid
+        obj = PictureGrid(
+            jobInfo=self.jobInfo,
+            pictures=pictures,
+            thumbWidth=thumbWidth,
+            projectId=kw.get('projectId', self.jobInfo.get('project_pk')),
+        )
+        self.children.append(obj)
+        return obj
+
     def addCopyToClipboard(
         self,
         xmlnode: etree.Element | None = None,

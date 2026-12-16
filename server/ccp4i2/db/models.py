@@ -311,6 +311,10 @@ class CampaignEvent(Model):
     # until a gallery has been rendered.
     picture_job = ForeignKey("Job", SET_NULL, null=True, blank=True, related_name="+")
     picture_param = CharField(max_length=64, blank=True, default="")
+    # Which composition (pandda_scene.GALLERY_COMPOSITION) the picture was
+    # made with. The look of a tile changes; a pass can then tell a picture
+    # made the old way from one made the new way and render only those.
+    picture_composition = IntegerField(null=True, blank=True)
     cell_a = FloatField(null=True, blank=True)
     cell_b = FloatField(null=True, blank=True)
     cell_c = FloatField(null=True, blank=True)

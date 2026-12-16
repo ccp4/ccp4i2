@@ -33,7 +33,7 @@ from .campaign_matrix import (
     frame_mismatch,
     site_reach,
     match_events_to_sites,
-    read_model_cell,
+    read_model_cell, sites_of_event,
 )
 from .utils.jobs.pandda_site_index import RECEIPT_TASK, read_receipt, receipt_body
 
@@ -403,26 +403,34 @@ def site_matrix(group, sites: List[models.CampaignSite],
         events = events_by_receipt.get(latest.get(project_id), [])
         cell = next((e.cell for e in events if e.cell), None)
         mismatch = frame_mismatch(cell, reference_cell, reach) if events else None
-        matched = match_events_to_sites(
-            ({"event_idx": e.event_idx, "centroid": e.centroid,
-              "hit_probability": e.hit_probability, "has_pose": e.has_pose,
-              "picture_file_id": pictures.get((e.picture_job_id, e.picture_param))}
-             for e in events),
-            site_dicts,
-            mismatch=mismatch,
-        )
+        event_dicts = [{"event_idx": e.event_idx, "centroid": e.centroid,
+                        "hit_probability": e.hit_probability, "has_pose": e.has_pose,
+                        "picture_file_id": pictures.get((e.picture_job_id, e.picture_param))}
+                       for e in events]
+        matched = match_events_to_sites(event_dicts, site_dicts, mismatch=mismatch)
         # Every event here is from the one receipt, so a matched cell can say
         # which: a click on the box opens that receipt's evidence for it.
         receipt_id = latest.get(project_id)
         for cell in matched.values():
             if cell is not None:
                 cell["receipt_job_id"] = receipt_id
+        # Every event, with the sites it falls in: the contact sheet's
+        # "Unassigned" and "All" tabs, which a fresh campaign with no
+        # annotated sites needs before any cell exists.
+        all_events = sorted(
+            ({"event_idx": e["event_idx"], "hit_probability": e["hit_probability"],
+              "has_pose": e["has_pose"], "picture_file_id": e["picture_file_id"],
+              "receipt_job_id": receipt_id,
+              "sites": sites_of_event(e, site_dicts, mismatch=mismatch)}
+             for e in event_dicts),
+            key=lambda e: e["event_idx"] if e["event_idx"] is not None else 0)
         out[project_id] = {
             "site_cells": {
                 str(site.uuid): _cell(matched[str(site.uuid)],
                                       verdicts.get((project_id, site.id)))
                 for site in sites
             },
+            "events": all_events,
             "frame_mismatch": mismatch,
             "current_model_job": _job_ref(choose_current_model(jobs)),
         }

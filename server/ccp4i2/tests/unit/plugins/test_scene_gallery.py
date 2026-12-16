@@ -3,9 +3,12 @@ camera from a pose and its surroundings. The database and renderer glue is
 exercised against a running app."""
 import pytest
 
-from ccp4i2.lib.utils.scene_camera import GALLERY_ZOOM, ZOOM_RANGE
+from ccp4i2.lib.utils.scene_camera import MIN_FRAME, ZOOM_RANGE, zoom_for_extent
 from ccp4i2.wrappers.pandda_events.script import pandda_scene
-from ccp4i2.wrappers.scene_gallery.script.scene_gallery import atoms_of, camera_for, plan
+from ccp4i2.wrappers.pandda_events.script.pandda_scene import GALLERY_COMPOSITION
+from ccp4i2.wrappers.scene_gallery.script.scene_gallery import (
+    atoms_of, camera_for, contact_residue_cids, picture_is_current, plan,
+)
 
 ROWS = [
     {"project_name": "x0002", "dtag": "x0002", "event_idx": 2, "has_picture": False},
@@ -57,27 +60,78 @@ def test_camera_from_a_pose_looks_from_the_open_side(tmp_path):
     pose.write_text(PDB)
     apo.write_text(PROTEIN)                                    # protein at +z of the flat ring
     view = camera_for(str(pose), str(apo), centroid=[9, 9, 9])
-    assert "quat" in view and ZOOM_RANGE[0] <= view["zoom"] < GALLERY_ZOOM   # a small ring: closer than a 14 A ligand
+    assert "quat" in view and view["zoom"] == pytest.approx(zoom_for_extent(MIN_FRAME))   # a small ring: the pocket floor
     assert view["origin"] == pytest.approx([-0.7, -1.2, 0.0], abs=0.01)   # centred on the pose, not the centroid
 
 
 def test_camera_without_a_pose_centres_the_event(tmp_path):
     view = camera_for(None, None, centroid=[1.0, 2.0, 3.0])
-    assert view == {"origin": [-1.0, -2.0, -3.0], "zoom": GALLERY_ZOOM}
+    assert view == {"origin": [-1.0, -2.0, -3.0], "zoom": pytest.approx(zoom_for_extent(MIN_FRAME))}
 
 
 def test_gallery_scene_shape():
+    """Composition 2: ribbon plus contacting residues as thin grey sticks, the
+    pose without hydrogens, the event map carved around the pose (its source
+    hidden), the depth window on the pose."""
     event = {"idx": 3, "position": 0, "centroid": [1, 2, 3], "display_contour": 0.5,
              "ligand_id": "Z1", "has_map": True, "has_pose": True}
-    scene = pandda_scene.gallery_scene("x0001", "4", "uuid-1", event, {"origin": [-1, -2, -3], "zoom": 0.25},
-                                       apo=True, dictionary=True)
+    scene = pandda_scene.gallery_scene("x0001", "4", "uuid-1", event, {"origin": [-1, -2, -3], "zoom": 0.3},
+                                       apo=True, dictionary=True, contacts="//A/45||//A/60")
     assert scene["scene"].endswith(": gallery")
     assert [f["name"] for f in scene["files"]] == ["apo", "dict", "event3_map", "event3_pose"]
-    assert scene["elements"][0]["representations"] == [{"style": "CRs"}]   # ribbon only for the protein
-    assert scene["elements"][1]["representations"] == [{"style": pandda_scene.GALLERY_POSE_STYLE}]   # ball-and-stick pose
-    assert scene["maps"] == [{"name": "Event 3 map", "file": "event3_map", "radius": pandda_scene.GALLERY_MAP_RADIUS,
-                              "colour": pandda_scene.EVENT_MAP_COLOUR, "visible": True, "contourLevel": 0.5}]
-    assert scene["view"]["zoom"] == 0.25 and scene["activeMap"] == "Event 3 map"
+    ribbon, contacts = scene["elements"][0]["representations"]
+    assert ribbon == {"style": "CRs", "alpha": pandda_scene.GALLERY_RIBBON_ALPHA}
+    assert contacts["style"] == "CBs" and contacts["selection"] == "//A/45||//A/60"
+    assert contacts["colour"] == pandda_scene.GALLERY_CONTACT_COLOUR
+    assert "geometry" not in contacts                                                  # Moorhen's own ball-and-stick
+    assert scene["elements"][1]["representations"] == [
+        {"style": pandda_scene.GALLERY_POSE_STYLE, "selection": pandda_scene.HEAVY_ATOMS}]
+    source, carved = scene["maps"]
+    assert source["name"] == "Event 3 map" and source["visible"] is False
+    assert scene["maskMaps"] == [{"name": "event3_carved", "map": "Event 3 map", "model": "event3_pose",
+                                  "radius": pandda_scene.GALLERY_CARVE_RADIUS}]
+    assert carved == {"name": "Event 3 density", "from": "event3_carved", "radius": pandda_scene.GALLERY_MAP_RADIUS,
+                      "colour": pandda_scene.EVENT_MAP_COLOUR, "visible": True, "contourLevel": 0.5}
+    assert scene["activeMap"] == "Event 3 density"
+    assert scene["view"]["zoom"] == 0.3
+    assert scene["view"]["slab"] == {"file": "event3_pose", "pad": pandda_scene.GALLERY_SLAB_PAD}
+
+
+def test_gallery_scene_without_a_pose_keeps_a_sphere_of_map():
+    event = {"idx": 1, "position": 0, "centroid": [1, 2, 3], "has_map": True, "has_pose": False}
+    scene = pandda_scene.gallery_scene("x0001", "4", "uuid-1", event, {"zoom": 0.3}, apo=True, dictionary=False)
+    assert scene["elements"][0]["representations"] == [{"style": "CRs", "alpha": pandda_scene.GALLERY_RIBBON_ALPHA}]   # no contacts without a pose
+    assert "maskMaps" not in scene
+    assert scene["maps"] == [{"name": "Event 1 map", "file": "event1_map", "radius": pandda_scene.GALLERY_MAP_RADIUS,
+                              "colour": pandda_scene.EVENT_MAP_COLOUR, "visible": True}]
+    assert scene["activeMap"] == "Event 1 map" and "slab" not in scene["view"]
+
+
+def test_contacting_residues_within_reach_of_the_pose(tmp_path):
+    pytest.importorskip("gemmi")
+    pose, apo = tmp_path / "pose.pdb", tmp_path / "apo.pdb"
+    pose.write_text(PDB)
+    apo.write_text(PROTEIN)                      # CA atoms 5 to 7 A above the ring; a water at -9
+    ligand = atoms_of(str(pose), skip=set())
+    assert contact_residue_cids(str(apo), ligand, radius=4.5) is None            # nothing that close
+    assert contact_residue_cids(str(apo), ligand, radius=6.0) == "//A/1||//A/3"   # the two within 6 A; water skipped
+    assert contact_residue_cids(None, ligand) is None
+
+
+def test_a_picture_from_an_older_composition_counts_as_missing():
+    assert picture_is_current(GALLERY_COMPOSITION) is True
+    assert picture_is_current(GALLERY_COMPOSITION - 1) is False
+    assert picture_is_current(None) is False                      # a116-a118 pictures recorded none
+    assert picture_is_current(None, redo_stale=False) is True     # unless the pass is told to keep them
+
+
+def test_camera_frames_the_pocket_not_the_ligand(tmp_path):
+    pytest.importorskip("gemmi")
+    pose = tmp_path / "pose.pdb"
+    pose.write_text(PDB)
+    view = camera_for(str(pose), None, centroid=[1, 1, 0])
+    assert view["zoom"] == pytest.approx(zoom_for_extent(MIN_FRAME))     # a small ring: the floor, 15 A across
+    assert camera_for(None, None, centroid=[1, 2, 3])["zoom"] == pytest.approx(zoom_for_extent(MIN_FRAME))
 
 
 # ---- the pass itself: several renders in flight, each outcome finished in turn ----

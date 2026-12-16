@@ -32,8 +32,9 @@ from ccp4i2.core import CCP4ErrorHandling
 from ccp4i2.core import CCP4Utils
 from ccp4i2.core.CCP4ErrorHandling import SEVERITY_ERROR, SEVERITY_WARNING
 from ccp4i2.core.CCP4PluginScript import CPluginScript
-from ccp4i2.lib.utils.scene_camera import GALLERY_ZOOM, ligand_view
+from ccp4i2.lib.utils.scene_camera import MIN_FRAME, POCKET_MARGIN, ligand_view, zoom_for_extent
 from ccp4i2.wrappers.pandda_events.script import pandda_scene
+from ccp4i2.wrappers.pandda_events.script.pandda_scene import GALLERY_COMPOSITION
 from ccp4i2.wrappers.scene_render.script.scene_render import (
     NO_RENDERER,
     render_scene,
@@ -44,6 +45,7 @@ from ccp4i2.wrappers.scene_render.script.scene_render import (
 logger = logging.getLogger(f"ccp4i2:{__name__}")
 
 ENVIRONMENT_RADIUS = 12.0   # protein atoms this close to the pose decide the camera's side
+CONTACT_RADIUS = 4.5        # a residue with an atom this close to the pose is drawn as sticks
 SKIP_RESIDUES = {"HOH", "WAT", "SO4", "GOL", "EDO", "DMS", "PEG"}
 CONCURRENCY_ENV = "CCP4I2_SCENE_RENDERER_CONCURRENCY"
 MAX_CONCURRENCY = 32
@@ -160,10 +162,50 @@ def atoms_of(path: str, *, residue: Optional[str] = None, skip=SKIP_RESIDUES) ->
     return np.array(out, dtype=float).reshape(-1, 3)
 
 
-def camera_for(pose_path: Optional[str], apo_path: Optional[str], centroid, *, zoom: float = GALLERY_ZOOM) -> Dict:
-    """The tile's view: on the pose's axes when there is a pose, framed to
-    the pose's own size; else a plain look at the event centroid (the
-    default orientation and zoom, which at least centres the right place)."""
+def picture_is_current(composition: Optional[int], *, redo_stale: bool = True) -> bool:
+    """Whether a picture made with ``composition`` still counts as present
+    for an "only missing" pass. With ``redo_stale`` (the default) a picture
+    from an older composition than GALLERY_COMPOSITION is rendered again; a
+    picture that never recorded one (a116 to a118) is treated as the
+    oldest."""
+    if not redo_stale:
+        return True
+    return int(composition or 1) >= GALLERY_COMPOSITION
+
+
+def contact_residue_cids(apo_path: Optional[str], ligand: np.ndarray, *, radius: float = CONTACT_RADIUS,
+                         skip=SKIP_RESIDUES) -> Optional[str]:
+    """The residues of the apo model with any heavy atom within ``radius`` of
+    any ligand atom, as one Coot CID ("||"-joined), or None when there are
+    none (an empty selection would draw the whole molecule). Waters and the
+    usual additives are left out, as the pocket scenes leave them out."""
+    if not apo_path or not os.path.isfile(apo_path) or len(ligand) == 0:
+        return None
+    import gemmi
+    from ccp4i2.lib.campaign_scene import _residue_cid
+    structure = gemmi.read_structure(str(apo_path))
+    if len(structure) == 0:
+        return None
+    cids: List[str] = []
+    for chain in structure[0]:
+        for res in chain:
+            if res.is_water() or res.name in skip:
+                continue
+            coords = np.array([[a.pos.x, a.pos.y, a.pos.z] for a in res if a.element.name != "H"], dtype=float)
+            if len(coords) == 0:
+                continue
+            d = np.linalg.norm(coords[:, None, :] - ligand[None, :, :], axis=2)
+            if d.min() <= radius:
+                cids.append(_residue_cid(chain.name, res))
+    return "||".join(cids) if cids else None
+
+
+def camera_for(pose_path: Optional[str], apo_path: Optional[str], centroid) -> Dict:
+    """The tile's view: on the pose's axes when there is a pose, framing the
+    pocket (the pose's extent plus POCKET_MARGIN each side, at least
+    MIN_FRAME across); else a plain look at the event centroid at the same
+    minimum frame (the default orientation, which at least centres the right
+    place)."""
     if pose_path and os.path.isfile(pose_path):
         try:
             ligand = atoms_of(pose_path, skip=set())
@@ -174,9 +216,10 @@ def camera_for(pose_path: Optional[str], apo_path: Optional[str], centroid, *, z
                     if len(protein):
                         d = np.linalg.norm(protein - ligand.mean(axis=0), axis=1)
                         environment = protein[d < ENVIRONMENT_RADIUS]
-                return ligand_view(ligand, environment)
+                return ligand_view(ligand, environment, margin=POCKET_MARGIN, min_extent=MIN_FRAME)
         except Exception as exc:  # noqa: BLE001 -- a bad pose file costs a camera, not the gallery
             logger.warning("gallery camera from %s failed: %s", pose_path, exc)
+    zoom = zoom_for_extent(MIN_FRAME)
     if centroid is not None:
         return {"origin": pandda_scene.view_origin(centroid), "zoom": zoom}
     return {"zoom": zoom}
@@ -208,6 +251,7 @@ class scene_gallery(CPluginScript):
         return dict(
             campaign=str(p.CAMPAIGN).strip() if p.CAMPAIGN.isSet() else "",
             only_missing=bool(p.ONLY_MISSING) if p.ONLY_MISSING.isSet() else True,
+            redo_stale=bool(p.REDO_STALE) if p.REDO_STALE.isSet() else True,
             max_events=int(p.MAX_EVENTS) if p.MAX_EVENTS.isSet() else 0,
             width=int(p.WIDTH) if p.WIDTH.isSet() else 640,
             height=int(p.HEIGHT) if p.HEIGHT.isSet() else 480,
@@ -233,7 +277,9 @@ class scene_gallery(CPluginScript):
                       .select_related("receipt", "project"))
         pictured = self._pictured(models, events)
         rows = [{"event": e, "project_name": e.project.name, "dtag": e.dtag, "event_idx": e.event_idx,
-                 "has_picture": e.id in pictured} for e in events]
+                 "has_picture": e.id in pictured
+                 and picture_is_current(e.picture_composition, redo_stale=params["redo_stale"])}
+                for e in events]
         todo = plan(rows, only_missing=params["only_missing"], max_events=params["max_events"])
 
         receipts: Dict[int, Optional[dict]] = {}
@@ -259,6 +305,12 @@ class scene_gallery(CPluginScript):
             pose = self._file_path(models, ev.receipt, f"{prefix}.POSE")
             apo = self._file_path(models, ev.receipt, "XYZIN_APO")
             view = camera_for(pose, apo, event.get("centroid"))
+            contacts = None
+            if pose and apo:
+                try:
+                    contacts = contact_residue_cids(apo, atoms_of(pose, skip=set()))
+                except Exception as exc:  # noqa: BLE001 -- no contacts costs the sticks, not the tile
+                    logger.warning("gallery contacts for %s failed: %s", pose, exc)
             scene_event = {
                 "idx": ev.event_idx, "position": event["position"], "centroid": event.get("centroid"),
                 "display_contour": event.get("display_contour") or event.get("optimal_contour"),
@@ -268,9 +320,14 @@ class scene_gallery(CPluginScript):
             }
             scene = pandda_scene.gallery_scene(
                 ev.dtag or ev.project.name, ev.receipt.number, str(ev.project.uuid), scene_event, view,
-                apo=bool(apo), dictionary=bool(self._file_path(models, ev.receipt, "DICT")))
+                apo=bool(apo), dictionary=bool(self._file_path(models, ev.receipt, "DICT")), contacts=contacts)
             row["has_pose"] = bool(pose)
-            return {"yaml": pandda_scene.dump(scene), "project": str(ev.project.uuid)}
+            # No project on the request: every ref in a gallery scene names
+            # its own project, so the renderer can keep one page warm across
+            # the whole pass instead of one per dataset (Materia saw no gain
+            # from the warm page because consecutive events were in
+            # different projects).
+            return {"yaml": pandda_scene.dump(scene), "project": ""}
 
         def render(payload: Dict) -> bytes:
             """The HTTP call alone: several run at once."""
@@ -299,7 +356,8 @@ class scene_gallery(CPluginScript):
                 register_picture(models, me, param, filename, label)
                 ev.picture_job = me
                 ev.picture_param = param
-                ev.save(update_fields=["picture_job", "picture_param"])
+                ev.picture_composition = GALLERY_COMPOSITION
+                ev.save(update_fields=["picture_job", "picture_param", "picture_composition"])
             self._pictures.append({"label": label, "file": filename, "param": param,
                                    "project": ev.project.name, "dtag": ev.dtag, "event_idx": ev.event_idx,
                                    "has_pose": row.get("has_pose", False)})

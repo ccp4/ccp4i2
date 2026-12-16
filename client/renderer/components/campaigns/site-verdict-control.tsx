@@ -38,7 +38,9 @@ export const SiteVerdictControl: React.FC<{
   verdict: SiteVerdict | undefined;
   onSet: (verdict: SiteVerdict) => Promise<void>;
   onClear?: () => Promise<void>;
-}> = ({ verdict, onSet, onClear }) => {
+  /** Shown but inert: the caller says why (a tile with no site). */
+  disabled?: boolean;
+}> = ({ verdict, onSet, onClear, disabled = false }) => {
   const [busy, setBusy] = useState(false);
   // Why the last click failed, as the server says it. Shown until the
   // pointer leaves, so a failure is never silent.
@@ -82,7 +84,7 @@ export const SiteVerdictControl: React.FC<{
                 <IconButton
                   edge="end"
                   size="small"
-                  disabled={busy}
+                  disabled={busy || disabled}
                   onClick={() => handle(choice)}
                   color={active && colour !== "standard" ? colour : "default"}
                   sx={{

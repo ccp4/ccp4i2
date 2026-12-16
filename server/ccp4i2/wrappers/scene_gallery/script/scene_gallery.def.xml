@@ -24,6 +24,14 @@
                     <toolTip>Off: render every event again, replacing the pictures it has</toolTip>
                 </qualifiers>
             </content>
+            <content id="REDO_STALE">
+                <className>CBoolean</className>
+                <qualifiers>
+                    <default>True</default>
+                    <guiLabel>Also render again pictures made with an older look</guiLabel>
+                    <toolTip>A picture records the composition it was made with; when the look of a tile changes, the next pass renders those pictures again</toolTip>
+                </qualifiers>
+            </content>
             <content id="MAX_EVENTS">
                 <className>CInt</className>
                 <qualifiers>

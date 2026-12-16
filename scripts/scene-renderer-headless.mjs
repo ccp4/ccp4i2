@@ -6,7 +6,7 @@
 //        [--host 127.0.0.1] [--port 3422] [--token <secret>]
 //        [--page-header "Name: value"]...  [--page-header-file <path>]
 //        [--page-header-command "<command printing header lines>"]
-//        [--renders-per-page 50] [--chrome <path>]
+//        [--renders-per-page 50] [--chrome <path>] [--verbose]
 //
 // Implements the scene-renderer contract the scene_render task speaks
 // (docs/scene-capture.md): POST /render with {"yaml", "project", "width",
@@ -75,6 +75,9 @@ const CHROME =
   opt("--chrome", process.env.CHROME) ||
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const RENDERS_PER_PAGE = Number(opt("--renders-per-page", "50"));
+// --verbose: print the page's console and what the scene resolver noted
+// (files it could not resolve, masks that failed) for every render.
+const VERBOSE = args.includes("--verbose");
 const READY_TIMEOUT_MS = 120_000;
 const RENDER_TIMEOUT_MS = 100_000;
 const RENDER_PATH = "/ccp4i2/render";
@@ -144,6 +147,13 @@ async function connect(wsUrl) {
   ws.onmessage = (ev) => {
     const m = JSON.parse(ev.data);
     if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+    else if (VERBOSE && m.method === "Runtime.consoleAPICalled") {
+      const text = (m.params?.args ?? []).map((a) => a.value ?? a.description ?? "").join(" ");
+      if (text && !/^\[(HMR|Fast Refresh)\]/.test(text)) console.error(`page ${m.params.type}: ${text.slice(0, 400)}`);
+    } else if (VERBOSE && m.method === "Runtime.exceptionThrown") {
+      const d = m.params?.exceptionDetails ?? {};
+      console.error(`page exception: ${d.text ?? ""} ${d.exception?.description ?? d.exception?.value ?? ""} at ${d.url ?? "?"}:${d.lineNumber ?? "?"}`.slice(0, 500));
+    }
   };
   const send = (method, params = {}) => new Promise((r) => {
     const i = ++id;
@@ -221,6 +231,7 @@ async function renderInTab(job) {
       `window.__ccp4i2Render.render(${JSON.stringify(job.yaml)}, ${job.width})`,
       RENDER_TIMEOUT_MS,
     );
+    if (VERBOSE) for (const line of result?.log ?? []) console.error(`scene: ${line}`);
     if (!result?.dataUrl) throw new Error(result?.error || "the viewer returned no picture");
     const png = Buffer.from(result.dataUrl.split(",", 2)[1] ?? "", "base64");
     if (png.length < 8 || png.subarray(0, 4).toString("binary") !== "\x89PNG") {

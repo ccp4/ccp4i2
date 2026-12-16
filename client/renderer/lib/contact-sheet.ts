@@ -5,18 +5,36 @@
  * on their own; the page renders what they return.
  */
 import {
+  CampaignEventSummary,
   CampaignSite,
   CurrentModelJob,
   MemberProjectWithSummary,
   SiteCell,
   SiteVerdict,
 } from "../types/campaigns";
+import { eventParam } from "./event-evidence";
 import { cellFor, siteCellUrl } from "./site-matrix";
+
+/**
+ * The two tabs every sheet has besides its sites. A fresh campaign has no
+ * annotated sites, and that is when the sheet is most wanted: every event
+ * is then "unassigned", and that tab is the one it opens on. Negative ids,
+ * so they never collide with a site's.
+ */
+export const UNASSIGNED_TAB = -1;
+export const ALL_TAB = -2;
+export type SheetTab = number;
+
+export function isSyntheticTab(tab: SheetTab | null): boolean {
+  return tab === UNASSIGNED_TAB || tab === ALL_TAB;
+}
 
 /** One tile: a dataset's event at the chosen site, with everything the
  *  tile shows and does. */
 export interface SheetTile {
   project: MemberProjectWithSummary;
+  /** The site's cell for a site tab; a cell built from the event alone on
+   *  the Unassigned and All tabs, where there is no site and no verdict. */
   cell: SiteCell;
   /** The viewer's own verdict here, or null. */
   mine: SiteVerdict | null;
@@ -64,6 +82,93 @@ export function tilesForSite(
     });
   }
   return tiles;
+}
+
+/** A tile for an event outside the site matrix: no site, so no verdict to
+ *  give here, but a picture to look at and Moorhen to open. */
+function eventTile(project: MemberProjectWithSummary, ev: CampaignEventSummary, campaignId: number): SheetTile {
+  const jobId = project.current_model_job?.id;
+  const param = eventParam(ev.receipt_job_id, ev.event_idx);
+  const url = campaignId && jobId && param
+    ? `/ccp4i2/moorhen-page/campaign/${campaignId}?job=${jobId}&event=${param}`
+    : null;
+  return {
+    project,
+    cell: {
+      event: { event_idx: ev.event_idx, hit_probability: ev.hit_probability, distance: 0, has_pose: ev.has_pose,
+               receipt_job_id: ev.receipt_job_id, picture_file_id: ev.picture_file_id },
+      verdict: null,
+    },
+    mine: null,
+    verdict: null,
+    disputed: false,
+    pictureFileId: ev.picture_file_id ?? null,
+    hitProbability: ev.hit_probability ?? null,
+    url,
+    modelJob: project.current_model_job,
+  };
+}
+
+/** The tiles of the Unassigned tab: every event in no annotated site. */
+export function tilesForUnassigned(projects: MemberProjectWithSummary[] | undefined, campaignId: number): SheetTile[] {
+  const tiles: SheetTile[] = [];
+  for (const project of projects ?? []) {
+    for (const ev of project.events ?? []) {
+      if (ev.sites.length === 0) tiles.push(eventTile(project, ev, campaignId));
+    }
+  }
+  return tiles;
+}
+
+/** The tiles of the All tab: every event of every dataset. An event in a
+ *  site is shown as that site's cell, so its verdict is there to give; one in
+ *  two sites appears once, under the first. */
+export function tilesForAll(
+  projects: MemberProjectWithSummary[] | undefined,
+  sites: CampaignSite[] | undefined,
+  campaignId: number,
+): SheetTile[] {
+  const byUuid = new Map((sites ?? []).map((s) => [s.uuid, s]));
+  const tiles: SheetTile[] = [];
+  for (const project of projects ?? []) {
+    for (const ev of project.events ?? []) {
+      const site = ev.sites.map((u) => byUuid.get(u)).find(Boolean);
+      const cell = site ? cellFor(project, site) : null;
+      if (site && cell?.event && cell.event.event_idx === ev.event_idx) {
+        tiles.push(...tilesForSite([project], site, campaignId));
+      } else {
+        tiles.push(eventTile(project, ev, campaignId));
+      }
+    }
+  }
+  return tiles;
+}
+
+/** The tiles of any tab. */
+export function tilesForTab(
+  projects: MemberProjectWithSummary[] | undefined,
+  sites: CampaignSite[] | undefined,
+  tab: SheetTab | null,
+  campaignId: number,
+): SheetTile[] {
+  if (tab == null) return [];
+  if (tab === UNASSIGNED_TAB) return tilesForUnassigned(projects, campaignId);
+  if (tab === ALL_TAB) return tilesForAll(projects, sites, campaignId);
+  return tilesForSite(projects, sites?.find((s) => s.id === tab), campaignId);
+}
+
+/** Where a sheet opens: the first site with something of mine to decide,
+ *  else Unassigned when there are unassigned events or no sites at all,
+ *  else the first site. */
+export function initialTab(
+  sites: CampaignSite[],
+  workload: Map<number, { undecided: number }>,
+  unassigned: number,
+): SheetTab {
+  const busy = sites.find((s) => (workload.get(s.id)?.undecided ?? 0) > 0);
+  if (busy) return busy.id;
+  if (sites.length === 0 || unassigned > 0) return UNASSIGNED_TAB;
+  return sites[0].id;
 }
 
 /** Undecided (by me) first, disputed next, then by hit probability, highest
