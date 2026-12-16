@@ -23,6 +23,14 @@ def test_plan_orders_by_dataset_then_event_and_skips_pictured_ones():
     assert [(r["dtag"], r["event_idx"]) for r in planned] == [("x0001", 2), ("x0002", 1), ("x0002", 2)]
 
 
+def test_plan_leaves_out_datasets_beyond_the_resolution_limit():
+    rows = [dict(r, resolution=res) for r, res in zip(ROWS, [2.9, 1.8, 2.9, None])]
+    planned = plan(rows, only_missing=False, max_resolution=2.7)
+    assert [(r["dtag"], r["event_idx"]) for r in planned] == [("x0001", 1), ("x0001", 2)]   # 2.9 A out; unknown kept
+    assert len(plan(rows, only_missing=False, max_resolution=0)) == 4                       # 0: no limit
+    assert len(plan(rows, only_missing=False, max_resolution=2.9)) == 4                     # the boundary is in
+
+
 def test_plan_can_redo_everything_and_cap_the_count():
     assert len(plan(ROWS, only_missing=False)) == 4
     assert [(r["dtag"], r["event_idx"]) for r in plan(ROWS, only_missing=False, max_events=2)] == [("x0001", 1), ("x0001", 2)]

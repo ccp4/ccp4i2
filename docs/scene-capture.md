@@ -138,6 +138,12 @@ capability with a hook; the deployment registers what it has.**
   it ran (the masked map stayed at Coot's own level); and nothing redrew a
   map after its state changed before a headless capture. The resolver now
   waits for the map, applies the state, and contours it again.
+- **A pass can stop at a resolution.** `MAX_RESOLUTION` (0 for no limit)
+  leaves out every event of a dataset whose latest refined reflections are
+  worse than that, read from the MTZ header the way the PanDDA staging
+  reads it (`lib.pandda_export.dataset_resolution`); a dataset whose
+  resolution is unknown is kept. For a campaign triaged at 2.7 A that drops
+  a third of the datasets and their noisier events before any render.
 - **The gallery request names no project.** Every ref in a gallery scene
   carries its own project id, so the renderer keeps one page warm for the
   whole pass instead of one per dataset; Materia saw no gain from the warm

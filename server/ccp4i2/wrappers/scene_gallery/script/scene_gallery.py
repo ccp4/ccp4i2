@@ -54,12 +54,25 @@ PICTURE_MIME = "image/png"
 
 # ---- pure helpers, tested without a database ---------------------------------------
 
-def plan(rows: List[Dict], *, only_missing: bool, max_events: int = 0) -> List[Dict]:
+def beyond_resolution(row: Dict, max_resolution: float) -> bool:
+    """Whether a row's dataset is worse than ``max_resolution`` Angstrom
+    (0 or less: no limit). A dataset whose resolution is unknown is kept:
+    not knowing is no reason to drop it."""
+    if not max_resolution or max_resolution <= 0:
+        return False
+    resolution = row.get("resolution")
+    return resolution is not None and float(resolution) > float(max_resolution)
+
+
+def plan(rows: List[Dict], *, only_missing: bool, max_events: int = 0, max_resolution: float = 0.0) -> List[Dict]:
     """Which events to render, in a stable order (dataset, then event).
-    ``rows`` are dicts with ``project_name``, ``dtag``, ``event_idx`` and
-    ``has_picture``; the ORM rows are reduced to this before planning so the
-    choice can be tested."""
-    todo = [r for r in rows if not (only_missing and r.get("has_picture"))]
+    ``rows`` are dicts with ``project_name``, ``dtag``, ``event_idx``,
+    ``has_picture`` and, when a resolution limit is set, ``resolution`` (the
+    dataset's, in Angstrom, or None); the ORM rows are reduced to this
+    before planning so the choice can be tested. A campaign triaged at a
+    resolution leaves the datasets beyond it, and their events, out."""
+    todo = [r for r in rows if not (only_missing and r.get("has_picture"))
+            and not beyond_resolution(r, max_resolution)]
     todo.sort(key=lambda r: (r.get("project_name") or "", r.get("dtag") or "", int(r.get("event_idx") or 0)))
     return todo[:max_events] if max_events and max_events > 0 else todo
 
@@ -120,6 +133,20 @@ def run_pipelined(items: Iterable, prepare: Callable, render: Callable, finish: 
                 item = in_flight.pop(future)
                 error = future.exception()
                 finish(item, None if error else future.result(), error)
+
+
+def dataset_resolutions(models, group) -> Dict[int, Optional[float]]:
+    """Each member project's resolution, keyed by project id: the nominal
+    resolution of its latest finished refinement's reflections, as the
+    PanDDA staging reports it (lib.pandda_export.dataset_resolution, from
+    the MTZ header, header-only), or None when there is no such job or
+    file. Two queries and a header read per dataset for the whole
+    campaign."""
+    from ccp4i2.lib import pandda_export
+    out: Dict[int, Optional[float]] = {}
+    for project, dimple_job, _acedrg in pandda_export.collect_pandda_datasets(group):
+        out[project.id] = pandda_export.dataset_resolution(dimple_job) if dimple_job is not None else None
+    return out
 
 
 def register_picture(models, job, param: str, filename: str, annotation: str):
@@ -253,6 +280,7 @@ class scene_gallery(CPluginScript):
             only_missing=bool(p.ONLY_MISSING) if p.ONLY_MISSING.isSet() else True,
             redo_stale=bool(p.REDO_STALE) if p.REDO_STALE.isSet() else True,
             max_events=int(p.MAX_EVENTS) if p.MAX_EVENTS.isSet() else 0,
+            max_resolution=float(p.MAX_RESOLUTION) if p.MAX_RESOLUTION.isSet() else 0.0,
             width=int(p.WIDTH) if p.WIDTH.isSet() else 640,
             height=int(p.HEIGHT) if p.HEIGHT.isSet() else 480,
             concurrency=concurrency_for(int(p.CONCURRENCY) if p.CONCURRENCY.isSet() else 0),
@@ -276,11 +304,21 @@ class scene_gallery(CPluginScript):
         events = list(models.CampaignEvent.objects.filter(group=group)
                       .select_related("receipt", "project"))
         pictured = self._pictured(models, events)
+        resolutions = dataset_resolutions(models, group) if params["max_resolution"] > 0 else {}
         rows = [{"event": e, "project_name": e.project.name, "dtag": e.dtag, "event_idx": e.event_idx,
+                 "resolution": resolutions.get(e.project_id),
                  "has_picture": e.id in pictured
                  and picture_is_current(e.picture_composition, redo_stale=params["redo_stale"])}
                 for e in events]
-        todo = plan(rows, only_missing=params["only_missing"], max_events=params["max_events"])
+        todo = plan(rows, only_missing=params["only_missing"], max_events=params["max_events"],
+                    max_resolution=params["max_resolution"])
+        beyond = [r for r in rows if beyond_resolution(r, params["max_resolution"])]
+        self._max_resolution = params["max_resolution"]
+        self._skipped_resolution = len(beyond)
+        self._datasets_skipped = len({r["event"].project_id for r in beyond})
+        if beyond:
+            logger.info("gallery: %d events in %d datasets beyond %.2f A left out",
+                        len(beyond), self._datasets_skipped, params["max_resolution"])
 
         receipts: Dict[int, Optional[dict]] = {}
         out = self.container.outputData.PICTURES
@@ -383,6 +421,10 @@ class scene_gallery(CPluginScript):
         root.set("planned", str(getattr(self, "_planned", 0)))
         root.set("rendered", str(len(getattr(self, "_pictures", []))))
         root.set("failed", str(len(getattr(self, "_failures", []))))
+        if getattr(self, "_max_resolution", 0):
+            root.set("maxResolution", f"{self._max_resolution:.2f}")
+            root.set("skippedResolution", str(getattr(self, "_skipped_resolution", 0)))
+            root.set("datasetsSkipped", str(getattr(self, "_datasets_skipped", 0)))
         for pic in getattr(self, "_pictures", []):
             node = etree.SubElement(root, "Picture")
             for key, value in pic.items():

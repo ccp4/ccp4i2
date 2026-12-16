@@ -20,6 +20,9 @@ class scene_gallery_report(Report):
             summary += f" ({total} in the campaign; the rest already had pictures)"
         if failed != "0":
             summary += f"; {failed} failed"
+        if node.get("maxResolution"):
+            summary += (f"; {node.get('skippedResolution', '0')} events in {node.get('datasetsSkipped', '0')} datasets "
+                        f"beyond {node.get('maxResolution')} A left out")
         self.addText(text=summary + ". The campaign overview shows them beside the verdicts.")
 
         pictures = node.findall("Picture")
