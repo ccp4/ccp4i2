@@ -10,7 +10,7 @@
  * open (files, a job, paths, a scene a job builds, a recorded session), the
  * natural-language scene authoring, and its drawer.
  */
-import { setRequestDrawScene } from "moorhen/react-lib";
+import { removeMap, removeMolecule, setRequestDrawScene } from "moorhen/react-lib";
 // @ts-ignore - moorhen 0.23 type may lack .d.ts depending on build
 import type { MoorhenPanel } from "moorhen/react-lib";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -78,6 +78,12 @@ export interface RenderViewerApi {
   applyScene: (yamlText: string) => Promise<unknown>;
   /** A PNG data URL of the view, at most `maxWidth` across; null if there is no canvas. */
   capture: (maxWidth?: number) => string | null;
+  /** Remove every molecule and map, so the page can take the next scene
+   *  without the last one's content (applying a scene hides what it does not
+   *  mention; it does not unload it). Resolves to whether anything was there:
+   *  if so, the handle is rebuilt once the store reflects the removal, and
+   *  the caller should use the new one (applyScene closes over the lists). */
+  clear: () => Promise<boolean>;
 }
 
 const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, jobId, projectId, sessionJobId, filePaths, sceneSource, onViewerReady, sidePanelClosed }) => {
@@ -263,6 +269,13 @@ const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, job
     [projectPk, glRef],
   );
 
+  // What is loaded now, for a handle handed out once: clear() must remove the
+  // molecules of the latest scene, not of the scene current when Coot came up.
+  const moleculesRef = useRef(molecules);
+  moleculesRef.current = molecules;
+  const mapsRef = useRef(maps);
+  mapsRef.current = maps;
+
   // A page driving the viewer from outside (the render page) gets its handle
   // once Coot can draw.
   useEffect(() => {
@@ -270,8 +283,21 @@ const MoorhenWrapper: React.FC<MoorhenWrapperProps> = ({ fileIds, viewParam, job
     onViewerReady({
       applyScene: (yamlText: string) => handleApplyScene(yamlText),
       capture: (maxWidth?: number) => captureViewPng(glRef.current, maxWidth),
+      clear: async () => {
+        const had = moleculesRef.current.length + mapsRef.current.length > 0;
+        for (const mol of moleculesRef.current) {
+          dispatch(removeMolecule(mol));
+          try { await mol.delete(); } catch { /* already gone */ }
+        }
+        for (const map of mapsRef.current) {
+          dispatch(removeMap(map));
+          try { await map.delete(); } catch { /* already gone */ }
+        }
+        dispatch(setRequestDrawScene(true));
+        return had;
+      },
     });
-  }, [onViewerReady, cootInitialized, handleApplyScene, glRef]);
+  }, [onViewerReady, cootInitialized, handleApplyScene, glRef, dispatch]);
 
   // Assemble the per-call grounding for scene authoring: project identity +
   // referenceable-file manifest + loaded-structure (and named-PDB) contents.

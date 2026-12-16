@@ -96,6 +96,27 @@ capability with a hook; the deployment registers what it has.**
   five-hour gallery pass alive. A header file that cannot be read or a
   command that fails ends that render at once with the error, rather than
   waiting out the page timeout without a credential.
+- **A big campaign is a long job, and the pass must survive being stopped.**
+  Materia's worker stopped every job at a literal hour; a gallery over a few
+  hundred events takes longer. The limit is now `CCP4I2_JOB_TIMEOUT_S` on the
+  worker (0 for none), and a job it stops gets the reason in its own
+  `diagnostic.xml` (`set_job_status --message`), where before it was FAILED
+  with no word why. The gallery registers each picture as a `File` the moment
+  it is written, with the gleaner's own key (job + parameter name), so a pass
+  stopped early keeps what it made and the next "only missing" pass starts
+  where it stopped, instead of re-rendering everything and leaving events
+  pointing at pictures with no file row.
+- **Throughput comes from two places.** The task keeps several renders in
+  flight (`CONCURRENCY`, or the deployment's `CCP4I2_SCENE_RENDERER_CONCURRENCY`,
+  one per renderer replica): scenes are composed and outcomes recorded on the
+  job's thread, only the HTTP calls run in parallel, so the ORM is never
+  touched from a worker thread. And the headless renderer keeps its page
+  warm: Moorhen's start-up on a software GPU, not the scene, is most of a
+  picture's cost, so a page is reused for the next render of the same
+  project at the same size, the page clearing its molecules and maps between
+  scenes (`RenderViewerApi.clear`), and replaced after `--renders-per-page`
+  renders, on a change of project or size, or when a render fails. Events are
+  planned dataset by dataset, so consecutive renders usually share a page.
 - **A managed identity gets in by app role, not group.** Its token is
   app-only (`idtyp: app`) with `roles` and no `groups`, and a Microsoft 365
   group cannot contain a service principal, so the group rule can never admit

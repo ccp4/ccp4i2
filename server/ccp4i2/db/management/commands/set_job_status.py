@@ -3,6 +3,23 @@ from django.core.management.base import BaseCommand
 from ccp4i2.db.models import Job, Project
 
 
+def record_message(job, message: str) -> None:
+    """Put *message* into the job's diagnostic.xml as an error from the worker.
+
+    A job stopped from outside (killed at the worker's time limit) wrote no
+    diagnostics of its own, so without this the panel showed FAILED and no
+    reason. Appends when the job, or a subjob, already wrote one."""
+    from ccp4i2.core.base_object.error_reporting import (
+        SEVERITY_ERROR, CErrorReport, append_diagnostic_xml,
+    )
+    report = CErrorReport()
+    report.append(klass="worker", code=1, details=message, severity=SEVERITY_ERROR,
+                  description="The job was stopped by the worker that ran it")
+    directory = job.directory
+    directory.mkdir(parents=True, exist_ok=True)
+    append_diagnostic_xml(report, directory)
+
+
 class Command(BaseCommand):
     """
     A Django management command to set the status of a job.
@@ -51,6 +68,12 @@ class Command(BaseCommand):
             ],
             required=True,
         )
+        parser.add_argument(
+            "-m", "--message",
+            help="Why: recorded in the job's diagnostic.xml, for a failure the job "
+                 "itself never got to write up (the worker stopped it, say)",
+            type=str,
+        )
 
     def handle(self, *args, **options):
         try:
@@ -71,6 +94,9 @@ class Command(BaseCommand):
         old_status = the_job.status
         the_job.status = new_status
         the_job.save()
+
+        if options.get("message"):
+            record_message(the_job, options["message"])
 
         self.stdout.write(
             self.style.SUCCESS(

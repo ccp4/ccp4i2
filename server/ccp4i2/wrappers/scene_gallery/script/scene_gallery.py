@@ -13,12 +13,18 @@ job and output parameter its picture is under, and the campaign overview
 serves the picture beside the verdict.
 
 One job per render pass, incremental: run it again after a new fan-out and
-it pictures the new events only. Needs no CCP4 program, only the renderer
-(the desktop app provides one; see docs/scene-capture.md).
+it pictures the new events only. Each picture is registered as a File the
+moment it is written, so a pass stopped early (the worker's time limit) keeps
+what it made and the next pass picks up where it left off. Renders go to the
+renderer several at a time (CONCURRENCY, or CCP4I2_SCENE_RENDERER_CONCURRENCY),
+so a deployment with several renderer replicas shares one pass among them.
+Needs no CCP4 program, only the renderer (the desktop app provides one; see
+docs/scene-capture.md).
 """
 import logging
 import os
-from typing import Dict, List, Optional
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from typing import Callable, Dict, Iterable, List, Optional
 
 import numpy as np
 
@@ -39,6 +45,9 @@ logger = logging.getLogger(f"ccp4i2:{__name__}")
 
 ENVIRONMENT_RADIUS = 12.0   # protein atoms this close to the pose decide the camera's side
 SKIP_RESIDUES = {"HOH", "WAT", "SO4", "GOL", "EDO", "DMS", "PEG"}
+CONCURRENCY_ENV = "CCP4I2_SCENE_RENDERER_CONCURRENCY"
+MAX_CONCURRENCY = 32
+PICTURE_MIME = "image/png"
 
 
 # ---- pure helpers, tested without a database ---------------------------------------
@@ -51,6 +60,85 @@ def plan(rows: List[Dict], *, only_missing: bool, max_events: int = 0) -> List[D
     todo = [r for r in rows if not (only_missing and r.get("has_picture"))]
     todo.sort(key=lambda r: (r.get("project_name") or "", r.get("dtag") or "", int(r.get("event_idx") or 0)))
     return todo[:max_events] if max_events and max_events > 0 else todo
+
+
+def concurrency_for(param: int = 0, env: Optional[Dict[str, str]] = None) -> int:
+    """How many renders to keep in flight: the job's own CONCURRENCY when
+    set above zero, else the deployment's CCP4I2_SCENE_RENDERER_CONCURRENCY
+    (one per renderer replica is the natural value), else one."""
+    env = os.environ if env is None else env
+    value = int(param or 0)
+    if value <= 0:
+        raw = (env.get(CONCURRENCY_ENV) or "").strip()
+        try:
+            value = int(raw) if raw else 1
+        except ValueError:
+            logger.warning("%s=%r is not a number; rendering one at a time", CONCURRENCY_ENV, raw)
+            value = 1
+    return max(1, min(MAX_CONCURRENCY, value))
+
+
+def run_pipelined(items: Iterable, prepare: Callable, render: Callable, finish: Callable, *, workers: int = 1) -> None:
+    """Prepare items on this thread, render them on ``workers`` threads, and
+    finish each on this thread as its render completes.
+
+    ``prepare(item)`` composes what the renderer needs (database reads, file
+    reads: not thread-safe here, so kept on the calling thread); ``render(
+    payload)`` is the HTTP call, pure, so several run at once; ``finish(item,
+    result, error)`` writes and records the outcome, again on the calling
+    thread, in completion order. A failure in prepare or render reaches
+    finish as ``error``; nothing stops the pass. At most ``2 * workers``
+    items are in flight, so a campaign of thousands is composed as it goes,
+    not all up front.
+    """
+    workers = max(1, int(workers))
+    queue = iter(items)
+    exhausted = False
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        in_flight: Dict = {}
+        while True:
+            while not exhausted and len(in_flight) < 2 * workers:
+                try:
+                    item = next(queue)
+                except StopIteration:
+                    exhausted = True
+                    break
+                try:
+                    payload = prepare(item)
+                except Exception as exc:  # noqa: BLE001 -- one item's failure must not end the pass
+                    finish(item, None, exc)
+                    continue
+                in_flight[pool.submit(render, payload)] = item
+            if not in_flight:
+                break
+            done, _ = wait(list(in_flight), return_when=FIRST_COMPLETED)
+            # In submission order among those done: `done` is a set, and with
+            # one worker the pass should finish items in the order it planned.
+            for future in [f for f in list(in_flight) if f in done]:
+                item = in_flight.pop(future)
+                error = future.exception()
+                finish(item, None if error else future.result(), error)
+
+
+def register_picture(models, job, param: str, filename: str, annotation: str):
+    """Record one written picture as a File of ``job`` now, not at the end.
+
+    The gleaner registers outputs when the job finishes; a job the worker
+    stops never finishes, and its events then point at pictures with no File
+    row, which the next pass cannot see. Same key as the gleaner (job +
+    parameter name), so the gleaner updates these rows rather than doubling
+    them.
+    """
+    file_type, _ = models.FileType.objects.get_or_create(
+        name=PICTURE_MIME, defaults={"description": f"File type: {PICTURE_MIME}"})
+    row, created = models.File.objects.get_or_create(
+        job=job, job_param_name=param,
+        defaults={"name": filename, "directory": models.File.Directory.JOB_DIR,
+                  "type": file_type, "annotation": annotation})
+    if not created:
+        row.name, row.annotation = filename, annotation
+        row.save(update_fields=["name", "annotation"])
+    return row
 
 
 def atoms_of(path: str, *, residue: Optional[str] = None, skip=SKIP_RESIDUES) -> np.ndarray:
@@ -123,6 +211,7 @@ class scene_gallery(CPluginScript):
             max_events=int(p.MAX_EVENTS) if p.MAX_EVENTS.isSet() else 0,
             width=int(p.WIDTH) if p.WIDTH.isSet() else 640,
             height=int(p.HEIGHT) if p.HEIGHT.isSet() else 480,
+            concurrency=concurrency_for(int(p.CONCURRENCY) if p.CONCURRENCY.isSet() else 0),
         )
 
     def startProcess(self):
@@ -152,52 +241,73 @@ class scene_gallery(CPluginScript):
         self._pictures: List[Dict] = []
         self._failures: List[str] = []
         token = renderer_token()
-        for row in todo:
-            ev = row["event"]
+
+        def label_of(ev) -> str:
             dataset = ev.project.name if not ev.dtag or ev.dtag == ev.project.name else f"{ev.project.name} {ev.dtag}"
-            label = f"{dataset} event {ev.event_idx}"
-            try:
-                receipt = receipts.setdefault(ev.receipt_id, read_receipt(ev.receipt))
-                if receipt is None:
-                    raise RuntimeError("its receipt cannot be read")
-                event = next((e for e in receipt["events"] if e.get("event_idx") == ev.event_idx), None)
-                if event is None:
-                    raise RuntimeError("its receipt has no such event")
-                prefix = f"EVENTS[{event['position']}]"
-                pose = self._file_path(models, ev.receipt, f"{prefix}.POSE")
-                apo = self._file_path(models, ev.receipt, "XYZIN_APO")
-                view = camera_for(pose, apo, event.get("centroid"))
-                scene_event = {
-                    "idx": ev.event_idx, "position": event["position"], "centroid": event.get("centroid"),
-                    "display_contour": event.get("display_contour") or event.get("optimal_contour"),
-                    "ligand_id": event.get("ligand_id"),
-                    "has_map": event.get("has_map", False) or bool(self._file_path(models, ev.receipt, f"{prefix}.EVENT_MAP")),
-                    "has_pose": bool(pose),
-                }
-                scene = pandda_scene.gallery_scene(
-                    ev.dtag or ev.project.name, ev.receipt.number, str(ev.project.uuid), scene_event, view,
-                    apo=bool(apo), dictionary=bool(self._file_path(models, ev.receipt, "DICT")))
-                png = render_scene(url, pandda_scene.dump(scene), project=str(ev.project.uuid),
-                                   width=params["width"], height=params["height"], token=token)
-                index = len(self._pictures)
-                filename = f"gallery_{index:04d}.png"
-                with open(os.path.join(self.getWorkDirectory(), filename), "wb") as fh:
-                    fh.write(png)
-                item = out.makeItem()
-                item.setFullPath(os.path.join(self.getWorkDirectory(), filename))
-                item.annotation.set(label)
-                out.append(item)
-                param = f"PICTURES[{index}]"
-                if me is not None:
-                    ev.picture_job = me
-                    ev.picture_param = param
-                    ev.save(update_fields=["picture_job", "picture_param"])
-                self._pictures.append({"label": label, "file": filename, "param": param,
-                                       "project": ev.project.name, "dtag": ev.dtag, "event_idx": ev.event_idx,
-                                       "has_pose": bool(pose)})
-            except Exception as exc:  # noqa: BLE001 -- one event's failure must not end the pass
-                self._failures.append(f"{label}: {exc}")
-                self.appendErrorReport(203, f"{label}: {exc}", severity=SEVERITY_WARNING)
+            return f"{dataset} event {ev.event_idx}"
+
+        def prepare(row) -> Dict:
+            """The scene and its camera: database and file reads, on this thread."""
+            ev = row["event"]
+            receipt = receipts.setdefault(ev.receipt_id, read_receipt(ev.receipt))
+            if receipt is None:
+                raise RuntimeError("its receipt cannot be read")
+            event = next((e for e in receipt["events"] if e.get("event_idx") == ev.event_idx), None)
+            if event is None:
+                raise RuntimeError("its receipt has no such event")
+            prefix = f"EVENTS[{event['position']}]"
+            pose = self._file_path(models, ev.receipt, f"{prefix}.POSE")
+            apo = self._file_path(models, ev.receipt, "XYZIN_APO")
+            view = camera_for(pose, apo, event.get("centroid"))
+            scene_event = {
+                "idx": ev.event_idx, "position": event["position"], "centroid": event.get("centroid"),
+                "display_contour": event.get("display_contour") or event.get("optimal_contour"),
+                "ligand_id": event.get("ligand_id"),
+                "has_map": event.get("has_map", False) or bool(self._file_path(models, ev.receipt, f"{prefix}.EVENT_MAP")),
+                "has_pose": bool(pose),
+            }
+            scene = pandda_scene.gallery_scene(
+                ev.dtag or ev.project.name, ev.receipt.number, str(ev.project.uuid), scene_event, view,
+                apo=bool(apo), dictionary=bool(self._file_path(models, ev.receipt, "DICT")))
+            row["has_pose"] = bool(pose)
+            return {"yaml": pandda_scene.dump(scene), "project": str(ev.project.uuid)}
+
+        def render(payload: Dict) -> bytes:
+            """The HTTP call alone: several run at once."""
+            return render_scene(url, payload["yaml"], project=payload["project"],
+                                width=params["width"], height=params["height"], token=token)
+
+        def finish(row, png: Optional[bytes], error: Optional[BaseException]) -> None:
+            """Write, register and record one outcome, on this thread."""
+            ev = row["event"]
+            label = label_of(ev)
+            if error is not None or not png:
+                reason = f"{label}: {error or 'no picture came back'}"
+                self._failures.append(reason)
+                self.appendErrorReport(203, reason, severity=SEVERITY_WARNING)
+                return
+            index = len(self._pictures)
+            filename = f"gallery_{index:04d}.png"
+            with open(os.path.join(self.getWorkDirectory(), filename), "wb") as fh:
+                fh.write(png)
+            item = out.makeItem()
+            item.setFullPath(os.path.join(self.getWorkDirectory(), filename))
+            item.annotation.set(label)
+            out.append(item)
+            param = f"PICTURES[{index}]"
+            if me is not None:
+                register_picture(models, me, param, filename, label)
+                ev.picture_job = me
+                ev.picture_param = param
+                ev.save(update_fields=["picture_job", "picture_param"])
+            self._pictures.append({"label": label, "file": filename, "param": param,
+                                   "project": ev.project.name, "dtag": ev.dtag, "event_idx": ev.event_idx,
+                                   "has_pose": row.get("has_pose", False)})
+            logger.info("gallery: %d/%d pictured (%s)", len(self._pictures), len(todo), label)
+
+        logger.info("gallery: %d of %d events to picture, %d render(s) in flight",
+                    len(todo), len(events), params["concurrency"])
+        run_pipelined(todo, prepare, render, finish, workers=params["concurrency"])
         self._planned = len(todo)
         self._total = len(events)
         if todo and not self._pictures:

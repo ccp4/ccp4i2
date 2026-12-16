@@ -6,7 +6,7 @@
 //        [--host 127.0.0.1] [--port 3422] [--token <secret>]
 //        [--page-header "Name: value"]...  [--page-header-file <path>]
 //        [--page-header-command "<command printing header lines>"]
-//        [--chrome <path>]
+//        [--renders-per-page 50] [--chrome <path>]
 //
 // Implements the scene-renderer contract the scene_render task speaks
 // (docs/scene-capture.md): POST /render with {"yaml", "project", "width",
@@ -43,6 +43,14 @@
 // up, 100 s for the scene), which stays under the 240 s request limit some
 // ingresses impose. The scene_render task waits 300 s.
 //
+// The page is kept warm. Most of a picture's cost is Moorhen starting
+// (loading its WebAssembly, on a software GPU), not the scene; so once a
+// render page is up it is reused for the next render of the same project at
+// the same size, cleared between scenes by the page itself. A page is
+// replaced after --renders-per-page renders (the WebAssembly heap grows), on
+// a change of project or size, or when a render fails. 0 renders a fresh
+// page every time.
+//
 // Needs Node 22+ (global fetch and WebSocket) and Google Chrome.
 import { execSync, spawn } from "node:child_process";
 import fs from "node:fs";
@@ -66,6 +74,7 @@ const PAGE_HEADER_COMMAND = opt("--page-header-command", "");
 const CHROME =
   opt("--chrome", process.env.CHROME) ||
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const RENDERS_PER_PAGE = Number(opt("--renders-per-page", "50"));
 const READY_TIMEOUT_MS = 120_000;
 const RENDER_TIMEOUT_MS = 100_000;
 const RENDER_PATH = "/ccp4i2/render";
@@ -155,8 +164,10 @@ async function connect(wsUrl) {
 }
 const browser = await connect((await (await fetch(`http://127.0.0.1:${devtoolsPort}/json/version`)).json()).webSocketDebuggerUrl);
 
-async function renderInTab({ yaml, project, width, height }) {
-  const headers = pageHeaders(); // before a tab exists: no credential, no render
+/** A render page that is up and ready, kept for the next render like it. */
+let warm = null; // { project, width, height, page, targetId, renders }
+
+async function openPage({ project, width, height }, headers) {
   const { targetId } = (await browser.send("Target.createTarget", { url: "about:blank" })).result;
   const target = (await (await fetch(`http://127.0.0.1:${devtoolsPort}/json/list`)).json())
     .find((t) => t.id === targetId);
@@ -165,10 +176,8 @@ async function renderInTab({ yaml, project, width, height }) {
     await page.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
     await page.send("Page.enable");
     await page.send("Runtime.enable");
-    if (Object.keys(headers).length) {
-      await page.send("Network.enable");
-      await page.send("Network.setExtraHTTPHeaders", { headers });
-    }
+    await page.send("Network.enable");
+    if (Object.keys(headers).length) await page.send("Network.setExtraHTTPHeaders", { headers });
     const query = project ? `?project=${encodeURIComponent(project)}` : "";
     await page.send("Page.navigate", { url: `${BASE}${RENDER_PATH}${query}` });
     const started = Date.now();
@@ -178,8 +187,38 @@ async function renderInTab({ yaml, project, width, height }) {
       if (Date.now() - started > READY_TIMEOUT_MS) throw new Error("the viewer did not come up in time");
       await sleep(1000);
     }
-    const result = await page.evaluate(
-      `window.__ccp4i2Render.render(${JSON.stringify(yaml)}, ${width})`,
+    return { project, width, height, page, targetId, renders: 0 };
+  } catch (e) {
+    page.ws.close();
+    await browser.send("Target.closeTarget", { targetId }).catch(() => undefined);
+    throw e;
+  }
+}
+
+async function closePage(w) {
+  if (!w) return;
+  try { w.page.ws.close(); } catch {}
+  await browser.send("Target.closeTarget", { targetId: w.targetId }).catch(() => undefined);
+}
+
+function reusable(w, { project, width, height }) {
+  return Boolean(w) && RENDERS_PER_PAGE > 0 && w.renders < RENDERS_PER_PAGE
+    && w.project === project && w.width === width && w.height === height;
+}
+
+async function renderInTab(job) {
+  const headers = pageHeaders(); // before a page is touched: no credential, no render
+  let w = warm;
+  warm = null;
+  if (!reusable(w, job)) {
+    await closePage(w);
+    w = await openPage(job, headers);
+  } else if (Object.keys(headers).length) {
+    await w.page.send("Network.setExtraHTTPHeaders", { headers }); // a renewed token
+  }
+  try {
+    const result = await w.page.evaluate(
+      `window.__ccp4i2Render.render(${JSON.stringify(job.yaml)}, ${job.width})`,
       RENDER_TIMEOUT_MS,
     );
     if (!result?.dataUrl) throw new Error(result?.error || "the viewer returned no picture");
@@ -187,10 +226,12 @@ async function renderInTab({ yaml, project, width, height }) {
     if (png.length < 8 || png.subarray(0, 4).toString("binary") !== "\x89PNG") {
       throw new Error("the viewer returned something that is not a PNG");
     }
+    w.renders += 1;
+    if (RENDERS_PER_PAGE > 0) warm = w; else await closePage(w);
     return png;
-  } finally {
-    page.ws.close();
-    await browser.send("Target.closeTarget", { targetId }).catch(() => undefined);
+  } catch (e) {
+    await closePage(w); // a page that failed is not trusted with the next render
+    throw e;
   }
 }
 
@@ -203,7 +244,10 @@ const server = http.createServer((req, res) => {
   };
   const fail = (status, error) => reply(status, JSON.stringify({ error }), "application/json");
   if (req.method === "GET" && req.url === "/health") {
-    return reply(200, JSON.stringify({ ok: true, base: BASE, renderPath: RENDER_PATH, tokenRequired: Boolean(TOKEN) }), "application/json");
+    return reply(200, JSON.stringify({
+      ok: true, base: BASE, renderPath: RENDER_PATH, tokenRequired: Boolean(TOKEN),
+      rendersPerPage: RENDERS_PER_PAGE, warmPage: warm ? { project: warm.project, renders: warm.renders } : null,
+    }), "application/json");
   }
   if (req.method !== "POST" || req.url !== "/render") return fail(404, "not found");
   if (TOKEN && req.headers.authorization !== `Bearer ${TOKEN}`) return fail(401, "unauthorised");
@@ -229,5 +273,7 @@ server.listen(PORT, HOST, () => {
   console.log(`Register it: export CCP4I2_SCENE_RENDERER_URL=http://${HOST === "0.0.0.0" ? "<this host>" : HOST}:${PORT}`);
 });
 const shutdown = () => { try { chrome.kill(); } catch {} fs.rmSync(profile, { recursive: true, force: true }); process.exit(0); };
+// A warm page's requests (progress polling, say) say "rendered N times" in the
+// log only through /health; nothing else is needed to keep it alive.
 process.on("SIGINT", shutdown);
 process.on("SIGTERM", shutdown);

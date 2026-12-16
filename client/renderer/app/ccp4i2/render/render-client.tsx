@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import MoorhenLoader from "@/components/moorhen/client-side-moorhen-loader";
 import type { RenderViewerApi } from "@/components/moorhen/moorhen-wrapper";
@@ -21,6 +21,11 @@ declare global {
 /** Frames to let Moorhen finish drawing what a scene asked for before the
  *  picture is taken: maps contour in Coot's worker and land asynchronously. */
 const SETTLE_MS = 2000;
+/** How long to wait, after clearing, for the viewer handle that knows the
+ *  view is empty. Its applyScene closes over the loaded lists; the one from
+ *  before the clear would hand the scene to molecules that no longer exist
+ *  and the picture would be blank (seen on the second render of a warm page). */
+const HANDLE_REFRESH_MS = 3000;
 
 function RenderPageContent() {
   const searchParams = useSearchParams();
@@ -48,11 +53,28 @@ function RenderPageContent() {
     };
   }, [projectUuid]);
 
+  // The viewer hands out a new handle whenever what it has loaded changes.
+  // The bridge is installed once and always acts through the latest one.
+  const viewerRef = useRef<RenderViewerApi | null>(null);
   const handleViewerReady = useCallback((viewer: RenderViewerApi) => {
+    viewerRef.current = viewer;
+    if (window.__ccp4i2Render) return;
     window.__ccp4i2Render = {
       ready: true,
       render: async (yaml: string, maxWidth?: number) => {
         try {
+          // The page is reused between renders (scripts/scene-renderer-headless.mjs
+          // keeps it warm), so the last scene's content goes before the next,
+          // and the scene is applied through the handle that knows it has gone.
+          const before = viewerRef.current as RenderViewerApi;
+          const hadContent = await before.clear();
+          if (hadContent) {
+            const until = Date.now() + HANDLE_REFRESH_MS;
+            while (viewerRef.current === before && Date.now() < until) {
+              await new Promise((resolve) => setTimeout(resolve, 25));
+            }
+          }
+          const viewer = viewerRef.current as RenderViewerApi;
           await viewer.applyScene(yaml);
           await new Promise((resolve) => setTimeout(resolve, SETTLE_MS));
           const dataUrl = viewer.capture(maxWidth);
