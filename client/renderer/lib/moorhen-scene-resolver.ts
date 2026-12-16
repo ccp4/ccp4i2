@@ -16,6 +16,7 @@
  * the existing PasteViewLinkField uses.
  */
 
+import { hexToRgb255 } from "./event-evidence";
 import type { Dispatch } from "redux";
 import {
   setOrigin,
@@ -761,7 +762,9 @@ export async function applyScene(ctx: ResolveCtx): Promise<SceneResolveResult> {
     const map = await loadMapForFile(sceneMap.file, domain, sceneMap);
     if (!map) continue; // loadMapForFile logged the reason
     mapBindings.set(sceneMap.name, map);
+    await settleNewMap();
     applyMapState(map, sceneMap, dispatch);
+    await redrawMap(map, sceneMap, domain, result);
   }
 
   // 2.4b maskMaps. Source resolves against, in order: a bound maps[] entry (by
@@ -836,7 +839,9 @@ export async function applyScene(ctx: ResolveCtx): Promise<SceneResolveResult> {
       continue;
     }
     mapBindings.set(sceneMap.name, map);
+    await settleNewMap();
     applyMapState(map, sceneMap, dispatch);
+    await redrawMap(map, sceneMap, domain, result);
   }
   if (scene.activeMap) {
     const active = mapBindings.get(scene.activeMap);
@@ -1062,7 +1067,15 @@ export interface SceneDrawables {
   objects: SceneObject[];
 }
 
-function hexToRgb255(hex: string | undefined, fallback: string): { r: number; g: number; b: number } {
+/** Parse #rrggbb / #rrggbbaa into the {r,g,b} 0-1 shape Moorhen's vectors
+ *  and 3D objects want (maps are different: hexToRgb255). */
+function hexToRgb01(hex: string): { r: number; g: number; b: number } | null {
+  const m = /^#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})(?:[0-9a-fA-F]{2})?$/.exec(hex);
+  if (!m) return null;
+  return { r: parseInt(m[1], 16) / 255, g: parseInt(m[2], 16) / 255, b: parseInt(m[3], 16) / 255 };
+}
+
+function hexToRgb01Or(hex: string | undefined, fallback: string): { r: number; g: number; b: number } {
   const rgb = hexToRgb01(hex ?? fallback) ?? hexToRgb01(fallback)!;
   return { r: Math.round(rgb.r * 255), g: Math.round(rgb.g * 255), b: Math.round(rgb.b * 255) };
 }
@@ -1111,8 +1124,8 @@ export function annotationsToDrawables(
   annotations.forEach((a, i) => {
     const path = `annotations[${i}]`;
     const uniqueId = `${ANNOTATION_VECTOR_PREFIX}:${i}`;
-    const colour = hexToRgb255(a.colour, ANNOTATION_DEFAULT_COLOUR);
-    const textColour = hexToRgb255(
+    const colour = hexToRgb01Or(a.colour, ANNOTATION_DEFAULT_COLOUR);
+    const textColour = hexToRgb01Or(
       a.kind === "label" ? a.colour : a.textColour ?? a.colour,
       ANNOTATION_DEFAULT_COLOUR,
     );
@@ -1380,6 +1393,45 @@ function matchOneMap(fr: SceneFileRef, maps: moorhen.Map[]): moorhen.Map | null 
  *
  * No-op when a field is undefined — Moorhen defaults stand.
  */
+/**
+ * Let Moorhen's managers initialise a map that was just added. They set up
+ * its contour entry in a React effect, after the add is reduced; state
+ * dispatched before that effect runs is overwritten by it, which left a
+ * masked map at Coot's own level and a file map without its colour in a
+ * headless render. One frame is enough; a little longer costs nothing.
+ */
+function settleNewMap(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 500));
+}
+
+/**
+ * Draw a map as the store now says it should look. applyMapState changes
+ * the store; in the app Moorhen's managers notice and redraw, but a
+ * headless render captures the frame a moment later and got the map as it
+ * was first drawn: a file-backed map at its loader's level with no colour,
+ * a map the masker just made at Coot's own level in black. Contouring it
+ * again, then fetching its colour, is what applyMaskDefaults does for a
+ * mask file; done here for every map a scene names.
+ */
+async function redrawMap(map: moorhen.Map, sceneMap: SceneMap, domain: string, result: SceneResolveResult): Promise<void> {
+  const m = map as unknown as {
+    drawMapContour?: () => Promise<void>; fetchColourAndRedraw?: () => Promise<void>; hideMapContour?: () => void;
+  };
+  try {
+    if (sceneMap.visible === false) {
+      // A hidden map (a mask's source, say) must not be contoured again:
+      // drawMapContour draws whatever the visibility says.
+      m.hideMapContour?.();
+      return;
+    }
+    console.info(`[scene] redrawing map ${map.molNo} (${domain})`);
+    await m.drawMapContour?.();
+    await m.fetchColourAndRedraw?.();
+  } catch (e) {
+    result.log.push({ file: "", domain, message: `map could not be redrawn: ${e instanceof Error ? e.message : "unknown error"}` });
+  }
+}
+
 function applyMapState(
   map: moorhen.Map,
   sceneMap: SceneMap,
@@ -1405,15 +1457,15 @@ function applyMapState(
   }
   if (sceneMap.isDifference) {
     if (sceneMap.positiveColour) {
-      const rgb = hexToRgb01(sceneMap.positiveColour);
+      const rgb = hexToRgb255(sceneMap.positiveColour);
       if (rgb) dispatch(setPositiveMapColours({ molNo, rgb } as never));
     }
     if (sceneMap.negativeColour) {
-      const rgb = hexToRgb01(sceneMap.negativeColour);
+      const rgb = hexToRgb255(sceneMap.negativeColour);
       if (rgb) dispatch(setNegativeMapColours({ molNo, rgb } as never));
     }
   } else if (sceneMap.colour) {
-    const rgb = hexToRgb01(sceneMap.colour);
+    const rgb = hexToRgb255(sceneMap.colour);
     if (rgb) dispatch(setMapColours({ molNo, rgb } as never));
   }
   if (sceneMap.visible === false) {
@@ -1423,16 +1475,6 @@ function applyMapState(
   }
 }
 
-/** Parse #rrggbb / #rrggbbaa into the {r,g,b} 0-1 shape Moorhen wants. */
-function hexToRgb01(hex: string): { r: number; g: number; b: number } | null {
-  const m = /^#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})(?:[0-9a-fA-F]{2})?$/.exec(hex);
-  if (!m) return null;
-  return {
-    r: parseInt(m[1], 16) / 255,
-    g: parseInt(m[2], 16) / 255,
-    b: parseInt(m[3], 16) / 255,
-  };
-}
 
 // --------------------------------------------------------------------------
 // Superposition

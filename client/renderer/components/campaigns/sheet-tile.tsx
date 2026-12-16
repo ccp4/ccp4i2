@@ -23,10 +23,13 @@ interface SheetTileProps {
   onFocus: () => void;
   onSetVerdict: (verdict: SiteVerdict) => Promise<void>;
   onClearVerdict: () => Promise<void>;
+  /** When set, the verdict buttons are shown disabled with this as their
+   *  tooltip: the Unassigned and All tabs' site-less tiles. */
+  verdictDisabledReason?: string;
 }
 
 export const SheetTile = forwardRef<HTMLDivElement, SheetTileProps>(function SheetTile(
-  { tile, focused, onFocus, onSetVerdict, onClearVerdict },
+  { tile, focused, onFocus, onSetVerdict, onClearVerdict, verdictDisabledReason },
   ref,
 ) {
   const router = useRouter();
@@ -88,7 +91,15 @@ export const SheetTile = forwardRef<HTMLDivElement, SheetTileProps>(function She
             {tile.disputed ? " · disputed" : ""}
           </Typography>
         </Box>
-        <SiteVerdictControl verdict={tile.mine ?? undefined} onSet={onSetVerdict} onClear={onClearVerdict} />
+        {verdictDisabledReason ? (
+          <Tooltip title={verdictDisabledReason}>
+            <span style={{ opacity: 0.35, pointerEvents: "auto" }}>
+              <SiteVerdictControl verdict={undefined} onSet={async () => undefined} disabled />
+            </span>
+          </Tooltip>
+        ) : (
+          <SiteVerdictControl verdict={tile.mine ?? undefined} onSet={onSetVerdict} onClear={onClearVerdict} />
+        )}
       </Stack>
       {others.length > 0 && (
         <Stack direction="row" spacing={0.5} useFlexGap flexWrap="wrap" sx={{ px: 1, pb: 0.75 }}>

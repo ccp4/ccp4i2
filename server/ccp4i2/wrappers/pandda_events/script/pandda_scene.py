@@ -134,32 +134,88 @@ def overview_scene(dtag: str, job_number: str, project_id: str, events: List[Dic
     return scene
 
 
-GALLERY_MAP_RADIUS = 5.0
+#: The gallery composition. Bump it whenever the look of a tile changes:
+#: each picture records the composition it was made with
+#: (CampaignEvent.picture_composition), and a pass renders again the
+#: pictures made by an older one.
+#:   1  ligand-tight frame, ribbon only, map in a 5 A sphere (a116-a118)
+#:   2  pocket frame, half-transparent ribbon, contacting residues as
+#:      ball-and-stick in pocket grey, map carved around the pose, depth to
+#:      the pose, no hydrogens (Materia's first full passes, 2026-12-16)
+GALLERY_COMPOSITION = 2
+#: Density for an event with no pose: a sphere this wide on the event centre.
+GALLERY_MAP_RADIUS = 8.0
+#: Density for an event with a pose: the event map within this of its atoms.
+GALLERY_CARVE_RADIUS = 2.0
 #: Ball-and-stick for the pose: thin sticks lose to the mesh at tile size.
-GALLERY_POSE_STYLE = "ligands"
+#: "CBs", not "ligands": the ligands style draws every atom whatever the
+#: selection says, so it cannot leave the hydrogens out; CBs honours it.
+GALLERY_POSE_STYLE = "CBs"
+#: Contacting residues: ball-and-stick at Moorhen's own size, carbons in
+#: the pocket grey the site scenes use, so the ligand reads first. Thin
+#: sticks were tried and judged worse at tile size (2026-12-16).
+GALLERY_CONTACT_COLOUR = "#90a4ae"
+#: The ribbon at half opacity: the contacting residues behind it stay
+#: visible, and the pocket still reads as a fold.
+GALLERY_RIBBON_ALPHA = 0.5
+#: The depth window: the pose's extent plus this each way, which takes in
+#: the residues that touch it and leaves the rest to fog.
+GALLERY_SLAB_PAD = 5.0
+#: Every atom but hydrogen, as a CID: hydrogens are most of the clutter at
+#: tile size. mmdb's atom selector takes an element list in brackets.
+HEAVY_ATOMS = "//*/*/*[C,N,O,S,P,F,CL,BR,I,B,SE,FE,ZN,MG,CA,MN,NI,CU,CO,NA,K]"
 
 
 def gallery_scene(dtag: str, job_number: str, project_id: str, event: Dict, view: Dict, *,
-                  apo: bool, dictionary: bool, ref: Optional[RefMaker] = None) -> Dict:
-    """One event as a gallery tile: the apo model as ribbon, the pose as
-    sticks, the event map close around it, and a camera the caller computed
-    (lib.utils.scene_camera.ligand_view: along the ligand's shortest axis,
-    from the open side). No Z-map: a tile is for comparing poses across
-    datasets, and the Z-map is clutter at that size."""
+                  apo: bool, dictionary: bool, contacts: Optional[str] = None,
+                  ref: Optional[RefMaker] = None) -> Dict:
+    """One event as a gallery tile (composition GALLERY_COMPOSITION).
+
+    The apo model as ribbon with the residues that touch the pose as thin
+    grey sticks (``contacts``, a CID the caller found: scene_gallery
+    contact_residue_cids); the pose as ball-and-stick without hydrogens; the
+    event map carved to within GALLERY_CARVE_RADIUS of the pose's atoms (or
+    a sphere on the event centre when there is no pose); the depth window on
+    the pose; and a camera the caller computed (lib.utils.scene_camera
+    .ligand_view: along the ligand's shortest axis, from the open side,
+    framing the pocket). No Z-map: a tile is for comparing poses across
+    datasets, and the Z-map is clutter at that size.
+    """
     ref = ref or job_param_refs(job_number, project_id)
     ligand = f" ({event['ligand_id']})" if event.get("ligand_id") else ""
     scene = _base(f"{dtag} event {event['idx']}{ligand}: gallery", ref, dtag,
                   apo=apo, zmap=False, dictionary=dictionary)
     if apo:
-        scene["elements"][0]["representations"] = [{"style": "CRs"}]
+        reps = [{"style": "CRs", "alpha": GALLERY_RIBBON_ALPHA}]
+        if contacts:
+            reps.append({"style": "CBs", "selection": contacts, "colour": GALLERY_CONTACT_COLOUR})
+        scene["elements"][0]["representations"] = reps
     _add_event(scene, event, ref, dictionary=dictionary, visible=True)
+    idx = event["idx"]
+    pose_file = f"event{idx}_pose"
     for element in scene["elements"][1:]:
-        element["representations"] = [{"style": GALLERY_POSE_STYLE}]
+        element["representations"] = [{"style": GALLERY_POSE_STYLE, "selection": HEAVY_ATOMS}]
     for entry in scene["maps"]:
         entry["radius"] = GALLERY_MAP_RADIUS
+    active = f"Event {idx} map" if event.get("has_map") else None
+    if event.get("has_map") and event.get("has_pose"):
+        # The source entry stays, hidden, for the mask to read; the carved
+        # map is what the tile shows.
+        source = scene["maps"][-1]
+        source["visible"] = False
+        scene["maskMaps"] = [{"name": f"event{idx}_carved", "map": source["name"],
+                              "model": pose_file, "radius": GALLERY_CARVE_RADIUS}]
+        carved = {"name": f"Event {idx} density", "from": f"event{idx}_carved",
+                  "radius": GALLERY_MAP_RADIUS, "colour": EVENT_MAP_COLOUR, "visible": True}
+        if "contourLevel" in source:
+            carved["contourLevel"] = source["contourLevel"]
+        scene["maps"].append(carved)
+        active = carved["name"]
     scene["view"] = dict(view)
-    if event.get("has_map"):
-        scene["activeMap"] = f"Event {event['idx']} map"
+    if event.get("has_pose"):
+        scene["view"]["slab"] = {"file": pose_file, "pad": GALLERY_SLAB_PAD}
+    if active:
+        scene["activeMap"] = active
     return scene
 
 

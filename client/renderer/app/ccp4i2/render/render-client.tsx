@@ -9,7 +9,9 @@ import { apiGet } from "@/api-fetch";
 /** What the page publishes for the main process (ccp4i2-scene-renderer.ts). */
 interface Ccp4i2RenderBridge {
   ready: boolean;
-  render: (yaml: string, maxWidth?: number) => Promise<{ dataUrl?: string; error?: string }>;
+  /** `log` is what the scene resolver could not do or chose to note (a
+   *  missing file, a mask that failed), so a renderer can print it. */
+  render: (yaml: string, maxWidth?: number) => Promise<{ dataUrl?: string; error?: string; log?: string[] }>;
 }
 
 declare global {
@@ -75,10 +77,16 @@ function RenderPageContent() {
             }
           }
           const viewer = viewerRef.current as RenderViewerApi;
-          await viewer.applyScene(yaml);
+          const applied = (await viewer.applyScene(yaml)) as
+            | { log?: { domain?: string; file?: string; message?: string }[]; unresolvedFiles?: string[] }
+            | undefined;
           await new Promise((resolve) => setTimeout(resolve, SETTLE_MS));
           const dataUrl = viewer.capture(maxWidth);
-          return dataUrl ? { dataUrl } : { error: "the view could not be captured" };
+          const log = [
+            ...(applied?.unresolvedFiles ?? []).map((f) => `unresolved file: ${f}`),
+            ...(applied?.log ?? []).map((l) => `${l.domain ?? ""}${l.file ? ` (${l.file})` : ""}: ${l.message ?? ""}`),
+          ];
+          return dataUrl ? { dataUrl, log } : { error: "the view could not be captured", log };
         } catch (e) {
           return { error: e instanceof Error ? e.message : String(e) };
         }

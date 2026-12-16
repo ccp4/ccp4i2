@@ -90,6 +90,9 @@ def test_zoom_follows_the_ligand_size():
     assert zoom_for_extent(0.0) == ZOOM_RANGE[0]          # a lone atom: the floor
     assert zoom_for_extent(100.0) == ZOOM_RANGE[1]        # a peptide: the ceiling
     assert ligand_view(ring(), zoom=0.3)["zoom"] == 0.3   # an explicit zoom is kept
+    assert zoom_for_extent(6.0, margin=4.5) == pytest.approx(zoom_for_extent(15.0))     # 6 + 2 x 4.5
+    assert zoom_for_extent(2.0, margin=4.5, min_extent=15.0) == pytest.approx(zoom_for_extent(15.0))  # the floor
+    assert ligand_view(ring(), margin=4.5, min_extent=15.0)["zoom"] == pytest.approx(zoom_for_extent(15.0))
 
 
 def test_a_single_atom_still_gives_a_view():

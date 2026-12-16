@@ -47,7 +47,7 @@ import {
   type DictionaryToAttach,
 } from "../../lib/moorhen-dictionaries";
 import { baseName } from "../../lib/moorhen-path-load";
-import { hexToRgb01 } from "../../lib/event-evidence";
+import { hexToRgb255 } from "../../lib/event-evidence";
 import { parseScene, serialiseScene } from "../../lib/scene";
 import {
   applyScene,
@@ -437,7 +437,7 @@ export function useMoorhenLoaders({ core, projectContext, captureProject }: Moor
       if (opts.radius != null) {
         dispatch(setMapRadius({ molNo, radius: opts.radius } as never));
       }
-      const rgb = opts.colour ? hexToRgb01(opts.colour) : null;
+      const rgb = opts.colour ? hexToRgb255(opts.colour) : null; // Moorhen's map colour store is 0-255
       if (rgb) dispatch(setMapColours({ molNo, rgb } as never));
       // Where to open: a level the producer recorded (an event map's optimal
       // contour, in absolute map units), else +/-3 rmsd for a difference map

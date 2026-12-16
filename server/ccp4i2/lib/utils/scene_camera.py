@@ -37,7 +37,13 @@ GALLERY_ZOOM = 0.25
 #: 14 A, at 0.25 set the scale; a nutlin ring on its own looked cramped at
 #: the strict proportion, hence 12 rather than 14).
 ZOOM_PER_ANGSTROM = GALLERY_ZOOM / 12.0
-ZOOM_RANGE = (0.12, 0.45)
+ZOOM_RANGE = (0.12, 0.60)
+#: A gallery tile frames the pocket, not the ligand: the ligand's extent
+#: plus this much each side, and never less than MIN_FRAME across. A small
+#: fragment filling the tile gave no sense of where it sat (Materia, first
+#: full passes, 2026-12-16).
+POCKET_MARGIN = 4.5
+MIN_FRAME = 15.0
 
 
 def principal_axes(points: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -108,20 +114,23 @@ def camera_rows(forward: np.ndarray, up: np.ndarray) -> np.ndarray:
     return np.vstack([r, u, -f])
 
 
-def zoom_for_extent(extent: float) -> float:
-    """The zoom that frames a ligand ``extent`` Angstrom long, clamped so a
-    single atom and a peptide both stay sensible."""
+def zoom_for_extent(extent: float, *, margin: float = 0.0, min_extent: float = 0.0) -> float:
+    """The zoom that frames something ``extent`` Angstrom long, with
+    ``margin`` Angstrom added each side and never less than ``min_extent``
+    across, clamped so a single atom and a peptide both stay sensible."""
     lo, hi = ZOOM_RANGE
-    return float(min(hi, max(lo, ZOOM_PER_ANGSTROM * max(extent, 1.0))))
+    framed = max(float(extent) + 2.0 * float(margin), float(min_extent), 1.0)
+    return float(min(hi, max(lo, ZOOM_PER_ANGSTROM * framed)))
 
 
 def ligand_view(ligand: Iterable[Vec], environment: Optional[Iterable[Vec]] = None, *,
                 zoom: Optional[float] = None, axis: str = "shortest",
-                conjugate: bool = False) -> Dict:
+                conjugate: bool = False, margin: float = 0.0, min_extent: float = 0.0) -> Dict:
     """Moorhen ``view`` looking at the ligand along a principal axis.
 
     ``zoom`` None (the default) frames the ligand from its own extent along
-    its longest axis; give a number to fix it. ``axis`` is "shortest" (the
+    its longest axis, plus ``margin`` each side and at least ``min_extent``
+    across (zoom_for_extent); give a number to fix it. ``axis`` is "shortest" (the
     standard: largest face towards the camera) or "longest" (end-on; used to
     check the convention). ``conjugate`` returns the inverse rotation, kept
     for the same empirical check and never the default.
@@ -139,5 +148,5 @@ def ligand_view(ligand: Iterable[Vec], environment: Optional[Iterable[Vec]] = No
         q = [-q[0], -q[1], -q[2], q[3]]
     if zoom is None:
         along = (pts - centroid) @ vectors[:, 2]
-        zoom = zoom_for_extent(float(along.max() - along.min()))
+        zoom = zoom_for_extent(float(along.max() - along.min()), margin=margin, min_extent=min_extent)
     return {"origin": [-float(c) for c in centroid], "quat": q, "zoom": float(zoom)}

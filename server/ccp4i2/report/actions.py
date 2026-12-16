@@ -250,6 +250,55 @@ class FileLink:
         return root
 
 
+class PictureGrid:
+    """Many pictures as a grid of thumbnails that reflows with the page.
+
+    For a job whose output is pictures by the hundred (scene_gallery): one
+    FileLink per picture at full size made a page as long as the pass. The
+    frontend lays these out in a grid, loads each image only as it scrolls
+    into view, and opens the full-size picture when a tile is clicked.
+
+    Attributes:
+        pictures: ``[{"label": ..., "relativePath": ...}, ...]``, paths
+            relative to the job directory
+        thumbWidth: the tile width in pixels (the grid fits as many as the
+            page allows)
+        projectId: project integer PK (for the project_file URL)
+    """
+
+    counter: int = 0
+
+    def __init__(
+        self,
+        config: etree.Element | None = None,
+        xmlnode: etree.Element | None = None,
+        jobInfo: dict[str, Any] | None = None,
+        **kw: Any,
+    ) -> None:
+        if jobInfo is None:
+            jobInfo = {}
+        PictureGrid.counter += 1
+        self.internalId: str = kw.get('internalId', f'PictureGrid_{PictureGrid.counter}')
+        self.pictures: list = list(kw.get('pictures') or [])
+        self.thumbWidth: int = int(kw.get('thumbWidth', 240))
+        self.projectId: str | None = kw.get('projectId', None)
+        self.jobId: str | None = jobInfo.get('jobid', None)
+
+    def as_data_etree(self) -> etree.Element:
+        """Serialise to XML for the React frontend."""
+        root = etree.Element('CCP4i2ReportPictureGrid', key=self.internalId)
+        root.set('thumbWidth', str(self.thumbWidth))
+        if self.projectId is not None:
+            root.set('projectId', str(self.projectId))
+        if self.jobId is not None:
+            root.set('jobId', str(self.jobId))
+        for picture in self.pictures:
+            node = etree.SubElement(root, 'picture')
+            node.set('label', str(picture.get('label', '')))
+            node.set('relativePath', str(picture.get('relativePath', '')))
+        return root
+
+
 class MoorhenLink:
     """A button that opens Moorhen on a scene the job builds when asked.
 

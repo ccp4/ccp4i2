@@ -107,3 +107,47 @@ describe("moveFocus", () => {
     expect(moveFocus(0, "ArrowRight", 0, 4)).toBeNull();
   });
 });
+
+describe("the Unassigned and All tabs", async () => {
+  const { tilesForUnassigned, tilesForAll, tilesForTab, initialTab, UNASSIGNED_TAB, ALL_TAB } = await import("../lib/contact-sheet");
+
+  const withEvents = (name: string, events: { idx: number; sites: string[]; picture?: number | null }[], cell: Partial<SiteCell> | null = null) => {
+    const p = project(name, cell);
+    (p as any).events = events.map((e) => ({
+      event_idx: e.idx, hit_probability: 0.5, has_pose: true, receipt_job_id: 9, picture_file_id: e.picture ?? null, sites: e.sites,
+    }));
+    return p;
+  };
+
+  it("Unassigned holds every event in no annotated site, with a picture and a Moorhen link but no verdict", () => {
+    const tiles = tilesForUnassigned([withEvents("x1", [{ idx: 1, sites: ["s-7"] }, { idx: 2, sites: [], picture: 55 }])], 42);
+    expect(tiles.map((t) => t.cell.event?.event_idx)).toEqual([2]);
+    expect(tiles[0].pictureFileId).toBe(55);
+    expect(tiles[0].mine).toBeNull();
+    expect(tiles[0].url).toBe("/ccp4i2/moorhen-page/campaign/42?job=1&event=9:2");
+  });
+
+  it("All holds every event once, as its site's cell where it has one", () => {
+    const p = withEvents("x1", [{ idx: 1, sites: ["s-7"] }, { idx: 2, sites: [] }], { event: event(1, 0.9), mine: "hit" });
+    const tiles = tilesForAll([p], [site], 42);
+    expect(tiles.map((t) => t.cell.event?.event_idx)).toEqual([1, 2]);
+    expect(tiles[0].mine).toBe("hit");          // the site's cell, so its verdict
+    expect(tiles[1].mine).toBeNull();           // no site, no verdict
+  });
+
+  it("tilesForTab routes to the right set", () => {
+    const p = withEvents("x1", [{ idx: 1, sites: ["s-7"] }, { idx: 2, sites: [] }], { event: event(1, 0.9) });
+    expect(tilesForTab([p], [site], UNASSIGNED_TAB, 1).length).toBe(1);
+    expect(tilesForTab([p], [site], ALL_TAB, 1).length).toBe(2);
+    expect(tilesForTab([p], [site], site.id, 1).length).toBe(1);
+    expect(tilesForTab([p], [site], null, 1)).toEqual([]);
+  });
+
+  it("opens on the site with work, else Unassigned when there are no sites or unassigned events", () => {
+    const work = new Map([[7, { undecided: 2 }], [8, { undecided: 0 }]]);
+    expect(initialTab([site, other], work, 5)).toBe(7);
+    expect(initialTab([site, other], new Map([[7, { undecided: 0 }], [8, { undecided: 0 }]]), 5)).toBe(UNASSIGNED_TAB);
+    expect(initialTab([], new Map(), 0)).toBe(UNASSIGNED_TAB);
+    expect(initialTab([site], new Map([[7, { undecided: 0 }]]), 0)).toBe(7);
+  });
+});

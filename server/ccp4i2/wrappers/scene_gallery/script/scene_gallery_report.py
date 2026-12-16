@@ -24,9 +24,12 @@ class scene_gallery_report(Report):
 
         pictures = node.findall("Picture")
         if pictures:
+            # A grid of thumbnails, loaded as they scroll into view, each a
+            # click from its full picture: a pass of several hundred events
+            # as one page rather than a list as long as the pass.
             fold = self.addFold(label="Pictures", brief="Pictures", initiallyOpen=True)
-            for pic in pictures:
-                fold.addFileLink(label=pic.get("label", ""), relativePath=pic.get("file", ""), fileType="image")
+            fold.addPictureGrid([{"label": pic.get("label", ""), "relativePath": pic.get("file", "")}
+                                 for pic in pictures], thumbWidth=240)
         failures = [f.text for f in node.findall("Failure") if f.text]
         if failures:
             fold = self.addFold(label="Not pictured", brief="Failures", initiallyOpen=False)

@@ -185,6 +185,12 @@ export interface MemberProjectWithSummary extends Omit<Project, "jobs"> {
    */
   site_cells?: Record<string, SiteCell>;
   /**
+   * Every PanDDA event of this dataset's latest receipt, with the sites it
+   * falls in (by uuid; empty for an event in no annotated site). The
+   * contact sheet's Unassigned and All tabs. Absent from an older server.
+   */
+  events?: CampaignEventSummary[];
+  /**
    * Why this dataset's PanDDA events cannot be placed against the campaign's
    * sites (its model is in a different frame), or null when they can.
    */
@@ -211,6 +217,17 @@ export interface SiteCellEvent {
    * older server.
    */
   picture_file_id?: number | null;
+}
+
+/** One PanDDA event of a dataset, wherever it falls. */
+export interface CampaignEventSummary {
+  event_idx: number;
+  hit_probability: number | null;
+  has_pose: boolean;
+  receipt_job_id?: number | null;
+  picture_file_id?: number | null;
+  /** The uuids of the campaign sites whose radius holds this event. */
+  sites: string[];
 }
 
 /** What one dataset holds at one campaign site. */

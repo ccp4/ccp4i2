@@ -80,6 +80,14 @@ export function fileDownloadUrl(fileId: number): string {
 }
 
 /** "#rrggbb" (or "#rrggbbaa") as the {r, g, b} 0-1 triple Moorhen wants. */
+/** `#rrggbb` as the 0-to-255 triple Moorhen's map colour store holds (it
+ *  divides by 255 on reading; a 0-to-1 value there paints the map black). */
+export function hexToRgb255(hex: string): { r: number; g: number; b: number } | null {
+  const m = /^#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})(?:[0-9a-fA-F]{2})?$/.exec(hex);
+  if (!m) return null;
+  return { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) };
+}
+
 export function hexToRgb01(hex: string): { r: number; g: number; b: number } | null {
   const m = /^#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})(?:[0-9a-fA-F]{2})?$/.exec(hex);
   if (!m) return null;
