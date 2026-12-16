@@ -144,6 +144,15 @@ export function tilesForAll(
   return tiles;
 }
 
+/** Open a tile's Moorhen page by loading it as a document, not by a route
+ *  change. Moorhen needs a cross-origin isolated page for its threads, and
+ *  the headers that isolate a page arrive with the page's own response: a
+ *  client-side route change from the sheet keeps the sheet's document, which
+ *  is not isolated, and Moorhen then waits for its workers for ever. */
+export function openTileUrl(url: string): void {
+  window.location.assign(url);
+}
+
 /** The tiles of any tab. */
 export function tilesForTab(
   projects: MemberProjectWithSummary[] | undefined,

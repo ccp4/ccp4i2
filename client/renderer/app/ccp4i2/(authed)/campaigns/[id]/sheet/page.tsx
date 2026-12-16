@@ -38,6 +38,7 @@ import {
   siteWorkload,
   tilesForTab,
   tilesForUnassigned,
+  openTileUrl,
 } from "@/lib/contact-sheet";
 import { sortSites } from "@/lib/site-matrix";
 import { SheetTile, TILE_WIDTH } from "@/components/campaigns/sheet-tile";
@@ -124,7 +125,7 @@ export default function ContactSheetPage({ params }: { params: Promise<{ id: str
       void setVerdict(focus, verdict);
     } else if (e.key === "Enter" && tiles[focus]?.url) {
       e.preventDefault();
-      router.push(tiles[focus].url as string);
+      openTileUrl(tiles[focus].url as string);
     }
   };
 
