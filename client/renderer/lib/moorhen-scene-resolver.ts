@@ -28,6 +28,8 @@ import {
   setFogEnd,
   setAutoClip,
   setAutoFog,
+  setDoClip,
+  setDoFog,
   setBackgroundColor,
   setLightPosition,
   setAmbient,
@@ -952,6 +954,14 @@ export async function applyScene(ctx: ResolveCtx): Promise<SceneResolveResult> {
     if (planes.clipEnd !== undefined) dispatch(setClipEnd(planes.clipEnd));
     if (planes.fogStart !== undefined) dispatch(setFogStart(planes.fogStart));
     if (planes.fogEnd !== undefined) dispatch(setFogEnd(planes.fogEnd));
+    // Moorhen keeps a switch beside each pair of planes (doClip, doFog), and
+    // its "General" preset ships with clipping off: planes set while the
+    // switch is off change nothing on screen (applySlabToRenderer reads the
+    // switch first). A scene that asks for a depth window means it, so the
+    // switch goes on with the planes; the auto flags go off so Moorhen does
+    // not recompute them from the zoom a moment later.
+    if (planes.clipStart !== undefined || planes.clipEnd !== undefined) dispatch(setDoClip(true));
+    if (planes.fogStart !== undefined || planes.fogEnd !== undefined) dispatch(setDoFog(true));
     if (planes.reset !== undefined) {
       dispatch(setAutoClip(planes.reset));
       dispatch(setAutoFog(planes.reset));
