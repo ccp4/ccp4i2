@@ -187,6 +187,23 @@ def sites_of_event(event: dict, sites: Iterable[dict], mismatch: Optional[str] =
     return out
 
 
+def site_for_event(centroid, sites: Iterable[dict], mismatch: Optional[str] = None) -> Optional[dict]:
+    """The site an event belongs to: the nearest whose radius holds its
+    centroid, or None (an unassigned event, no centroid, or frames that do
+    not agree). The same rule the matrix applies from the site's side, so
+    a tile drawn in a site's view is the tile the site's column shows."""
+    if mismatch or centroid is None:
+        return None
+    best, best_d = None, None
+    for site in sites:
+        radius = site.get("radius")
+        radius = DEFAULT_SITE_RADIUS if radius is None else float(radius)
+        d = _distance(centroid, site["position"])
+        if d <= radius and (best_d is None or d < best_d):
+            best, best_d = site, d
+    return best
+
+
 def match_events_to_sites(events: Iterable[dict], sites: Iterable[dict],
                           mismatch: Optional[str] = None) -> Dict[str, Optional[dict]]:
     """Each site's cell: the nearest event within the site's radius, or None.
