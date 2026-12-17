@@ -21,8 +21,10 @@ so a deployment with several renderer replicas shares one pass among them.
 Needs no CCP4 program, only the renderer (the desktop app provides one; see
 docs/scene-capture.md).
 """
+import fnmatch
 import logging
 import os
+import re
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from typing import Callable, Dict, Iterable, List, Optional
 
@@ -32,7 +34,7 @@ from ccp4i2.core import CCP4ErrorHandling
 from ccp4i2.core import CCP4Utils
 from ccp4i2.core.CCP4ErrorHandling import SEVERITY_ERROR, SEVERITY_WARNING
 from ccp4i2.core.CCP4PluginScript import CPluginScript
-from ccp4i2.lib.campaign_matrix import site_for_event
+from ccp4i2.lib.campaign_matrix import frame_mismatch, site_for_event, site_reach, sites_of_event
 from ccp4i2.lib.utils.scene_camera import MIN_FRAME, POCKET_MARGIN, ligand_view, zoom_for_extent
 from ccp4i2.wrappers.pandda_events.script import pandda_scene
 from ccp4i2.wrappers.pandda_events.script.pandda_scene import GALLERY_COMPOSITION
@@ -65,15 +67,44 @@ def beyond_resolution(row: Dict, max_resolution: float) -> bool:
     return resolution is not None and float(resolution) > float(max_resolution)
 
 
+def site_patterns(text: Optional[str]) -> List[str]:
+    """SITES as a list of site-name patterns: commas, semicolons or new
+    lines between them, shell wildcards allowed (``RXL*``). Empty: no
+    choice, every event."""
+    return [part.strip() for part in re.split(r"[,;\n]", text or "") if part.strip()]
+
+
+def chosen_sites(sites: Iterable[Dict], patterns: List[str]) -> List[Dict]:
+    """The sites whose ``name`` matches any pattern, case as written."""
+    return [s for s in sites
+            if any(fnmatch.fnmatchcase(str(s.get("name") or ""), pattern) for pattern in patterns)]
+
+
+def frame_mismatches(events: Iterable, reference_cell, reach) -> Dict[int, Optional[str]]:
+    """Per project id, why its datasets are not in the parent's frame, or
+    None: the rule the campaign overview applies (campaign_matrix
+    .frame_mismatch on the cell its events record), so a pass over chosen
+    sites takes the events the overview shows at those sites and no others.
+    ``events`` need ``project_id`` and ``cell``."""
+    cells: Dict[int, Optional[list]] = {}
+    for event in events:
+        if not cells.get(event.project_id):
+            cells[event.project_id] = event.cell
+    return {project_id: frame_mismatch(cell, reference_cell, reach) if cell else None
+            for project_id, cell in cells.items()}
+
+
 def plan(rows: List[Dict], *, only_missing: bool, max_events: int = 0, max_resolution: float = 0.0) -> List[Dict]:
     """Which events to render, in a stable order (dataset, then event).
     ``rows`` are dicts with ``project_name``, ``dtag``, ``event_idx``,
     ``has_picture`` and, when a resolution limit is set, ``resolution`` (the
     dataset's, in Angstrom, or None); the ORM rows are reduced to this
     before planning so the choice can be tested. A campaign triaged at a
-    resolution leaves the datasets beyond it, and their events, out."""
+    resolution leaves the datasets beyond it, and their events, out; a pass
+    over chosen sites leaves out the rows marked ``outside_sites``."""
     todo = [r for r in rows if not (only_missing and r.get("has_picture"))
-            and not beyond_resolution(r, max_resolution)]
+            and not beyond_resolution(r, max_resolution)
+            and not r.get("outside_sites")]
     todo.sort(key=lambda r: (r.get("project_name") or "", r.get("dtag") or "", int(r.get("event_idx") or 0)))
     return todo[:max_events] if max_events and max_events > 0 else todo
 
@@ -247,9 +278,9 @@ def site_view(site: Optional[Dict]) -> Optional[Dict]:
 
 def campaign_sites(models, group) -> List[Dict]:
     """The campaign's sites as the camera and matcher want them: ``uuid``,
-    ``position`` (the centre), ``origin`` (Moorhen's, negated), ``radius``
-    and ``quat``."""
-    return [{"uuid": str(s.uuid), "position": s.position, "origin": s.origin,
+    ``name``, ``position`` (the centre), ``origin`` (Moorhen's, negated),
+    ``radius`` and ``quat``."""
+    return [{"uuid": str(s.uuid), "name": s.name, "position": s.position, "origin": s.origin,
              "radius": s.radius, "quat": s.quat}
             for s in models.CampaignSite.objects.filter(group=group)]
 
@@ -363,6 +394,7 @@ class scene_gallery(CPluginScript):
         202: {"severity": SEVERITY_ERROR, "description": NO_RENDERER},
         203: {"severity": SEVERITY_WARNING, "description": "An event could not be pictured"},
         204: {"severity": SEVERITY_ERROR, "description": "No event could be pictured"},
+        205: {"severity": SEVERITY_ERROR, "description": "No site of the campaign matches SITES"},
     }
 
     def validity(self):
@@ -380,6 +412,7 @@ class scene_gallery(CPluginScript):
             only_missing=bool(p.ONLY_MISSING) if p.ONLY_MISSING.isSet() else True,
             redo_stale=bool(p.REDO_STALE) if p.REDO_STALE.isSet() else True,
             site_view=bool(p.SITE_VIEW) if p.SITE_VIEW.isSet() else True,
+            sites=site_patterns(str(p.SITES)) if p.SITES.isSet() else [],
             max_events=int(p.MAX_EVENTS) if p.MAX_EVENTS.isSet() else 0,
             max_resolution=float(p.MAX_RESOLUTION) if p.MAX_RESOLUTION.isSet() else 0.0,
             width=int(p.WIDTH) if p.WIDTH.isSet() else 640,
@@ -406,12 +439,35 @@ class scene_gallery(CPluginScript):
                       .select_related("receipt", "project"))
         pictured = self._pictured(models, events)
         resolutions = dataset_resolutions(models, group) if params["max_resolution"] > 0 else {}
-        sites = campaign_sites(models, group) if params["site_view"] else []
+        all_sites = campaign_sites(models, group) if (params["site_view"] or params["sites"]) else []
+        sites = all_sites if params["site_view"] else []
+        # A pass over chosen sites: only the events lying in one of them.
+        # Which site frames a tile is still the nearest of ALL the campaign's
+        # sites (site_for_event), so a picture does not depend on which pass
+        # made it.
+        wanted = chosen_sites(all_sites, params["sites"]) if params["sites"] else []
+        if params["sites"] and not wanted:
+            names = ", ".join(sorted(str(s.get("name") or "") for s in all_sites)) or "none"
+            self.appendErrorReport(
+                205, f"{', '.join(params['sites'])} matches no site; this campaign's sites are: {names}",
+                severity=SEVERITY_ERROR)
+            return CPluginScript.FAILED
+        mismatches: Dict[int, Optional[str]] = {}
+        if wanted:
+            from ccp4i2.lib.campaign_events import parent_cell
+            mismatches = frame_mismatches(events, parent_cell(group), site_reach(all_sites))
         rows = [{"event": e, "project_name": e.project.name, "dtag": e.dtag, "event_idx": e.event_idx,
                  "resolution": resolutions.get(e.project_id),
+                 "outside_sites": bool(wanted) and not sites_of_event(
+                     {"centroid": e.centroid}, wanted, mismatch=mismatches.get(e.project_id)),
                  "has_picture": e.id in pictured
                  and picture_is_current(e.picture_composition, redo_stale=params["redo_stale"])}
                 for e in events]
+        self._site_names = sorted(str(s.get("name") or "") for s in wanted)
+        self._skipped_sites = sum(1 for r in rows if r["outside_sites"])
+        if wanted:
+            logger.info("gallery: sites %s chosen; %d events outside them left out",
+                        ", ".join(self._site_names), self._skipped_sites)
         todo = plan(rows, only_missing=params["only_missing"], max_events=params["max_events"],
                     max_resolution=params["max_resolution"])
         beyond = [r for r in rows if beyond_resolution(r, params["max_resolution"])]
@@ -512,6 +568,9 @@ class scene_gallery(CPluginScript):
             root.set("maxResolution", f"{self._max_resolution:.2f}")
             root.set("skippedResolution", str(getattr(self, "_skipped_resolution", 0)))
             root.set("datasetsSkipped", str(getattr(self, "_datasets_skipped", 0)))
+        if getattr(self, "_site_names", None):
+            root.set("sites", ", ".join(self._site_names))
+            root.set("skippedSites", str(getattr(self, "_skipped_sites", 0)))
         for pic in getattr(self, "_pictures", []):
             node = etree.SubElement(root, "Picture")
             for key, value in pic.items():

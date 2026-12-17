@@ -32,6 +32,14 @@
                     <toolTip>A tile of an event in an annotated site takes the orientation and centre the site saved, so poses can be compared across datasets. Off: every tile is framed on its own pose.</toolTip>
                 </qualifiers>
             </content>
+            <content id="SITES">
+                <className>CString</className>
+                <qualifiers>
+                    <allowUndefined>True</allowUndefined>
+                    <guiLabel>Only events in these sites (names, comma separated; * as a wildcard; empty for all)</guiLabel>
+                    <toolTip>A pass over part of a campaign: only events whose centre lies within one of the named sites are pictured, for example RXL* for every site whose name starts with RXL. Which site's view frames a tile is unchanged: the nearest of all the campaign's sites.</toolTip>
+                </qualifiers>
+            </content>
             <content id="REDO_STALE">
                 <className>CBoolean</className>
                 <qualifiers>
