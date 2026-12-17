@@ -966,7 +966,6 @@ class CPluginScript(CData):
         """
         import logging
         logger = logging.getLogger(f"ccp4i2:{__name__}")
-        logger.info(f"saveDataToXml called with fileName: {fileName}, exclude_unset: {exclude_unset}")
 
         error = CErrorReport()
         try:
@@ -982,11 +981,9 @@ class CPluginScript(CData):
                 job_metadata["projectName"] = str(self._dbProjectName)
 
             # Use ParamsXmlHandler to export params
-            logger.info(f"Calling _params_handler.export_params_xml...")
             success = self._params_handler.export_params_xml(
                 self.container, fileName, exclude_unset=exclude_unset,
                 job_metadata=job_metadata)
-            logger.info(f"export_params_xml returned: {success}")
 
             if not success:
                 error.append(
