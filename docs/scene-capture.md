@@ -230,6 +230,14 @@ verdict, and the sheet can start the gallery job for missing pictures. The
 matrix on the campaign page stays the map; the sheet is where triage
 happens.
 
+**A pass over part of a campaign.** `SITES` on `scene_gallery` takes site
+names, comma separated, `*` as a wildcard (`RXL*`): only events lying within
+one of those sites are pictured, by the rule the overview uses to put an
+event at a site (within the radius, and the dataset in the parent's frame).
+A big campaign can then be pictured a site family at a time. Which site's
+view frames a tile is not affected: the nearest of all the campaign's sites.
+A name that matches no site fails the job and lists the names there are.
+
 **A tile opens as itself.** The click goes to the campaign viewer with
 `tile=1` beside the event: the viewer loads nothing of the dataset and
 applies the scene the picture was made from (`pandda_events.galleryScene`,

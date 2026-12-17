@@ -321,3 +321,59 @@ def test_camera_prefers_the_site_over_the_pose(tmp_path):
     assert camera_for(str(pose), None, [1, 1, 0], site=SITES[2])["quat"] == [0.1, 0.2, 0.3, 0.9]
     assert "quat" in camera_for(str(pose), None, [1, 1, 0], site=SITES[1])    # no saved view: the pose's axes
     assert camera_for(str(pose), None, [1, 1, 0], site=SITES[1])["quat"] != [0.1, 0.2, 0.3, 0.9]
+
+
+# ---- a pass over chosen sites -------------------------------------------------------------
+
+from ccp4i2.lib.campaign_matrix import sites_of_event
+from ccp4i2.wrappers.scene_gallery.script.scene_gallery import chosen_sites, frame_mismatches, site_patterns
+
+SITE_LIST = [
+    {"uuid": "a", "name": "RXL_A", "position": [0.0, 0.0, 0.0], "radius": 8.0},
+    {"uuid": "b", "name": "RXL_A_Trp63", "position": [4.0, 0.0, 0.0], "radius": 8.0},
+    {"uuid": "c", "name": "K4_Hinge_B", "position": [50.0, 0.0, 0.0], "radius": 8.0},
+    {"uuid": "d", "name": "rxl_lower", "position": [90.0, 0.0, 0.0], "radius": None},
+]
+
+
+def test_site_patterns_split_on_commas_and_lines_and_drop_blanks():
+    assert site_patterns("RXL*, K4_Hinge_B;\n  Back_? ,,") == ["RXL*", "K4_Hinge_B", "Back_?"]
+    assert site_patterns("") == [] and site_patterns(None) == []
+
+
+def test_chosen_sites_match_names_by_wildcard_case_as_written():
+    names = lambda pattern: [s["name"] for s in chosen_sites(SITE_LIST, site_patterns(pattern))]
+    assert names("RXL*") == ["RXL_A", "RXL_A_Trp63"]          # not rxl_lower: case as written
+    assert names("RXL_A") == ["RXL_A"]                        # an exact name is one site
+    assert names("K4_*, rxl*") == ["K4_Hinge_B", "rxl_lower"]
+    assert names("NoSuchSite") == []
+
+
+def test_plan_leaves_out_events_outside_the_chosen_sites():
+    wanted = chosen_sites(SITE_LIST, ["RXL*"])
+    centroids = {1: [1.0, 0.0, 0.0], 2: [50.0, 1.0, 0.0], 3: None, 4: [11.0, 0.0, 0.0]}
+    rows = [{"project_name": "x1", "dtag": "x1", "event_idx": idx, "has_picture": False,
+             "outside_sites": not sites_of_event({"centroid": c}, wanted)}
+            for idx, c in centroids.items()]
+    # 1 is in both RXL sites, 4 only in the subsite (7 A from it, 11 from RXL_A);
+    # 2 is in the hinge site, 3 has no centre.
+    assert [r["event_idx"] for r in plan(rows, only_missing=True)] == [1, 4]
+    # With no choice made nothing is marked, and the plan is every event.
+    for r in rows:
+        r["outside_sites"] = False
+    assert len(plan(rows, only_missing=True)) == 4
+
+
+def test_frame_mismatches_follow_the_overviews_rule_per_project():
+    from types import SimpleNamespace
+    parent = [58.0, 85.0, 100.0, 90.0, 90.0, 90.0]
+    events = [SimpleNamespace(project_id=1, cell=None),                                   # first event without a cell
+              SimpleNamespace(project_id=1, cell=[58.0, 85.0, 100.0, 90.0, 90.0, 90.0]),
+              SimpleNamespace(project_id=2, cell=[70.0, 85.0, 100.0, 90.0, 90.0, 90.0]),  # another form
+              SimpleNamespace(project_id=3, cell=None)]
+    out = frame_mismatches(events, parent, reach=60.0)
+    assert out[1] is None and out[3] is None
+    assert out[2]                                                # a reason, so its events are in no site
+    wanted = chosen_sites(SITE_LIST, ["RXL*"])
+    assert sites_of_event({"centroid": [1.0, 0.0, 0.0]}, wanted, mismatch=out[2]) == []
+    assert sites_of_event({"centroid": [1.0, 0.0, 0.0]}, wanted, mismatch=out[1]) == ["a", "b"]

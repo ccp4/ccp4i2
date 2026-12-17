@@ -23,6 +23,9 @@ class scene_gallery_report(Report):
         if node.get("maxResolution"):
             summary += (f"; {node.get('skippedResolution', '0')} events in {node.get('datasetsSkipped', '0')} datasets "
                         f"beyond {node.get('maxResolution')} A left out")
+        if node.get("sites"):
+            summary += (f"; only events in {node.get('sites')} "
+                        f"({node.get('skippedSites', '0')} elsewhere left out)")
         self.addText(text=summary + ". The campaign overview shows them beside the verdicts.")
 
         pictures = node.findall("Picture")
