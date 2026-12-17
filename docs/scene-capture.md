@@ -138,6 +138,18 @@ capability with a hook; the deployment registers what it has.**
   it ran (the masked map stayed at Coot's own level); and nothing redrew a
   map after its state changed before a headless capture. The resolver now
   waits for the map, applies the state, and contours it again.
+- **A tile in a site takes the site's camera** (composition 3). A
+  CampaignSite saves Moorhen's view when it is adopted: origin, quaternion
+  and zoom, beside its radius. An event whose centroid lies in a site that
+  saved an orientation is framed with the site's quaternion and centre, at
+  twice the site's radius and never less than 15 A across
+  (`scene_gallery.site_view`, nearest site by `campaign_matrix
+  .site_for_event`), so every tile of a site shares one view and poses can
+  be compared across datasets; the view a click on the tile opens is built
+  the same way (`pandda_events.galleryScene`). An event in no site, or in a
+  site without a saved view, keeps the pose-axis camera. `SITE_VIEW` turns
+  it off. The adopter's view is therefore the site's view: worth choosing
+  with care when a site is saved.
 - **A pass can stop at a resolution.** `MAX_RESOLUTION` (0 for no limit)
   leaves out every event of a dataset whose latest refined reflections are
   worse than that, read from the MTZ header the way the PanDDA staging

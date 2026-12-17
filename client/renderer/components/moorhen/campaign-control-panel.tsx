@@ -60,6 +60,7 @@ import {
   Upload as UploadIcon,
   FolderOpen as FolderOpenIcon,
   Science as ScienceIcon,
+  CenterFocusWeak as CentreOnIcon,
   OpenInNew as OpenInNewIcon,
   VisibilityOutlined,
   VisibilityOffOutlined,
@@ -986,6 +987,18 @@ export const CampaignControlPanel: React.FC<CampaignControlPanelProps> = ({
                             ? <VisibilityOutlined sx={{ fontSize: 18 }} />
                             : <VisibilityOffOutlined sx={{ fontSize: 18 }} />
                           }
+                        </IconButton>
+                      </Tooltip>
+                      {/* Moorhen's own "centre on" (the dashed box): bring
+                          this model to the middle of the view, as the
+                          loaded-content panel's menu does, one click. */}
+                      <Tooltip title="Centre on this model">
+                        <IconButton
+                          edge="end"
+                          size="small"
+                          onClick={() => mol.centreOn("/*/*/*/*", false, true)}
+                        >
+                          <CentreOnIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
                       <Tooltip title="Remove from Coot">

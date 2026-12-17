@@ -239,7 +239,9 @@ class pandda_events(CPluginScript):
         """
         from ccp4i2.db import models
         from ccp4i2.lib.utils.jobs.pandda_site_index import read_receipt
-        from ccp4i2.wrappers.scene_gallery.script.scene_gallery import compose_gallery_scene
+        from ccp4i2.wrappers.scene_gallery.script.scene_gallery import (
+            compose_gallery_scene, site_of_receipt_event,
+        )
         job_id = self.get_db_job_id() if hasattr(self, 'get_db_job_id') else None
         job = (models.Job.objects.filter(uuid=job_id).select_related("project").first()
                if job_id else None)
@@ -249,9 +251,11 @@ class pandda_events(CPluginScript):
         if receipt is None:
             return {"success": False, "error": "this receipt cannot be read"}
         try:
+            event = next((e for e in receipt["events"] if e.get("event_idx") == int(event_idx)), None)
+            site = site_of_receipt_event(models, job, event) if event else None
             composed = compose_gallery_scene(
                 models, job, receipt, int(event_idx),
-                dtag=receipt.get("dtag") or job.project.name, project_uuid=str(job.project.uuid))
+                dtag=receipt.get("dtag") or job.project.name, project_uuid=str(job.project.uuid), site=site)
         except (LookupError, TypeError, ValueError):
             return {"success": False, "error": f"this receipt has no event {event_idx}"}
         return {"success": True, "scene": composed["scene"]}

@@ -24,6 +24,14 @@
                     <toolTip>Off: render every event again, replacing the pictures it has</toolTip>
                 </qualifiers>
             </content>
+            <content id="SITE_VIEW">
+                <className>CBoolean</className>
+                <qualifiers>
+                    <default>True</default>
+                    <guiLabel>Events in a site share the site's view</guiLabel>
+                    <toolTip>A tile of an event in an annotated site takes the orientation and centre the site saved, so poses can be compared across datasets. Off: every tile is framed on its own pose.</toolTip>
+                </qualifiers>
+            </content>
             <content id="REDO_STALE">
                 <className>CBoolean</className>
                 <qualifiers>

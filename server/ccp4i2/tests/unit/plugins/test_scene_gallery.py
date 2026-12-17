@@ -3,7 +3,7 @@ camera from a pose and its surroundings. The database and renderer glue is
 exercised against a running app."""
 import pytest
 
-from ccp4i2.lib.utils.scene_camera import MIN_FRAME, ZOOM_RANGE, zoom_for_extent
+from ccp4i2.lib.utils.scene_camera import MIN_FRAME, POCKET_MARGIN, ZOOM_RANGE, zoom_for_extent
 from ccp4i2.wrappers.pandda_events.script import pandda_scene
 from ccp4i2.wrappers.pandda_events.script.pandda_scene import GALLERY_COMPOSITION
 from ccp4i2.wrappers.scene_gallery.script.scene_gallery import (
@@ -282,3 +282,42 @@ def test_composing_an_event_the_receipt_lacks_is_a_lookup_error():
     with pytest.raises(LookupError):
         compose_gallery_scene(_models({}), SimpleNamespace(number="4"), RECEIPT, 99,
                               dtag="xtal-0007", project_uuid="p-uuid")
+
+
+# ---- composition 3: a tile in a site takes the site's camera -------------------------
+
+from ccp4i2.lib.campaign_matrix import site_for_event
+from ccp4i2.wrappers.scene_gallery.script.scene_gallery import site_view
+
+SITES = [{"uuid": "s1", "position": [0.0, 0.0, 0.0], "origin": [0.0, 0.0, 0.0], "radius": 5.0,
+          "quat": [0.0, 0.0, 0.0, 1.0]},
+         {"uuid": "s2", "position": [8.0, 0.0, 0.0], "origin": [-8.0, 0.0, 0.0], "radius": 5.0,
+          "quat": None},
+         {"uuid": "s3", "position": [7.0, 0.0, 0.0], "origin": [-7.0, 0.0, 0.0], "radius": 6.0,
+          "quat": [0.1, 0.2, 0.3, 0.9]}]
+
+
+def test_an_event_takes_the_nearest_site_that_holds_it():
+    assert site_for_event([1.0, 0.0, 0.0], SITES)["uuid"] == "s1"
+    assert site_for_event([6.0, 0.0, 0.0], SITES)["uuid"] == "s3"      # in s2 (2 A) and s3 (1 A): the nearer
+    assert site_for_event([30.0, 0.0, 0.0], SITES) is None             # unassigned
+    assert site_for_event(None, SITES) is None
+    assert site_for_event([1.0, 0.0, 0.0], SITES, mismatch="cell") is None
+
+
+def test_a_site_view_is_the_sites_camera_framed_to_its_radius():
+    view = site_view(SITES[2])
+    assert view["quat"] == [0.1, 0.2, 0.3, 0.9] and view["origin"] == [-7.0, 0.0, 0.0]
+    assert view["zoom"] == pytest.approx(zoom_for_extent(2 * 6.0 + POCKET_MARGIN))   # diameter plus a margin
+    assert site_view({**SITES[2], "radius": 4.0})["zoom"] == pytest.approx(zoom_for_extent(MIN_FRAME))  # the floor
+    assert site_view(SITES[1]) is None                                         # no orientation saved
+    assert site_view(None) is None
+
+
+def test_camera_prefers_the_site_over_the_pose(tmp_path):
+    pytest.importorskip("gemmi")
+    pose = tmp_path / "pose.pdb"
+    pose.write_text(PDB)
+    assert camera_for(str(pose), None, [1, 1, 0], site=SITES[2])["quat"] == [0.1, 0.2, 0.3, 0.9]
+    assert "quat" in camera_for(str(pose), None, [1, 1, 0], site=SITES[1])    # no saved view: the pose's axes
+    assert camera_for(str(pose), None, [1, 1, 0], site=SITES[1])["quat"] != [0.1, 0.2, 0.3, 0.9]

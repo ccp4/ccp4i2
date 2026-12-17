@@ -142,7 +142,9 @@ def overview_scene(dtag: str, job_number: str, project_id: str, events: List[Dic
 #:   2  pocket frame, half-transparent ribbon, contacting residues as
 #:      ball-and-stick in pocket grey, map carved around the pose, depth to
 #:      the pose, no hydrogens (Materia's first full passes, 2026-12-16)
-GALLERY_COMPOSITION = 2
+#:   3  an event in a site that saved its orientation takes the site's
+#:      camera, so every tile of a site shares one view (2026-12-17)
+GALLERY_COMPOSITION = 3
 #: Density for an event with no pose: a sphere this wide on the event centre.
 GALLERY_MAP_RADIUS = 8.0
 #: Density for an event with a pose: the event map within this of its atoms.

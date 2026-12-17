@@ -32,6 +32,7 @@ from ccp4i2.core import CCP4ErrorHandling
 from ccp4i2.core import CCP4Utils
 from ccp4i2.core.CCP4ErrorHandling import SEVERITY_ERROR, SEVERITY_WARNING
 from ccp4i2.core.CCP4PluginScript import CPluginScript
+from ccp4i2.lib.campaign_matrix import site_for_event
 from ccp4i2.lib.utils.scene_camera import MIN_FRAME, POCKET_MARGIN, ligand_view, zoom_for_extent
 from ccp4i2.wrappers.pandda_events.script import pandda_scene
 from ccp4i2.wrappers.pandda_events.script.pandda_scene import GALLERY_COMPOSITION
@@ -227,12 +228,55 @@ def contact_residue_cids(apo_path: Optional[str], ligand: np.ndarray, *, radius:
     return "||".join(cids) if cids else None
 
 
-def camera_for(pose_path: Optional[str], apo_path: Optional[str], centroid) -> Dict:
-    """The tile's view: on the pose's axes when there is a pose, framing the
-    pocket (the pose's extent plus POCKET_MARGIN each side, at least
-    MIN_FRAME across); else a plain look at the event centroid at the same
-    minimum frame (the default orientation, which at least centres the right
-    place)."""
+def site_view(site: Optional[Dict]) -> Optional[Dict]:
+    """The camera a site saved, as a tile's view: the site's orientation
+    (``quat``, Moorhen's own, as the site scenes pass it) and its centre
+    (``origin``, Moorhen's negated form, as saved), framed to the site's
+    diameter plus one pocket margin, never less than MIN_FRAME: a pose out
+    at the radius then still clears the tile's edge. Every tile of a site
+    shares one view, so poses can be compared across datasets. None when
+    there is no site or the site saved no orientation (an old or hand-made
+    site), and the tile falls back to the pose's own axes."""
+    if not site or not site.get("quat") or site.get("origin") is None:
+        return None
+    radius = site.get("radius")
+    radius = 8.0 if radius is None else float(radius)
+    return {"origin": [float(c) for c in site["origin"]], "quat": [float(c) for c in site["quat"]],
+            "zoom": zoom_for_extent(max(MIN_FRAME, 2.0 * radius + POCKET_MARGIN))}
+
+
+def campaign_sites(models, group) -> List[Dict]:
+    """The campaign's sites as the camera and matcher want them: ``uuid``,
+    ``position`` (the centre), ``origin`` (Moorhen's, negated), ``radius``
+    and ``quat``."""
+    return [{"uuid": str(s.uuid), "position": s.position, "origin": s.origin,
+             "radius": s.radius, "quat": s.quat}
+            for s in models.CampaignSite.objects.filter(group=group)]
+
+
+def site_of_receipt_event(models, receipt_job, event: Dict) -> Optional[Dict]:
+    """The site a receipt's event falls in, through the campaign its project
+    belongs to; None when the project is in no campaign or the event is in
+    no site."""
+    membership = (models.ProjectGroupMembership.objects
+                  .filter(project=receipt_job.project,
+                          type=models.ProjectGroupMembership.MembershipType.MEMBER)
+                  .select_related("group").first())
+    if membership is None:
+        return None
+    return site_for_event(event.get("centroid"), campaign_sites(models, membership.group))
+
+
+def camera_for(pose_path: Optional[str], apo_path: Optional[str], centroid, *, site: Optional[Dict] = None) -> Dict:
+    """The tile's view. In a site that saved its orientation: the site's
+    camera (site_view), the same for every tile of the site. Else on the
+    pose's axes when there is a pose, framing the pocket (the pose's extent
+    plus POCKET_MARGIN each side, at least MIN_FRAME across); else a plain
+    look at the event centroid at the same minimum frame (the default
+    orientation, which at least centres the right place)."""
+    shared = site_view(site)
+    if shared is not None:
+        return shared
     if pose_path and os.path.isfile(pose_path):
         try:
             ligand = atoms_of(pose_path, skip=set())
@@ -265,7 +309,7 @@ def output_file_path(models, job, param_name: str) -> Optional[str]:
 
 
 def compose_gallery_scene(models, receipt_job, receipt: Dict, event_idx: int, *,
-                          dtag: str, project_uuid: str) -> Dict:
+                          dtag: str, project_uuid: str, site: Optional[Dict] = None) -> Dict:
     """One event of a receipt as its gallery scene, and what it was made of.
 
     The tile's picture and the view a click on the tile opens are the same
@@ -274,6 +318,9 @@ def compose_gallery_scene(models, receipt_job, receipt: Dict, event_idx: int, *,
     is ``read_receipt(receipt_job)``, passed in because a pass reads each
     receipt once for all its events. Reads the pose and the apo model for the
     camera and the contacting residues.
+
+    ``site`` (campaign_sites / site_for_event) gives the tile the site's own
+    camera when the event is in a site that saved one.
 
     Returns ``{"scene": ..., "has_pose": bool}``; raises ``LookupError`` when
     the receipt has no such event.
@@ -284,7 +331,7 @@ def compose_gallery_scene(models, receipt_job, receipt: Dict, event_idx: int, *,
     prefix = f"EVENTS[{event['position']}]"
     pose = output_file_path(models, receipt_job, f"{prefix}.POSE")
     apo = output_file_path(models, receipt_job, "XYZIN_APO")
-    view = camera_for(pose, apo, event.get("centroid"))
+    view = camera_for(pose, apo, event.get("centroid"), site=site)
     contacts = None
     if pose and apo:
         try:
@@ -332,6 +379,7 @@ class scene_gallery(CPluginScript):
             campaign=str(p.CAMPAIGN).strip() if p.CAMPAIGN.isSet() else "",
             only_missing=bool(p.ONLY_MISSING) if p.ONLY_MISSING.isSet() else True,
             redo_stale=bool(p.REDO_STALE) if p.REDO_STALE.isSet() else True,
+            site_view=bool(p.SITE_VIEW) if p.SITE_VIEW.isSet() else True,
             max_events=int(p.MAX_EVENTS) if p.MAX_EVENTS.isSet() else 0,
             max_resolution=float(p.MAX_RESOLUTION) if p.MAX_RESOLUTION.isSet() else 0.0,
             width=int(p.WIDTH) if p.WIDTH.isSet() else 640,
@@ -358,6 +406,7 @@ class scene_gallery(CPluginScript):
                       .select_related("receipt", "project"))
         pictured = self._pictured(models, events)
         resolutions = dataset_resolutions(models, group) if params["max_resolution"] > 0 else {}
+        sites = campaign_sites(models, group) if params["site_view"] else []
         rows = [{"event": e, "project_name": e.project.name, "dtag": e.dtag, "event_idx": e.event_idx,
                  "resolution": resolutions.get(e.project_id),
                  "has_picture": e.id in pictured
@@ -392,7 +441,8 @@ class scene_gallery(CPluginScript):
             try:
                 composed = compose_gallery_scene(
                     models, ev.receipt, receipt, ev.event_idx,
-                    dtag=ev.dtag or ev.project.name, project_uuid=str(ev.project.uuid))
+                    dtag=ev.dtag or ev.project.name, project_uuid=str(ev.project.uuid),
+                    site=site_for_event(ev.centroid, sites) if sites else None)
             except LookupError as exc:
                 raise RuntimeError(str(exc)) from exc
             scene = composed["scene"]
