@@ -119,10 +119,6 @@ def set_parameter(
 
         # Set parameter through plugin's container using modern context-aware method
         # This ensures proper file handling, validation, hierarchy, and database sync
-        logger.debug(
-            "Setting parameter %s (normalized: %s) = %s on job %s (task: %s)",
-            object_path, normalized_path, value, job.uuid, job.task_name
-        )
 
         # A value of the wrong shape (an object for a text field) was stored
         # as its repr and failed only at validation; refuse it here, naming
@@ -161,12 +157,9 @@ def set_parameter(
         # - After checkOutputData() - includes candidate output file names
         # - After processOutputFiles() - weeds out non-existent output files
         input_params_file = job.directory / "input_params.xml"
-        logger.debug("Saving parameters to %s", input_params_file)
         error = plugin.saveDataToXml(str(input_params_file))
         if error and hasattr(error, 'hasError') and error.hasError():
             logger.error("Failed to save parameters to %s: %s", input_params_file, error)
-        else:
-            logger.debug("Successfully saved parameters to %s", input_params_file)
 
         # Note: Database sync already handled by container.set_parameter() if in CPluginScript context
         # No need to manually call dbHandler.updateJobStatus() here
@@ -217,10 +210,6 @@ def set_parameter(
                 )
                 # Don't fail the request - updated_item is additive
 
-        logger.info(
-            "Successfully set parameter %s (normalized: %s) on job %s: %s",
-            object_path, normalized_path, job.uuid, result_data.get('file_path', value)
-        )
         return Result.ok(result_data)
 
     except AttributeError as e:

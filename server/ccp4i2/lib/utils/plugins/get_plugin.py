@@ -63,8 +63,5 @@ def get_job_plugin(the_job: Job, parent=None, dbHandler=None):
         if error and hasattr(error, 'hasError') and error.hasError():
             logger.error("Failed to load params from %s: %s", params_file, error)
             raise Exception(f"Failed to load params from {params_file}: {error}")
-        logger.info(f"Loaded parameters from {params_file}")
-    else:
-        logger.info(f"No params file found - using fresh plugin from .def.xml")
 
     return pluginInstance

@@ -64,18 +64,9 @@ def get_plugin_with_context(
         # Create dbHandler for database synchronization
         dbHandler = None
         if create_db_handler:
-            logger.debug(
-                "Creating dbHandler for job %s (project: %s)",
-                job.uuid, job.project.uuid
-            )
             dbHandler = AsyncDatabaseHandler(project_uuid=job.project.uuid)
 
         # Get plugin instance (automatically loads params.xml or input_params.xml)
-        logger.debug(
-            "Loading plugin for task '%s' (job: %s)",
-            job.task_name, job.uuid
-        )
-
         plugin = get_job_plugin(
             the_job=job,
             parent=None,
@@ -98,11 +89,6 @@ def get_plugin_with_context(
         plugin.set_db_job_number(job.number)
         plugin._dbProjectId = str(job.project.uuid)
         plugin._dbProjectName = job.project.name
-
-        logger.info(
-            "Loaded plugin '%s' with DB context: job=%s (#%s), project=%s",
-            job.task_name, job.uuid, job.number, job.project.name
-        )
 
         return Result.ok(plugin)
 
