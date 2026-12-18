@@ -14,6 +14,7 @@ import {
   Chip,
   Button,
   Dialog,
+  DialogActions,
   DialogContent,
   TextField,
 } from "@mui/material";
@@ -27,6 +28,7 @@ import {
   KeyboardArrowRight as KeyboardArrowRightIcon,
   ContentCopy as ContentCopyIcon,
   Check as CheckIcon,
+  MailOutline as MailOutlineIcon,
 } from "@mui/icons-material";
 import {
   ErrorReport,
@@ -34,7 +36,13 @@ import {
   describeReport,
   parseDiagnosticXml,
 } from "../lib/diagnostic-parse";
-import { fetchServerEnvironment, formatErrorReport } from "../lib/error-report";
+import {
+  REPORT_EMAIL,
+  fetchJobLogTails,
+  fetchServerEnvironment,
+  formatErrorReport,
+  reportMailto,
+} from "../lib/error-report";
 import { darkCustomColors, lightCustomColors } from "../theme/palette";
 import { DialogTitleWithClose } from "./dialog-title-with-close";
 
@@ -78,9 +86,14 @@ interface DiagnosticProps {
    * puts a fixed-height scroll box in the middle of the report.
    */
   embedded?: boolean;
+  /**
+   * The job these errors belong to. When given, the report a user copies or
+   * emails ends with the tails of the job's logs (and of its failed steps').
+   */
+  jobId?: number;
 }
 
-const Diagnostic: React.FC<DiagnosticProps> = ({ xmlDocument, embedded }) => {
+const Diagnostic: React.FC<DiagnosticProps> = ({ xmlDocument, embedded, jobId }) => {
   const [expandedCard, setExpandedCard] = useState<number>(-1); // Initially nothing expanded
   const [expandedStacks, setExpandedStacks] = useState<Set<number>>(new Set()); // Track which stack traces are open
 
@@ -126,20 +139,44 @@ const Diagnostic: React.FC<DiagnosticProps> = ({ xmlDocument, embedded }) => {
   // selected by hand instead.
   const [copied, setCopied] = useState(false);
   const [reportText, setReportText] = useState<string | null>(null);
-  const handleCopyReport = async () => {
-    const text = formatErrorReport(
-      header,
-      errorReports,
-      await fetchServerEnvironment(),
-      navigator.userAgent
-    );
+  // "Report by email" always shows the text (the user sees exactly what they
+  // are about to send) and says whether it reached the clipboard.
+  const [emailing, setEmailing] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const buildReport = async () => {
+    const [server, logTails] = await Promise.all([
+      fetchServerEnvironment(),
+      jobId === undefined ? Promise.resolve(null) : fetchJobLogTails(jobId),
+    ]);
+    return formatErrorReport(header, errorReports, server, navigator.userAgent, logTails);
+  };
+  const copyText = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const handleCopyReport = async () => {
+    const text = await buildReport();
+    if (await copyText(text)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
+    } else {
+      setEmailing(false);
       setReportText(text);
     }
+  };
+  const handleEmailReport = async () => {
+    const text = await buildReport();
+    setEmailCopied(await copyText(text));
+    setEmailing(true);
+    setReportText(text);
+  };
+  const closeReport = () => {
+    setReportText(null);
+    setEmailing(false);
   };
 
   const handleCardToggle = (index: number) => {
@@ -244,17 +281,37 @@ const Diagnostic: React.FC<DiagnosticProps> = ({ xmlDocument, embedded }) => {
         >
           {copied ? "Copied" : "Copy error report"}
         </Button>
+        <Button
+          size="small"
+          variant="outlined"
+          onClick={handleEmailReport}
+          startIcon={<MailOutlineIcon />}
+        >
+          Report by email
+        </Button>
       </Box>
       <Dialog
         open={reportText !== null}
-        onClose={() => setReportText(null)}
+        onClose={closeReport}
         maxWidth="md"
         fullWidth
       >
-        <DialogTitleWithClose onClose={() => setReportText(null)}>
-          Error report
+        <DialogTitleWithClose onClose={closeReport}>
+          {emailing ? "Report this problem to CCP4" : "Error report"}
         </DialogTitleWithClose>
         <DialogContent>
+          {emailing && (
+            <Alert severity="info" sx={{ mb: 2 }}>
+              {emailCopied
+                ? "The report below has been copied. "
+                : "Select and copy the report below. "}
+              Paste it into an email to <strong>{REPORT_EMAIL}</strong>, with a
+              line about what you were doing. It holds the versions, the
+              recorded errors and the ends of the job&apos;s log files, which
+              can include file paths; no data files are included, and nothing
+              is sent until you send the email.
+            </Alert>
+          )}
           <TextField
             value={reportText ?? ""}
             multiline
@@ -270,6 +327,27 @@ const Diagnostic: React.FC<DiagnosticProps> = ({ xmlDocument, embedded }) => {
             onFocus={(event) => event.target.select()}
           />
         </DialogContent>
+        {emailing && (
+          <DialogActions>
+            <Button
+              onClick={async () => setEmailCopied(await copyText(reportText ?? ""))}
+              startIcon={<ContentCopyIcon />}
+            >
+              Copy again
+            </Button>
+            {/* An anchor, not window.open: the desktop app turns window.open
+                into a new app window, while a mailto: link is handed to the
+                system's mail program. */}
+            <Button
+              component="a"
+              href={reportMailto(header)}
+              variant="contained"
+              startIcon={<MailOutlineIcon />}
+            >
+              Open an email to {REPORT_EMAIL}
+            </Button>
+          </DialogActions>
+        )}
       </Dialog>
 
       {errorReports.map((report, index) => {

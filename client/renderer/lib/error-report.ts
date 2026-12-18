@@ -31,6 +31,44 @@ export function fetchServerEnvironment(): Promise<ServerEnvironment | null> {
   return serverEnvironment;
 }
 
+/** Where a user is asked to send a report (issue #922). */
+export const REPORT_EMAIL = "ccp4@ccp4.ac.uk";
+
+/** One entry of GET jobs/{id}/log_tails/: a job or failed step's log endings. */
+export interface JobLogTail {
+  job: string;
+  task: string;
+  status: string;
+  files: Record<string, string>;
+}
+
+/**
+ * The ends of the logs of a job and its failed steps. Null when they cannot
+ * be had: the report is still worth sending without them.
+ */
+export function fetchJobLogTails(jobId: number): Promise<JobLogTail[] | null> {
+  return authHeaders()
+    .then((headers) => fetch(`${PROXY_BASE}jobs/${jobId}/log_tails/`, { headers }))
+    .then((r) => (r.ok ? r.json() : null))
+    .then((body) => body?.data?.log_tails ?? body?.log_tails ?? null)
+    .catch(() => null);
+}
+
+/**
+ * A mailto: link for the report. The report itself is NOT put in the link:
+ * mail clients truncate or refuse long mailto bodies (Outlook on Windows at
+ * about 2000 characters), so the body only says where to paste it.
+ */
+export function reportMailto(header: Partial<HeaderInfo>): string {
+  const what = [header.pluginName, header.jobNumber && `job ${header.jobNumber}`]
+    .filter(Boolean)
+    .join(", ");
+  const subject = `CCP4i2 error report${what ? `: ${what}` : ""}`;
+  const body =
+    "(Paste the copied error report here, and say briefly what you were doing.)\n";
+  return `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 const HEADER_LABELS: [keyof HeaderInfo, string][] = [
   ["pluginName", "Task"],
   ["projectName", "Project"],
@@ -43,7 +81,8 @@ export function formatErrorReport(
   header: Partial<HeaderInfo>,
   errorReports: ErrorReport[],
   server: ServerEnvironment | null,
-  userAgent: string
+  userAgent: string,
+  logTails?: JobLogTail[] | null
 ): string {
   const lines: string[] = ["CCP4i2 error report", ""];
   const field = (label: string, value?: string | null) => {
@@ -63,6 +102,16 @@ export function formatErrorReport(
     if (report.description) lines.push(report.description);
     if (report.details) lines.push("", report.details);
     if (report.stack) lines.push("", report.stack);
+  });
+
+  (logTails ?? []).forEach((tail) => {
+    Object.entries(tail.files).forEach(([name, text]) => {
+      lines.push(
+        "",
+        `=== End of ${name}, job ${tail.job} (${tail.task}, ${tail.status})`,
+        text
+      );
+    });
   });
 
   return lines.join("\n") + "\n";
