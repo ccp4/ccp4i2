@@ -107,13 +107,29 @@ The desktop app runs `snapshot_projects` at launch, just after `migrate`. In
 its default missing-only mode it is a no-op once every project is covered, so
 it is cheap to run every time, and it is never fatal.
 
-### Legacy snapshots are preserved, not overwritten
+### A snapshot we did not write is never overwritten
 
 A project directory carried over from Qt-era CCP4i2 already has a
-`DATABASE.db.xml`, and it may describe jobs or annotations that were never
-imported into this database. The first time one is about to be overwritten, the
-original is copied to `DATABASE.db.xml.pre-ccp4i2-django` — once, so our own
-output can never creep over the real backup.
+`DATABASE.db.xml`, and that program may still be using the directory: it reads
+and rewrites its own file. So when the name is taken by a file we did not
+write, our snapshot goes beside it, as `DATABASE.ccp4i2-django.xml`, and stays
+there from then on. A restore reads ours when there is one (it holds the work
+done here since the project was adopted) and otherwise the `DATABASE.db.xml`
+it finds, which is how a Qt-era project first comes in.
+
+This is one half of the rule for a project adopted where it lies: **no file
+already in the directory is changed.** The other half is that such a project
+is never path-repaired. If it has moved since its records were written, the
+files that still name the old location are counted and reported
+(`stale_path_files`, and a warning), not rewritten. Path repair is for
+projects of our own, and for a copy made for an import. The rule is applied in
+`project_snapshot.write_target` and `restore_from_directory`, so every route
+that adopts a directory (folder import, Recover, `import_sqlite`) follows it;
+tests hash a project tree before and after to hold it.
+
+(Earlier versions copied the foreign file to
+`DATABASE.db.xml.pre-ccp4i2-django` and then overwrote it. Directories adopted
+then still carry that copy; nothing writes it now.)
 
 Snapshots we wrote are recognised by a `<generator>ccp4i2-django</generator>`
 element in the header. Recognition matches the whole element, not the marker on

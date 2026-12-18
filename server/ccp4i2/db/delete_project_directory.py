@@ -25,6 +25,7 @@ PROJECT_MARKERS = (
     "CCP4_PROJECT_FILES",
     "CCP4_IMPORTED_FILES",
     "DATABASE.db.xml",
+    "DATABASE.ccp4i2-django.xml",
 )
 
 
