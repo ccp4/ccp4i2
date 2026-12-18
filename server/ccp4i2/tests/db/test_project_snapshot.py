@@ -23,9 +23,11 @@ from ...db.project_snapshot import (
     GENERATOR_ELEMENT,
     GENERATOR_MARK,
     PRESERVED_NAME,
+    SIDE_SNAPSHOT_NAME,
     SNAPSHOT_NAME,
     has_snapshot,
     read_registry,
+    readable_snapshot,
     snapshot_all_projects,
     snapshot_path,
     snapshot_status,
@@ -197,35 +199,57 @@ class RetrofitTest(IsolatedHomeMixin, TestCase):
         by_name = {row["name"]: row for row in snapshot_status()}
         self.assertFalse(by_name["Beta"]["directory_exists"])
 
-    def test_a_legacy_snapshot_is_preserved_before_being_replaced(self):
-        """A Qt-era DATABASE.db.xml may describe jobs this database never
-        imported. Overwriting it blind would destroy the only record of them."""
-        legacy = snapshot_path(self.first)
+    def test_a_foreign_snapshot_is_never_overwritten(self):
+        """A Qt-era DATABASE.db.xml belongs to a CCP4i2 that may still be
+        using the project. Ours goes beside it, however often it is written."""
+        directory = Path(self.first.directory)
+        legacy = directory / SNAPSHOT_NAME
         legacy.write_text("<database><legacy>irreplaceable</legacy></database>")
+        before = legacy.read_bytes()
 
-        write_snapshot(self.first)
+        for _ in range(3):
+            path = write_snapshot(self.first)
 
-        preserved = Path(self.first.directory) / PRESERVED_NAME
-        self.assertTrue(preserved.is_file())
-        self.assertIn("irreplaceable", preserved.read_text())
-        self.assertIn(GENERATOR_ELEMENT, legacy.read_text())
+        self.assertEqual(path, directory / SIDE_SNAPSHOT_NAME)
+        self.assertEqual(legacy.read_bytes(), before)
+        self.assertIn(GENERATOR_ELEMENT, path.read_text())
+        self.assertTrue(has_snapshot(self.first))
+        # The old set-aside-then-overwrite scheme is gone with the overwrite.
+        self.assertFalse((directory / PRESERVED_NAME).exists())
 
-    def test_a_legacy_snapshot_is_only_preserved_once(self):
-        """The backup must never be overwritten by one of our own snapshots."""
-        legacy = snapshot_path(self.first)
-        legacy.write_text("<database><legacy>the original</legacy></database>")
+    def test_our_own_snapshot_keeps_the_usual_name(self):
+        write_snapshot(self.first)
+        path = write_snapshot(self.first)
+        self.assertEqual(path.name, SNAPSHOT_NAME)
+        self.assertFalse((Path(self.first.directory) / SIDE_SNAPSHOT_NAME).exists())
 
+    def test_the_side_snapshot_stays_the_one_written(self):
+        """Once ours is beside a foreign one it stays there, even if the
+        foreign file later goes: two of ours could disagree."""
+        directory = Path(self.first.directory)
+        legacy = directory / SNAPSHOT_NAME
+        legacy.write_text("<database/>")
         write_snapshot(self.first)
-        write_snapshot(self.first)
-        write_snapshot(self.first)
+        legacy.unlink()
 
-        preserved = Path(self.first.directory) / PRESERVED_NAME
-        self.assertIn("the original", preserved.read_text())
+        path = write_snapshot(self.first)
 
-    def test_our_own_snapshot_is_not_treated_as_foreign(self):
+        self.assertEqual(path.name, SIDE_SNAPSHOT_NAME)
+        self.assertFalse(legacy.exists())
+        self.assertEqual(readable_snapshot(directory), path)
+
+    def test_a_snapshot_rewritten_by_another_program_is_left_alone(self):
+        """Ours first, then Qt CCP4i2 writes its own over it: from then on
+        the file is theirs."""
+        directory = Path(self.first.directory)
         write_snapshot(self.first)
-        write_snapshot(self.first)
-        self.assertFalse((Path(self.first.directory) / PRESERVED_NAME).exists())
+        legacy = directory / SNAPSHOT_NAME
+        legacy.write_text("<database><legacy>written by Qt</legacy></database>")
+
+        path = write_snapshot(self.first)
+
+        self.assertEqual(path.name, SIDE_SNAPSHOT_NAME)
+        self.assertIn("written by Qt", legacy.read_text())
 
     def test_a_legacy_snapshot_mentioning_the_marker_is_still_foreign(self):
         """Found on the first real project this was tried on.
@@ -233,9 +257,9 @@ class RetrofitTest(IsolatedHomeMixin, TestCase):
         Its legacy DATABASE.db.xml referenced a directory called
         ``ccp4i2-djangodbapi``, so a substring search for the marker matched
         and the file was taken for one of ours -- meaning it would have been
-        overwritten without being preserved.
+        overwritten.
         """
-        legacy = snapshot_path(self.first)
+        legacy = Path(self.first.directory) / SNAPSHOT_NAME
         legacy.write_text(
             "<database><file filename='/Users/me/ccp4i2-djangodbapi/x.pdb'/>"
             "</database>"
@@ -244,12 +268,11 @@ class RetrofitTest(IsolatedHomeMixin, TestCase):
 
         write_snapshot(self.first)
 
-        preserved = Path(self.first.directory) / PRESERVED_NAME
-        self.assertTrue(preserved.is_file())
-        self.assertIn("ccp4i2-djangodbapi", preserved.read_text())
+        self.assertIn("ccp4i2-djangodbapi", legacy.read_text())
+        self.assertNotIn(GENERATOR_ELEMENT, legacy.read_text())
 
     def test_status_flags_a_foreign_snapshot(self):
-        snapshot_path(self.second).write_text("<database/>")
+        (Path(self.second.directory) / SNAPSHOT_NAME).write_text("<database/>")
         by_name = {row["name"]: row for row in snapshot_status()}
 
         self.assertTrue(by_name["Beta"]["foreign_snapshot"])

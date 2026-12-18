@@ -361,10 +361,10 @@ def import_policy_view(request):
                     ""
                     if allowed
                     else (
-                        "Disabled during the alpha. Adopting a directory where "
-                        "it lies rewrites the absolute paths inside it, which "
-                        "would alter work your existing CCP4i2 may still be "
-                        "using. Copying leaves the original untouched."
+                        "Disabled during the alpha, while adopting a directory "
+                        "where it lies is proven to leave every file your "
+                        "existing CCP4i2 uses unchanged. Copying leaves the "
+                        "original untouched."
                     )
                 ),
             },

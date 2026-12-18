@@ -36,7 +36,6 @@ an in-process one would be either duplicated or never fire.
 import json
 import logging
 import os
-import shutil
 import tempfile
 import threading
 from contextlib import contextmanager
@@ -56,7 +55,15 @@ logger = logging.getLogger(f"ccp4i2:{__name__}")
 #: import already agree on, and the one legacy project directories carry.
 SNAPSHOT_NAME = "DATABASE.db.xml"
 
-#: Where a snapshot we did not write is set aside before being replaced.
+#: Where our snapshot goes when the directory already holds a
+#: ``DATABASE.db.xml`` we did not write. A project adopted from Qt-era CCP4i2
+#: where it lies may still be in use by that program, which reads and
+#: rewrites its own file: ours is written beside it, never over it.
+SIDE_SNAPSHOT_NAME = "DATABASE.ccp4i2-django.xml"
+
+#: Legacy. Until the side snapshot existed, a foreign snapshot was copied here
+#: and then overwritten. Nothing writes this name any more; directories adopted
+#: by earlier versions still carry it.
 PRESERVED_NAME = "DATABASE.db.xml.pre-ccp4i2-django"
 
 #: Stamped into the header, so a later run can tell our snapshots from one a
@@ -108,8 +115,49 @@ def is_enabled() -> bool:
 # ---------------------------------------------------------------------------
 
 
+def is_foreign(directory: Path) -> bool:
+    """True when ``directory`` holds a ``DATABASE.db.xml`` we did not write.
+
+    That is the mark of a project some other CCP4i2 made and may still be
+    using. Nothing already in such a directory is ours to change: the snapshot
+    goes beside the foreign one, and a restore does not rewrite paths.
+    """
+    main = Path(directory) / SNAPSHOT_NAME
+    return main.is_file() and not _was_written_here(main)
+
+
+def write_target(directory: Path) -> Path:
+    """Where this installation writes its snapshot of ``directory``.
+
+    ``DATABASE.db.xml``, unless that name is taken by a file we did not write,
+    in which case the side name. Sticky: once a side snapshot exists it stays
+    the one written, so there are never two of ours to disagree.
+    """
+    directory = Path(directory)
+    side = directory / SIDE_SNAPSHOT_NAME
+    if side.is_file() or is_foreign(directory):
+        return side
+    return directory / SNAPSHOT_NAME
+
+
+def readable_snapshot(directory: Path) -> Optional[Path]:
+    """The snapshot to read ``directory``'s project from, if it has one.
+
+    Ours when there is one (it records what this installation knew, including
+    work done since the project was adopted); otherwise whatever
+    ``DATABASE.db.xml`` is there, which is how a Qt-era project first comes in.
+    """
+    directory = Path(directory)
+    for name in (SIDE_SNAPSHOT_NAME, SNAPSHOT_NAME):
+        path = directory / name
+        if path.is_file():
+            return path
+    return None
+
+
 def snapshot_path(project: Project) -> Path:
-    return Path(project.directory) / SNAPSHOT_NAME
+    """Where ``project``'s snapshot is, or will be, written."""
+    return write_target(Path(project.directory))
 
 
 def write_snapshot(project: Project) -> Optional[Path]:
@@ -126,17 +174,17 @@ def write_snapshot(project: Project) -> Optional[Path]:
         )
         return None
 
-    _preserve_foreign_snapshot(directory)
+    target = write_target(directory)
 
     try:
         root = generate_project_xml_tree(project)
-        _carry_unplaced_campaign_rows(directory / SNAPSHOT_NAME, root)
+        _carry_unplaced_campaign_rows(target, root)
         header = root.find("ccp4i2_header")
         if header is not None:
             ET.SubElement(header, "generator").text = GENERATOR_MARK
         ET.indent(root, space="  ")
         payload = ET.tostring(root, encoding="utf-8", xml_declaration=True)
-        path = _atomic_write_bytes(directory, SNAPSHOT_NAME, payload)
+        path = _atomic_write_bytes(directory, target.name, payload)
         logger.debug("Wrote project snapshot %s (%d bytes)", path, len(payload))
         return path
     except Exception as err:
@@ -190,31 +238,6 @@ def _carry_unplaced_campaign_rows(previous: Path, root: ET.Element) -> None:
           lambda ref: CampaignSite.objects.filter(uuid=ref).exists())
     carry("campaignmembershipTable", "campaignmembership", "campaignuuid",
           lambda ref: ProjectGroup.objects.filter(uuid=ref).exists())
-
-
-def _preserve_foreign_snapshot(directory: Path) -> None:
-    """Keep a one-time copy of a snapshot this installation did not write.
-
-    A project directory carried over from Qt-era CCP4i2 already has a
-    ``DATABASE.db.xml``, and it may describe jobs or annotations that were
-    never imported into this database. Overwriting it would destroy the only
-    remaining record of them. So the first time we are about to write over a
-    snapshot we did not author, the original is set aside.
-
-    One-time by construction: once the backup exists it is never touched again,
-    so this cannot creep over the real backup with our own output.
-    """
-    existing = directory / SNAPSHOT_NAME
-    backup = directory / PRESERVED_NAME
-    if not existing.is_file() or backup.exists():
-        return
-    try:
-        if _was_written_here(existing):
-            return
-        shutil.copy2(existing, backup)
-        logger.info("Preserved the pre-existing %s as %s", existing, backup.name)
-    except OSError as err:
-        logger.warning("Could not preserve %s: %s", existing, err)
 
 
 def _was_written_here(path: Path) -> bool:
@@ -376,7 +399,7 @@ def snapshot_status() -> List[Dict]:
                 "directory": str(project.directory),
                 "directory_exists": Path(project.directory).is_dir(),
                 "has_snapshot": exists and _was_written_here(path),
-                "foreign_snapshot": exists and not _was_written_here(path),
+                "foreign_snapshot": is_foreign(Path(project.directory)),
                 "written": (
                     int(path.stat().st_mtime) if exists else None
                 ),

@@ -17,7 +17,12 @@ from django.test import TestCase, override_settings
 
 from ...db import project_snapshot
 from ...db.models import File, FileType, Job, Project
-from ...db.project_snapshot import SNAPSHOT_NAME, write_snapshot
+from ...db.project_snapshot import (
+    GENERATOR_ELEMENT,
+    SIDE_SNAPSHOT_NAME,
+    SNAPSHOT_NAME,
+    write_snapshot,
+)
 from ...db.restore_project import (
     discover_restorable,
     inspect,
@@ -329,6 +334,133 @@ class RestoreRelocatedProjectTest(RestoreTestBase):
         self.assertEqual(report.paths_rewritten, 0)
         moved_params = self.moved / "CCP4_JOBS" / "job_1" / "params.xml"
         self.assertIn(str(self.original), moved_params.read_text())
+
+
+def tree_digest(root: Path) -> dict:
+    """Every file under ``root`` and a hash of its bytes."""
+    import hashlib
+
+    return {
+        str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(root.rglob("*"))
+        if path.is_file()
+    }
+
+
+@override_settings(CCP4I2_PROJECTS_DIR=PROJECTS_DIR)
+class AdoptForeignProjectInPlaceTest(RestoreTestBase):
+    """A project another CCP4i2 made, adopted where it lies (issue #920).
+
+    That program may still be using the directory, so adopting it is strictly
+    additive: every file already there is byte-for-byte what it was. The
+    hardest case is taken, a project that has also moved since its records
+    were written, where a restore of one of our own would rewrite paths.
+    """
+
+    def setUp(self):
+        super().setUp()
+        project = build_project_on_disk("Legacy")
+        self.uuid = project.uuid
+        original = Path(project.directory)
+        job_dir = original / "CCP4_JOBS" / "job_1"
+        (job_dir / "params.xml").write_text(
+            f"<params><XYZIN>{original}/CCP4_JOBS/job_1/in.pdb</XYZIN></params>",
+            encoding="utf-8",
+        )
+        # Files a rebase of our own project would delete or leave: a cached
+        # report, a log, a data file.
+        (job_dir / "report_xml.xml").write_text("<report/>")
+        (job_dir / "log.txt").write_text(f"ran in {original}\n")
+        (job_dir / "XYZOUT.pdb").write_text("ATOM\n")
+        # Make the snapshot one we did not write, as Qt CCP4i2's is.
+        snapshot = original / SNAPSHOT_NAME
+        text = snapshot.read_text()
+        self.assertIn(GENERATOR_ELEMENT, text)
+        snapshot.write_text(text.replace(GENERATOR_ELEMENT, ""))
+
+        self.directory = PROJECTS_DIR / "QtProjects" / "Legacy"
+        self.directory.parent.mkdir(parents=True)
+        original.rename(self.directory)
+        self.recorded = original
+        self.lose_the_database()
+        self.before = tree_digest(self.directory)
+
+    def test_adopting_changes_no_file_that_was_there(self):
+        report = restore_from_directory(self.directory)
+        self.assertTrue(report.restored)
+
+        # Use the project: the changes that write a snapshot.
+        project = Project.objects.get(uuid=self.uuid)
+        job = Job.objects.get(project=project, number="1")
+        job.title = "Retitled in this CCP4i2"
+        job.save()
+        write_snapshot(project)
+        project_snapshot.snapshot_all_projects()
+
+        after = tree_digest(self.directory)
+        self.assertEqual({name: after.get(name) for name in self.before}, self.before)
+        self.assertEqual(set(after) - set(self.before), {SIDE_SNAPSHOT_NAME})
+
+    def test_stale_paths_are_reported_not_rewritten(self):
+        report = restore_from_directory(self.directory)
+
+        self.assertTrue(report.relocated)
+        self.assertEqual(report.paths_rewritten, 0)
+        self.assertGreaterEqual(report.stale_path_files, 1)
+        self.assertTrue(
+            any("earlier location" in warning for warning in report.warnings),
+            report.warnings,
+        )
+        params = self.directory / "CCP4_JOBS" / "job_1" / "params.xml"
+        self.assertIn(str(self.recorded), params.read_text())
+        self.assertEqual(report.as_dict()["stale_path_files"], report.stale_path_files)
+
+    def test_the_database_points_at_where_the_project_is(self):
+        restore_from_directory(self.directory)
+        project = Project.objects.get(uuid=self.uuid)
+        self.assertEqual(project.directory, str(self.directory))
+        self.assertEqual(verify_restored(project), [])
+
+    def test_recovery_reads_our_snapshot_not_the_foreign_one(self):
+        """Work done here since adoption is in ours only; losing the database
+        again must bring it back."""
+        restore_from_directory(self.directory)
+        project = Project.objects.get(uuid=self.uuid)
+        job = Job.objects.get(project=project, number="1")
+        job.title = "Retitled in this CCP4i2"
+        job.save()
+        write_snapshot(project)
+        self.lose_the_database()
+
+        report = restore_from_directory(self.directory)
+
+        self.assertTrue(report.restored)
+        self.assertFalse(report.relocated)
+        self.assertEqual(
+            Job.objects.get(project__uuid=self.uuid, number="1").title,
+            "Retitled in this CCP4i2",
+        )
+
+    def test_a_copy_made_for_the_import_is_repaired(self):
+        """The same directory, when it is a copy we made, is ours to fix."""
+        report = restore_from_directory(self.directory, repair_paths=True)
+
+        self.assertGreater(report.paths_rewritten, 0)
+        self.assertEqual(report.stale_path_files, 0)
+        params = self.directory / "CCP4_JOBS" / "job_1" / "params.xml"
+        self.assertNotIn(str(self.recorded), params.read_text())
+
+    def test_restore_all_and_discovery_follow_the_same_rule(self):
+        """The Recover button's route: scan a folder of projects."""
+        found = discover_restorable(self.directory.parent)
+        self.assertEqual(found, [self.directory])
+
+        result = restore_all(found)
+
+        self.assertEqual(len(result["restored"]), 1)
+        self.assertEqual(result["restored"][0]["paths_rewritten"], 0)
+        after = tree_digest(self.directory)
+        self.assertEqual({name: after.get(name) for name in self.before}, self.before)
 
 
 @override_settings(CCP4I2_PROJECTS_DIR=PROJECTS_DIR)

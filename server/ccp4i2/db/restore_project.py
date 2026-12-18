@@ -34,7 +34,7 @@ from django.db import transaction
 from . import project_snapshot
 from .import_i2xml import import_i2xml
 from .models import File, Job, Project
-from .project_snapshot import SNAPSHOT_NAME, read_registry
+from .project_snapshot import SNAPSHOT_NAME, read_registry, readable_snapshot
 
 logger = logging.getLogger(f"ccp4i2:{__name__}")
 
@@ -58,6 +58,9 @@ class RestoreReport:
     skipped_reason: Optional[str] = None
     relocated: bool = False
     paths_rewritten: int = 0
+    # Files that still name the recorded location, in a project that was not
+    # ours to rewrite (adopted where it lies from another CCP4i2).
+    stale_path_files: int = 0
     missing_job_directories: List[str] = field(default_factory=list)
     warnings: List[str] = field(default_factory=list)
     # Campaign state the snapshot carries: campaigns this project is the
@@ -80,6 +83,7 @@ class RestoreReport:
             "skipped_reason": self.skipped_reason,
             "relocated": self.relocated,
             "paths_rewritten": self.paths_rewritten,
+            "stale_path_files": self.stale_path_files,
             "missing_job_directories": self.missing_job_directories,
             "warnings": self.warnings,
         }
@@ -92,8 +96,7 @@ class RestoreReport:
 
 def snapshot_in(directory: Path) -> Optional[Path]:
     """The snapshot in ``directory``, if it has a readable one."""
-    path = Path(directory) / SNAPSHOT_NAME
-    return path if path.is_file() else None
+    return readable_snapshot(Path(directory))
 
 
 def inspect(directory: Path) -> RestoreReport:
@@ -140,7 +143,7 @@ def restore_from_directory(
     directory: Path,
     replace: bool = False,
     dry_run: bool = False,
-    repair_paths: bool = True,
+    repair_paths: Optional[bool] = None,
 ) -> RestoreReport:
     """Rebuild one project's rows from the snapshot in its directory.
 
@@ -155,10 +158,17 @@ def restore_from_directory(
         dry_run: report what would happen and change nothing.
         repair_paths: when the directory has moved since the snapshot was
             written, rewrite the absolute paths inside the project's files.
+            Left as None, that is done only for a project of our own. A
+            directory holding another CCP4i2's ``DATABASE.db.xml`` is adopted
+            strictly additively: no file already in it is changed, so its
+            stale paths are counted and reported, not rewritten. Pass True
+            when the directory is a copy made for this import.
     """
     directory = Path(directory).expanduser().resolve()
     report = inspect(directory)
     report.dry_run = dry_run
+    if repair_paths is None:
+        repair_paths = not project_snapshot.is_foreign(directory)
 
     if report.skipped_reason is not None:
         return report
@@ -207,10 +217,23 @@ def restore_from_directory(
     report.jobs = Job.objects.filter(project=project).count()
     report.files = File.objects.filter(job__project=project).count()
 
-    if repair_paths and report.relocated and report.recorded_directory:
-        report.paths_rewritten = _repair_after_relocation(
-            project, report.recorded_directory
-        )
+    if report.relocated and report.recorded_directory:
+        if repair_paths:
+            report.paths_rewritten = _repair_after_relocation(
+                project, report.recorded_directory
+            )
+        else:
+            report.stale_path_files = _count_stale_path_files(
+                project, report.recorded_directory
+            )
+            if report.stale_path_files:
+                report.warnings.append(
+                    f"{report.stale_path_files} file"
+                    f"{' still names' if report.stale_path_files == 1 else 's still name'} "
+                    f"the project's earlier location ({report.recorded_directory}); "
+                    "left as found, because the files in a project adopted "
+                    "where it lies are not changed"
+                )
 
     report.missing_job_directories = verify_restored(project)
     if report.missing_job_directories:
@@ -285,7 +308,7 @@ def _import_rerooted(directory: Path) -> List[str]:
     name. A restore knows exactly where the project is, so the path is set
     outright instead of being reconstructed.
     """
-    root = ET.parse(directory / SNAPSHOT_NAME).getroot()
+    root = ET.parse(snapshot_in(directory)).getroot()
     for node in root.findall("ccp4i2_body/projectTable/project"):
         node.attrib["projectdirectory"] = str(directory)
     result = import_i2xml(root, relocate_path=None) or {}
@@ -315,7 +338,7 @@ def _job_number_clash(project_uuid: str, directory: Path) -> List[str]:
     existing = Project.objects.filter(uuid=project_uuid).first()
     if existing is None:
         return []
-    root = ET.parse(directory / SNAPSHOT_NAME).getroot()
+    root = ET.parse(snapshot_in(directory)).getroot()
     wanted = {
         node.attrib["jobnumber"]
         for node in root.findall("ccp4i2_body/jobTable/job")
@@ -336,7 +359,7 @@ def _job_number_clash(project_uuid: str, directory: Path) -> List[str]:
 
 def _missing_job_directories_from_snapshot(directory: Path) -> List[str]:
     """Job numbers the snapshot records with no matching directory on disk."""
-    root = ET.parse(directory / SNAPSHOT_NAME).getroot()
+    root = ET.parse(snapshot_in(directory)).getroot()
     missing = []
     for node in root.findall("ccp4i2_body/jobTable/job"):
         number = node.attrib["jobnumber"]
@@ -359,6 +382,14 @@ def verify_restored(project: Project) -> List[str]:
         if not job.directory.is_dir():
             missing.append(job.number)
     return sorted(missing, key=lambda n: [int(p) for p in n.split(".")])
+
+
+def _count_stale_path_files(project: Project, old_root: str) -> int:
+    """How many files a rebase would rewrite, without rewriting any."""
+    from .move_project import plan_rebase
+
+    new_root = str(Path(project.directory))
+    return len(plan_rebase(Path(new_root), old_root, new_root).rewrites)
 
 
 def _repair_after_relocation(project: Project, old_root: str) -> int:
@@ -397,6 +428,7 @@ def restore_all(
     directories: List[Path],
     replace: bool = False,
     dry_run: bool = False,
+    repair_paths: Optional[bool] = None,
 ) -> Dict:
     """Restore each directory in turn, reporting on all of them.
 
@@ -412,7 +444,12 @@ def restore_all(
     for directory in directories:
         try:
             reports.append(
-                restore_from_directory(directory, replace=replace, dry_run=dry_run)
+                restore_from_directory(
+                    directory,
+                    replace=replace,
+                    dry_run=dry_run,
+                    repair_paths=repair_paths,
+                )
             )
         except Exception as err:
             logger.exception("Could not restore %s", directory)
