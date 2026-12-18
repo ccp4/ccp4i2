@@ -197,3 +197,80 @@ def get_job_diagnostic_xml(job: models.Job) -> Result[str]:
             f"Failed to read diagnostic XML: {str(err)}",
             details={"job_id": str(job.uuid), "error_type": type(err).__name__}
         )
+
+
+#: Files in a job directory whose endings say why it failed, in the order a
+#: reader wants them: the program's log, then what leaked to the streams.
+LOG_TAIL_FILES = ("log.txt", "stderr.txt", "stdout.txt")
+
+#: Bounds on a log-tail request. A tail is read to be pasted into an email, so
+#: both the number of steps and the width of a line are capped: one MTZ dump
+#: or a base64 blob on a single line must not make the report unsendable.
+LOG_TAIL_MAX_LINES = 200
+LOG_TAIL_MAX_STEPS = 6
+LOG_TAIL_MAX_LINE_LENGTH = 400
+#: How much of the end of a file is read; a multi-gigabyte log is never loaded.
+_LOG_TAIL_READ_BYTES = 256 * 1024
+
+
+def _tail_of(path: Path, lines: int) -> str:
+    """The last ``lines`` non-blank lines of a text file, long lines clipped."""
+    size = path.stat().st_size
+    with open(path, "rb") as handle:
+        if size > _LOG_TAIL_READ_BYTES:
+            handle.seek(size - _LOG_TAIL_READ_BYTES)
+        text = handle.read().decode("utf-8", errors="replace")
+    kept = [line.rstrip() for line in text.splitlines() if line.strip()]
+    if size > _LOG_TAIL_READ_BYTES and kept:
+        kept = kept[1:]  # the first line read is probably a fragment
+    clipped = [
+        line if len(line) <= LOG_TAIL_MAX_LINE_LENGTH
+        else line[:LOG_TAIL_MAX_LINE_LENGTH] + " [...]"
+        for line in kept[-lines:]
+    ]
+    return "\n".join(clipped)
+
+
+def get_job_log_tails(job: models.Job, lines: int = 40) -> list:
+    """The ends of the logs of a job and of its steps that failed.
+
+    What a developer asks for first when told a job failed, gathered so a
+    user can send it without knowing where a job directory is. Returns a
+    list, the job itself first and then its failed descendants deepest
+    last, of ``{"job", "task", "status", "files": {name: tail}}``; a step
+    with no readable log is left out, and at most LOG_TAIL_MAX_STEPS steps
+    are returned. Text only, from LOG_TAIL_FILES: never data files.
+    """
+    lines = max(1, min(int(lines), LOG_TAIL_MAX_LINES))
+    failed = (models.Job.Status.FAILED, models.Job.Status.UNSATISFACTORY)
+    steps = [job] + sorted(
+        models.Job.objects.filter(
+            project=job.project,
+            number__startswith=job.number + ".",
+            status__in=failed,
+        ),
+        key=lambda step: [int(n) if n.isdigit() else 0
+                          for n in step.number.split(".")],
+    )
+    out = []
+    for step in steps:
+        files = {}
+        for name in LOG_TAIL_FILES:
+            path = step.directory / name
+            try:
+                if path.is_file():
+                    tail = _tail_of(path, lines)
+                    if tail:
+                        files[name] = tail
+            except OSError:
+                continue
+        if files:
+            out.append({
+                "job": step.number,
+                "task": step.task_name,
+                "status": models.Job.Status(step.status).label,
+                "files": files,
+            })
+        if len(out) >= LOG_TAIL_MAX_STEPS:
+            break
+    return out
