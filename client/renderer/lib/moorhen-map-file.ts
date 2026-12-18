@@ -71,6 +71,24 @@ export async function primeXtalMapContourStats(map: any): Promise<void> {
   } catch (err) {
     console.warn("Failed to prime map contour stats:", err);
   }
+  // Moorhen's map card reads map.levelRange[1] for its contour slider with no
+  // null guard, and only initialise() sets it. A map we construct ourselves
+  // (a scene's masked map) never runs initialise(), so opening the Maps panel
+  // threw "null is not an object (evaluating 'r.map.levelRange[1]')". The
+  // histogram call needs only the molNo. Its own try, so a failure above does
+  // not leave the range unset, with a fallback range so the card always renders.
+  if (map.levelRange == null) {
+    try {
+      await map.guessMapRangeAndLevel?.();
+    } catch (err) {
+      console.warn("Failed to prime map level range:", err);
+    }
+    const range = map.levelRange;
+    if (!Array.isArray(range) || !range.every((v: unknown) => Number.isFinite(v) && (v as number) > 0)) {
+      const rmsd = Number.isFinite(map.mapRmsd) && map.mapRmsd > 0 ? map.mapRmsd : 1;
+      map.levelRange = [0.01, 20 * rmsd];
+    }
+  }
 }
 
 /**
