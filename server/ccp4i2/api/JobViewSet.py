@@ -2615,6 +2615,32 @@ class JobViewSet(ModelViewSet):
         return Response(serializer.data)
 
     @action(detail=True, methods=["get"])
+    def log_tails(self, request, pk=None):
+        """The ends of the logs of a job and of its failed steps.
+
+        GET /api/jobs/123/log_tails/?lines=40 ->
+            {"log_tails": [{"job": "12", "task": "prosmart_refmac",
+                            "status": "Failed",
+                            "files": {"log.txt": "...", "stderr.txt": "..."}},
+                           {"job": "12.1", ...}]}
+
+        For the error report a user sends on (issue #922): the recorded
+        errors say what was raised, the log says what the program was
+        doing. Text logs only, bounded in lines, line length and steps.
+        """
+        try:
+            the_job = models.Job.objects.get(id=pk)
+        except models.Job.DoesNotExist:
+            return api_error(f"Job not found: {pk}", status=404)
+        try:
+            lines = int(request.query_params.get("lines", 40))
+        except (TypeError, ValueError):
+            return api_error("lines must be an integer", status=400)
+        from ..lib.utils.jobs.reports import get_job_log_tails
+
+        return api_success({"log_tails": get_job_log_tails(the_job, lines)})
+
+    @action(detail=True, methods=["get"])
     def activity(self, request, pk=None):
         """Signs of life of a job: when anything under its directory last
         changed, and whether its process is still running.

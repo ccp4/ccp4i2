@@ -346,7 +346,7 @@ export const JobView: React.FC<JobViewProps> = ({ jobid }) => {
           )}
           {tabValue == 3 && jobid && <CCP4i2ReportXMLView />}
           {(devMode || jobWithCurrentStatus.status === 5) && tabValue == 4 && diagnostic_xml && (
-            <Diagnostic xmlDocument={diagnostic_xml} />
+            <Diagnostic xmlDocument={diagnostic_xml} jobId={jobid} />
           )}
           {devMode && tabValue == 5 && def_xml && (
             <Editor
