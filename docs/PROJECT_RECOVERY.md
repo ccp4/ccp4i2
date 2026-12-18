@@ -180,8 +180,8 @@ desktop app exposes both through a Recover button on the projects toolbar.
 ### The same machinery imports a folder
 
 A project that is already unpacked on disk — one a colleague sent, unpacked by
-the browser on the way in — needs exactly what a restore does: adopt it where
-it lies, keeping its job numbers, re-rooting its recorded path. So the import
+the browser on the way in — needs exactly what a restore does: take it as it
+is, keeping its job numbers, re-rooting its recorded path. So the import
 page's *project folder* option is this endpoint with `source: "directory"`,
 not a second implementation. It dry-runs each candidate first, so a name or
 UUID already taken is reported before anything is written rather than arriving
@@ -189,8 +189,19 @@ afterwards as a skip.
 
 The distinction in this section still holds, and is now the user-visible
 difference between the two halves of the import page: a **zip** is copied into
-the project store and may be renumbered to fit; a **folder** is adopted in
-place and never is.
+the project store and may be renumbered to fit; a **folder** is never
+renumbered.
+
+A folder is imported in one of two modes. By default (`copy: true`) the folder
+is first duplicated into the project store and the duplicate is restored, so
+the original is left untouched. Adopting the folder where it lies
+(`copy: false`) is refused unless `CCP4I2_ALLOW_INPLACE_MIGRATION` is set,
+because a restore writes into the directory it adopts: it replaces
+`DATABASE.db.xml` (setting a foreign one aside first) and, for a project that
+has moved, rewrites the absolute paths inside its files. A folder that is
+already in the project store is always adopted where it is; that is recovery.
+The interface words its button and its result by the mode
+(`client/renderer/lib/import-directory-messages.ts`).
 
 ### Paths are desktop-only
 
