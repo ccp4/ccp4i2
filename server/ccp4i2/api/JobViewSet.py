@@ -2614,6 +2614,26 @@ class JobViewSet(ModelViewSet):
         serializer = serializers.JobSerializer(job)
         return Response(serializer.data)
 
+    @action(detail=True, methods=["post"])
+    def check_files(self, request, pk=None):
+        """Check that this job's files (and its steps') are on disk.
+
+        POST /api/jobs/123/check_files/ ->
+            {"checked": 6, "missing": 1, "newly_missing": 1,
+             "found_again": 0, "changed": true}
+
+        Called when a job is opened. Updates File.missing_since, which the
+        file lists then carry; ``changed`` tells the caller whether its
+        lists are stale (issue #918).
+        """
+        try:
+            the_job = models.Job.objects.get(id=pk)
+        except models.Job.DoesNotExist:
+            return api_error(f"Job not found: {pk}", status=404)
+        from ..lib.utils.files.existence import refresh_job
+
+        return api_success(refresh_job(the_job))
+
     @action(detail=True, methods=["get"])
     def activity(self, request, pk=None):
         """Signs of life of a job: when anything under its directory last

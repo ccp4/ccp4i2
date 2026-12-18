@@ -18,9 +18,27 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from . import serializers
 from ..db import models
+from ..lib.utils.files.existence import note_absent
 from ..lib.response import api_success, api_error
 
 logger = logging.getLogger(f"ccp4i2:{__name__}")
+
+
+def _open_for_download(the_file):
+    """The file as a download, or a 404 that also records its absence.
+
+    A failed open is one of the moments the cached ``missing_since`` is
+    corrected (lib/utils/files/existence.py): the interface stops offering
+    the file without anything having to go looking.
+    """
+    try:
+        return FileResponse(open(the_file.path, "rb"), filename=the_file.name)
+    except FileNotFoundError:
+        note_absent(the_file)
+        return api_error(
+            f"{the_file.name} is recorded in the project but is not on disk",
+            status=404,
+        )
 
 
 class FileViewSet(ModelViewSet):
@@ -88,7 +106,7 @@ class FileViewSet(ModelViewSet):
     def download(self, request, pk=None):
         try:
             the_file = models.File.objects.get(id=pk)
-            return FileResponse(open(the_file.path, "rb"), filename=the_file.name)
+            return _open_for_download(the_file)
         except models.File.DoesNotExist as err:
             logging.exception("Failed to retrieve file with id %s", pk, exc_info=err)
             return api_error(str(err), status=404)
@@ -189,6 +207,7 @@ class FileViewSet(ModelViewSet):
 
             # Check file exists
             if not the_file.path.exists():
+                note_absent(the_file)
                 return api_error("File not found on disk", status=404)
 
             file_path = str(the_file.path)
@@ -262,7 +281,7 @@ class FileByUuidViewSet(ReadOnlyModelViewSet):
     def download(self, request, uuid=None):
         try:
             the_file = self.get_object()
-            return FileResponse(open(the_file.path, "rb"), filename=the_file.name)
+            return _open_for_download(the_file)
         except models.File.DoesNotExist as err:
             logging.exception("File with uuid %s not found", uuid, exc_info=err)
             return api_error(str(err), status=404)

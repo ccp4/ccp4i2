@@ -14,6 +14,7 @@ import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
 import { useCCP4i2Window } from "@/app-context";
 import { CCP4i2DirectoryViewer } from "@/components/directory-viewer";
 import { useProject } from "@/utils";
+import { useProjectFileCheck } from "@/lib/file-existence";
 import { ClassicJobList } from "@/components/classic-jobs-list";
 import { PanelErrorBoundary } from "@/components/panel-error-boundary";
 import { DraggableContext } from "@/providers/draggable-context";
@@ -38,7 +39,13 @@ export default function ProjectLayout(props: ProjectLayoutProps) {
   const [mobileTabValue, setMobileTabValue] = useState(0);
 
   const { id } = use(props.params);
-  const { project } = useProject(parseInt(id));
+  const { project, mutateJobs, mutateFiles } = useProject(parseInt(id));
+  // One sweep of the project's files against the disk as it opens, in the
+  // background: slow on a network mount, and nothing waits for it.
+  useProjectFileCheck(parseInt(id), () => {
+    mutateJobs();
+    mutateFiles();
+  });
   // A page that failed to draw gets a fresh start on navigation.
   const pathname = usePathname();
 

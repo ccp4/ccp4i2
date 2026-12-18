@@ -48,6 +48,7 @@ import {
 } from "../types/models";
 import { CCP4i2JobAvatar } from "./job-avatar";
 import { FileAvatar } from "./file-avatar";
+import { isMissing, withMissingNote } from "../lib/file-existence";
 import { useJobMenu } from "../providers/job-context-menu";
 import { useFileMenu } from "../providers/file-context-menu";
 import { useRecentlyStartedJobs } from "../providers/recently-started-jobs-context";
@@ -303,9 +304,10 @@ const useItemLabel = (taskShortTitles: Map<string, string>) => {
     }
 
     const file = jobOrFile as DjangoFile;
-    return file.annotation.trim().length > 0
-      ? file.annotation
-      : file.job_param_name;
+    return withMissingNote(
+      file.annotation.trim().length > 0 ? file.annotation : file.job_param_name,
+      file
+    );
   }, [taskShortTitles]);
 };
 
@@ -897,8 +899,16 @@ const CustomTreeItem = forwardRef<HTMLLIElement, TreeItem2Props>(
 
     const labelStyle = useMemo(() => {
       if (!isJob) {
-        // Files: smaller font, italic
-        return { fontSize: "0.8rem", fontStyle: "italic", fontWeight: 400 };
+        // Files: smaller font, italic; struck through when the file the
+        // project records is no longer on disk (the label says so too).
+        return {
+          fontSize: "0.8rem",
+          fontStyle: "italic",
+          fontWeight: 400,
+          ...(isMissing(file)
+            ? { textDecoration: "line-through", color: "text.disabled" }
+            : {}),
+        };
       }
       if (job && !job.number.includes(".")) {
         // Top-level jobs: bold
@@ -906,7 +916,7 @@ const CustomTreeItem = forwardRef<HTMLLIElement, TreeItem2Props>(
       }
       // Subjobs: smaller, non-bold
       return { fontSize: "0.85rem", fontWeight: 400 };
-    }, [isJob, job]);
+    }, [isJob, job, file]);
 
     const renderContent = () => {
       if (status.editing) {

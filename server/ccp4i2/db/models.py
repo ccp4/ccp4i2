@@ -673,6 +673,13 @@ class File(Model):
     annotation = TextField(blank=True)
     job = ForeignKey(Job, CASCADE, blank=True, null=True, related_name="files")
     job_param_name = CharField(max_length=255, blank=True)
+    # When this file was first found absent from disk; NULL while it is there
+    # (or has never been looked for). A cache of the file system, so that the
+    # file lists the interface polls need no file-system access: a project on
+    # a network mount costs about a millisecond a file to check. Refreshed at
+    # defined moments only (lib/utils/files/existence.py), never on a list
+    # request.
+    missing_since = DateTimeField(blank=True, null=True)
 
     def __str__(self):
         return self.name
