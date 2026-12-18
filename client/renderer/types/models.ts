@@ -197,6 +197,8 @@ export class File {
     public job: number,
     public job_param_name: string,
     public path?: string,
+    /** When the file was first found absent from disk; null while present. */
+    public missing_since?: string | null,
   ) {}
 }
 export class FileExport {

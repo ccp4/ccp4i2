@@ -24,6 +24,7 @@ import { useApi } from "../api";
 import { apiPut } from "../api-fetch";
 import $ from "jquery";
 import Diagnostic from "../components/diagnostic";
+import { useJobFileCheck } from "../lib/file-existence";
 import { JobLogViewer } from "../components/job-log-viewer";
 import { TaskProvider } from "../providers/task-provider";
 import { ValidationViewer } from "../components/validation-viewer";
@@ -48,7 +49,13 @@ export const JobView: React.FC<JobViewProps> = ({ jobid }) => {
     useCCP4i2Window();
   const api = useApi();
 
-  const { project, jobs, mutateJobs } = useProject(projectId);
+  const { project, jobs, mutateJobs, mutateFiles } = useProject(projectId);
+  // Opening a job checks its handful of files against the disk; the lists
+  // are refreshed only if something had gone, or come back.
+  useJobFileCheck(jobid, () => {
+    mutateJobs();
+    mutateFiles();
+  });
 
   // Get detailed job data (params_xml, container, etc.)
   const {

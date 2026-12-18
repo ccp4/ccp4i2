@@ -270,6 +270,12 @@ export interface File {
   job_param_name: string;
   /** Computed: full filesystem path, derivable from directory+name+job. */
   path: string | null;
+  /**
+   * When the file was first found absent from disk; null while it is there.
+   * A cache the server refreshes when a job or project is opened, not a live
+   * check. Optional: servers before 3.1.0a125 do not send it.
+   */
+  missing_since?: string | null;
 }
 
 // ---------------------------------------------------------------------------

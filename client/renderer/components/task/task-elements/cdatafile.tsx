@@ -44,6 +44,7 @@ import { doDownload, useApi } from "../../../api";
 import { ACTIVE_JOB_STATUSES, useJob, useProject, useProjectFiles } from "../../../utils";
 import { CCP4i2TaskElementProps } from "./task-element";
 import { File as CCP4i2File, nullFile, Project } from "../../../types/models";
+import { isSelectable, withMissingNote } from "../../../lib/file-existence";
 import { FileMenuExtraItem, useFileMenu } from "../../../providers/file-context-menu";
 import { ErrorTrigger } from "./error-info";
 import { InputFileFetch } from "./input-file-fetch";
@@ -629,9 +630,10 @@ export const CDataFileElement: React.FC<CCP4i2DataFileElementProps> = ({
   const getOptionLabel = useCallback(
     (option: CCP4i2File) => {
       const fileJob = projectJobs?.find((job) => job.id === option.job);
-      return fileJob
+      const label = fileJob
         ? `${fileJob.number}: ${option.annotation || option.name}`
         : option.annotation || option.name;
+      return withMissingNote(label, option);
     },
     [projectJobs]
   );
@@ -753,6 +755,9 @@ export const CDataFileElement: React.FC<CCP4i2DataFileElementProps> = ({
             onOpen={refreshOptions}
             options={[...displayOptions, nullFile]}
             getOptionLabel={getOptionLabel}
+            // Shown, with the reason in its label, but not choosable: a
+            // job's output that is no longer on disk can only fail the run.
+            getOptionDisabled={(option: CCP4i2File) => !isSelectable(option)}
             getOptionKey={(option: CCP4i2File) => option.uuid}
             freeSolo={false}
             renderInput={(params) => (

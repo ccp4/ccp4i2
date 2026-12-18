@@ -1191,6 +1191,26 @@ class ProjectViewSet(ModelViewSet):
             logger.exception("Failed to restore projects from %s", source)
             return api_error(str(err), status=500)
 
+    @action(detail=True, methods=["post"])
+    def check_files(self, request, pk=None):
+        """Check that every file of this project is on disk.
+
+        POST /api/projects/7/check_files/  (body: {"force": true} to insist)
+            -> {"checked": 157, "missing": 2, "newly_missing": 2,
+                "found_again": 0, "changed": true, "skipped": false,
+                "seconds": 0.004}
+
+        Called once when a project is opened, off the interface's critical
+        path: on a network mount this is the slow check that the file lists
+        are spared (issue #918). Not repeated within a minute unless forced;
+        a skipped call answers {"skipped": true, "changed": false}.
+        """
+        the_project = self.get_object()
+        from ..lib.utils.files.existence import refresh_project
+
+        force = str(request.data.get("force", "")).lower() in ("1", "true", "yes")
+        return api_success(refresh_project(the_project, force=force))
+
     @action(
         detail=False,
         methods=["get"],
