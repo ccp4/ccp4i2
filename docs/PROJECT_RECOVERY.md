@@ -107,13 +107,29 @@ The desktop app runs `snapshot_projects` at launch, just after `migrate`. In
 its default missing-only mode it is a no-op once every project is covered, so
 it is cheap to run every time, and it is never fatal.
 
-### Legacy snapshots are preserved, not overwritten
+### A snapshot we did not write is never overwritten
 
 A project directory carried over from Qt-era CCP4i2 already has a
-`DATABASE.db.xml`, and it may describe jobs or annotations that were never
-imported into this database. The first time one is about to be overwritten, the
-original is copied to `DATABASE.db.xml.pre-ccp4i2-django` — once, so our own
-output can never creep over the real backup.
+`DATABASE.db.xml`, and that program may still be using the directory: it reads
+and rewrites its own file. So when the name is taken by a file we did not
+write, our snapshot goes beside it, as `DATABASE.ccp4i2-django.xml`, and stays
+there from then on. A restore reads ours when there is one (it holds the work
+done here since the project was adopted) and otherwise the `DATABASE.db.xml`
+it finds, which is how a Qt-era project first comes in.
+
+This is one half of the rule for a project adopted where it lies: **no file
+already in the directory is changed.** The other half is that such a project
+is never path-repaired. If it has moved since its records were written, the
+files that still name the old location are counted and reported
+(`stale_path_files`, and a warning), not rewritten. Path repair is for
+projects of our own, and for a copy made for an import. The rule is applied in
+`project_snapshot.write_target` and `restore_from_directory`, so every route
+that adopts a directory (folder import, Recover, `import_sqlite`) follows it;
+tests hash a project tree before and after to hold it.
+
+(Earlier versions copied the foreign file to
+`DATABASE.db.xml.pre-ccp4i2-django` and then overwrote it. Directories adopted
+then still carry that copy; nothing writes it now.)
 
 Snapshots we wrote are recognised by a `<generator>ccp4i2-django</generator>`
 element in the header. Recognition matches the whole element, not the marker on
@@ -180,8 +196,8 @@ desktop app exposes both through a Recover button on the projects toolbar.
 ### The same machinery imports a folder
 
 A project that is already unpacked on disk — one a colleague sent, unpacked by
-the browser on the way in — needs exactly what a restore does: adopt it where
-it lies, keeping its job numbers, re-rooting its recorded path. So the import
+the browser on the way in — needs exactly what a restore does: take it as it
+is, keeping its job numbers, re-rooting its recorded path. So the import
 page's *project folder* option is this endpoint with `source: "directory"`,
 not a second implementation. It dry-runs each candidate first, so a name or
 UUID already taken is reported before anything is written rather than arriving
@@ -189,8 +205,19 @@ afterwards as a skip.
 
 The distinction in this section still holds, and is now the user-visible
 difference between the two halves of the import page: a **zip** is copied into
-the project store and may be renumbered to fit; a **folder** is adopted in
-place and never is.
+the project store and may be renumbered to fit; a **folder** is never
+renumbered.
+
+A folder is imported in one of two modes. By default (`copy: true`) the folder
+is first duplicated into the project store and the duplicate is restored, so
+the original is left untouched. Adopting the folder where it lies
+(`copy: false`) is refused unless `CCP4I2_ALLOW_INPLACE_MIGRATION` is set,
+because a restore writes into the directory it adopts: it replaces
+`DATABASE.db.xml` (setting a foreign one aside first) and, for a project that
+has moved, rewrites the absolute paths inside its files. A folder that is
+already in the project store is always adopted where it is; that is recovery.
+The interface words its button and its result by the mode
+(`client/renderer/lib/import-directory-messages.ts`).
 
 ### Paths are desktop-only
 

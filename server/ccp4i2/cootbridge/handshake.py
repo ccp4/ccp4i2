@@ -48,6 +48,7 @@ def export_handshake(plugin, work_dir: Path, drop_dir: Path) -> None:
         env["CCP4I2_PROJECT_NAME"] = str(plugin._dbProjectName)
     env["CCP4I2_JOB_DIRECTORY"] = str(work_dir)
     env["CCP4I2_DROP_DIR"] = str(drop_dir)
+    _keep_backups_in_job(env, work_dir)
 
     project_dir = _project_directory(work_dir)
     if project_dir:
@@ -65,6 +66,26 @@ def export_handshake(plugin, work_dir: Path, drop_dir: Path) -> None:
             env["CCP4I2_PROJECT_ID"] = str(job.project.id)
         except Exception:
             pass
+
+
+def _keep_backups_in_job(env, work_dir: Path) -> None:
+    """Send Coot's backup files to ``<job>/coot-backup``.
+
+    Coot 1 otherwise writes them to the user's XDG cache
+    (``~/.cache/Coot/coot-backup``), away from the job they belong to and
+    mixed with every other session's. Coot reads COOT_BACKUP_DIR only if
+    the directory already exists (molecule_class_info_t::make_backup), so
+    it is created here. If it cannot be, the variable is cleared: a value
+    inherited from an earlier job in this process must not send this
+    job's backups into that one's directory.
+    """
+    backup_dir = work_dir / "coot-backup"
+    try:
+        backup_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        env.pop("COOT_BACKUP_DIR", None)
+        return
+    env["COOT_BACKUP_DIR"] = str(backup_dir)
 
 
 def _project_directory(work_dir: Path):

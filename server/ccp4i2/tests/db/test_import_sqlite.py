@@ -327,6 +327,60 @@ class ImporterCopyTests(TestCase):
 # ---------------------------------------------------------------------------
 
 @override_settings()
+class ImporterInPlaceTests(TestCase):
+    """Importing a legacy database with the projects left where they are
+    (issue #920): the directories may still be in use by the CCP4i2 that made
+    them, so nothing already in them is changed."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.legacy_root = self.tmp / "legacy"
+        self.legacy_root.mkdir()
+        self.db_path = self.tmp / "database.sqlite"
+
+    @staticmethod
+    def _digest(root):
+        import hashlib
+
+        return {
+            str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted(Path(root).rglob("*"))
+            if path.is_file()
+        }
+
+    def test_in_place_import_changes_no_existing_file(self):
+        from ...db.project_snapshot import (
+            SIDE_SNAPSHOT_NAME, SNAPSHOT_NAME, write_snapshot,
+        )
+
+        d = Path(make_project_tree(self.legacy_root, "gamma"))
+        qt_snapshot = d / SNAPSHOT_NAME
+        qt_snapshot.write_text("<ccp4i2><legacy>written by Qt</legacy></ccp4i2>")
+        (d / "CCP4_JOBS" / "job_1" / "params.xml").write_text(
+            f"<params><XYZIN>{d}/CCP4_JOBS/job_1/in.pdb</XYZIN></params>")
+        pid = _hex()
+        make_legacy_db(self.db_path,
+                       [{"id": pid, "name": "gamma", "directory": str(d)}],
+                       [{"id": _hex(), "number": "1", "project_id": pid}])
+        before = self._digest(self.legacy_root)
+        db_before = self.db_path.read_bytes()
+
+        summary = SQLiteImporter(
+            db_path=self.db_path, continue_on_error=True).run()
+
+        self.assertEqual(summary["stats"]["projects_in_place"], 1)
+        project = Project.objects.get(name="gamma")
+        self.assertEqual(Path(project.directory), d)
+        write_snapshot(project)
+
+        after = self._digest(self.legacy_root)
+        self.assertEqual({name: after.get(name) for name in before}, before)
+        self.assertEqual(
+            set(after) - set(before), {f"gamma/{SIDE_SNAPSHOT_NAME}"})
+        # The legacy database itself is only ever read.
+        self.assertEqual(self.db_path.read_bytes(), db_before)
+
+
 class LegacyFolderMigrationTests(TestCase):
     """Qt-i2 had no folder object: a folder was a Project row that other
     Projects named as their parent. It organised the project list and did

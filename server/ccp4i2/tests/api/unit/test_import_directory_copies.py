@@ -106,3 +106,77 @@ def test_a_dry_run_copies_nothing(client, tmp_path, settings):
     source = _fake_project(tmp_path / "elsewhere", "gamma")
     _post(client, {"source": "directory", "path": str(source), "dry_run": "true"})
     assert not (Path(settings.CCP4I2_PROJECTS_DIR) / "gamma").exists()
+
+
+# ---------------------------------------------------------------------------
+# whose files they are decides whether paths are rewritten (issue #920)
+# ---------------------------------------------------------------------------
+
+QT_SNAPSHOT = Path(__file__).parent.parent.parent / "db" / "DATABASE.db.xml"
+
+
+def _qt_project(root: Path) -> tuple:
+    """A project as Qt CCP4i2 left it, found somewhere other than recorded."""
+    from xml.etree import ElementTree as ET
+
+    text = QT_SNAPSHOT.read_text()
+    node = ET.fromstring(text).find("ccp4i2_body/projectTable/project")
+    recorded = node.attrib["projectdirectory"]
+    directory = root / node.attrib["projectname"]
+    (directory / "CCP4_JOBS" / "job_1").mkdir(parents=True)
+    (directory / "DATABASE.db.xml").write_text(text)
+    (directory / "CCP4_JOBS" / "job_1" / "params.xml").write_text(
+        f"<params><path>{recorded}/CCP4_JOBS/job_1</path></params>"
+    )
+    return directory, recorded
+
+
+def _digest(root: Path) -> dict:
+    import hashlib
+
+    return {
+        str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(root.rglob("*")) if p.is_file()
+    }
+
+
+def test_a_copy_is_repaired_and_the_original_is_not_touched(client, tmp_path, settings):
+    source, recorded = _qt_project(tmp_path / "elsewhere")
+    before = _digest(source)
+
+    resp = _post(client, {"source": "directory", "path": str(source)})
+
+    assert resp.status_code == 200, resp.content
+    [report] = resp.json()["data"]["restored"]
+    assert report["paths_rewritten"] > 0 and report["stale_path_files"] == 0
+    copy = Path(settings.CCP4I2_PROJECTS_DIR) / source.name
+    assert recorded not in (copy / "CCP4_JOBS" / "job_1" / "params.xml").read_text()
+    assert _digest(source) == before
+
+
+@override_settings(CCP4I2_ALLOW_INPLACE_MIGRATION=True)
+def test_in_place_adoption_changes_no_file_that_was_there(client, tmp_path):
+    source, recorded = _qt_project(tmp_path / "elsewhere")
+    before = _digest(source)
+
+    resp = _post(client, {"source": "directory", "path": str(source), "copy": "false"})
+
+    assert resp.status_code == 200, resp.content
+    [report] = resp.json()["data"]["restored"]
+    assert report["paths_rewritten"] == 0 and report["stale_path_files"] >= 1
+    after = _digest(source)
+    assert {name: after.get(name) for name in before} == before
+    assert set(after) - set(before) == {"DATABASE.ccp4i2-django.xml"}
+
+
+def test_recovering_a_scanned_folder_of_qt_projects_changes_none_of_them(client, tmp_path):
+    """The Recover button's route, which has no in-place gate."""
+    source, _recorded = _qt_project(tmp_path / "QtProjects")
+    before = _digest(source)
+
+    resp = _post(client, {"source": "scan", "path": str(source.parent)})
+
+    assert resp.status_code == 200, resp.content
+    assert len(resp.json()["data"]["restored"]) == 1
+    after = _digest(source)
+    assert {name: after.get(name) for name in before} == before

@@ -1160,10 +1160,9 @@ class ProjectViewSet(ModelViewSet):
                     settings, "CCP4I2_ALLOW_INPLACE_MIGRATION", False
                 ):
                     return api_error(
-                        "Importing a project in place is disabled in this alpha, "
-                        "because adopting a directory rewrites the paths inside "
-                        "it. Import a copy instead (the default), which leaves "
-                        "the original untouched.",
+                        "Importing a project in place is disabled in this alpha. "
+                        "Import a copy instead (the default), which leaves the "
+                        "original untouched.",
                         status=403,
                     )
                 # A dry run copies nothing: it only reports, and reporting on
@@ -1177,7 +1176,14 @@ class ProjectViewSet(ModelViewSet):
                         return api_error(str(err), status=409)
                     except (FileNotFoundError, ValueError) as err:
                         return api_error(str(err), status=400)
-                result = restore_all([target], replace=replace, dry_run=dry_run)
+                # A copy made for this import is ours to repair; a directory
+                # adopted where it lies is decided by whose it is (None).
+                result = restore_all(
+                    [target],
+                    replace=replace,
+                    dry_run=dry_run,
+                    repair_paths=True if (copy and not dry_run) else None,
+                )
             else:
                 return api_error(f"Unknown source '{source}'", status=400)
             return api_success(result)

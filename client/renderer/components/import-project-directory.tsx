@@ -1,7 +1,8 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Alert,
+  AlertTitle,
   Box,
   Button,
   Checkbox,
@@ -21,6 +22,13 @@ import {
 import { DriveFolderUpload, FolderOpen } from "@mui/icons-material";
 import { useApi } from "../api";
 import { apiGet } from "../api-fetch";
+import {
+  ImportedReport,
+  importAnomalies,
+  importButtonLabel,
+  importDoneMessage,
+  relocatedNote,
+} from "../lib/import-directory-messages";
 
 /** One project directory found by the scan, plus what a dry run made of it. */
 interface Candidate {
@@ -63,12 +71,13 @@ interface ImportProjectDirectoryProps {
 }
 
 /**
- * Import a project that is already unpacked on disk, in place.
+ * Import a project that is already unpacked on disk, without zipping it.
  *
- * The other half of the import page takes a zip and copies its contents into
- * the project store. This takes a folder and adopts it where it lies: nothing
- * is copied and nothing is renumbered, so the job directories keep the names
- * the paths inside their own `params.xml` files already point at.
+ * The other half of the import page takes a zip. This takes a folder and,
+ * by the mode chosen, either copies it into the project store (the default,
+ * and the only mode enabled in the alpha) or adopts it where it lies. Either
+ * way nothing is renumbered, so the job directories keep the names the paths
+ * inside their own `params.xml` files already point at.
  *
  * Desktop only, and the constraint is real rather than cosmetic — the folder
  * has to be on the same machine as the server for adopting it to mean
@@ -116,6 +125,9 @@ export const ImportProjectDirectory: React.FC<ImportProjectDirectoryProps> = ({
   }, []);
 
   const [done, setDone] = useState<string | null>(null);
+  // What the imported projects record that is not on disk: shown under the
+  // success, never in place of it.
+  const [anomalies, setAnomalies] = useState<string[]>([]);
 
   /**
    * Ask what is in a folder, then dry-run each candidate.
@@ -131,6 +143,7 @@ export const ImportProjectDirectory: React.FC<ImportProjectDirectoryProps> = ({
       setError(null);
       setCandidates(null);
       setDone(null);
+      setAnomalies([]);
       try {
         const payload: any = await apiGet(
           `projects/restorable/?scan=${encodeURIComponent(directory)}`
@@ -182,8 +195,17 @@ export const ImportProjectDirectory: React.FC<ImportProjectDirectoryProps> = ({
         setLooking(false);
       }
     },
-    [api]
+    [api, mode]
   );
+
+  // The dry run depends on the mode (a copy can clash with a folder already
+  // in the store; adopting cannot), so a change of mode asks again.
+  const lookedWithMode = useRef(mode);
+  useEffect(() => {
+    if (lookedWithMode.current === mode) return;
+    lookedWithMode.current = mode;
+    if (path) void look(path);
+  }, [mode, path, look]);
 
   const handleBrowse = useCallback(async () => {
     const picked = await browseDirectory("Choose a CCP4i2 project folder");
@@ -197,6 +219,7 @@ export const ImportProjectDirectory: React.FC<ImportProjectDirectoryProps> = ({
     setImporting(true);
     setError(null);
     const imported: string[] = [];
+    const reports: ImportedReport[] = [];
     const failed: string[] = [];
     try {
       for (const one of candidates) {
@@ -211,6 +234,7 @@ export const ImportProjectDirectory: React.FC<ImportProjectDirectoryProps> = ({
           failed.push(`${one.project_name}: ${response?.error}`);
         } else if ((result?.restored ?? []).length > 0) {
           imported.push(one.project_name ?? one.directory);
+          reports.push(...(result.restored as ImportedReport[]));
         } else {
           const report = (result?.skipped ?? [])[0];
           failed.push(
@@ -220,11 +244,8 @@ export const ImportProjectDirectory: React.FC<ImportProjectDirectoryProps> = ({
       }
       if (failed.length > 0) setError(failed.join("; "));
       if (imported.length > 0) {
-        setDone(
-          `Imported ${imported.join(", ")}. ${
-            imported.length === 1 ? "It stays" : "They stay"
-          } where ${imported.length === 1 ? "it is" : "they are"} on disk.`
-        );
+        setDone(importDoneMessage(imported, mode));
+        setAnomalies(importAnomalies(reports));
         setCandidates(null);
         onImported?.();
       }
@@ -233,7 +254,7 @@ export const ImportProjectDirectory: React.FC<ImportProjectDirectoryProps> = ({
     } finally {
       setImporting(false);
     }
-  }, [api, candidates, chosen, onImported]);
+  }, [api, candidates, chosen, mode, onImported]);
 
   if (!canBrowse()) return null;
 
@@ -317,6 +338,21 @@ export const ImportProjectDirectory: React.FC<ImportProjectDirectoryProps> = ({
         {busy && <LinearProgress />}
         {error && <Alert severity="error">{error}</Alert>}
         {done && <Alert severity="success">{done}</Alert>}
+        {done && anomalies.length > 0 && (
+          <Alert severity="info">
+            <AlertTitle>Some recorded jobs have nothing on disk</AlertTitle>
+            <Typography variant="body2" gutterBottom>
+              This is how the project was before it was imported, not something
+              the import changed. Everything that was there has come in; the
+              results of the jobs below cannot be opened.
+            </Typography>
+            {anomalies.map((line) => (
+              <Typography variant="body2" key={line}>
+                {line}
+              </Typography>
+            ))}
+          </Alert>
+        )}
 
         {candidates && candidates.length > 0 && (
           <>
@@ -352,8 +388,7 @@ export const ImportProjectDirectory: React.FC<ImportProjectDirectoryProps> = ({
                         </Box>
                         {one.relocated && one.recorded_directory && (
                           <Box component="span" sx={{ display: "block" }}>
-                            Last recorded at {one.recorded_directory}; paths will
-                            be repointed here.
+                            {relocatedNote(one.recorded_directory, mode)}
                           </Box>
                         )}
                         {one.skipped_reason && (
@@ -375,8 +410,7 @@ export const ImportProjectDirectory: React.FC<ImportProjectDirectoryProps> = ({
               disabled={busy || chosen.size === 0}
               onClick={handleImport}
             >
-              Import {chosen.size > 1 ? `${chosen.size} projects` : "project"} in
-              place
+              {importButtonLabel(chosen.size, mode)}
             </Button>
             {importable.length === 0 && (
               <Typography variant="body2" color="text.secondary">
