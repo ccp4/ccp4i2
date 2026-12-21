@@ -212,7 +212,9 @@ def gallery_scene(dtag: str, job_number: str, project_id: str, event: Dict, view
         if "contourLevel" in source:
             carved["contourLevel"] = source["contourLevel"]
         scene["maps"].append(carved)
-        active = carved["name"]
+        # The active map stays the whole event map: Moorhen refines against
+        # the active map, and the carved one is zero beyond the pose, which
+        # is no density at all for a neighbouring residue or a moved ligand.
     scene["view"] = dict(view)
     if event.get("has_pose"):
         scene["view"]["slab"] = {"file": pose_file, "pad": GALLERY_SLAB_PAD}
