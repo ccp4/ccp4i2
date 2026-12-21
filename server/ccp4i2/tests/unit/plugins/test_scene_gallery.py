@@ -100,7 +100,8 @@ def test_gallery_scene_shape():
                                   "radius": pandda_scene.GALLERY_CARVE_RADIUS}]
     assert carved == {"name": "Event 3 density", "from": "event3_carved", "radius": pandda_scene.GALLERY_MAP_RADIUS,
                       "colour": pandda_scene.EVENT_MAP_COLOUR, "visible": True, "contourLevel": 0.5}
-    assert scene["activeMap"] == "Event 3 density"
+    # Refinement is against the whole event map, not the carved one shown.
+    assert scene["activeMap"] == "Event 3 map"
     assert scene["view"]["zoom"] == 0.3
     assert scene["view"]["slab"] == {"file": "event3_pose", "pad": pandda_scene.GALLERY_SLAB_PAD}
 
@@ -274,7 +275,8 @@ def test_composed_scene_is_the_tile_scene_for_that_event(tmp_path):
     # The camera is on the pose, and the event map is carved around it.
     assert scene["view"]["origin"] == pytest.approx([-0.7, -1.2, 0.0], abs=0.01)
     assert scene["view"]["slab"]["file"] == "event3_pose"
-    assert scene["activeMap"] == "Event 3 density"
+    # Refinement is against the whole event map, not the carved one shown.
+    assert scene["activeMap"] == "Event 3 map"
     assert scene["maskMaps"][0]["model"] == "event3_pose"
 
 
